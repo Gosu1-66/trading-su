@@ -237,6 +237,38 @@ body.bp #bpw{display:block}
 @media(max-width:900px){#bpw{height:50vh}#bpTabs .bl{display:none}}
 .bk{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:2px 12px;font-size:12px;position:relative;cursor:pointer}.bk>*{position:relative;text-align:right}.bk>:first-child:not(i){text-align:left}.bk i{position:absolute;right:0;top:1px;bottom:1px;left:auto}.bk.h{color:var(--mu);cursor:default}.bk.sp{grid-template-columns:auto 1fr;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:6px 12px;cursor:default}.bk.lq{grid-template-columns:62px 1fr 1fr 1fr 1fr;cursor:default}.bk.lq.big{background:#f7a60022}.bk:not(.h):not(.sp):not(.lq):hover{background:var(--hv)}
 #ring[hidden],#sndOn[hidden]{display:none!important}#ring{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:99;background:var(--pn);border:2px solid #f23645;border-radius:12px;padding:16px 20px;display:flex;flex-direction:column;gap:12px;align-items:center;box-shadow:0 10px 40px #0006;max-width:90vw;text-align:center;white-space:pre-line}#ring:not([hidden]){animation:ringp 1s infinite}@keyframes ringp{50%{border-color:#ff9800}}#sndOn{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);z-index:98;background:#f7a600;color:#131722;border:0;border-radius:20px;padding:8px 16px;font-weight:600;cursor:pointer}
+#shBg{position:fixed;inset:0;background:#0008;z-index:60}#sheet{position:fixed;left:0;right:0;bottom:0;height:94vh;z-index:61;background:var(--bg);border-radius:16px 16px 0 0;overflow-y:auto;padding:0 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px #0006}
+#sheet[hidden],#shBg[hidden]{display:none}.shH{position:sticky;top:0;display:flex;justify-content:center;padding:8px 0;background:var(--bg);z-index:2}.shH i{width:40px;height:5px;border-radius:3px;background:var(--mu);opacity:.5}
+.shTop{display:flex;gap:10px;align-items:center}.shTop .cn{width:44px;height:44px;font-size:20px}.shN{font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shP{margin-top:14px;display:flex;align-items:baseline;gap:6px}.shP b{font-size:38px;font-weight:800;letter-spacing:-.5px}#shCh{font-size:17px;font-weight:700;margin-top:2px}#shWk{font-size:14px;font-weight:600;margin-top:4px}
+#shC{height:300px;margin:14px -16px 0;position:relative}.shBtns{display:flex;margin-top:-58px;position:relative;z-index:3;pointer-events:none}.shRound{pointer-events:auto;height:46px;min-width:70px;border-radius:23px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font-size:15px}
+.shR{display:flex;gap:4px;justify-content:space-between;margin:22px 0 14px}.shR button{border:0;background:none;color:var(--tx);font-size:14px;font-weight:600;padding:8px 6px;border-radius:10px;white-space:nowrap}.shR button.on{background:var(--pn2)}
+.shTrade{width:100%;height:50px;border-radius:25px;border:0;background:var(--tx);color:var(--bg);font-size:18px;font-weight:700;margin:6px 0 16px}
+.shTabs{display:flex;gap:8px;border-top:1px solid var(--ln);padding-top:14px;position:sticky;top:20px;background:var(--bg);z-index:2}.shTabs button{border:0;background:none;color:var(--mu);font-size:17px;font-weight:700;padding:8px 14px;border-radius:12px}.shTabs button.on{background:var(--pn2);color:var(--tx)}
+#shBody{padding:10px 0 30px;font-size:14px}#shBody .kv2{font-size:14px}.gauge{height:10px;border-radius:5px;background:linear-gradient(90deg,#f23645,#ff9800,#9598a1,#8bc34a,#089981);position:relative;margin:16px 0 6px}.gauge i{position:absolute;top:-5px;width:4px;height:20px;background:var(--tx);border-radius:2px}
+#mfc{display:none}
+@media(max-width:900px){
+ body:not(.side) #top,body:not(.side) nav,body:not(.side) #bot{display:none}
+ body:not(.side) #app{grid-template-rows:0 minmax(0,1fr) 0}
+ body:not(.side) #center{grid-template-rows:minmax(0,1fr) auto 0;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+ body:not(.side) #mfc{display:block}
+ .mfr{position:fixed;z-index:25;width:56px;height:56px;border-radius:50%;border:1px solid var(--ln);background:color-mix(in srgb,var(--pn2) 85%,transparent);color:var(--tx);display:grid;place-items:center;backdrop-filter:blur(8px)}
+ #mfDown{top:calc(8px + env(safe-area-inset-top));right:8px}#mfUndo{left:10px;bottom:calc(150px + env(safe-area-inset-bottom))}
+ .mfb{position:fixed;z-index:25;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;justify-content:center;padding:0 12px}
+ .mpill{height:58px;border-radius:29px;background:color-mix(in srgb,var(--pn2) 92%,transparent);border:1px solid var(--ln);display:flex;align-items:center;gap:6px;padding:0 10px;color:var(--tx);backdrop-filter:blur(8px)}
+ #mfSym{flex:1;max-width:260px;gap:10px;padding:0 16px 0 8px}#mfSym .cn{width:40px;height:40px;font-size:18px}#mfS{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}#mfT{font-size:19px}
+ .mpill button{border:0;background:none;color:var(--tx);width:46px;height:46px;display:grid;place-items:center;font-size:26px;font-weight:700}
+ #mMenuBg{position:fixed;inset:0;background:#0007;z-index:70}#mMenu{position:fixed;left:0;right:0;bottom:0;z-index:71;background:var(--pn);border-radius:16px 16px 0 0;padding:14px 12px calc(16px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+ #mMenu[hidden],#mMenuBg[hidden]{display:none}#mMenu button{border:0;background:var(--pn2);color:var(--tx);border-radius:12px;padding:12px 4px;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:6px}#mMenu button span{font-size:22px}#mMenu h4{grid-column:1/-1;margin:4px 4px 0;color:var(--mu);font-size:12px}
+ body:not(.side) #lt{top:calc(72px + env(safe-area-inset-top));bottom:calc(84px + env(safe-area-inset-bottom))}
+ body.bp:not(.side) #bpw{height:45vh}
+}
+#swp{position:fixed;z-index:80;display:none;flex-direction:column;gap:2px;background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:6px;box-shadow:0 8px 30px #0008;min-width:180px}#swp div{padding:8px 12px;border-radius:10px;font-size:16px;color:var(--mu);display:flex;gap:8px;align-items:center;white-space:nowrap}#swp div.on{background:var(--pn2);color:var(--tx);font-weight:700;font-size:18px}
+.dsh h3,.msh h3{grid-column:1/-1;margin:0 0 4px;text-align:center;font-size:17px;position:relative}.dsh h3 button,.msh h3 button{position:absolute;right:0;top:-4px;width:34px;height:34px;border-radius:50%;border:0;background:var(--pn2);color:var(--tx);padding:0}
+.dtabs{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:4px}.dtabs button{flex:none;flex-direction:row!important;background:none!important;color:var(--mu)!important;font-weight:700;padding:8px 10px!important}.dtabs button.on{background:var(--pn2)!important;color:var(--tx)!important}
+#mMenu .tl{position:relative}#mMenu .tl i.st{position:absolute;top:6px;right:8px;font-style:normal;color:#ff9800;font-size:14px}#mMenu .big{grid-column:1/-1;border:1px solid #9c27b0!important;background:none!important;flex-direction:row!important;justify-content:center;font-size:15px!important;padding:16px!important}
+#mMenu{max-height:80vh;overflow-y:auto}
+@container (max-width:460px){body.one .lg .ir2{display:flex}body.one .lg{font-size:13px}body.one .lg .ts{font-size:15px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -468,6 +500,14 @@ body.bp #bpw{display:block}
  <div class="srow"><span>聲音</span><span style="display:flex;gap:6px"><select class="sec" id="alSnd"></select><select class="sec" id="alDur"></select><button class="sec" id="alTry" type="button">▶ 試聽</button></span></div>
  <p class="mu">指標條件用你目前這張圖的週期計算。網頁要開著快訊才會檢查。</p>
 </div><div class="setf"><span class="sp"></span><button class="sec" data-close>取消</button><button class="pri" id="alGo">建立</button></div></div></div>
+<div id="mfc"><button class="mfr" id="mfDown" title="回到商品頁"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l7 7 7-7"/></svg></button><button class="mfr" id="mfUndo" title="復原"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+<div class="mfb"><div class="mpill" id="mfSym"><span id="mfIco"></span><b id="mfS"></b><b id="mfT"></b></div><div class="mpill"><button id="mfPen" title="畫線工具"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14.5 5.5l4 4L8 20H4v-4z"/><path d="M3 22c3-1 5-1 8 0"/></svg></button><button id="mfInd" title="技術指標"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 14l4-4 4 4 4-6 6 6"/><path d="M3 19l4-4 4 3 4-5 6 5"/></svg></button><button id="mfMore" title="更多">⋯</button></div></div></div>
+<div id="mMenuBg" hidden></div><div id="mMenu" hidden></div>
+<div id="shBg" hidden></div><div id="sheet" hidden><div class="shH" id="shDrag"><i></i></div><div class="shTop"><span id="shIco"></span><div class="grow" style="min-width:0"><div id="shName" class="shN"></div><div id="shSub" class="mu"></div></div><button class="xb" id="shX">✕</button></div>
+<div class="shP"><b id="shPx" class="num"></b><span class="mu" id="shQ"></span></div><div id="shCh" class="num"></div><div id="shWk" class="num"></div>
+<div id="shC"></div><div class="shBtns"><button class="shRound" id="shAl" title="新增快訊">⏰＋</button><span class="sp"></span><button class="shRound" id="shK" title="開啟完整圖表"><svg class="i"><use href="#i-chart"/></svg></button></div>
+<div class="shR" id="shR"></div><button class="shTrade" id="shTr">交易</button>
+<div class="shTabs" id="shTabs"><button data-st="ov" class="on">概覽</button><button data-st="news">新聞</button><button data-st="ta">技術看法</button></div><div id="shBody"></div></div>
 <div id="toast"></div><div id="ring" hidden><b id="ringT"></b><button class="pri" id="ringX">停止響鈴</button></div><button id="sndOn" hidden>🔊 點這裡開啟快訊聲音（瀏覽器規定要先點一下）</button><div id="hint"></div>
 
 <script src="https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
@@ -2286,6 +2326,92 @@ $('#wImp').onclick=()=>{let t='';try{t=prompt('貼上代碼，一行一個（例
   const pick=all.find(k=>mk(k)===(perp?'P':mk(k))&&meta(k).b===base&&ex(k)==='BITGET')||all.find(k=>meta(k).b===base&&(perp?mk(k)==='P':1))||all.find(k=>meta(k).b===q);
   if(pick&&!S.watch.includes(pick)){S.watch.push(pick);n++}else if(!pick)miss.push(line)}
  S.wls[S.wl]=S.watch;save();renderLists();liveSync();toast(`已加入 ${n} 個`+(miss.length?`，找不到：${miss.slice(0,5).join('、')}`:''))};
+
+/* ---------- 手機版商品頁（像 TradingView App：大價格、走勢圖、交易按鈕、概覽／新聞／技術看法） ---------- */
+let shK=null,shChart=null,shSer=null,shRng='1w',shTab='ov',shTm=null;
+const SHR=[['1d','1天','5m',288],['1w','1週','1h',168],['1m','1月','4h',186],['3m','3月','1d',92],['ytd','YTD','1d',0],['1y','1年','1d',366],['5y','5年','1w',261],['all','全部','1w',1500]];
+const ALIAS={BTC:['比特幣','BTC'],ETH:['以太','ETH'],SOL:['Solana','SOL'],XRP:['瑞波','XRP'],DOGE:['狗狗幣','DOGE'],BNB:['幣安幣','BNB'],TSLA:['特斯拉'],NVDA:['輝達','NVIDIA'],AAPL:['蘋果'],MSFT:['微軟'],AMZN:['亞馬遜'],GOOGL:['Google','谷歌','Alphabet'],META:['Meta','臉書'],AMD:['AMD','超微'],TSM:['台積電'],GOLD:['黃金','金價'],XAU:['黃金','金價'],MGC:['黃金'],SPCX:['SpaceX'],SPCH:['SpaceX'],MSTR:['微策略','MicroStrategy','Strategy'],MU:['美光'],XYZ100:['那斯達克','那指'],MNQ:['那斯達克','那指'],MES:['標普','S&P'],SP500:['標普','S&P'],DXY:['美元'],USDJPY:['日圓'],EURUSD:['歐元'],GBPUSD:['英鎊']};
+function shOpen(k){shK=k;const sv=document.body.classList.contains('side');setSym(k);if(mobile())setView('watch');const m=meta(k);$('#shIco').innerHTML=coin(k);$('#shName').textContent=m.zh||m.desc.replace(/\s*\/.*$/,'')+'';$('#shName').textContent=(m.zh?m.zh+' ':'')+m.desc;
+ $('#shSub').innerHTML=`${m.d} · ${EXN[ex(k)].toUpperCase()} <i class="dot" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${ex(k)==='YAHOO'?'#ff9800':'#089981'};margin-left:4px"></i>`;
+ $('#shQ').textContent=m.q&&m.q!=='USD'?m.q:(m.cat==='tw'?'TWD':'USD');$('#shWk').textContent='';$('#sheet').hidden=false;$('#shBg').hidden=false;$('#sheet').scrollTop=0;
+ $('#shR').innerHTML=SHR.map(([v,n])=>`<button data-r="${v}" class="${v===shRng?'on':''}">${n}</button>`).join('');shTick();shLoad();shWeek();shTabR();clearInterval(shTm);shTm=setInterval(shTick,1000)}
+function shClose(){$('#sheet').hidden=true;$('#shBg').hidden=true;clearInterval(shTm);shK=null}
+function shTick(){if(!shK)return;const t=T[shK];if(!t)return;$('#shPx').textContent=fmt(t.p);const up=t.c>=0;$('#shCh').innerHTML=`<span class="${up?'up':'dn'}">${up?'+':'−'}${fmt(Math.abs(t.ch),t.p)} ${up?'+':'−'}${Math.abs(t.c).toFixed(2)}%</span> <span class="${up?'up':'dn'}" style="font-size:13px">24 小時</span>`;
+ if(shSer&&shK){try{const d=shSer.data();if(d.length){const L=d[d.length-1];shSer.update({time:L.time,value:t.p})}}catch(e){}}}
+async function shWeek(){const k=shK;try{const w=await kl(k,'1w',4);if(k!==shK||w.length<3)return;const a=w[w.length-3].close,b=w[w.length-2].close,c=b-a,p=c/a*100;$('#shWk').innerHTML=`<span class="${c>=0?'up':'dn'}">${c>=0?'+':'−'}${fmt(Math.abs(c),b)} ${c>=0?'+':'−'}${Math.abs(p).toFixed(2)}% 上週</span>`}catch(e){}}
+async function shLoad(){const k=shK,R0=SHR.find(x=>x[0]===shRng);let[_,__,tf,n]=R0;if(shRng==='ytd'){n=Math.ceil((Date.now()-Date.UTC(new Date().getFullYear(),0,1))/864e5)+1}
+ let d=[];for(const t of[tf,'15m','1h','1d']){try{d=await kl(k,t,shRng==='1d'?Math.round(n*tfSec('5m')/tfSec(t)):t===tf?n:Math.round(n*tfSec(tf)/tfSec(t)));if(d.length)break}catch(e){}}
+ if(k!==shK)return;const box=$('#shC');if(!shChart){shChart=LW.createChart(box,{layout:{background:{color:'transparent'},textColor:cssv('--mu'),attributionLogo:false,fontFamily:'Inter,"Noto Sans TC",sans-serif'},grid:{vertLines:{visible:false},horzLines:{visible:false}},rightPriceScale:{visible:false},leftPriceScale:{visible:true,borderVisible:false},timeScale:{borderVisible:false,timeVisible:true},handleScroll:false,handleScale:false,crosshair:{horzLine:{visible:false,labelVisible:false}}});new ResizeObserver(()=>shChart.resize(box.clientWidth,box.clientHeight)).observe(box)}
+ if(shSer){shChart.removeSeries(shSer);shSer=null}if(!d.length)return;const up=d[d.length-1].close>=d[0].open,col=up?'#089981':'#f23645';
+ shSer=shChart.addSeries(LW.AreaSeries,{lineColor:col,topColor:col+'88',bottomColor:col+'05',lineWidth:2,priceScaleId:'left',priceLineVisible:true,priceLineStyle:2,lastValueVisible:false,crosshairMarkerVisible:true});shSer.setData(d.map(b=>({time:b.time,value:b.close})));shChart.timeScale().fitContent()}
+async function shTabR(){$$('#shTabs button').forEach(b=>b.classList.toggle('on',b.dataset.st===shTab));const k=shK,b=$('#shBody');if(!k)return;
+ if(shTab==='ov'){await renderDetail();const det=$('#det').cloneNode(true);det.removeAttribute('id');det.querySelectorAll('.big,.px,h3').forEach(x=>x.remove());b.innerHTML='';b.appendChild(det);det.style.display='block';return}
+ if(shTab==='news'){if(!NEWS)NEWS=await loadJSON('news.json');const m=meta(k),keys=[...(ALIAS[m.b.toUpperCase()]||[]),m.zh,m.b.length>2?m.b:null].filter(Boolean);const all=(NEWS&&NEWS.rows)||[];let L=all.filter(x=>keys.some(w=>String(x.title).includes(w)));const rel=L.length;if(!L.length)L=all.filter(x=>x.cat===({crypto:'加密貨幣',stk:'美股',tw:'台股',fx:'外匯'}[m.cat]||'頭條'));
+  b.innerHTML=(rel?'':`<p class="mu">沒有直接提到這個商品的新聞，以下是相關市場新聞：</p>`)+L.slice(0,40).map(x=>`<a class="nw" style="padding:12px 0" href="${x.url}" target="_blank" rel="noopener"><span class="mu">${x.cat} · ${new Date(x.t*1000).toLocaleString('zh-TW',{hour12:false,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}</span><b>${String(x.title).replace(/[<>&]/g,'')}</b></a>`).join('')+'<p class="mu">新聞來源：鉅亨網</p>';return}
+ if(shTab==='ta'){b.innerHTML='<p class="mu">計算中…</p>';const out=[];for(const[tf,n]of[['1h','1 小時'],['4h','4 小時'],['1d','日線'],['1w','週線']]){try{out.push([n,taRate(await kl(k,tf,300))])}catch(e){}}if(k!==shK)return;
+  b.innerHTML=out.map(([n,r])=>{const pos=(r.s+1)/2*100,lb=r.s>.5?'強力買入':r.s>.1?'買入':r.s<-.5?'強力賣出':r.s<-.1?'賣出':'中立',cl=r.s>.1?'up':r.s<-.1?'dn':'';return `<div style="margin-bottom:22px"><div style="display:flex;justify-content:space-between"><b>${n}</b><b class="${cl}">${lb}</b></div><div class="gauge"><i style="left:calc(${pos}% - 2px)"></i></div><div class="mu" style="font-size:12px">均線：買 ${r.mb}／賣 ${r.ms}／中立 ${r.mn}　·　震盪指標：買 ${r.ob}／賣 ${r.os}／中立 ${r.on}</div></div>`}).join('')+'<p class="mu">依 12 條均線（SMA／EMA 10、20、30、50、100、200）和 RSI、KD、CCI、MACD、威廉、動能計算，跟 TradingView 技術分析摘要的方法類似，只供參考。</p>'}}
+function taRate(d){const c=d.map(b=>b.close),L=c.length-1,p=c[L];let mb=0,ms=0,mn=0,ob=0,os=0,on=0;
+ for(const n of[10,20,30,50,100,200]){for(const v of[sma(c,n)[L],ema(c,n)[L]]){if(v==null||!isFinite(v)){mn++;continue}p>v?mb++:p<v?ms++:mn++}}
+ const vote=(b,s)=>{if(b)ob++;else if(s)os++;else on++};const r=rsi(c,14);vote(r[L]<30&&r[L]>r[L-1],r[L]>70&&r[L]<r[L-1]);
+ const hh=Math.max(...d.slice(-14).map(b=>b.high)),ll=Math.min(...d.slice(-14).map(b=>b.low)),k=(p-ll)/((hh-ll)||1)*100;vote(k<20,k>80);
+ const tp=d.slice(-20).map(b=>(b.high+b.low+b.close)/3),m=tp.reduce((a,b)=>a+b,0)/20,md=tp.reduce((a,b)=>a+Math.abs(b-m),0)/20,cci=md?(tp[19]-m)/(.015*md):0;vote(cci<-100,cci>100);
+ const e12=ema(c,12),e26=ema(c,26),mac=c.map((_,i)=>e12[i]-e26[i]),sg=ema(mac.map(x=>isFinite(x)?x:0),9);vote(mac[L]>sg[L],mac[L]<sg[L]);
+ const wr=(hh-p)/((hh-ll)||1)*-100;vote(wr<-80,wr>-20);const mo=p-c[L-10];vote(mo>0,mo<0);
+ const s=((mb-ms)/(mb+ms+mn||1)+(ob-os)/(ob+os+on||1))/2;return{s,mb,ms,mn,ob,os,on}}
+$('#shR').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;shRng=b.dataset.r;$$('#shR button').forEach(x=>x.classList.toggle('on',x===b));shLoad()};
+$('#shTabs').onclick=e=>{const b=e.target.closest('[data-st]');if(b){shTab=b.dataset.st;shTabR()}};
+$('#shX').onclick=shClose;$('#shBg').onclick=shClose;$('#shDrag').onclick=shClose;
+{let y0=null;$('#sheet').addEventListener('touchstart',e=>{y0=$('#sheet').scrollTop<=0?e.touches[0].clientY:null},{passive:true});$('#sheet').addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>110)shClose();y0=null},{passive:true})}
+$('#shTr').onclick=()=>{shClose();setView('trade')};$('#shK').onclick=()=>{shClose();setView('chart')};$('#shAl').onclick=()=>{const k=shK;shClose();openAlert(k)};
+['#wl','#ml'].forEach(id=>{const el=$(id);el&&el.addEventListener('click',e=>{if(!mobile())return;if(e.target.closest('[data-flag],[data-wsec],[data-wrm],.star'))return;const r=e.target.closest('.row[data-k]');if(!r)return;e.stopImmediatePropagation();e.preventDefault();shOpen(r.dataset.k)},true)});
+/* 常用週期不放秒級（秒級在週期選單裡） */
+if(S.tvImp&&!S.tvImp4){S.ftf=S.ftf.filter(t=>!/s$/.test(t));S.tvImp4=1;save()}
+
+/* ---------- 手機版圖表（照 TradingView App：全螢幕圖表＋底部浮動按鈕） ---------- */
+function mfUpd(){const k=S.panes[S.active]?.sym;if(!k)return;const m=meta(k);const key=k+S.panes[S.active].tf;if(mfUpd.k===key)return;mfUpd.k=key;$('#mfIco').innerHTML=coin(k);$('#mfS').textContent=m.d.replace(/\.P$/,'');$('#mfT').textContent=tfLab(S.panes[S.active].tf).replace('分','m')}
+setInterval(()=>{mfUpd();document.body.classList.toggle('one',S.layout===1)},500);mfUpd();
+$('#mfS').onclick=$('#mfIco').onclick=()=>$('#bSym').click();
+$('#mfT').onclick=e=>{const all=[...new Set([...TFK,...S.ctf])].sort((a,b)=>tfSec(a)-tfSec(b));mMenu('<h4>週期</h4>'+all.map(t=>`<button data-tf2="${t}" style="${S.panes[S.active].tf===t?'outline:2px solid var(--ac)':''}"><b>${tfLab(t)}</b></button>`).join(''))};
+$('#mfPen').onclick=()=>document.body.classList.toggle('tools');
+$('#mfInd').onclick=()=>$('#bInd').click();
+$('#mfUndo').onclick=()=>$('#bUndo').click();
+$('#mfDown').onclick=()=>{const k=S.panes[S.active].sym;setView('watch');shOpen(k)};
+const MM=[['圖表','📊',[['ct','K 線類型'],['cmp','加入比較'],['lay','多圖版面'],['set','圖表設定'],['cam','截圖'],['full','全螢幕']]],['分析','🔍',[['al','新增快訊'],['rp','K 線重播'],['pat','形態搜尋'],['str','自動結構'],['pine','Pine 編輯器'],['st','策略測試']]],['市場','🌐',[['scr','選股器'],['hm','熱力圖'],['news','新聞'],['cal','經濟日曆'],['guru','大師持倉'],['book','訂單簿／爆倉']]],['帳戶','👤',[['watch','自選清單'],['trade','交易'],['jr','交易日誌'],['tree','物件樹']]]];
+const MI={ct:'🕯',cmp:'⚖️',lay:'▦',set:'⚙️',cam:'📷',full:'⛶',al:'⏰',rp:'⏪',pat:'✍️',str:'🧱',pine:'📝',st:'📈',scr:'🔎',hm:'🟩',news:'📰',cal:'📅',guru:'🏦',book:'📚',watch:'⭐',trade:'💱',jr:'📒',tree:'🌲'};
+function mMenu(html){$('#mMenu').innerHTML=html;$('#mMenu').hidden=false;$('#mMenuBg').hidden=false}
+function mMenuX(){$('#mMenu').hidden=true;$('#mMenuBg').hidden=true}
+$('#mMenuBg').onclick=mMenuX;
+$('#mfMore').onclick=()=>mMenu(MM.map(([g,_,L])=>`<h4>${g}</h4>`+L.map(([v,n])=>`<button data-mm="${v}"><span>${MI[v]}</span>${n}</button>`).join('')).join(''));
+$('#mMenu').onclick=e=>{const t=e.target.closest('[data-tf2]');if(t){mMenuX();setTF(t.dataset.tf2);return}const b=e.target.closest('[data-mm]');if(!b)return;mMenuX();const v=b.dataset.mm,clk=id=>{const x=$(id);if(x)x.click()};
+ ({ct:()=>clk('#bCt'),cmp:()=>clk('#bCmp'),lay:()=>clk('#bLay'),set:()=>clk('#bSet'),cam:()=>clk('#bCam'),full:()=>clk('#bFull'),al:()=>openAlert(),rp:()=>clk('#bRp'),pat:()=>clk('#bPat'),str:()=>clk('#bStr'),
+   pine:()=>bpTab('pine'),st:()=>bpTab('st'),scr:()=>bpTab('scr'),hm:()=>bpTab('hm'),news:()=>setView('news'),cal:()=>setView('cal'),guru:()=>setView('guru'),book:()=>setView('book'),watch:()=>setView('watch'),trade:()=>setView('trade'),jr:()=>setView('jr'),tree:()=>setView('tree')}[v]||(()=>{}))()};
+/* 畫線工具面板（像 TV：收藏＋分類） */
+S.favT=S.favT||['t','h','hr','v','ext','fib','rect','long','short','text'];let dTab='fav';
+const TICON={t:'╱',ray:'↗',info:'ℹ',ext:'⟷',angle:'∠',h:'─',hr:'⟶',v:'│',crossl:'┼',fib:'≡',rect:'▭',long:'📈',short:'📉',text:'T',brush:'🖌',hl:'🖍',circle:'◯',arrow:'➜',path:'〰',chan:'⫽',meas:'📏',erase:'⌫',cross:'＋',dot:'•',arrowc:'↖'};
+function drawSheet(){const tabs=[['fav','收藏'],...TGRP.map(g=>[g[0],g[1]])];const ks=dTab==='fav'?S.favT.filter(k=>TL[k]):Object.keys(TL).filter(k=>TL[k].g===dTab);
+ mMenu(`<div class="dsh" style="display:contents"><h3>繪圖<button id="dshX">✕</button></h3><div class="dtabs">${tabs.map(([v,n])=>`<button data-dt="${v}" class="${v===dTab?'on':''}">${n}</button>`).join('')}</div>${ks.map(k=>`<button class="tl" data-dk="${k}"><i class="st" data-fv="${k}">${S.favT.includes(k)?'★':'☆'}</i><span>${TICON[k]||'✎'}</span>${TL[k].l}</button>`).join('')||'<p class="mu" style="grid-column:1/-1">在其他分類按 ☆ 加入收藏</p>'}
+ <h4>其他</h4><button data-mm2="mag"><span>🧲</span>${S.mag?'關閉':'開啟'}磁鐵</button><button data-mm2="lock"><span>🔒</span>鎖定畫線</button><button data-mm2="hide"><span>👁</span>隱藏畫線</button><button data-mm2="clr"><span>🗑</span>刪除畫線</button></div>`)}
+$('#mfPen').onclick=drawSheet;
+$('#mMenu').addEventListener('click',e=>{if(e.target.id==='dshX'||e.target.id==='mshX'){mMenuX();return}
+ const fv=e.target.closest('[data-fv]');if(fv){e.stopPropagation();const k=fv.dataset.fv;S.favT=S.favT.includes(k)?S.favT.filter(x=>x!==k):[...S.favT,k];save();drawSheet();return}
+ const dt=e.target.closest('[data-dt]');if(dt){dTab=dt.dataset.dt;drawSheet();return}
+ const dk=e.target.closest('[data-dk]');if(dk){mMenuX();setMode(dk.dataset.dk);toast('已選「'+TL[dk.dataset.dk].l+'」，在圖上點一下開始畫');return}
+ const m2=e.target.closest('[data-mm2]');if(m2){mMenuX();({mag:()=>$('#bMag').click(),lock:()=>$('#bLock').click(),hide:()=>$('#bEye').click(),clr:()=>$('#bClr').click()}[m2.dataset.mm2])()}},true);
+/* 分析中心（…按鈕） */
+$('#mfMore').onclick=()=>mMenu(`<div class="msh" style="display:contents"><h3>分析中心<button id="mshX">✕</button></h3>
+ <button data-mm="lay"><span>▦</span>版面設定</button><button data-mm="laysave"><span>💾</span>儲存版面</button><button data-mm="set"><span>⚙️</span>圖表設定</button><button data-mm="cam"><span>📷</span>截圖</button>
+ <button class="big" data-mm="trade">💱 使用 OKX／模擬帳戶交易</button>`+MM.map(([g,_,L])=>`<h4>${g}</h4>`+L.filter(([v])=>!['lay','set','cam','trade'].includes(v)).map(([v,n])=>`<button data-mm="${v}"><span>${MI[v]}</span>${n}</button>`).join('')).join('')+'</div>');
+$('#mMenu').addEventListener('click',e=>{const b=e.target.closest('[data-mm="laysave"]');if(b){e.stopImmediatePropagation();mMenuX();$('#bLn').click()}},true);
+$('#mfInd').onclick=()=>$('#bInd').click();
+/* 上下滑動切換商品／週期（TV 是左右滑，這裡改成上下） */
+function swipeSel(el,getList,getCur,pick,lab){let y0=null,i0=0,cur=0,L=[],moved=false;const box=document.getElementById('swp')||Object.assign(document.body.appendChild(document.createElement('div')),{id:'swp'});
+ const draw=()=>{const r=el.getBoundingClientRect();box.innerHTML=[-2,-1,0,1,2].map(d=>{const j=cur+d;return j<0||j>=L.length?'<div style="visibility:hidden">·</div>':`<div class="${d?'':'on'}">${lab(L[j])}</div>`}).join('');box.style.display='flex';box.style.left=Math.max(8,Math.min(innerWidth-box.offsetWidth-8,r.left))+'px';box.style.bottom=(innerHeight-r.top+8)+'px'};
+ el.addEventListener('touchstart',e=>{L=getList();i0=cur=Math.max(0,L.indexOf(getCur()));y0=e.touches[0].clientY;moved=false},{passive:true});
+ el.addEventListener('touchmove',e=>{if(y0==null)return;const dy=y0-e.touches[0].clientY;if(Math.abs(dy)<12&&!moved)return;moved=true;e.preventDefault();const n=Math.max(0,Math.min(L.length-1,i0+Math.round(dy/34)));if(n!==cur||box.style.display!=='flex'){cur=n;draw()}},{passive:false});
+ el.addEventListener('touchend',e=>{box.style.display='none';if(moved){e.preventDefault();e.stopPropagation();if(L[cur]&&L[cur]!==getCur())pick(L[cur])}y0=null},{passive:false})}
+swipeSel($('#mfS').parentNode.querySelector('#mfS'),()=>S.watch.filter(k=>k[0]!=='#'),()=>S.panes[S.active].sym,k=>setSym(k),k=>coin(k)+nm(k).replace(/\.P$/,''));
+swipeSel($('#mfIco'),()=>S.watch.filter(k=>k[0]!=='#'),()=>S.panes[S.active].sym,k=>setSym(k),k=>coin(k)+nm(k).replace(/\.P$/,''));
+swipeSel($('#mfT'),()=>[...new Set([...S.ftf,S.panes[S.active].tf])].sort((a,b)=>tfSec(a)-tfSec(b)),()=>S.panes[S.active].tf,t=>setTF(t),t=>tfLab(t));
 
 /* ---------- 開始 ---------- */
 window.TSU={get R(){return R},get S(){return S},T,toS,kl};
