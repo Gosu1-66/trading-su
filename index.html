@@ -499,7 +499,7 @@ const ADP={
    parse:d=>d.channel==='candle'&&d.data?{s:d.data.s,tf:inv(G_HL)[d.data.i],bars:[bar([d.data.t,d.data.o,d.data.h,d.data.l,d.data.c,d.data.v])]}:null,ping:[50000,'{"method":"ping"}']}},
  KRAKENF:{lst:async()=>{const d=await J('https://api.kraken.com/0/public/Ticker?pair=EURUSD,GBPUSD,USDJPY,USDCHF,AUDUSD,USDCAD,EURJPY,EURGBP');
    return Object.entries(d.result||{}).map(([k,t])=>({s:k.length===8&&/^[XZ]/.test(k)?k.slice(1,4)+k.slice(5):k,p:+t.c[0],o24:+t.o,v:+t.v[1]*+t.c[0],hi:+t.h[1],lo:+t.l[1]}))},
-  kl:async(s,tf,n)=>{const d=await J(`https://api.kraken.com/0/public/OHLC?pair=${s}&interval=${G_KR[tf]}`);if(d.error&&d.error.length)throw new Error(d.error[0]);const k=Object.keys(d.result||{}).find(x=>x!=='last');return(d.result[k]||[]).slice(-n).map(x=>bar([x[0]*1000,x[1],x[2],x[3],x[4],x[6]]))},ws:null,poll:10000}
+  kl:async(s,tf,n)=>{const d=await J(`https://api.kraken.com/0/public/OHLC?pair=${s}&interval=${G_KR[tf]}`);if(d.error&&d.error.length)throw new Error(d.error[0]);const k=Object.keys(d.result||{}).find(x=>x!=='last');return(d.result[k]||[]).slice(-n).map(x=>bar([x[0]*1000,x[1],x[2],x[3],x[4],x[6]]))},ws:null,poll:20000}
 };
 const MKS={P:'永續',S:'現貨',F:'外匯'};
 for(const[id,g]of Object.entries({BITGETP:G_BG,BITGETS:G_BGS,BINANCEP:G_BN,BINANCES:G_BN,OKXP:G_OK,OKXS:G_OK,BYBITP:G_BY,BYBITS:G_BY,GATEP:G_GT,GATES:G_GT,HLP:G_HL,KRAKENF:G_KR}))ADP[id].g=g;
@@ -628,7 +628,7 @@ const XFORM=new Set(['renko','lb','kagi','pnf']);
 const ctOf=r=>S.panes[r.i].ct||'candle';
 const vd=r=>r.rp?r.data.slice(0,r.rp.i+1):r.data;
 function haOf(d){const o=[];for(let i=0;i<d.length;i++){const b=d[i],c=(b.open+b.high+b.low+b.close)/4,op=i?(o[i-1].open+o[i-1].close)/2:(b.open+b.close)/2;o.push({time:b.time,open:op,high:Math.max(b.high,op,c),low:Math.min(b.low,op,c),close:c,volume:b.volume})}return o}
-function boxSz(d){const a=atr({h:d.map(b=>b.high),l:d.map(b=>b.low),c:d.map(b=>b.close)},14);const v=a[a.length-1]||d[d.length-1].close*.005;const p=10**Math.floor(Math.log10(v));return Math.max(p,Math.round(v/p)*p)}
+function boxSz(d){const a=atr({h:d.map(b=>b.high),l:d.map(b=>b.low),c:d.map(b=>b.close)},14);const v=(a[a.length-1]||d[d.length-1].close*.01)*.5;const p=10**Math.floor(Math.log10(v));return Math.max(p,Math.round(v/p)*p)}
 function uniq(o){for(let i=1;i<o.length;i++)if(o[i].time<=o[i-1].time)o[i].time=o[i-1].time+1;return o}
 function renkoOf(d){const bx=boxSz(d),o=[];let last=Math.round(d[0].close/bx)*bx;for(const b of d){while(b.close>=last+bx){o.push({time:b.time,open:last,high:last+bx,low:last,close:last+bx});last+=bx}while(b.close<=last-bx){o.push({time:b.time,open:last,high:last,low:last-bx,close:last-bx});last-=bx}}return uniq(o)}
 function lbOf(d,n=3){const o=[];for(const b of d){if(!o.length){o.push({time:b.time,open:b.open,close:b.close,high:Math.max(b.open,b.close),low:Math.min(b.open,b.close)});continue}const L=o.slice(-n),hi=Math.max(...L.map(x=>Math.max(x.open,x.close))),lo=Math.min(...L.map(x=>Math.min(x.open,x.close))),p=o[o.length-1],top=Math.max(p.open,p.close),bot=Math.min(p.open,p.close);
@@ -1671,6 +1671,7 @@ function wlName(){$('#wName').firstChild.textContent=S.wl+' '}
 
 $('#bQS').onclick=openQS;$('#bGo').onclick=goDate;
 /* ---------- 開始 ---------- */
+window.TSU={get R(){return R},get S(){return S},T,toS,kl};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'Inter, "Noto Sans TC", -apple-system, sans-serif'}})))}catch(e){}setInterval(pollAll,15000)}
 }
 </script>
