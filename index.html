@@ -51,7 +51,9 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .lg .l1{display:flex;flex-wrap:wrap;gap:0 10px;align-items:center}
 .lg .t{font-size:14px}
 .lg .dot{width:7px;height:7px;border-radius:50%;background:var(--up);display:inline-block}
-.lg i{font-style:normal;color:var(--mu);margin-right:2px}
+.lg i{font-style:normal;color:var(--mu);margin-right:2px}.lg .ts,.lg .cp{display:none}
+.pane{container-type:size}
+@container (max-width:460px){.lg{right:56px;font-size:11px;line-height:1.5}.lg .t,.lg .o,.lg .vl{display:none}.lg .ts,.lg .cp{display:inline}.lg .ts{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.lg .l1{gap:0 6px}.wm b{font-size:20px}.wm span{display:none}}
 #bot{display:flex;align-items:center;gap:2px;padding:0 8px;border-top:4px solid var(--pn2);background:var(--pn);overflow-x:auto;scrollbar-width:none}
 #bot::-webkit-scrollbar{display:none}
 #bot .tb{height:26px;padding:0 7px}
@@ -64,11 +66,11 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .view{display:none;min-height:0;overflow:auto}.view.on{display:block}
 .ph{display:flex;align-items:center;gap:6px;padding:10px 12px 4px;position:sticky;top:0;background:var(--pn);z-index:2}
 .ph b{font-size:15px}
-.thd,.row{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1.1fr) minmax(0,.85fr) minmax(0,.85fr);gap:6px;align-items:center;padding:0 12px}
+.thd,.row{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1.1fr) minmax(0,1fr) minmax(0,.85fr);gap:8px;align-items:center;padding:0 12px}
 .thd{color:var(--mu);font-size:12px;height:28px;position:sticky;top:42px;background:var(--pn);z-index:2}
 .thd span:not(:first-child),.row>span:not(:first-child){text-align:right}
 .grpT{padding:6px 12px;color:var(--mu);font-size:12px}
-.row{height:30px;cursor:pointer;position:relative}
+.row{height:30px;cursor:pointer;position:relative;font-size:12.5px}.row .ch{white-space:nowrap;overflow:hidden;text-overflow:clip}
 .row:hover{background:var(--hv)}.row.cur{background:color-mix(in srgb,var(--ac) 9%,transparent)}
 .row.cur::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ac)}
 .row .s{display:flex;align-items:center;gap:6px;overflow:hidden;white-space:nowrap}
@@ -383,8 +385,8 @@ try{S=JSON.parse(localStorage.getItem('tradingsu')||'null')}catch(e){}
 if(!S){S=JSON.parse(JSON.stringify(DEF));try{const o=JSON.parse(localStorage.getItem('gosu-chart')||'null');if(o){const cv=k=>/^[A-Z]+:/.test(k)?k.replace(':','|P|'):k;S.inds=o.inds||S.inds;S.watch=(o.watch||[]).map(cv);S.alerts=(o.alerts||[]).map(a=>({...a,k:cv(a.k)}));S.draws=Object.fromEntries(Object.entries(o.draws||{}).map(([k,v])=>[cv(k),v]));S.str=!!o.str;if(o.cn)S.cc='rg'}}catch(e){}}
 S=Object.assign(JSON.parse(JSON.stringify(DEF)),S);
 const save=()=>{try{localStorage.setItem('tradingsu',JSON.stringify(S))}catch(e){}};
-const dec=x=>x>=10000?1:x>=1?2:x>=0.1?4:x>=0.001?5:8;
-const fmt=x=>x==null||!isFinite(x)?'—':(+x).toLocaleString('en-US',{minimumFractionDigits:dec(Math.abs(x)),maximumFractionDigits:dec(Math.abs(x))});
+const dec=x=>x>=10000?1:x>=100?2:x>=10?3:x>=1?4:x>=0.1?4:x>=0.001?5:8;
+const fmt=(x,ref)=>{if(x==null||!isFinite(x))return'—';const d=dec(Math.abs(ref!=null&&isFinite(ref)?ref:x));return(+x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
 const ab=x=>!isFinite(x)||x==null?'—':x>=1e9?(x/1e9).toFixed(2)+'B':x>=1e6?(x/1e6).toFixed(2)+'M':x>=1e3?(x/1e3).toFixed(2)+'K':(+x).toFixed(2);
 const toast=m=>{const d=document.createElement('div');d.textContent=m;$('#toast').append(d);setTimeout(()=>d.remove(),6000)};
 const hint=m=>{const h=$('#hint');h.textContent=m;h.style.display=m?'block':'none'};
@@ -495,13 +497,13 @@ function drawInd(r){
 function legend(r,q){
  const ps=S.panes[r.i],k=ps.sym,d=r.data,L=d[d.length-1],m=meta(k);
  const b=(q&&q.seriesData&&q.seriesData.get(r.cs))||L;
- let h=`<div class="l1"><span class="t">${m.desc} · ${TF[ps.tf][2]} · ${EXN[ex(k)]}</span><span class="dot" style="background:${r.err?'var(--dn)':'var(--up)'}"></span>`;
+ let h=`<div class="l1"><span class="t">${m.desc} · ${TF[ps.tf][2]} · ${EXN[ex(k)]}</span><span class="ts">${m.d} · ${TF[ps.tf][2]} · ${EXN[ex(k)]}</span><span class="dot" style="background:${r.err?'var(--dn)':'var(--up)'}"></span>`;
  if(r.err)h+=`<span class="dn">${r.err}</span>`;
  else if(b&&b.open!=null){const cl=b.close>=b.open?'up':'dn',ch=b.close-b.open;
-  h+=`<span><i>開</i><b class="${cl}">${fmt(b.open)}</b></span><span><i>高</i><b class="${cl}">${fmt(b.high)}</b></span><span><i>低</i><b class="${cl}">${fmt(b.low)}</b></span><span><i>收</i><b class="${cl}">${fmt(b.close)}</b></span><span class="${cl}">${ch>=0?'+':''}${fmt(ch)} (${ch>=0?'+':''}${(ch/b.open*100).toFixed(2)}%)</span>`}
+  h+=`<span class="o"><i>開</i><b class="${cl}">${fmt(b.open)}</b></span><span class="o"><i>高</i><b class="${cl}">${fmt(b.high)}</b></span><span class="o"><i>低</i><b class="${cl}">${fmt(b.low)}</b></span><span class="o"><i>收</i><b class="${cl}">${fmt(b.close)}</b></span><b class="cp ${cl}">${fmt(b.close)}</b><span class="${cl}">${ch>=0?'+':''}${fmt(ch,b.close)} (${ch>=0?'+':''}${(ch/b.open*100).toFixed(2)}%)</span>`}
  else h+='<span class="mu">載入中…</span>';
  h+='</div>';
- if(b&&b.volume!=null&&S.inds.some(x=>x.t==='VOL'))h+=`<div><i>成交量</i> <span class="${b.close>=b.open?'up':'dn'}">${ab(b.volume)}</span></div>`;
+ if(b&&b.volume!=null&&S.inds.some(x=>x.t==='VOL'))h+=`<div class="vl"><i>成交量</i> <span class="${b.close>=b.open?'up':'dn'}">${ab(b.volume)}</span></div>`;
  r.lgEl.innerHTML=h;
  r.wmEl.innerHTML=`<b>${m.d}, ${TF[ps.tf][2]}</b><span>${m.desc}</span>`;
 }
@@ -678,10 +680,10 @@ function fillRow(el,t){
  const c=el.children,p=c[1];
  p.textContent=t?fmt(t.p):'—';
  const up=t&&t.c>=0,cl=t?(up?'up':'dn'):'';
- c[2].textContent=t?(up?'+':'')+fmt(t.ch):'—';c[2].className='ch '+cl;
+ c[2].textContent=t?(up?'+':'')+fmt(t.ch,t.p):'—';c[2].className='ch '+cl;
  c[3].textContent=t?(up?'+':'')+t.c.toFixed(2)+'%':'—';c[3].className='ch '+cl}
 function row(k){const t=T[k],cur=k===S.panes[S.active]?.sym,up=t&&t.c>=0,cl=t?(up?'up':'dn'):'';
- return `<div class="row${cur?' cur':''}" data-k="${k}"><span class="s">${coin(k)}<em>${nm(k)}</em><i class="xd" style="background:${EXC[ex(k)]};margin:0" title="${EXN[ex(k)]}"></i></span><span class="p">${t?fmt(t.p):'—'}</span><span class="ch ${cl}">${t?(up?'+':'')+fmt(t.ch):'—'}</span><span class="ch ${cl}">${t?(up?'+':'')+t.c.toFixed(2)+'%':'—'}</span></div>`}
+ return `<div class="row${cur?' cur':''}" data-k="${k}"><span class="s">${coin(k)}<em>${nm(k)}</em><i class="xd" style="background:${EXC[ex(k)]};margin:0" title="${EXN[ex(k)]}"></i></span><span class="p">${t?fmt(t.p):'—'}</span><span class="ch ${cl}">${t?(up?'+':'')+fmt(t.ch,t.p):'—'}</span><span class="ch ${cl}">${t?(up?'+':'')+t.c.toFixed(2)+'%':'—'}</span></div>`}
 function regVis(root){for(const el of root.querySelectorAll('.row[data-k]')){const k=el.dataset.k;if(!VIS.has(k))VIS.set(k,[]);VIS.get(k).push(el)}}
 function renderLists(){
  VIS.clear();
@@ -718,7 +720,7 @@ function renderSrch(soft){
 /* ---------- 商品資訊 ---------- */
 const DC={};
 function detPrice(){const k=S.panes[S.active].sym,t=T[k];const p=$('#dP'),c=$('#dC');if(!p)return;
- p.textContent=t?fmt(t.p):'—';if(t){c.textContent=`${t.ch>=0?'+':''}${fmt(t.ch)} (${t.c>=0?'+':''}${t.c.toFixed(2)}%)`;c.className=t.c>=0?'up':'dn'}}
+ p.textContent=t?fmt(t.p):'—';if(t){c.textContent=`${t.ch>=0?'+':''}${fmt(t.ch,t.p)} (${t.c>=0?'+':''}${t.c.toFixed(2)}%)`;c.className=t.c>=0?'up':'dn'}}
 async function renderDetail(){
  const k=S.panes[S.active].sym,t=T[k]||{},m=meta(k),E=ex(k);
  const same=EXO.map(e=>Object.keys(T).find(x=>ex(x)===e&&mk(x)===mk(k)&&meta(x).b===m.b&&/^USD/.test(meta(x).q))).filter(Boolean);
@@ -729,12 +731,12 @@ async function renderDetail(){
  <h5>52 週區間</h5><div class="rng num" id="dRng"><span>—</span><span class="bar"></span><span>—</span></div>
  <h5>各交易所價格</h5>${same.map(x=>`<div class="exr" data-k="${x}"><i style="background:${EXC[ex(x)]}"></i><span style="flex:1">${EXN[ex(x)]}</span><b class="num">${fmt(T[x]?.p)}</b><span>${x===k?'目前':''}</span></div>`).join('')}`;
  detPrice();
- try{let d=DC[k];if(!d||Date.now()-d.t>3e5){d=DC[k]={t:Date.now(),b:await kl(k,'1d',400)}}
+ try{let d=DC[k];if(!d||Date.now()-d.t>3e5){const[b1,w1]=await Promise.all([kl(k,'1d',400),kl(k,'1w',60).catch(()=>[])]);d=DC[k]={t:Date.now(),b:b1,w:w1}}
   if(k!==S.panes[S.active].sym)return;const b=d.b,n=b.length;if(!n)return;const p=T[k]?.p||b[n-1].close;
-  const pf=N=>n>N?(p/b[n-1-N].close-1)*100:null;const y0=new Date(new Date().getFullYear(),0,1).getTime()/1000+TZ;const yb=b.find(x=>x.time>=y0);
+  const w=d.w||[],nw=w.length;const pf=N=>n>N?(p/b[n-1-N].close-1)*100:(N>=60&&nw>Math.round(N/7))?(p/w[nw-1-Math.round(N/7)].close-1)*100:null;const y0=new Date(new Date().getFullYear(),0,1).getTime()/1000+TZ;const yb=b[0]&&b[0].time<=y0+86400?b.find(x=>x.time>=y0):w.find(x=>x.time>=y0-6*86400);
   const vals=[pf(7),pf(30),pf(90),pf(180),yb?(p/yb.open-1)*100:null,pf(365)];
   $('#dPerf').innerHTML=vals.map((v,i)=>`<div class="${v==null?'':v>=0?'pu':'pd'}">${v==null?'—':(v>=0?'+':'')+v.toFixed(2)+'%'}<small>${['1 週','1 月','3 月','6 月','今年','1 年'][i]}</small></div>`).join('');
-  const yr=b.slice(-365),hi=Math.max(...yr.map(x=>x.high)),lo=Math.min(...yr.map(x=>x.low)),pos=Math.max(0,Math.min(1,(p-lo)/((hi-lo)||1)));
+  const yr=n>=300?b.slice(-365):w.slice(-52).length?w.slice(-52):b,hi=Math.max(...yr.map(x=>x.high)),lo=Math.min(...yr.map(x=>x.low)),pos=Math.max(0,Math.min(1,(p-lo)/((hi-lo)||1)));
   $('#dRng').innerHTML=`<span>${fmt(lo)}</span><span class="bar"><i style="left:${(pos*100).toFixed(1)}%"></i></span><span>${fmt(hi)}</span>`;
  }catch(e){}
 }
