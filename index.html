@@ -567,7 +567,8 @@ function build(r){
   rightPriceScale:{borderColor:ln,mode:S.panes[r.i].cmp&&S.panes[r.i].cmp.length?2:(S.sc||0)},timeScale:{borderColor:ln,timeVisible:true,secondsVisible:false,rightOffset:8}});
  r.cs=mkMain(r);
  r.mk=LW.createSeriesMarkers(r.cs,[]);
- r.chart.subscribeClick(q=>onClick(r,q));
+ r.chart.subscribeClick(q=>{r.lastClk=Date.now();onClick(r,q)});
+ r.chart.subscribeDblClick(q=>{if(Date.now()-(r.lastClk||0)>40)onClick(r,q)});
  r.chart.subscribeCrosshairMove(q=>{r.mouse=q.point||null;r.mt=q.time;legend(r,q);sched(r);syncCross(r,q)});
  r.chart.timeScale().subscribeVisibleLogicalRangeChange(()=>{sched(r);syncTime(r)});
  if(!r.ro){r.ro=new ResizeObserver(()=>sched(r));r.ro.observe(r.cv)}
