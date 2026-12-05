@@ -44,7 +44,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .pane.act::after{content:"";position:absolute;inset:0;border:1px solid var(--ac);pointer-events:none;z-index:5}
 .cv{position:absolute;inset:0}
 .ov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.wm{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;z-index:0;color:var(--wm)}
+.wm{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;z-index:2;color:var(--wm);opacity:.55}
 .wm b{font-size:clamp(28px,7vw,92px);font-weight:600;line-height:1;white-space:nowrap}
 .wm span{font-size:clamp(11px,1.4vw,18px);margin-top:10px}.wm[data-p=top]{align-content:start;padding-top:9%}.wm[data-p=bottom]{align-content:end;padding-bottom:9%}.grpT.sec{cursor:pointer;user-select:none}.grpT.sec .cv2{display:inline-block;transition:transform .15s;margin-right:6px;font-size:9px}.grpT.sec.col .cv2{transform:rotate(-90deg)}
 .lg{position:absolute;left:10px;top:8px;right:80px;z-index:3;pointer-events:none;font-size:13px;line-height:1.7}
@@ -2093,8 +2093,9 @@ function tvImport(){
  Object.assign(cf.cv,{bg:'#1a1b1d',bg2:'',grid:'none',chC:'#b2b5be',chS:0,chW:1,wm:1,wmT:'Gosu',wmP:'top',wmC:'#5d606b',fs:10,txC:'#848587',mt:10,mb:8});
  S.ctf=[...new Set([...(S.ctf||[]),'2m','10m','3M','12M'])];S.ftf=['15s','30s','1m','2m','3m','5m','10m','15m','30m','1h','4h','1d','1w','1M','3M','12M'];
  S.inds=[{t:'VOL',p:[]},{t:'SB',p:[3],sty:{0:{c:'#ffeb3b'},1:{c:'#4dd0e1'},2:{c:'#f23645'}}},{t:'GAP',p:[1,0],sty:{0:{c:'#4536f2'},1:{c:'#50af4c'},2:{v:false}}},{t:'GOSU',p:IND.GOSU.p.slice()}];
- S.tvImp=1;save();location.reload()}
+ S.cf.tr.btn=0;S.tvImp=1;S.tvImp2=1;save();location.reload()}
 if(!S.tvImp)setTimeout(tvImport,0);
+if(S.tvImp&&!S.tvImp2){S.cf.tr.btn=0;S.tvImp2=1;save()}
 
 /* ---------- 時間鬧鐘 ---------- */
 S.clocks=S.clocks||[];
