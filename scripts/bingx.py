@@ -10,13 +10,16 @@ MY_P = 'BTC ETH SOL DOGE BNB WIF AAVE AVAX SUI DOT WLD ARB APT SUSHI SEI PYTH AD
 MY_S = 'ONDO ZEC NEAR LINK SIGN XRP RATS BTC ETH SOL'.split()
 
 
-def get(path, tries=3):
+def get(path, tries=5):
     for i in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(API + path, headers=UA), timeout=20) as r:
                 j = json.loads(r.read().decode())
                 if j.get('code') in (0, '0', None):
                     return j.get('data')
+                if str(j.get('code')) == '100410':
+                    time.sleep(1.5 + i * 2)
+                    continue
                 print('api', path, j.get('code'), j.get('msg'))
                 return None
         except Exception as e:
@@ -65,6 +68,7 @@ def main():
 
     def one(job):
         m, s, tf = job
+        time.sleep(0.15)
         if m == 'P':
             d = get(f'/openApi/swap/v3/quote/klines?symbol={s}&interval={tf}&limit={TFS[tf]}')
             bars = [[int(x['time']) // 1000, num(x['open']), num(x['high']), num(x['low']), num(x['close']), num(x['volume'])] for x in d or []]
@@ -76,7 +80,7 @@ def main():
             save(f'{m}/{s}_{tf}.json', bars)
         return len(bars)
 
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(3) as ex:
         n = list(ex.map(one, jobs))
     print('kline files', sum(1 for x in n if x), '/', len(jobs))
 
