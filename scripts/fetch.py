@@ -1,10 +1,10 @@
 """Trading SU 資料排程：抓台股、經濟日曆、新聞、13F 大師持倉，存成 data/*.json。
 只用 Python 標準函式庫，給 GitHub Actions 每小時跑一次。"""
-import json, os, re, time, datetime, urllib.request, xml.etree.ElementTree as ET
+import json, os, re, time, datetime, urllib.request, urllib.parse, xml.etree.ElementTree as ET
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'data')
 os.makedirs(OUT, exist_ok=True)
-UA = {'User-Agent': 'Mozilla/5.0 (compatible; TradingSU/1.0)', 'Accept': 'application/json,text/xml,*/*'}
+UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'Accept': 'application/json,text/xml,*/*'}
 SEC_UA = {'User-Agent': 'TradingSU Research tradingsu.app@gmail.com', 'Accept-Encoding': 'identity', 'Accept': '*/*'}
 
 
@@ -278,9 +278,61 @@ def gurus():
         save('13f.json', {'t': int(time.time()), 'rows': rows})
 
 
+YH = [  # (自己的代號, Yahoo 代號, 名稱, 類別)
+    ('2330', '2330.TW', '台積電', 'tw'), ('2317', '2317.TW', '鴻海', 'tw'), ('2303', '2303.TW', '聯電', 'tw'), ('2327', '2327.TW', '國巨', 'tw'),
+    ('2454', '2454.TW', '聯發科', 'tw'), ('2308', '2308.TW', '台達電', 'tw'), ('2882', '2882.TW', '國泰金', 'tw'), ('2881', '2881.TW', '富邦金', 'tw'),
+    ('0050', '0050.TW', '元大台灣50', 'tw'), ('00878', '00878.TW', '國泰永續高股息', 'tw'), ('00631L', '00631L.TW', '元大台灣50正2', 'tw'),
+    ('0056', '0056.TW', '元大高股息', 'tw'), ('00919', '00919.TW', '群益台灣精選高息', 'tw'), ('TWII', '^TWII', '台灣加權指數', 'idx'),
+    ('QQQ', 'QQQ', 'Invesco 那斯達克100 ETF', 'stk'), ('VOO', 'VOO', 'Vanguard S&P 500 ETF', 'stk'), ('SPY', 'SPY', 'SPDR S&P 500 ETF', 'stk'),
+    ('QLD', 'QLD', 'ProShares 那斯達克100 兩倍', 'stk'), ('TSLL', 'TSLL', '特斯拉 兩倍做多', 'stk'), ('GGLL', 'GGLL', 'Google 兩倍做多', 'stk'),
+    ('NVDL', 'NVDL', '輝達 兩倍做多', 'stk'), ('MSFU', 'MSFU', '微軟 兩倍做多', 'stk'), ('AMZU', 'AMZU', '亞馬遜 兩倍做多', 'stk'),
+    ('DXY', 'DX-Y.NYB', '美元指數', 'idx'), ('NDX', '^NDX', '那斯達克100 指數', 'idx'), ('SPX', '^GSPC', 'S&P 500 指數', 'idx'), ('VIX', '^VIX', '恐慌指數 VIX', 'idx'),
+    ('MNQ', 'MNQ=F', '微型那斯達克期貨 MNQ', 'idx'), ('MES', 'MES=F', '微型標普期貨 MES', 'idx'), ('MGC', 'MGC=F', '微型黃金期貨 MGC', 'cmdty'),
+    ('M2K', 'M2K=F', '微型羅素2000期貨', 'idx'), ('BTC1', 'BTC=F', 'CME 比特幣期貨', 'crypto'), ('NQ', 'NQ=F', '那斯達克期貨 NQ', 'idx'), ('ES', 'ES=F', '標普期貨 ES', 'idx'),
+    ('GC', 'GC=F', '黃金期貨', 'cmdty'), ('CL', 'CL=F', '原油期貨', 'cmdty'),
+    ('AUDNZD', 'AUDNZD=X', 'AUD / NZD', 'fx'), ('AUDCHF', 'AUDCHF=X', 'AUD / CHF', 'fx'), ('AUDCAD', 'AUDCAD=X', 'AUD / CAD', 'fx'), ('AUDJPY', 'AUDJPY=X', 'AUD / JPY', 'fx'),
+    ('GBPJPY', 'GBPJPY=X', 'GBP / JPY', 'fx'), ('GBPCAD', 'GBPCAD=X', 'GBP / CAD', 'fx'), ('GBPNZD', 'GBPNZD=X', 'GBP / NZD', 'fx'), ('GBPAUD', 'GBPAUD=X', 'GBP / AUD', 'fx'),
+    ('NZDUSD', 'NZDUSD=X', 'NZD / USD', 'fx'), ('XAGUSD', 'SI=F', '白銀', 'cmdty'), ('USOIL', 'CL=F', '美國原油', 'cmdty')]
+
+
+def yahoo():
+    rows = []
+    os.makedirs(os.path.join(OUT, 'yk'), exist_ok=True)
+    for sid, ys, name, cat in YH:
+        try:
+            last = None
+            for tf, rng, itv in (('1d', '5y', '1d'), ('1h', '90d', '60m')):
+                t = get(f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ys)}?range={rng}&interval={itv}', tries=2)
+                if not t:
+                    continue
+                r = json.loads(t)['chart']['result'][0]
+                q = r['indicators']['quote'][0]
+                bars = []
+                for i, ts in enumerate(r.get('timestamp') or []):
+                    o, hh, l, c, v = (q[k][i] for k in ('open', 'high', 'low', 'close', 'volume'))
+                    if None in (o, hh, l, c):
+                        continue
+                    bars.append([ts, round(o, 6), round(hh, 6), round(l, 6), round(c, 6), v or 0])
+                with open(os.path.join(OUT, 'yk', f'{sid}_{tf}.json'), 'w') as f:
+                    json.dump(bars, f, separators=(',', ':'))
+                if tf == '1d':
+                    last = (r['meta'], bars)
+                time.sleep(0.3)
+            if last:
+                m, bars = last
+                p = m.get('regularMarketPrice') or (bars[-1][4] if bars else None)
+                pc = m.get('chartPreviousClose') if len(bars) < 2 else bars[-2][4]
+                rows.append({'s': sid, 'n': name, 'cat': cat, 'p': p, 'o24': pc, 'hi': m.get('regularMarketDayHigh'), 'lo': m.get('regularMarketDayLow'),
+                             'v': (m.get('regularMarketVolume') or 0) * (p or 0), 'cur': m.get('currency'), 't': m.get('regularMarketTime')})
+        except Exception as e:
+            print('yahoo fail', sid, e)
+    if rows:
+        save('yh.json', {'t': int(time.time()), 'rows': rows})
+
+
 if __name__ == '__main__':
     hour = datetime.datetime.utcnow().hour
-    for fn in (news, calendar, taiwan):
+    for fn in (news, calendar, taiwan, yahoo):
         try:
             fn()
         except Exception as e:
