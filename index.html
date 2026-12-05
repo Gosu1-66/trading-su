@@ -1112,7 +1112,7 @@ const TL={
  xabcd:{n:5,g:'pat',l:'XABCD 型態',sec:'圖表型態'},cypher:{n:5,g:'pat',l:'Cypher 型態'},hs:{n:7,g:'pat',l:'頭肩'},abcd:{n:4,g:'pat',l:'ABCD 型態'},tri:{n:4,g:'pat',l:'三角型態'},td:{n:7,g:'pat',l:'三驅動型態'},
  ew5:{n:6,g:'pat',l:'艾略特推動波 (1·2·3·4·5)',sec:'艾略特波浪'},ewc:{n:4,g:'pat',l:'艾略特修正波 (A·B·C)'},ewt:{n:6,g:'pat',l:'艾略特三角波 (A·B·C·D·E)'},eww:{n:4,g:'pat',l:'艾略特雙重組合 (W·X·Y)'},ewz:{n:6,g:'pat',l:'艾略特三重組合 (W·X·Y·X·Z)'},
  cyc:{n:2,g:'pat',l:'週期線',sec:'週期'},tcyc:{n:2,g:'pat',l:'時間週期'},sine:{n:2,g:'pat',l:'正弦線'},
- long:{n:2,g:'fc',l:'多單部位',sec:'預測'},short:{n:2,g:'fc',l:'空單部位'},pfc:{n:2,g:'fc',l:'部位預測'},barsp:{n:2,g:'fc',l:'K 棒型態'},ghost:{n:-1,g:'fc',l:'幽靈 K 線'},sector:{n:3,g:'fc',l:'扇區'},
+ long:{n:1,g:'fc',l:'多單部位',sec:'預測'},short:{n:1,g:'fc',l:'空單部位'},pfc:{n:2,g:'fc',l:'部位預測'},barsp:{n:2,g:'fc',l:'K 棒型態'},ghost:{n:-1,g:'fc',l:'幽靈 K 線'},sector:{n:3,g:'fc',l:'扇區'},
  avwap:{n:1,g:'fc',l:'錨定 VWAP',sec:'成交量'},fvp:{n:2,g:'fc',l:'固定範圍成交量分布'},avp:{n:1,g:'fc',l:'錨定成交量分布'},
  meas:{n:2,g:'fc',l:'價格範圍',sec:'測量'},drange:{n:2,g:'fc',l:'日期範圍'},dprange:{n:2,g:'fc',l:'日期與價格範圍'},
  brush:{n:0,g:'shape',l:'筆刷',sec:'筆刷'},hl:{n:0,g:'shape',l:'螢光筆'},arrowm:{n:2,g:'shape',l:'箭頭標記',sec:'箭頭'},arrow:{n:2,g:'shape',l:'箭頭'},aup:{n:1,g:'shape',l:'向上箭頭'},adn:{n:1,g:'shape',l:'向下箭頭'},
@@ -1141,6 +1141,7 @@ function finishD(r){if(!pend)return;const k=S.panes[r.i].sym,m=pend.k,T2=TL[m];i
  if(T2.tx){let s='';try{s=prompt(m==='table'?'輸入表格（每列用換行，每格用 | 分隔）':'輸入文字',m==='table'?'項目|數值\n進場|\n停損|':'')}catch(e){}if(!s){setMode(null);return}x.txt=s.slice(0,400)}
  if(m==='emoji')x.txt=S.emo||'🚀';
  if((m==='long'||m==='short')&&x.pts.length===2){const[a,b]=x.pts;x.pts=[a,b,{t:b.t,p:2*a.p-b.p}]}
+ if((m==='long'||m==='short')&&x.pts.length===1){const a=x.pts[0],sec=tfSec(S.panes[r.i].tf),vr=r.data.slice(-80);const hi=Math.max(...vr.map(z=>z.high)),lo=Math.min(...vr.map(z=>z.low)),d=Math.max((hi-lo)*.06,a.p*.002),s=m==='long'?1:-1;x.pts=[a,{t:a.t+20*sec,p:a.p+s*2*d},{t:a.t+20*sec,p:a.p-s*d}]}
  snap(k);dl(k).push(x);sel={k,id:x.id};save();const keep=S.keep?m:null;pend=null;setMode(keep);redrawSym(k);selUI()}
 function setMode(m){if(m&&TL[m]&&TL[m].g==='cur'){curC=m;S.cur=m;applyCursor();m=m==='erase'?'erase':null}
  mode=m;pend=null;if(m&&TL[m])S.tg[TL[m].g]=m;toolUI();
