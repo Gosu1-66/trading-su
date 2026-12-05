@@ -273,6 +273,7 @@ body.bp #bpw{display:block}
  #mMenu .seg{grid-column:1/-1;display:flex;background:var(--pn2);border-radius:9px;padding:2px}#mMenu .seg button{flex:1;padding:7px 0;border-radius:7px;font-size:12px}#mMenu .seg button.on{background:var(--pn);font-weight:700}
  #mMenu .row6{grid-column:1/-1;display:flex;overflow-x:auto;gap:2px;scrollbar-width:none}#mMenu .row6 button{flex:0 0 58px}#mMenu .row6 button.on{color:var(--ac)}
  #mMenu .big{padding:12px!important;font-size:13px!important;border-color:var(--ln)!important}}
+#dhint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:26;display:flex;gap:10px;align-items:center;background:color-mix(in srgb,var(--pn) 92%,transparent);border:1px solid var(--ln);border-radius:12px;padding:7px 8px 7px 14px;font-size:12px;white-space:nowrap;backdrop-filter:blur(8px);box-shadow:0 4px 16px #0004}#dhint[hidden]{display:none}#dhint button{border:1px solid var(--ln);background:var(--pn2);color:var(--tx);border-radius:8px;padding:4px 10px;font-size:12px}body.tdraw #mfc .mfb{opacity:.35;pointer-events:none}
 @container (max-width:460px){body.one .lg .ir2{display:flex}body.one .lg{font-size:11px}body.one .lg .ts{font-size:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -507,7 +508,7 @@ body.bp #bpw{display:block}
 </div><div class="setf"><span class="sp"></span><button class="sec" data-close>取消</button><button class="pri" id="alGo">建立</button></div></div></div>
 <div id="mfc"><button class="mfr" id="mfDown" title="回到商品頁"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l7 7 7-7"/></svg></button><button class="mfr" id="mfUndo" title="復原"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
 <div class="mfb"><div class="mpill" id="mfSym"><div class="whl" id="whS"></div><div class="whl" id="whT"></div></div><div class="mpill"><button id="mfPen" title="畫線工具"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14.5 5.5l4 4L8 20H4v-4z"/><path d="M3 22c3-1 5-1 8 0"/></svg></button><button id="mfInd" title="技術指標"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 14l4-4 4 4 4-6 6 6"/><path d="M3 19l4-4 4 3 4-5 6 5"/></svg></button><button id="mfMore" title="更多">⋯</button></div></div></div>
-<div id="mMenuBg" hidden></div><div id="mMenu" hidden></div>
+<div id="dhint" hidden><span id="dhT"></span><button id="dhX">取消</button></div><div id="mMenuBg" hidden></div><div id="mMenu" hidden></div>
 <div id="shBg" hidden></div><div id="sheet" hidden><div class="shH" id="shDrag"><i></i></div><div class="shTop"><span id="shIco"></span><div class="grow" style="min-width:0"><div id="shName" class="shN"></div><div id="shSub" class="mu"></div></div><button class="xb" id="shX">✕</button></div>
 <div class="shP"><b id="shPx" class="num"></b><span class="mu" id="shQ"></span></div><div id="shCh" class="num"></div><div id="shWk" class="num"></div>
 <div id="shC"></div><div class="shBtns"><button class="shRound" id="shAl" title="新增快訊">⏰＋</button><span class="sp"></span><button class="shRound" id="shK" title="開啟完整圖表"><svg class="i"><use href="#i-chart"/></svg></button></div>
@@ -2442,6 +2443,30 @@ for(const w of Object.values(WH)){let y0=null,dy=0,moved=false,t0=0;
 whBuild();
 /* 圖例列出全部指標（包含浮水印、成交量），跟 TV 一樣 */
 if(S.tvImp&&!S.tvImp5){if(!S.inds.some(d=>d.t==='WM'))S.inds.unshift({t:'WM',p:[]});S.tvImp5=1;save()}
+
+/* ---------- 手機畫線：十字準星（像 TV／OX：拖動移動十字，點一下定點） ---------- */
+const TD={on:false,r:null,st:null};
+const tdNeed=()=>mobile()&&mode&&TL[mode]&&TL[mode].n!==0;
+function tdPane(){return R[S.active]}
+function tdShow(){const r=tdPane();if(!r||!r.data.length)return;let pw=300,ph=300;try{pw=r.chart.timeScale().width();ph=r.chart.panes()[0].getHeight()}catch(e){}
+ if(!r.mc||TD.r!==r)r.mc={x:pw/2,y:ph/2};TD.on=true;TD.r=r;document.body.classList.add('tdraw');tdMove(r);tdHint()}
+function tdHide(){TD.on=false;document.body.classList.remove('tdraw');$('#dhint').hidden=true;const r=TD.r;if(r){r.mc=null;try{r.chart.clearCrosshairPosition()}catch(e){}sched(r)}TD.r=null}
+function tdHint(){const n=pend&&pend.r===TD.r?.i?pend.pts.length:0,L='ABCDEFGHIJ'[n]||'下一個',N=TL[mode]?.n;$('#dhT').textContent=`${TL[mode].l}：拖動十字到 ${L} 點，點一下定點${N===-1&&n>=2?'（點「完成」結束）':''}`;
+ $('#dhX').textContent=N===-1&&n>=2?'完成':'取消';$('#dhint').hidden=false}
+function tdMove(r){const c=r.mc;r.mouse={x:c.x,y:c.y};try{const p=r.cs.coordinateToPrice(c.y),t=r.chart.timeScale().coordinateToTime(c.x);if(p!=null&&t!=null)r.chart.setCrosshairPosition(p,t,r.cs)}catch(e){}sched(r)}
+$('#dhX').onclick=()=>{if(TL[mode]?.n===-1&&pend&&pend.pts.length>=2){finishD(TD.r)}else setMode(null)};
+{const _sm=setMode;setMode=function(m){_sm(m);if(tdNeed())tdShow();else if(TD.on)tdHide()}}
+const inPane=(r,e)=>r&&r.el.contains(e.target)&&!e.target.closest('.lg,.pxp,button');
+addEventListener('pointerdown',e=>{if(!TD.on||!tdNeed())return;const r=R.find(x=>inPane(x,e));if(!r)return;if(r!==TD.r){TD.r=r;r.mc=null;tdShow()}
+ e.stopImmediatePropagation();e.preventDefault();r.blk=true;TD.st={x:e.clientX,y:e.clientY,c:{...r.mc},t:Date.now(),mv:false,id:e.pointerId}},true);
+addEventListener('pointermove',e=>{const s=TD.st,r=TD.r;if(!s||!r||e.pointerId!==s.id)return;e.stopImmediatePropagation();e.preventDefault();const dx=e.clientX-s.x,dy=e.clientY-s.y;if(!s.mv&&Math.hypot(dx,dy)<6)return;s.mv=true;
+ let pw=300,ph=300;try{pw=r.chart.timeScale().width();ph=r.chart.panes()[0].getHeight()}catch(z){}r.mc={x:Math.max(0,Math.min(pw-1,s.c.x+dx)),y:Math.max(0,Math.min(ph-1,s.c.y+dy))};tdMove(r)},{capture:true,passive:false});
+const tdUp=e=>{const s=TD.st,r=TD.r;if(!s||e.pointerId!==s.id)return;TD.st=null;e.stopImmediatePropagation();e.preventDefault();setTimeout(()=>{if(r)r.blk=false},0);
+ if(!s.mv&&Date.now()-s.t<600&&r){const p={x:r.mc.x,y:r.mc.y};onClick(r,{point:p});try{navigator.vibrate&&navigator.vibrate(10)}catch(z){}if(TD.on&&tdNeed()){tdHint();tdMove(r)}}};
+addEventListener('pointerup',tdUp,true);addEventListener('pointercancel',tdUp,true);
+['touchstart','touchmove'].forEach(t=>addEventListener(t,e=>{if(TD.on&&TD.r&&inPane(TD.r,e)){e.preventDefault()}},{capture:true,passive:false}));
+/* 十字中心的小圓圈 */
+{const _od=ovDraw;ovDraw=function(r){_od(r);if(!TD.on||TD.r!==r||!r.mc)return;try{const k=devicePixelRatio||1,c=r.ov.getContext('2d');c.setTransform(k,0,0,k,0,0);c.strokeStyle='#2962ff';c.lineWidth=1.5;c.fillStyle=cssv('--bg');c.beginPath();c.arc(r.mc.x,r.mc.y,7,0,7);c.fill();c.stroke();c.fillStyle='#2962ff';c.beginPath();c.arc(r.mc.x,r.mc.y,2.2,0,7);c.fill()}catch(e){}}}
 
 /* ---------- 開始 ---------- */
 window.TSU={get R(){return R},get S(){return S},T,toS,kl};
