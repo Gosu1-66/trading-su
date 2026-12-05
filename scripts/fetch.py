@@ -4,13 +4,14 @@ import json, os, re, time, datetime, urllib.request, xml.etree.ElementTree as ET
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'data')
 os.makedirs(OUT, exist_ok=True)
-UA = {'User-Agent': 'TradingSU data bot gosu1-66@users.noreply.github.com', 'Accept': 'application/json,text/xml,*/*'}
+UA = {'User-Agent': 'Mozilla/5.0 (compatible; TradingSU/1.0)', 'Accept': 'application/json,text/xml,*/*'}
+SEC_UA = {'User-Agent': 'TradingSU Research tradingsu.app@gmail.com', 'Accept-Encoding': 'identity', 'Accept': '*/*'}
 
 
 def get(url, binary=False, tries=3):
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=SEC_UA if 'sec.gov' in url else UA), timeout=40) as r:
                 b = r.read()
                 return b if binary else b.decode('utf-8', 'replace')
         except Exception as e:
@@ -160,11 +161,16 @@ def gurus():
     except Exception:
         pass
     rows = []
+    fails = 0
     for zh, fund, cik in GURUS:
         try:
             t = get(f'https://data.sec.gov/submissions/CIK{cik:010d}.json')
             time.sleep(0.25)
             if not t:
+                fails += 1
+                if fails >= 3 and not rows:
+                    print('SEC 無法連線，放棄這次')
+                    break
                 continue
             f = json.loads(t)['filings']['recent']
             idx = [i for i, x in enumerate(f['form']) if x in ('13F-HR', '13F-HR/A')]
