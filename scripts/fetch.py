@@ -70,6 +70,47 @@ CAL_ZH = {'CPI': '消費者物價指數 CPI', 'Core CPI': '核心 CPI', 'PPI': '
           'Existing Home Sales': '成屋銷售', 'New Home Sales': '新屋銷售', 'Durable Goods Orders m/m': '耐久財訂單（月增）', 'Trade Balance': '貿易收支'}
 CTRY = {'USD': '美國', 'EUR': '歐元區', 'GBP': '英國', 'JPY': '日本', 'CNY': '中國', 'AUD': '澳洲', 'CAD': '加拿大', 'CHF': '瑞士', 'NZD': '紐西蘭', 'All': '全球'}
 
+CAL_W = [('Non-Farm Employment Change', '非農就業人數'), ('Unemployment Claims', '初領失業金人數'), ('Unemployment Rate', '失業率'), ('Unemployment Change', '失業人數變化'),
+ ('Employment Change', '就業人數變化'), ('Average Hourly Earnings', '平均時薪'), ('JOLTS Job Openings', 'JOLTS 職缺數'), ('Challenger Job Cuts', '挑戰者裁員人數'),
+ ('ADP Non-Farm Employment Change', 'ADP 就業人數'), ('Federal Funds Rate', '聯準會利率決議'), ('Cash Rate', '基準利率'), ('Official Bank Rate', '基準利率'), ('Main Refinancing Rate', '主要再融資利率'),
+ ('Monetary Policy Statement', '貨幣政策聲明'), ('Press Conference', '記者會'), ('FOMC Meeting Minutes', 'FOMC 會議紀要'), ('FOMC Statement', 'FOMC 聲明'),
+ ('Prelim UoM Inflation Expectations', '密大通膨預期（初值）'), ('Prelim UoM Consumer Sentiment', '密大消費者信心（初值）'), ('MI Inflation Gauge', '墨爾本通膨指標'),
+ ('ISM Manufacturing Prices', 'ISM 製造業物價'), ('ISM Manufacturing PMI', 'ISM 製造業 PMI'), ('ISM Services PMI', 'ISM 服務業 PMI'), ('ISM Services Prices', 'ISM 服務業物價'),
+ ('Non-Manufacturing PMI', '非製造業 PMI'), ('Manufacturing PMI', '製造業 PMI'), ('Services PMI', '服務業 PMI'), ('Construction PMI', '營建業 PMI'), ('Chicago PMI', '芝加哥 PMI'), ('Ivey PMI', 'Ivey 採購經理人指數'),
+ ('Core PCE Price Index', '核心 PCE 物價指數'), ('PCE Price Index', 'PCE 物價指數'), ('Core CPI', '核心 CPI'), ('CPI', '消費者物價指數 CPI'), ('Core PPI', '核心 PPI'), ('PPI', '生產者物價指數 PPI'),
+ ('Import Prices', '進口物價'), ('Export Prices', '出口物價'), ('Core Retail Sales', '核心零售銷售'), ('Retail Sales', '零售銷售'), ('Household Spending', '家庭支出'),
+ ('Industrial Production', '工業生產'), ('Factory Orders', '工廠訂單'), ('Durable Goods Orders', '耐久財訂單'), ('Construction Spending', '營建支出'), ('Capital Spending', '資本支出'),
+ ('Building Approvals', '建築許可'), ('Building Consents', '建築許可'), ('Building Permits', '建築許可'), ('Housing Starts', '新屋開工'), ('Existing Home Sales', '成屋銷售'), ('New Home Sales', '新屋銷售'),
+ ('Pending Home Sales', '成屋簽約銷售'), ('Mortgage Approvals', '房貸核准件數'), ('Nationwide HPI', 'Nationwide 房價指數'), ('HPI', '房價指數'),
+ ('Consumer Confidence', '消費者信心'), ('Business Confidence', '企業信心'), ('Economic Optimism', '經濟樂觀指數'), ('Economic Barometer', '經濟晴雨表'), ('Shop Price Index', '商店物價指數'),
+ ('Trade Balance', '貿易收支'), ('Goods Trade Balance', '商品貿易收支'), ('Current Account', '經常帳'), ('Gov Budget Balance', '政府預算收支'), ('Overseas Trade Index', '海外貿易指數'),
+ ('Labor Productivity', '勞動生產力'), ('Unit Labor Costs', '單位勞動成本'), ('Company Operating Profits', '企業營業利潤'), ('Private Sector Credit', '民間部門信貸'),
+ ('Net Lending to Individuals', '個人淨借貸'), ('M4 Money Supply', 'M4 貨幣供給'), ('M2 Money Supply', 'M2 貨幣供給'), ('Monetary Base', '貨幣基數'),
+ ('Commodity Prices', '商品價格'), ('GDT Price Index', '全球乳製品價格指數'), ('Total Vehicle Sales', '汽車總銷量'), ('Natural Gas Storage', '天然氣庫存'),
+ ('Crude Oil Inventories', '原油庫存'), ('API Weekly Statistical Bulletin', 'API 每週原油庫存'), ('Bond Auction', '公債標售'), ('Parliamentary Election', '國會選舉'),
+ ('OPEC-JMMC Meetings', 'OPEC 部長級監督委員會會議'), ('OPEC Meetings', 'OPEC 會議'), ('Bank Holiday', '銀行休市'), ('Final GDP', 'GDP 終值'), ('Prelim GDP', 'GDP 初值'), ('Advance GDP', 'GDP 初值'), ('GDP', '國內生產毛額 GDP'),
+ ('Gov ', '總裁 '), ('ECB President', '歐洲央行總裁'), ('Fed Chair', '聯準會主席'), ('FOMC Member', 'FOMC 委員'), ('MPC Member', '英國央行委員'), ('Buba President', '德國央行總裁'),
+ ('BOJ', '日本央行'), ('RBA', '澳洲央行'), ('RBNZ', '紐西蘭央行'), ('BOE', '英國央行'), ('BOC', '加拿大央行'), ('SNB', '瑞士央行'), ('ECB', '歐洲央行'), ('Speaks', '講話'),
+ ('German ', '德國'), ('French ', '法國'), ('Italian ', '義大利'), ('Spanish ', '西班牙'), ('Flash Estimate', '（初值）'), ('Prelim ', '（初值）'), ('Final ', '（終值）'), ('Flash ', '（初值）'), ('Bowman', '鮑曼'), ('Breeden', '布里登'), ('Mann', '曼恩'), ('Pill', '皮爾'), ('Waller', '沃勒'), ('Williams', '威廉斯'), ('Jefferson', '傑佛遜'), ('Barr', '巴爾'), ('Cook', '庫克'), ('Schnabel', '施納貝爾'), ('Macklem', '麥克勒姆'), ('Monthly ', '每月'),
+ ('m/m', '月增率'), ('q/q', '季增率'), ('y/y', '年增率'), ('q/y', '年增率'), ('10-y', '10 年期'), ('30-y', '30 年期'), ('5-y', '5 年期'), ('2-y', '2 年期'),
+ ('Ueda', '植田和男'), ('Lagarde', '拉加德'), ('Powell', '鮑爾'), ('Bullock', '布洛克'), ('Nagel', '納格爾'), ('Bailey', '貝利'), ('RatingDog', 'RatingDog'), ('KOF', 'KOF'), ('ANZ', '澳紐銀行'),
+ ('BRC', '英國零售協會'), ('Omdia', 'Omdia'), ('Challenger', '挑戰者'), ('RCM/TIPP', 'RCM/TIPP'), ('Chicago', '芝加哥')]
+
+
+def zh_title(t):
+    if t in CAL_ZH:
+        return CAL_ZH[t]
+    s = t
+    for k, v in sorted(CAL_W, key=lambda kv: -len(kv[0])):
+        if k in s:
+            s = s.replace(k, '\x00' + v + '\x00')
+    s = s.replace('\x00', ' ')
+    s = re.sub(r'\s+', ' ', s).strip()
+    for m in ('（初值）', '（終值）'):
+        if m in s:
+            s = re.sub(r'\s+', ' ', s.replace(m, ' ')).strip() + m
+    return s
+
 
 def calendar():
     t = get('https://nfs.faireconomy.media/ff_calendar_thisweek.json')
@@ -78,7 +119,7 @@ def calendar():
     out = []
     for x in json.loads(t):
         title = x.get('title', '')
-        zh = CAL_ZH.get(title) or next((v for k, v in CAL_ZH.items() if title.startswith(k)), '')
+        zh = zh_title(title)
         out.append({'d': x.get('date'), 'c': x.get('country'), 'cz': CTRY.get(x.get('country'), x.get('country')), 'en': title, 'zh': zh,
                     'imp': {'High': 3, 'Medium': 2, 'Low': 1}.get(x.get('impact'), 0), 'f': x.get('forecast'), 'p': x.get('previous'), 'a': x.get('actual')})
     save('calendar.json', {'t': int(time.time()), 'rows': out})
