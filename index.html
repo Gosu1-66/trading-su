@@ -93,7 +93,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 #det .big{font-size:30px;font-weight:600;margin-top:8px;letter-spacing:-.01em}
 #det .big small{font-size:12px;color:var(--mu);font-weight:400;margin-left:4px}
 #det .kv{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:6px 10px;margin:12px 0;font-size:12px}
-#det .kv span:nth-child(odd){color:var(--mu)}#det .kv span:nth-child(even){text-align:right}
+.kv2{display:grid;grid-template-columns:1fr;gap:5px;margin:6px 0 12px;font-size:12px}.kv2>div{display:flex;justify-content:space-between;gap:8px}#drv h5{margin:14px 0 6px}#det .kv span:nth-child(odd){color:var(--mu)}#det .kv span:nth-child(even){text-align:right}
 #det h5{margin:14px 0 6px;font-size:12px;color:var(--mu);font-weight:400}
 .perf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .perf div{border-radius:4px;padding:6px 0;text-align:center;font-size:13px;font-weight:600}
@@ -348,7 +348,7 @@ body.bp #bpw{display:block}
  <aside id="rp">
   <div id="rpMain">
    <div class="view on" id="v-watch">
-    <div class="ph"><button class="tb" id="wName" style="padding:0 4px"><b>觀察清單</b> ▾</button><span class="sp"></span><button class="xb" id="wAdd" title="加入商品">＋</button></div>
+    <div class="ph"><button class="tb" id="wName" style="padding:0 4px"><b>觀察清單</b> ▾</button><span class="sp"></span><button class="xb" id="wExp" title="匯出清單 CSV">⤓</button><button class="xb" id="wImp" title="匯入清單（CSV 或文字，一行一個代碼）">⤒</button><button class="xb" id="wAdd" title="加入商品">＋</button></div>
     <div class="thd"><span>商品</span><span>最新價</span><span>漲跌</span><span>漲跌%</span></div>
     <div id="wl"></div>
    </div>
@@ -2251,6 +2251,31 @@ $('#tgFind').onclick=async()=>{const t=$('#tgT').value.trim();if(!t){toast('先�
 
 /* ---------- 加入主畫面（PWA） ---------- */
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* ---------- 合約數據（未平倉量、多空比、資金費率、恐懼貪婪指數） ---------- */
+let FNG=null;
+async function drvHtml(k){const m=meta(k);if(m.cat!=='crypto')return'';const s=m.b.replace(/^1000(?=[A-Z])/,'')+'USDT',B='https://fapi.binance.com';
+ const g=async u=>{try{return await J(u)}catch(e){return null}};
+ const[oi,oh,ls,tp,pi]=await Promise.all([g(`${B}/fapi/v1/openInterest?symbol=${s}`),g(`${B}/futures/data/openInterestHist?symbol=${s}&period=1h&limit=25`),g(`${B}/futures/data/globalLongShortAccountRatio?symbol=${s}&period=1h&limit=1`),g(`${B}/futures/data/topLongShortPositionRatio?symbol=${s}&period=1h&limit=1`),g(`${B}/fapi/v1/premiumIndex?symbol=${s}`)]);
+ if(!FNG)FNG=await g('https://api.alternative.me/fng/?limit=1');
+ const row=(a,b)=>`<div><span class="mu">${a}</span><b class="num">${b}</b></div>`;let h='';
+ if(oi&&pi){const px=+pi.markPrice,v=+oi.openInterest*px,ch=oh&&oh.length>1?(+oh[oh.length-1].sumOpenInterestValue/+oh[0].sumOpenInterestValue-1)*100:null;
+  h+=row('未平倉量',ab(v)+' USDT')+row('未平倉 24h',ch==null?'—':`<span class="${ch>=0?'up':'dn'}">${ch>=0?'+':''}${ch.toFixed(2)}%</span>`)+row('資金費率',`<span class="${+pi.lastFundingRate>=0?'up':'dn'}">${(+pi.lastFundingRate*100).toFixed(4)}%</span>`)+row('下次結算',new Date(+pi.nextFundingTime).toLocaleTimeString('zh-TW',{hour12:false,hour:'2-digit',minute:'2-digit'}))}
+ if(ls&&ls[0])h+=row('散戶多空比',`${(+ls[0].longAccount*100).toFixed(1)}% 多 / ${(+ls[0].shortAccount*100).toFixed(1)}% 空`);
+ if(tp&&tp[0])h+=row('大戶多空比',`${(+tp[0].longAccount*100).toFixed(1)}% 多 / ${(+tp[0].shortAccount*100).toFixed(1)}% 空`);
+ if(FNG&&FNG.data){const v=+FNG.data[0].value,zh={'Extreme Fear':'極度恐懼','Fear':'恐懼','Neutral':'中性','Greed':'貪婪','Extreme Greed':'極度貪婪'}[FNG.data[0].value_classification]||'';h+=row('恐懼貪婪指數',`<span style="color:${v<25?'#f23645':v<45?'#ff9800':v<55?'var(--tx)':v<75?'#8bc34a':'#089981'}">${v} ${zh}</span>`)}
+ return h?`<h5>合約數據（Binance）</h5><div class="kv2">${h}</div>`:''}
+const DRC={};
+{const _rd=renderDetail;let busy=0;renderDetail=async function(...a){const x=await _rd(...a);const k=S.panes[S.active].sym;const det=$('#det');let el0=det.querySelector('#drv');if(DRC[k]&&Date.now()-DRC[k].t<60000){if(!el0){el0=document.createElement('div');el0.id='drv';det.appendChild(el0)}if(el0.innerHTML!==DRC[k].h)el0.innerHTML=DRC[k].h;return x}if(busy)return x;busy=1;try{const html=await drvHtml(k);DRC[k]={t:Date.now(),h:html};const det=$('#det');let el=det.querySelector('#drv');if(!el){el=document.createElement('div');el.id='drv';det.appendChild(el)}if(S.panes[S.active].sym===k)el.innerHTML=html}catch(e){}busy=0;return x}}
+/* ---------- 觀察清單匯出／匯入 ---------- */
+$('#wExp').onclick=()=>dl((S.wl||'觀察清單')+'.csv','代碼,名稱,交易所,最新價,漲跌%\n'+S.watch.map(k=>k[0]==='#'?csvq(k):[k,nm(k),EXN[ex(k)],T[k]?.p??'',T[k]?.c?.toFixed(2)??''].map(csvq).join(',')).join('\n'));
+$('#wImp').onclick=()=>{let t='';try{t=prompt('貼上代碼，一行一個（例如 BTCUSDT、ETH、BINANCE:SOLUSDT.P、#分類名稱），或貼上匯出的 CSV','')}catch(e){}if(!t)return;
+ const all=Object.keys(T);let n=0,miss=[];for(let line of t.split(/\r?\n/)){line=line.split(',')[0].trim().replace(/^"|"$/g,'');if(!line||line==='代碼')continue;
+  if(line[0]==='#'){S.watch.push(line);continue}if(T[line]||/^[A-Z]+\|[A-Z]\|/.test(line)){S.watch.push(line);n++;continue}
+  let q=line.toUpperCase().replace(/^[A-Z_]+:/,''),perp=q.endsWith('.P');q=q.replace(/\.P$/,'');const base=q.replace(/USDT$|USD$/,'');
+  const pick=all.find(k=>mk(k)===(perp?'P':mk(k))&&meta(k).b===base&&ex(k)==='BITGET')||all.find(k=>meta(k).b===base&&(perp?mk(k)==='P':1))||all.find(k=>meta(k).b===q);
+  if(pick&&!S.watch.includes(pick)){S.watch.push(pick);n++}else if(!pick)miss.push(line)}
+ S.wls[S.wl]=S.watch;save();renderLists();liveSync();toast(`已加入 ${n} 個`+(miss.length?`，找不到：${miss.slice(0,5).join('、')}`:''))};
 
 /* ---------- 開始 ---------- */
 window.TSU={get R(){return R},get S(){return S},T,toS,kl};
