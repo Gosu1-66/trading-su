@@ -2401,7 +2401,7 @@ $('#mfPen').onclick=drawSheet;
 $('#mMenu').addEventListener('click',e=>{if(e.target.id==='dshX'||e.target.id==='mshX'){mMenuX();return}
  const fv=e.target.closest('[data-fv]');if(fv){e.stopPropagation();const k=fv.dataset.fv;S.favT=S.favT.includes(k)?S.favT.filter(x=>x!==k):[...S.favT,k];save();drawSheet();return}
  const dt=e.target.closest('[data-dt]');if(dt){dTab=dt.dataset.dt;drawSheet();return}
- const dk=e.target.closest('[data-dk]');if(dk){mMenuX();setMode(dk.dataset.dk);toast('已選「'+TL[dk.dataset.dk].l+'」，在圖上點一下開始畫');return}
+ const dk=e.target.closest('[data-dk]');if(dk){mMenuX();setMode(dk.dataset.dk);return}
  const m2=e.target.closest('[data-mm2]');if(m2){mMenuX();({mag:()=>$('#bMag').click(),lock:()=>$('#bLock').click(),hide:()=>$('#bEye').click(),clr:()=>$('#bClr').click()}[m2.dataset.mm2])()}},true);
 /* 更多（像 OX：工具、K 線樣式、價格座標） */
 const CTL=[['candle','🕯','K線'],['hollow','◻️','空心K線'],['ha','⚖️','平均K線'],['bar','┆','美國線'],['line','〰','折線'],['area','⛰','面積'],['base','⇅','基準線'],['renko','🧱','Renko']];
