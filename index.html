@@ -545,7 +545,8 @@ const bgWs=t=>({url:'wss://ws.bitget.com/v2/ws/public',sub:(s,tf)=>({op:'subscri
 const G_BX={'1m':'1m','5m':'5m','15m':'15m','1h':'1h','4h':'4h','1d':'1d'},BXW={'1m':'1min','5m':'5min','15m':'15min','1h':'60min','4h':'4hour','1d':'1day'};
 const BXR='https://raw.githubusercontent.com/Gosu1-66/trading-su/bingx-data/bx/';let BXL=null,BXT=0;
 async function bxList(){if(!BXL||Date.now()-BXT>12e4){BXL=await J(BXR+'list.json?t='+Math.floor(Date.now()/12e4));BXT=Date.now()}return BXL}
-async function bxKl(m,s,tf,n){const d=await J(`${BXR}${m}/${s}_${tf}.json?t=${Math.floor(Date.now()/6e4)}`);return d.slice(-n).map(x=>bar([x[0]*1000,x[1],x[2],x[3],x[4],x[5]]))}
+async function bxKl(m,s,tf,n){const d=await J(`${BXR}${m}/${s}_${tf}.json?t=${Math.floor(Date.now()/6e4)}`);let out=d.slice(-n).map(x=>bar([x[0]*1000,x[1],x[2],x[3],x[4],x[5]]));
+ const sec=tfSec(tf),last=d.length?d[d.length-1][0]:0;if(last&&Date.now()/1000-last>sec*1.5){try{const b=s.split('-')[0];const g=await J(`https://fapi.binance.com/fapi/v1/klines?symbol=${b}USDT&interval=${G_BN[tf]}&startTime=${(last+sec)*1000}&limit=100`);out=out.concat(g.map(bar).filter(x=>x.time>out[out.length-1].time))}catch(e){}}return out}
 const G_BNS={'1s':'1s',...G_BN};
 const bnWs=(u,G=G_BN)=>({url:u,sub:(s,tf)=>({method:'SUBSCRIBE',params:[s.toLowerCase()+'@kline_'+G[tf]],id:sid++}),unsub:(s,tf)=>({method:'UNSUBSCRIBE',params:[s.toLowerCase()+'@kline_'+G[tf]],id:sid++}),
  parse:d=>d.e==='kline'&&d.k?{s:d.s,tf:inv(G)[d.k.i],bars:[bar([d.k.t,d.k.o,d.k.h,d.k.l,d.k.c,d.k.v])]}:null});
