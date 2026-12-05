@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Trading SU">
+<meta name="apple-mobile-web-app-title" content="Trading SU"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#ffffff">
 <title>Trading SU</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -235,6 +235,7 @@ body.bp #bpw{display:block}
 .tag{font-size:10px;padding:1px 5px;border-radius:3px;font-style:normal}.tag.t0{background:#2962ff22;color:#2962ff}.tag.t1{background:#08998122;color:#089981}.tag.t2{background:#f2364522;color:#f23645}.tag.t3{background:var(--pn2);color:var(--mu)}
 .gm{cursor:pointer}
 @media(max-width:900px){#bpw{height:50vh}#bpTabs .bl{display:none}}
+.bk{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:2px 12px;font-size:12px;position:relative;cursor:pointer}.bk>*{position:relative;text-align:right}.bk>:first-child:not(i){text-align:left}.bk i{position:absolute;right:0;top:1px;bottom:1px;left:auto}.bk.h{color:var(--mu);cursor:default}.bk.sp{grid-template-columns:auto 1fr;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:6px 12px;cursor:default}.bk.lq{grid-template-columns:62px 1fr 1fr 1fr 1fr;cursor:default}.bk.lq.big{background:#f7a60022}.bk:not(.h):not(.sp):not(.lq):hover{background:var(--hv)}
 #ring[hidden],#sndOn[hidden]{display:none!important}#ring{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:99;background:var(--pn);border:2px solid #f23645;border-radius:12px;padding:16px 20px;display:flex;flex-direction:column;gap:12px;align-items:center;box-shadow:0 10px 40px #0006;max-width:90vw;text-align:center;white-space:pre-line}#ring:not([hidden]){animation:ringp 1s infinite}@keyframes ringp{50%{border-color:#ff9800}}#sndOn{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);z-index:98;background:#f7a600;color:#131722;border:0;border-radius:20px;padding:8px 16px;font-weight:600;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -276,7 +277,7 @@ body.bp #bpw{display:block}
  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
  <symbol id="i-cmp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></symbol>
  <symbol id="i-rp" viewBox="0 0 24 24"><path d="M11 6L5 12l6 6M19 6l-6 6 6 6"/></symbol>
- <symbol id="i-news" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 12h8M8 15h5"/></symbol><symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M9 4v4M15 4v4"/></symbol><symbol id="i-guru" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10M10 20V5M16 20v-7M21 20H3"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+ <symbol id="i-news" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 12h8M8 15h5"/></symbol><symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M9 4v4M15 4v4"/></symbol><symbol id="i-guru" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10M10 20V5M16 20v-7M21 20H3"/></symbol><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h9M4 9h6M4 12h11M4 15h7M4 18h10" /><path d="M19 4v16" stroke-dasharray="2 2"/></symbol><symbol id="i-jr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h11a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5l2 2M20 12a8 8 0 01-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/></symbol>
 </svg>
@@ -339,7 +340,7 @@ body.bp #bpw{display:block}
    <span id="rngs" style="display:flex;flex:none"></span>
    <span id="bpTabs"><button class="tb" data-bp="scr">選股器</button><button class="tb" data-bp="hm">熱力圖</button><button class="tb" data-bp="pine">Pine 編輯器</button><button class="tb" data-bp="st">策略測試</button><button class="tb bl" id="bpX" title="收合">▾</button></span><button class="tb" id="bBp" hidden></button>
    <span class="sp"></span>
-   <button class="tb" id="bGo" title="跳到日期 Alt+G">📅</button>
+   <button class="tb" id="bGo" title="跳到日期 Alt+G">📅</button><button class="tb" id="bCsv" title="下載這張圖的 K 線資料 CSV">⤓</button>
    <span id="clock" class="num" title="點一下切換時區" style="cursor:pointer"></span>
    <button class="tb" data-sc="2">%</button><button class="tb" data-sc="1">log</button><button class="tb" data-sc="0">自動</button>
   </footer>
@@ -374,6 +375,10 @@ body.bp #bpw{display:block}
      <div id="aList" style="margin-top:10px"></div>
      <h4 style="margin:18px 0 4px">觸發紀錄</h4>
      <div id="aLog" class="mu"></div>
+     <h4 class="sh4">📲 推播到手機（Telegram）／Webhook</h4>
+     <p class="mu">快訊觸發時同時傳到 Telegram（手機會跳通知）或你的 Webhook。在 Telegram 找 @BotFather 建立機器人拿 Token，再傳訊息給機器人後按「自動找 Chat ID」。</p>
+     <input class="in" id="tgT" placeholder="Telegram Bot Token" autocomplete="off" style="width:100%"><div style="display:flex;gap:6px;margin-top:6px"><input class="in" id="tgC" placeholder="Chat ID" style="flex:1"><button class="sec" id="tgFind">自動找 Chat ID</button></div>
+     <input class="in" id="whU" placeholder="Webhook 網址（選填，會 POST JSON）" style="width:100%;margin-top:6px"><div style="display:flex;gap:6px;margin-top:6px"><button class="pri" id="tgSave">儲存</button><button class="sec" id="tgTest">傳測試訊息</button></div>
      <p class="mu" style="margin-top:24px">即時資料：Bitget、Bybit、Binance 公開 API（USDT 永續合約）。NDX100、XAU 等為交易所的指數／黃金合約，不是 CME 期貨，週末也會交易。圖表：TradingView Lightweight Charts。僅供參考，不構成投資建議。</p>
     </div>
    </div>
@@ -386,6 +391,9 @@ body.bp #bpw{display:block}
      <div style="display:flex;gap:6px;margin-top:8px"><select class="sec" id="tType"><option value="market">市價</option><option value="limit">限價</option><option value="stop">停損</option></select><input class="in num" id="tPx" type="number" step="any" placeholder="價格" style="display:none"><input class="in num" id="tQty" type="number" step="any" placeholder="數量"></div>
      <button class="pri" id="tGo" style="width:100%;margin-top:8px">下單</button>
      <p class="mu">這是模擬帳戶，用即時行情成交，不會動到真的錢。手續費以 0.05% 計算。</p>
+     <div style="display:flex;gap:6px;margin-top:6px"><input class="in num" id="tTp" type="number" step="any" placeholder="停利價（選填）"><input class="in num" id="tSl" type="number" step="any" placeholder="停損價（選填）"></div>
+     <details style="margin-top:8px"><summary class="mu" style="cursor:pointer">倉位計算機（依風險算數量）</summary><div style="display:flex;gap:6px;margin-top:6px;align-items:center"><input class="in num" id="rkP" type="number" step="any" value="1" style="width:70px">% 風險<input class="in num" id="rkS" type="number" step="any" placeholder="停損價"><button class="sec" id="rkGo">算數量</button></div><div class="mu" id="rkO"></div></details>
+     <div style="display:flex;gap:6px;margin-top:8px"><button class="sec" id="tTrail" style="flex:1">移動停損…</button><button class="sec" id="tRev" style="flex:1">反手</button><button class="sec" id="tAll" style="flex:1">全部平倉</button></div>
      <h4 class="sh4">持倉</h4><div id="tPos"></div><h4 class="sh4">委託</h4><div id="tOrd"></div><h4 class="sh4">成交紀錄</h4><div id="tHist"></div>
      <h4 class="sh4" style="margin-top:22px">🔗 OKX 真實帳戶</h4>
      <div id="okBox"></div>
@@ -394,6 +402,8 @@ body.bp #bpw{display:block}
    <div class="view" id="v-tree"><div class="ph"><b>物件樹</b></div><div class="pad" style="padding-top:0"><div id="treeL"></div><h4 class="sh4">資料視窗（十字線所在 K 棒）</h4><div id="dataW"></div></div></div>
    <div class="view" id="v-news"><div class="ph"><b>新聞</b></div><div class="chips sc" id="newsC" style="padding:6px 12px"></div><div id="newsL"></div></div>
    <div class="view" id="v-cal"><div class="ph"><b>經濟日曆</b><span class="sp"></span><select class="sec" id="calI" style="height:28px"><option value="1">全部</option><option value="2">中以上</option><option value="3" selected>只看高影響</option></select><select class="sec" id="calCt" style="height:28px"><option value="">全部國家</option><option value="USD">美國</option><option value="EUR">歐元區</option><option value="JPY">日本</option><option value="GBP">英國</option><option value="CNY">中國</option></select></div><div id="calL"></div></div>
+   <div class="view" id="v-book"><div class="ph"><b>訂單簿</b><span class="sp"></span><span class="mu" id="bkSym"></span></div><div id="bkL" class="num"></div><h4 class="sh4" style="margin:10px 12px 4px">即時爆倉（Binance 合約）<label style="float:right;font-weight:400"><input type="checkbox" id="lqAll"> 全部幣種</label></h4><div id="lqL" class="num"></div></div>
+   <div class="view" id="v-jr"><div class="ph"><b>交易日誌</b><span class="sp"></span><button class="sec" id="jrCsv" style="height:26px">匯出 CSV</button></div><div id="jrB" class="pad" style="padding-top:0"></div></div>
    <div class="view" id="v-guru"><div class="ph"><b>大師持倉</b></div><div id="guruL"></div></div>
    <div id="det"></div>
   </div>
@@ -405,6 +415,8 @@ body.bp #bpw{display:block}
    <button class="tb" data-t="news" title="新聞"><svg class="i"><use href="#i-news"/></svg></button>
    <button class="tb" data-t="cal" title="經濟日曆"><svg class="i"><use href="#i-cal"/></svg></button>
    <button class="tb" data-t="guru" title="大師持倉"><svg class="i"><use href="#i-guru"/></svg></button>
+   <button class="tb" data-t="book" title="訂單簿和爆倉"><svg class="i"><use href="#i-book"/></svg></button>
+   <button class="tb" data-t="jr" title="交易日誌"><svg class="i"><use href="#i-jr"/></svg></button>
    <button class="tb" data-t="tree" title="物件樹和資料視窗"><svg class="i"><use href="#i-layers"/></svg></button>
   </div>
  </aside>
@@ -425,7 +437,7 @@ body.bp #bpw{display:block}
 <div id="dtb"><span id="dtbN" class="mu"></span><button class="dtb-b" id="dtbC" title="顏色"></button><button class="dtb-b" id="dtbW" title="粗細">2px</button><button class="dtb-b" id="dtbS" title="線條樣式">實線</button><button class="dtb-b" id="dtbE" title="延伸（無/向左/向右/兩邊）">延伸</button><button class="dtb-b" id="dtbT">文字</button><button class="dtb-b" id="dtbL" title="鎖定"><svg class="i"><use href="#i-lock"/></svg></button><button class="dtb-b" id="dtbCl" title="複製一份">複製</button><button class="dtb-b" id="dtbH" title="隱藏這條">隱藏</button><button class="xb" id="dtbDel" title="刪除（Delete）"><svg class="i"><use href="#i-trash"/></svg></button></div>
 <div class="menu" id="dPal"><div class="pal" id="palG"></div><div style="display:flex;gap:8px;align-items:center;padding:8px 12px"><span class="mu">自訂</span><input type="color" id="palC"><span class="mu">填色透明度</span><input type="range" id="palO" min="0" max="100" value="15" style="flex:1"></div></div>
 <div class="menu" id="tFly"></div>
-<div class="modal" id="mSet"><div class="box setbox"><h3>設定<button class="xb" data-close>✕</button></h3><div class="setw"><nav id="setNav"></nav><div id="setBody"></div></div><div class="setf"><button class="sec" id="setReset">恢復預設</button><span class="sp"></span><button class="sec" id="setCancel">取消</button><button class="pri" id="setOk">確認</button></div></div></div>
+<div class="modal" id="mSet"><div class="box setbox"><h3>設定<button class="xb" data-close>✕</button></h3><div class="setw"><nav id="setNav"></nav><div id="setBody"></div></div><div class="setf"><button class="sec" id="bkExp" title="把所有設定、清單、畫線、快訊存成檔案">備份</button><button class="sec" id="bkImp">還原</button><button class="sec" id="setReset">恢復預設</button><span class="sp"></span><button class="sec" id="setCancel">取消</button><button class="pri" id="setOk">確認</button></div></div></div>
 <div class="menu" id="pxMenu"></div>
 <div class="modal" id="mPat"><div class="box"><h3>手畫找形態<button class="xb" data-close>✕</button></h3><div class="bd">
  <p class="mu" style="margin:0 0 8px">在下面由左到右畫出你想找的走勢，會從成交量前幾名的合約裡找出最近走勢最像的。</p>
@@ -658,6 +670,8 @@ const LN=(t,v)=>v.map((x,i)=>x==null||!isFinite(x)?{time:t[i]}:{time:t[i],value:
 const IND={
  SB:{l:'ICT Silver Bullet',g:'ICT',p:[3],n:['天數'],ov:1,s:[['box','#ff6a1a','Silver Bullet 時段'],['box','#089981','多方 FVG'],['box','#f23645','空方 FVG']]},
  GAP:{l:'NWOG/NDOG & EHPDA',g:'ICT',p:[5,3],n:['NDOG 數','NWOG 數'],ov:1,s:[['box','#4ea1ff','NDOG（每日缺口）'],['box','#c77dff','NWOG（每週缺口）'],['line','#f5c542','EHPDA 中線']]},
+ VP:{l:'成交量分佈 VPVR（可視範圍）',g:'量能',p:[30,70],n:['列數','價值區 %'],ov:1,s:[['box','#2962ff','上漲量'],['box','#fbc02d','下跌量'],['line','#f23645','POC 控制點'],['box','#9598a1','價值區上下緣']]},
+ CVD:{l:'累積成交量差 CVD（估算）',g:'量能',p:[],n:[],pane:1,s:[['line','#ff9800']],f:(d)=>{let c=0;return[d.map(b=>{const r=b.high-b.low;c+=r?b.volume*((b.close-b.low)-(b.high-b.close))/r:0;return c})]}},
  GOSU:{l:'Gosu時區指標',g:'ICT',p:[8,3,700,800,900,1300,1500,1800,2000,2200,2200,0],n:['UTC (+/-)','顯示天數','ATM 開始','ATM 結束','亞洲 開始','亞洲 結束','倫敦 開始','倫敦 結束','RTH 開始','RTH 結束','紐約 開始','紐約 結束'],ov:1,s:[['box','#636363','ATM'],['box','#636363','亞洲'],['box','#636363','倫敦'],['box','#636363','RTH'],['box','#636363','紐約'],['box','#ffffff','標題文字']]},
  SESS:{l:'三大時段（亞洲/倫敦/紐約）',g:'ICT',p:[3],n:['天數'],ov:1,s:[['box','#f5c542','亞洲'],['box','#4ea1ff','倫敦'],['box','#ff7eb6','紐約']]},
  VOL:{l:'成交量',g:'量能',p:[],n:[],s:[['hist','#089981','上漲量'],['hist','#f23645','下跌量']]},
@@ -1296,7 +1310,7 @@ function renderLists(){
  regVis($('#wl'));
  if($('#mSrch').classList.contains('on'))renderSrch(true);
 }
-function setTab(t){tab=t;$$('#rail .tb').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));$('#det').style.display=['alert','trade','tree','news','cal','guru'].includes(t)?'none':'';if(t==='news')renderNews();if(t==='cal')renderCal();if(t==='guru')renderGuru();if(t==='alert')renderAlerts();if(t==='trade')renderTrade();if(t==='tree')renderTree()}
+function setTab(t){tab=t;$$('#rail .tb').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));$('#det').style.display=['alert','trade','tree','news','cal','guru','book','jr'].includes(t)?'none':'';if(t==='book')bkStart();if(t==='jr')renderJr();if(t==='news')renderNews();if(t==='cal')renderCal();if(t==='guru')renderGuru();if(t==='alert')renderAlerts();if(t==='trade')renderTrade();if(t==='tree')renderTree()}
 function setView(v){if(v==='market'){openSrch();return}document.body.classList.toggle('side',v!=='chart');$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v!=='chart')setTab(v)}
 
 
@@ -1987,13 +2001,14 @@ function renderST(){const box=$('#stBody');if(!pineRes){box.innerHTML='<p class=
  if(!r.decl.strat){box.innerHTML=`<p class="mu pad">「${r.decl.title}」是指標（indicator），沒有策略回測。要回測請用 strategy(...)。</p>`+pineSty(r);return}
  const tr=r.trades,win=tr.filter(t=>t.pnl>0),loss=tr.filter(t=>t.pnl<=0),gp=win.reduce((s,t)=>s+t.pnl,0),gl=-loss.reduce((s,t)=>s+t.pnl,0),net=r.eq[r.eq.length-1]-r.decl.cap;let pk=-Infinity,mdd=0;for(const e of r.eq){pk=Math.max(pk,e);mdd=Math.max(mdd,(pk-e)/pk*100)}
  const card=(a,b,c)=>`<div class="stc"><span class="mu">${a}</span><b class="${c||''}">${b}</b></div>`,cl=v=>v>=0?'up':'dn';
- box.innerHTML=`<div class="stg">${card('淨利',`${net>=0?'+':''}${net.toFixed(2)} (${(net/r.decl.cap*100).toFixed(2)}%)`,cl(net))+card('交易次數',tr.length)+card('勝率',tr.length?(win.length/tr.length*100).toFixed(1)+'%':'—')+card('獲利因子',gl?(gp/gl).toFixed(2):gp?'∞':'—')+card('最大回撤',mdd.toFixed(2)+'%','dn')+card('平均每筆',tr.length?((net)/tr.length).toFixed(2):'—')+(r.open?card('未平倉',`${r.open.dir>0?'多':'空'} @ ${fmt(r.open.ep)}  ${r.open.pnl>=0?'+':''}${r.open.pnl.toFixed(2)}`,cl(r.open.pnl)):'')}</div>
+ box.innerHTML=`<div class="stg">${card('淨利',`${net>=0?'+':''}${net.toFixed(2)} (${(net/r.decl.cap*100).toFixed(2)}%)`,cl(net))+card('交易次數',tr.length)+card('勝率',tr.length?(win.length/tr.length*100).toFixed(1)+'%':'—')+card('獲利因子',gl?(gp/gl).toFixed(2):gp?'∞':'—')+card('最大回撤',mdd.toFixed(2)+'%','dn')+card('平均每筆',tr.length?((net)/tr.length).toFixed(2):'—')+(()=>{const e=r.eq,rt=[];for(let i=1;i<e.length;i++)if(e[i-1])rt.push(e[i]/e[i-1]-1);const m=rt.reduce((x,y)=>x+y,0)/(rt.length||1),sd=Math.sqrt(rt.reduce((x,y)=>x+(y-m)**2,0)/(rt.length||1)),dd=Math.sqrt(rt.filter(x=>x<0).reduce((x,y)=>x+y*y,0)/(rt.length||1)),ann=Math.sqrt(365*86400/tfSec(S.panes[S.active].tf));let c2=0,mcl=0;for(const t of tr){if(t.pnl<=0){c2++;mcl=Math.max(mcl,c2)}else c2=0}const L=tr.filter(t=>t.dir>0),Sh=tr.filter(t=>t.dir<0),wr=a=>a.length?(a.filter(t=>t.pnl>0).length/a.length*100).toFixed(0)+'%':'—',D=vd(R[S.active]),bh=D.length>1?(D[D.length-1].close/D[0].close-1)*100:0,hold=tr.length?tr.reduce((x,t)=>x+(t.xt-t.et),0)/tr.length/tfSec(S.panes[S.active].tf):0;
+ return card('夏普比率',sd?(m/sd*ann).toFixed(2):'—')+card('索提諾比率',dd?(m/dd*ann).toFixed(2):'—')+card('最多連虧',mcl+' 筆','dn')+card('多單 '+L.length+' 筆',L.reduce((x,t)=>x+t.pnl,0).toFixed(2)+' · 勝率 '+wr(L))+card('空單 '+Sh.length+' 筆',Sh.reduce((x,t)=>x+t.pnl,0).toFixed(2)+' · 勝率 '+wr(Sh))+card('平均持倉',hold.toFixed(1)+' 根K棒')+card('買進持有對照',(bh>=0?'+':'')+bh.toFixed(2)+'%',cl(bh))})()+(r.open?card('未平倉',`${r.open.dir>0?'多':'空'} @ ${fmt(r.open.ep)}  ${r.open.pnl>=0?'+':''}${r.open.pnl.toFixed(2)}`,cl(r.open.pnl)):'')}</div>
  <canvas id="stEq" style="width:100%;height:140px;display:block"></canvas>
  ${r.inputs.length?`<div class="sinp">${r.inputs.map((p,k)=>`<label>${String(p.t).replace(/[<>&]/g,'')}<input class="in num" type="number" step="any" data-pi="${k}" value="${p.v}"></label>`).join('')}<button class="pri" id="stRe">用新參數重跑</button></div>`:''}${pineSty(r)}
- <table class="stt"><thead><tr><th>#</th><th>方向</th><th>進場</th><th>出場</th><th>原因</th><th>損益</th><th>%</th></tr></thead><tbody>${tr.slice().reverse().slice(0,200).map((t,j)=>`<tr><td>${tr.length-j}</td><td class="${t.dir>0?'up':'dn'}">${t.dir>0?'多':'空'}</td><td>${new Date((t.et-TZ)*1000).toLocaleString('zh-TW',{hour12:false,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}<br>${fmt(t.ep)}</td><td>${new Date((t.xt-TZ)*1000).toLocaleString('zh-TW',{hour12:false,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}<br>${fmt(t.xp)}</td><td>${t.why}</td><td class="${cl(t.pnl)}">${t.pnl>=0?'+':''}${t.pnl.toFixed(2)}</td><td class="${cl(t.pnl)}">${t.pct>=0?'+':''}${t.pct.toFixed(2)}%</td></tr>`).join('')}</tbody></table>`;
+ <div style="padding:0 10px"><button class="sec" id="stCsv">匯出交易明細 CSV</button></div><table class="stt"><thead><tr><th>#</th><th>方向</th><th>進場</th><th>出場</th><th>原因</th><th>損益</th><th>%</th></tr></thead><tbody>${tr.slice().reverse().slice(0,200).map((t,j)=>`<tr><td>${tr.length-j}</td><td class="${t.dir>0?'up':'dn'}">${t.dir>0?'多':'空'}</td><td>${new Date((t.et-TZ)*1000).toLocaleString('zh-TW',{hour12:false,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}<br>${fmt(t.ep)}</td><td>${new Date((t.xt-TZ)*1000).toLocaleString('zh-TW',{hour12:false,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}<br>${fmt(t.xp)}</td><td>${t.why}</td><td class="${cl(t.pnl)}">${t.pnl>=0?'+':''}${t.pnl.toFixed(2)}</td><td class="${cl(t.pnl)}">${t.pct>=0?'+':''}${t.pct.toFixed(2)}%</td></tr>`).join('')}</tbody></table>`;
  const cv=$('#stEq'),k=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*k;cv.height=H*k;const c=cv.getContext('2d');c.scale(k,k);const e=r.eq,mn=Math.min(...e),mx=Math.max(...e);c.strokeStyle=net>=0?'#089981':'#f23645';c.lineWidth=1.5;c.beginPath();e.forEach((v,j)=>{const x=j/(e.length-1)*W,y=H-6-(v-mn)/((mx-mn)||1)*(H-12);j?c.lineTo(x,y):c.moveTo(x,y)});c.stroke();c.fillStyle=cssv('--mu');c.font='11px Inter';c.fillText('資金曲線 '+mx.toFixed(0)+' / '+mn.toFixed(0),6,14)}
 $('#stBody').addEventListener('change',e=>{const t=e.target,ds=t.dataset,k=ds.pc??ds.pw??ds.pl??ds.pv;if(k==null)return;const P=S.panes[S.active].pineC=S.panes[S.active].pineC||{},o=P[k]=P[k]||{};if(ds.pc!=null)o.c=t.value;if(ds.pw!=null)o.w=+t.value;if(ds.pl!=null)o.ls=+t.value;if(ds.pv!=null)o.v=t.checked;save();const rr=R[S.active];if(pineRes)pineApply(rr,pineRes)});
-$('#stBody').addEventListener('click',e=>{if(e.target.id==='stRe'){pineOvr=[...$$('#stBody [data-pi]')].map(x=>+x.value);pineGo()}});
+$('#stBody').addEventListener('click',e=>{if(e.target.id==='stCsv'&&pineRes){dl('策略交易明細.csv','方向,進場時間,進場價,出場時間,出場價,原因,損益,報酬%\n'+pineRes.trades.map(t=>[t.dir>0?'多':'空',new Date((t.et-TZ)*1000).toISOString(),t.ep,new Date((t.xt-TZ)*1000).toISOString(),t.xp,t.why,t.pnl.toFixed(4),t.pct.toFixed(3)].join(',')).join('\n'));return}if(e.target.id==='stRe'){pineOvr=[...$$('#stBody [data-pi]')].map(x=>+x.value);pineGo()}});
 $('#pnRun').onclick=pineGo;
 $('#pnEx').innerHTML='<option value="">範例腳本…</option>'+Object.keys(PINE_EX).map(n=>`<option>${n}</option>`).join('')+Object.keys(S.pines).map(n=>`<option value="my:${n.replace(/"/g,'')}">📄 ${n.replace(/[<>&]/g,'')}</option>`).join('');
 $('#pnEx').onchange=e=>{const v=e.target.value;if(!v)return;$('#pnCode').value=v.startsWith('my:')?S.pines[v.slice(3)]:PINE_EX[v];pineOvr=[];e.target.value=''};
@@ -2150,6 +2165,92 @@ $('#okBox').addEventListener('click',async e=>{const t=e.target;
  const cx=t.closest('[data-okx]');if(cx){const[inst,id]=cx.dataset.okx.split('|');try{await okReq('POST','/api/v5/trade/cancel-order',{instId:inst,ordId:id});toast('已取消');okRefresh()}catch(err){toast('✗ '+err.message)}}});
 {const _rt=renderTrade;renderTrade=function(...a){const x=_rt(...a);renderOK();return x}}
 setInterval(()=>{if(tab==='trade'&&document.body.classList.contains('side')||tab==='trade')okRefresh()},15000);
+
+/* ---------- 成交量分佈 VPVR ---------- */
+function vpDraw(r,c,pw,ph){const x=S.inds.find(d=>d.t==='VP'&&!d.hid);if(!x||S.hideI||XFORM.has(ctOf(r)))return;const d=r.data;if(d.length<5)return;
+ const ts=r.chart.timeScale(),lr=ts.getVisibleLogicalRange();if(!lr)return;const i0=Math.max(0,Math.floor(lr.from)),i1=Math.min(d.length-1,Math.ceil(lr.to));if(i1-i0<3)return;
+ let hi=-Infinity,lo=Infinity;for(let i=i0;i<=i1;i++){hi=Math.max(hi,d[i].high);lo=Math.min(lo,d[i].low)}if(!(hi>lo))return;
+ const N=Math.max(6,Math.min(200,+x.p[0]||30)),st=(hi-lo)/N,up=new Float64Array(N),dn=new Float64Array(N);
+ for(let i=i0;i<=i1;i++){const b=d[i],v=b.volume||0;if(!v)continue;const a=Math.max(0,Math.floor((b.low-lo)/st)),z=Math.min(N-1,Math.floor((b.high-lo)/st)),per=v/(z-a+1);for(let j=a;j<=z;j++)(b.close>=b.open?up:dn)[j]+=per}
+ const tot=up.map((u,j)=>u+dn[j]),mx=Math.max(...tot);if(!mx)return;let poc=0;for(let j=1;j<N;j++)if(tot[j]>tot[poc])poc=j;
+ const all=tot.reduce((a,b)=>a+b,0),va=(+x.p[1]||70)/100;let a=poc,b=poc,acc=tot[poc];while(acc<all*va&&(a>0||b<N-1)){const na=a>0?tot[a-1]:-1,nb=b<N-1?tot[b+1]:-1;if(nb>=na){b++;acc+=nb}else{a--;acc+=na}}
+ const OC=(j,dv)=>((x.sty||{})[j]||{}).c||dv,OV=j=>((x.sty||{})[j]||{}).v!==false,W=pw*.28,X=pw;
+ for(let j=0;j<N;j++){const y1=r.cs.priceToCoordinate(lo+(j+1)*st),y2=r.cs.priceToCoordinate(lo+j*st);if(y1==null||y2==null)continue;const h=Math.max(1,y2-y1-1),inVA=j>=a&&j<=b,al=inVA?'66':'30';
+  const wu=up[j]/mx*W,wd=dn[j]/mx*W;if(OV(0)){c.fillStyle=OC(0,'#2962ff')+al;c.fillRect(X-wu-wd,y1,wu,h)}if(OV(1)){c.fillStyle=OC(1,'#fbc02d')+al;c.fillRect(X-wd,y1,wd,h)}}
+ const ln=(p,col,lb)=>{const y=r.cs.priceToCoordinate(p);if(y==null)return;c.strokeStyle=col;c.lineWidth=1;c.beginPath();c.moveTo(0,y);c.lineTo(pw,y);c.stroke();c.fillStyle=col;c.font='10px Inter';c.fillText(lb,4,y-3)};
+ if(OV(2))ln(lo+(poc+.5)*st,OC(2,'#f23645'),'POC '+fmt(lo+(poc+.5)*st));if(OV(3)){c.setLineDash([4,3]);ln(lo+(b+1)*st,OC(3,'#9598a1'),'VAH');ln(lo+a*st,OC(3,'#9598a1'),'VAL');c.setLineDash([])}}
+{const _od=ovDraw;ovDraw=function(r){_od(r);try{if(!r.ov||!r.data.length)return;const k=devicePixelRatio||1,c=r.ov.getContext('2d');c.setTransform(k,0,0,k,0,0);const pw=r.chart.timeScale().width(),ph=r.chart.panes()[0].getHeight();c.save();c.beginPath();c.rect(0,0,pw,ph);c.clip();vpDraw(r,c,pw,ph);c.restore()}catch(e){}}}
+R.forEach(r=>{try{r.chart.timeScale().subscribeVisibleLogicalRangeChange(()=>sched(r))}catch(e){}});
+{const _sl=setLayout;setLayout=function(...a){const x=_sl(...a);R.forEach(r=>{if(r._vpSub)return;r._vpSub=1;try{r.chart.timeScale().subscribeVisibleLogicalRangeChange(()=>sched(r))}catch(e){}});return x}}
+
+/* ---------- 訂單簿＋爆倉 ---------- */
+let bkTm=null,lqWs=null;const LQ=[];
+async function bkFetch(k){const e=ex(k),M=mk(k),s=sy(k);let a=[],b=[];
+ const pair=(x)=>x.map(v=>[+v[0],+v[1]]);
+ if(e==='BINANCE'){const j=await J(M==='P'?`https://fapi.binance.com/fapi/v1/depth?symbol=${s}&limit=20`:`https://data-api.binance.vision/api/v3/depth?symbol=${s}&limit=20`);a=pair(j.asks);b=pair(j.bids)}
+ else if(e==='OKX'){const j=await J(`https://www.okx.com/api/v5/market/books?instId=${s}&sz=20`);a=pair(j.data[0].asks);b=pair(j.data[0].bids)}
+ else if(e==='BITGET'){const j=await J(M==='P'?`https://api.bitget.com/api/v2/mix/market/merge-depth?symbol=${s}&productType=usdt-futures&limit=15`:`https://api.bitget.com/api/v2/spot/market/orderbook?symbol=${s}&limit=15`);a=pair(j.data.asks);b=pair(j.data.bids)}
+ else if(e==='BYBIT'){const j=await J(`https://api.bybit.com/v5/market/orderbook?category=${M==='P'?'linear':'spot'}&symbol=${s}&limit=25`);a=pair(j.result.a);b=pair(j.result.b)}
+ else if(e==='GATE'){const j=await J(M==='P'?`https://api.gateio.ws/api/v4/futures/usdt/order_book?contract=${s}&limit=20`:`https://api.gateio.ws/api/v4/spot/order_book?currency_pair=${s}&limit=20`);const f=x=>x.map(v=>Array.isArray(v)?[+v[0],+v[1]]:[+v.p,+v.s]);a=f(j.asks);b=f(j.bids)}
+ else if(e==='HL'){const j=await HLP({type:'l2Book',coin:s});b=j.levels[0].map(v=>[+v.px,+v.sz]);a=j.levels[1].map(v=>[+v.px,+v.sz])}
+ else{const k2='BINANCE|P|'+meta(k).b+'USDT';if(T[k2])return bkFetch(k2);throw new Error('這個商品沒有訂單簿資料')}
+ return{a:a.slice(0,15),b:b.slice(0,15)}}
+async function bkRender(){if(tab!=='book')return;const k=S.panes[S.active].sym;$('#bkSym').textContent=nm(k)+' · '+EXN[ex(k)];
+ try{const{a,b}=await bkFetch(k);const ca=[],cb=[];let s=0;for(const x of a){s+=x[1];ca.push(s)}s=0;for(const x of b){s+=x[1];cb.push(s)}const mx=Math.max(ca[ca.length-1]||1,cb[cb.length-1]||1);
+  const row=(x,cum,side)=>`<div class="bk" data-bp="${x[0]}"><i style="width:${cum/mx*100}%;background:${side>0?'#08998122':'#f2364522'}"></i><span class="${side>0?'up':'dn'}">${fmt(x[0])}</span><span>${ab(x[1])}</span><span class="mu">${ab(cum)}</span></div>`;
+  const sp=a[0]&&b[0]?a[0][0]-b[0][0]:0;
+  $('#bkL').innerHTML=`<div class="bk h"><span>價格</span><span>數量</span><span>累計</span></div>`+a.map((x,i)=>[x,ca[i]]).reverse().map(([x,c])=>row(x,c,-1)).join('')+`<div class="bk sp"><b>${fmt(T[k]?.p)}</b><span class="mu">價差 ${fmt(sp)}（${b[0]?(sp/b[0][0]*1e4).toFixed(1):'—'} 萬分之）</span></div>`+b.map((x,i)=>row(x,cb[i],1)).join('')+`<p class="mu" style="padding:4px 12px">點價格可以直接帶入下單價格。買方掛單總量 ${ab(cb[cb.length-1]||0)} ／ 賣方 ${ab(ca[ca.length-1]||0)}</p>`}
+ catch(e){$('#bkL').innerHTML='<p class="mu pad">'+String(e.message).replace(/[<>&]/g,'')+'</p>'}}
+function bkStart(){clearInterval(bkTm);bkRender();bkTm=setInterval(()=>{if(tab==='book')bkRender();else clearInterval(bkTm)},1500);lqStart()}
+$('#bkL').onclick=e=>{const r=e.target.closest('[data-bp]');if(!r)return;setTab('trade');$('#tType').value='limit';$('#tType').dispatchEvent(new Event('change'));$('#tPx').value=r.dataset.bp;$('#tPx').style.display=''};
+function lqStart(){if(lqWs&&lqWs.readyState<2)return;try{lqWs=new WebSocket('wss://fstream.binance.com/market/ws/!forceOrder@arr');lqWs.onmessage=m=>{try{const o=JSON.parse(m.data).o;LQ.unshift({s:o.s,side:o.S,p:+o.ap,q:+o.z,t:o.T});LQ.length=Math.min(LQ.length,300);if(tab==='book')lqRender()}catch(e){}};lqWs.onclose=()=>{lqWs=null;if(tab==='book')setTimeout(lqStart,3000)}}catch(e){}lqRender()}
+function lqRender(){const b=meta(S.panes[S.active].sym).b,all=$('#lqAll').checked;const L=LQ.filter(x=>all||x.s.replace(/USDT$|USDC$/,'').replace(/^1000/,'')===b).slice(0,40);
+ $('#lqL').innerHTML=L.map(x=>{const v=x.p*x.q;return `<div class="bk lq${v>=1e5?' big':''}"><span class="mu">${new Date(x.t).toLocaleTimeString('zh-TW',{hour12:false})}</span><span>${x.s.replace(/USDT$/,'')}</span><span class="${x.side==='SELL'?'dn':'up'}">${x.side==='SELL'?'多單爆倉':'空單爆倉'}</span><span>${fmt(x.p)}</span><b>$${ab(v)}</b></div>`}).join('')||'<p class="mu pad">等待爆倉資料…（市場平靜時會比較少）</p>'}
+$('#lqAll').onchange=lqRender;
+
+/* ---------- 模擬交易：停利停損、移動停損、反手、全部平倉、倉位計算機 ---------- */
+{const _po=placeOrder;placeOrder=function(k,side,type,px,qty){const before=JSON.stringify(PT().pos[k]||null);_po(k,side,type,px,qty);const tp=+$('#tTp').value,sl=+$('#tSl').value;
+ if(type==='market'&&(tp||sl)&&JSON.stringify(PT().pos[k]||null)!==before){const g=rid();if(tp)PT().ord.push({id:rid(),k,side:-side,type:'limit',px:tp,qty:+qty,t:Date.now(),br:g});if(sl)PT().ord.push({id:rid(),k,side:-side,type:'stop',px:sl,qty:+qty,t:Date.now(),br:g});$('#tTp').value='';$('#tSl').value='';save();redrawSym(k);renderTrade();toast('已掛上停利停損（一邊成交另一邊自動取消）')}}}
+{const _pc=ptCheck;ptCheck=function(k,p){const pt=PT();for(const o of pt.ord)if(o.k===k&&o.trail){const q=pt.pos[k];if(o.side<0)o.px=Math.max(o.px,p*(1-o.trail));else o.px=Math.min(o.px,p*(1+o.trail))}
+ const ids=new Set(pt.ord.map(o=>o.id));_pc(k,p);const gone=[...ids].filter(id=>!pt.ord.some(o=>o.id===id));if(gone.length){const filledBr=new Set();for(const h of[]);
+  pt.ord=pt.ord.filter(o=>!(o.br&&o.k===k&&!pt.pos[k]));save();redrawSym(k);renderTrade()}}}
+$('#tTrail').onclick=()=>{const k=S.panes[S.active].sym,p=PT().pos[k];if(!p){toast('這個商品沒有持倉');return}let d='';try{d=prompt('移動停損距離（%），例如 1.5','1')}catch(e){}d=+d;if(!(d>0))return;const cur=T[k].p,side=p.q>0?-1:1;PT().ord.push({id:rid(),k,side,type:'stop',px:side<0?cur*(1-d/100):cur*(1+d/100),qty:Math.abs(p.q),t:Date.now(),trail:d/100,br:rid()});save();redrawSym(k);renderTrade();toast(`已設定移動停損 ${d}%`)};
+$('#tRev').onclick=()=>{const k=S.panes[S.active].sym,p=PT().pos[k];if(!p){toast('這個商品沒有持倉');return}fill(k,p.q>0?-1:1,T[k].p,Math.abs(p.q)*2,'反手')};
+$('#tAll').onclick=()=>{const ps=Object.entries(PT().pos);if(!ps.length){toast('沒有持倉');return}if(!confirm(`全部 ${ps.length} 個模擬持倉用市價平倉？`))return;for(const[k,p]of ps)if(T[k]?.p)fill(k,p.q>0?-1:1,T[k].p,Math.abs(p.q),'全部平倉');PT().ord=PT().ord.filter(o=>!o.br);save();renderTrade()};
+$('#rkGo').onclick=()=>{const k=S.panes[S.active].sym,e=$('#tType').value==='market'?T[k]?.p:+$('#tPx').value,sl=+$('#rkS').value,rk=+$('#rkP').value;if(!e||!sl||!rk){toast('請填停損價和風險 %');return}const risk=PT().bal*rk/100,q=risk/Math.abs(e-sl);$('#tQty').value=+q.toPrecision(4);$('#tSl').value=sl;$('#rkO').textContent=`最多虧 ${risk.toFixed(2)} USDT → 數量 ${q.toPrecision(4)}，倉位價值 ${(q*e).toFixed(2)} USDT`};
+
+/* ---------- 交易日誌 ---------- */
+S.jrN=S.jrN||{};
+function renderJr(){const H=PT().hist.filter(h=>h.real).slice().reverse();const b=$('#jrB');if(!H.length){b.innerHTML='<p class="mu">還沒有平倉紀錄。用模擬交易或重播下單平倉後，這裡會自動統計。</p>';return}
+ const w=H.filter(h=>h.real>0),l=H.filter(h=>h.real<=0),gw=w.reduce((a,h)=>a+h.real,0),gl=-l.reduce((a,h)=>a+h.real,0),net=gw-gl;let cs=0,mcl=0,cw=0,mcw=0;for(const h of H){if(h.real>0){cw++;cs=0}else{cs++;cw=0}mcl=Math.max(mcl,cs);mcw=Math.max(mcw,cw)}
+ const by={},day={};for(const h of H){(by[h.k]=by[h.k]||[0,0])[0]+=h.real;by[h.k][1]++;const d=new Date(h.t).toLocaleDateString('zh-TW');day[d]=(day[d]||0)+h.real}
+ const card=(a,v,c)=>`<div class="stc"><span class="mu">${a}</span><b class="${c||''}">${v}</b></div>`,cl=v=>v>=0?'up':'dn';
+ b.innerHTML=`<div class="stg" style="padding:8px 0">${card('淨損益',(net>=0?'+':'')+net.toFixed(2),cl(net))+card('筆數',H.length)+card('勝率',(w.length/H.length*100).toFixed(1)+'%')+card('獲利因子',gl?(gw/gl).toFixed(2):'∞')+card('平均獲利',w.length?(gw/w.length).toFixed(2):'—','up')+card('平均虧損',l.length?(-gl/l.length).toFixed(2):'—','dn')+card('期望值',(net/H.length).toFixed(2),cl(net))+card('最多連虧',mcl+' 筆','dn')+card('最多連勝',mcw+' 筆','up')}</div>
+ <h4 class="sh4">每日損益</h4>${Object.entries(day).slice(-14).reverse().map(([d,v])=>`<div class="gh"><span class="grow">${d}</span><b class="num ${cl(v)}">${v>=0?'+':''}${v.toFixed(2)}</b></div>`).join('')}
+ <h4 class="sh4">各商品</h4>${Object.entries(by).sort((a,b)=>b[1][0]-a[1][0]).map(([k,[v,n]])=>`<div class="gh"><span class="grow">${coin(k)} ${nm(k)} <span class="mu">${n} 筆</span></span><b class="num ${cl(v)}">${v>=0?'+':''}${v.toFixed(2)}</b></div>`).join('')}
+ <h4 class="sh4">每筆紀錄（點「筆記」寫進出場理由）</h4>${H.slice().reverse().slice(0,100).map(h=>`<div class="al"><span class="grow"><span class="mu">${new Date(h.t).toLocaleString('zh-TW',{hour12:false,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}</span> <b>${nm(h.k)}</b> ${h.side>0?'買':'賣'} ${h.qty} @ ${fmt(h.px)} <span class="${cl(h.real)}">${h.real>=0?'+':''}${h.real.toFixed(2)}</span>${S.jrN[h.t]?`<br><span class="mu">📝 ${String(S.jrN[h.t]).replace(/[<>&]/g,'')}</span>`:''}</span><button class="sec" data-jn="${h.t}" style="height:26px">筆記</button></div>`).join('')}`}
+$('#jrB').onclick=e=>{const n=e.target.closest('[data-jn]');if(!n)return;let v='';try{v=prompt('這筆交易的筆記（進場理由、出場理由、心得）',S.jrN[n.dataset.jn]||'')}catch(e){}if(v==null)return;S.jrN[n.dataset.jn]=v;save();renderJr()};
+function dl(name,text,type='text/csv'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+const csvq=v=>{const s=String(v??'');return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+$('#jrCsv').onclick=()=>dl('交易紀錄.csv','時間,商品,方向,數量,價格,實現損益,手續費,原因,筆記\n'+PT().hist.map(h=>[new Date(h.t).toLocaleString('zh-TW',{hour12:false}),nm(h.k),h.side>0?'買':'賣',h.qty,h.px,h.real||0,h.fee,h.why,S.jrN[h.t]||''].map(csvq).join(',')).join('\n'));
+$('#bCsv').onclick=()=>{const r=R[S.active],k=S.panes[S.active].sym;dl(`${nm(k)}_${S.panes[S.active].tf}.csv`,'時間,開,高,低,收,量\n'+r.data.map(b=>[new Date((b.time-TZ)*1000).toISOString(),b.open,b.high,b.low,b.close,b.volume].join(',')).join('\n'))};
+
+/* ---------- 備份／還原 ---------- */
+$('#bkExp').onclick=()=>dl('TradingSU備份_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(S),'application/json');
+$('#bkImp').onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{try{const o=JSON.parse(await i.files[0].text());if(!o||!o.panes)throw 0;if(!confirm('用這個備份取代目前全部設定？'))return;localStorage.setItem('tradingsu',JSON.stringify(o));location.reload()}catch(e){toast('檔案格式不對')}};i.click()};
+
+/* ---------- Telegram／Webhook 推播 ---------- */
+S.push=S.push||{};$('#tgT').value=S.push.tg||'';$('#tgC').value=S.push.chat||'';$('#whU').value=S.push.wh||'';
+async function pushOut(m){const P=S.push;try{if(P.tg&&P.chat)await fetch(`https://api.telegram.org/bot${P.tg}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:P.chat,text:'🔔 Trading SU\n'+m})})}catch(e){}
+ try{if(P.wh)await fetch(P.wh,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({source:'Trading SU',message:m,time:new Date().toISOString()})})}catch(e){}}
+$('#tgSave').onclick=()=>{S.push={tg:$('#tgT').value.trim(),chat:$('#tgC').value.trim(),wh:$('#whU').value.trim()};save();toast('已儲存推播設定')};
+$('#tgTest').onclick=async()=>{$('#tgSave').click();await pushOut('測試訊息：推播設定成功 ✅');toast('已傳送測試訊息，看看手機有沒有收到')};
+$('#tgFind').onclick=async()=>{const t=$('#tgT').value.trim();if(!t){toast('先貼上 Bot Token');return}try{const j=await(await fetch(`https://api.telegram.org/bot${t}/getUpdates`)).json();const u=(j.result||[]).reverse().find(x=>x.message);if(u){$('#tgC').value=u.message.chat.id;toast('找到了：'+(u.message.chat.first_name||u.message.chat.title||u.message.chat.id))}else toast('找不到，請先在 Telegram 傳一句話給你的機器人再按一次')}catch(e){toast('Token 不對或連不上')}};
+{const _af=alFire;alFire=function(a,p){_af(a,p);try{pushOut(S.log[0]?.m||alDesc(a))}catch(e){}}}
+{const _rg=ring;ring=function(k,dur,msg){_rg(k,dur,msg);if(msg&&/鬧鐘/.test(msg))pushOut(msg)}}
+
+/* ---------- 加入主畫面（PWA） ---------- */
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- 開始 ---------- */
 window.TSU={get R(){return R},get S(){return S},T,toS,kl};
