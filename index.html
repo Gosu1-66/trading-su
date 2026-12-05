@@ -486,20 +486,20 @@ const PAL=['#f7a600','#2962ff','#9c27b0','#e91e63','#00897b','#ff6d00','#43a047'
 
 
 /* ---------- 交易所 ---------- */
-const EXO=['BITGET','BINANCE','OKX','BYBIT','GATE','HL','KRAKEN','YAHOO'];
-const EXN={BITGET:'Bitget',BINANCE:'Binance',OKX:'OKX',BYBIT:'Bybit',GATE:'Gate',HL:'Hyperliquid',KRAKEN:'Kraken',YAHOO:'Yahoo（延遲）'};
-const EXC={BITGET:'#00c2d6',BINANCE:'#f0b90b',OKX:'var(--tx)',BYBIT:'#f7a600',GATE:'#2354e6',HL:'#50d2c1',KRAKEN:'#5741d9',YAHOO:'#7e1fff'};
+const EXO=['BITGET','BINANCE','OKX','BYBIT','GATE','BINGX','HL','KRAKEN','YAHOO'];
+const EXN={BITGET:'Bitget',BINANCE:'Binance',OKX:'OKX',BYBIT:'Bybit',GATE:'Gate',HL:'Hyperliquid',KRAKEN:'Kraken',BINGX:'BingX',YAHOO:'Yahoo（延遲）'};
+const EXC={BITGET:'#00c2d6',BINANCE:'#f0b90b',OKX:'var(--tx)',BYBIT:'#f7a600',GATE:'#2354e6',HL:'#50d2c1',KRAKEN:'#5741d9',BINGX:'#2a54ff',YAHOO:'#7e1fff'};
 const ex=k=>k.split('|')[0],mk=k=>k.split('|')[1],sy=k=>k.split('|').slice(2).join('|');
 const FX=new Set(['EURUSD','GBPUSD','USDJPY','USDCHF','AUDUSD','USDCAD','EURJPY','EURGBP','EUR','JPY','GBP','KRW','DXY']);
 const CMD=new Set(['XAU','XAG','GOLD','SILVER','CL','BRENTOIL','NATGAS','COPPER','PLATINUM','PALLADIUM','CORN','WHEAT','URANIUM','ALUMINIUM','TTF','HO','XPT','XPD','WTI']);
 const IDX=new Set(['NDX100','SP500','XYZ100','JP225','HSI','KR200','VIX','NIFTY','IBOV','US30','US500','NAS100','SPX500','DJI']);
 const STK=new Set(['AAPL','TSLA','NVDA','MSFT','AMZN','META','GOOGL','GOOG','COIN','MSTR','TSM','QQQ','SPY','HOOD','PLTR','AMD','NFLX','INTC','ORCL','CRCL','MU','AVGO','ARM','SMCI','BABA','GME','COST','LLY','UBER','SNOW','CRWD','RDDT','MRVL','DELL','IBM','QCOM','ASML','NOW','SHOP','PYPL','DIS','JPM','V','MA']);
 const META={};
-const YHN={'2330':['台積電','tw'],'2317':['鴻海','tw'],'2303':['聯電','tw'],'2327':['國巨','tw'],'2454':['聯發科','tw'],'2308':['台達電','tw'],'2882':['國泰金','tw'],'2881':['富邦金','tw'],'0050':['元大台灣50','tw'],'00878':['國泰永續高股息','tw'],'00631L':['元大台灣50正2','tw'],'0056':['元大高股息','tw'],'00919':['群益台灣精選高息','tw'],TWII:['台灣加權指數','idx'],QQQ:['那斯達克100 ETF','stk'],VOO:['Vanguard S&P 500 ETF','stk'],SPY:['SPDR S&P 500 ETF','stk'],QLD:['那斯達克100 兩倍做多','stk'],TSLL:['特斯拉 兩倍做多','stk'],GGLL:['Google 兩倍做多','stk'],NVDL:['輝達 兩倍做多','stk'],MSFU:['微軟 兩倍做多','stk'],AMZU:['亞馬遜 兩倍做多','stk'],DXY:['美元指數','idx'],NDX:['那斯達克100 指數','idx'],SPX:['S&P 500 指數','idx'],VIX:['恐慌指數 VIX','idx'],MNQ:['微型那斯達克期貨','idx'],MES:['微型標普期貨','idx'],MGC:['微型黃金期貨','cmdty'],M2K:['微型羅素2000期貨','idx'],BTC1:['CME 比特幣期貨','crypto'],NQ:['那斯達克期貨','idx'],ES:['標普期貨','idx'],GC:['黃金期貨','cmdty'],CL:['原油期貨','cmdty'],AUDNZD:['澳幣／紐幣','fx'],AUDCHF:['澳幣／瑞郎','fx'],AUDCAD:['澳幣／加幣','fx'],AUDJPY:['澳幣／日圓','fx'],GBPJPY:['英鎊／日圓','fx'],GBPCAD:['英鎊／加幣','fx'],GBPNZD:['英鎊／紐幣','fx'],GBPAUD:['英鎊／澳幣','fx'],NZDUSD:['紐幣／美元','fx'],XAGUSD:['白銀','cmdty'],USOIL:['美國原油','cmdty']};
+const YHN={'2330':['台積電','tw'],'2317':['鴻海','tw'],'2303':['聯電','tw'],'2327':['國巨','tw'],'2454':['聯發科','tw'],'2308':['台達電','tw'],'2882':['國泰金','tw'],'2881':['富邦金','tw'],'0050':['元大台灣50','tw'],'00878':['國泰永續高股息','tw'],'00631L':['元大台灣50正2','tw'],'0056':['元大高股息','tw'],'00919':['群益台灣精選高息','tw'],TWII:['台灣加權指數','idx'],QQQ:['那斯達克100 ETF','stk'],VOO:['Vanguard S&P 500 ETF','stk'],SPY:['SPDR S&P 500 ETF','stk'],QLD:['那斯達克100 兩倍做多','stk'],TSLL:['特斯拉 兩倍做多','stk'],GGLL:['Google 兩倍做多','stk'],NVDL:['輝達 兩倍做多','stk'],MSFU:['微軟 兩倍做多','stk'],AMZU:['亞馬遜 兩倍做多','stk'],SPCH:['SpaceX 兩倍做多','stk'],DXY:['美元指數','idx'],NDX:['那斯達克100 指數','idx'],SPX:['S&P 500 指數','idx'],VIX:['恐慌指數 VIX','idx'],MNQ:['微型那斯達克期貨','idx'],MES:['微型標普期貨','idx'],MGC:['微型黃金期貨','cmdty'],M2K:['微型羅素2000期貨','idx'],BTC1:['CME 比特幣期貨','crypto'],NQ:['那斯達克期貨','idx'],ES:['標普期貨','idx'],GC:['黃金期貨','cmdty'],CL:['原油期貨','cmdty'],AUDNZD:['澳幣／紐幣','fx'],AUDCHF:['澳幣／瑞郎','fx'],AUDCAD:['澳幣／加幣','fx'],AUDJPY:['澳幣／日圓','fx'],GBPJPY:['英鎊／日圓','fx'],GBPCAD:['英鎊／加幣','fx'],GBPNZD:['英鎊／紐幣','fx'],GBPAUD:['英鎊／澳幣','fx'],NZDUSD:['紐幣／美元','fx'],XAGUSD:['白銀','cmdty'],USOIL:['美國原油','cmdty']};
 function meta(k){let m=META[k];if(m)return m;
  const e=ex(k),M=mk(k),s=sy(k);let b,q;
  if(e==='YAHOO'){const y=YHN[s]||[s,'stk'];const fx=y[1]==='fx';return META[k]={b:fx?s.slice(0,3):s,q:fx?s.slice(3):'',cat:y[1],d:y[1]==='tw'?s+' '+y[0]:s,desc:y[0]+'（延遲報價）',zh:y[0]}}
- if(e==='OKX'){const p=s.split('-');b=p[0];q=p[1]}else if(e==='GATE'){[b,q]=s.split('_')}else if(e==='HL'){b=s.replace(/^xyz:/,'');q='USD'}else if(e==='KRAKEN'){b=s.slice(0,3);q=s.slice(3)}
+ if(e==='OKX'||e==='BINGX'){const p=s.split('-');b=p[0];q=p[1]}else if(e==='GATE'){[b,q]=s.split('_')}else if(e==='HL'){b=s.replace(/^xyz:/,'');q='USD'}else if(e==='KRAKEN'){b=s.slice(0,3);q=s.slice(3)}
  else{q=s.endsWith('USDT')?'USDT':s.endsWith('USDC')?'USDC':'USD';b=s.slice(0,-q.length)}
  let cat='crypto';
  if(e==='KRAKEN'||FX.has(b)||FX.has(b+q))cat='fx';else if(CMD.has(b))cat='cmdty';else if(IDX.has(b))cat='idx';
@@ -542,6 +542,10 @@ const G_BG={'1m':'1m','3m':'3m','5m':'5m','15m':'15m','30m':'30m','1h':'1H','2h'
 let sid=1;
 const bgWs=t=>({url:'wss://ws.bitget.com/v2/ws/public',sub:(s,tf)=>({op:'subscribe',args:[{instType:t,channel:'candle'+G_BG[tf],instId:s}]}),unsub:(s,tf)=>({op:'unsubscribe',args:[{instType:t,channel:'candle'+G_BG[tf],instId:s}]}),
  parse:d=>d.arg&&Array.isArray(d.data)&&/^candle/.test(d.arg.channel)?{s:d.arg.instId,tf:inv(G_BG)[d.arg.channel.slice(6)],bars:d.data.map(bar)}:null,ping:[25000,'ping']});
+const G_BX={'1m':'1m','5m':'5m','15m':'15m','1h':'1h','4h':'4h','1d':'1d'},BXW={'1m':'1min','5m':'5min','15m':'15min','1h':'60min','4h':'4hour','1d':'1day'};
+const BXR='https://raw.githubusercontent.com/Gosu1-66/trading-su/bingx-data/bx/';let BXL=null,BXT=0;
+async function bxList(){if(!BXL||Date.now()-BXT>12e4){BXL=await J(BXR+'list.json?t='+Math.floor(Date.now()/12e4));BXT=Date.now()}return BXL}
+async function bxKl(m,s,tf,n){const d=await J(`${BXR}${m}/${s}_${tf}.json?t=${Math.floor(Date.now()/6e4)}`);return d.slice(-n).map(x=>bar([x[0]*1000,x[1],x[2],x[3],x[4],x[5]]))}
 const G_BNS={'1s':'1s',...G_BN};
 const bnWs=(u,G=G_BN)=>({url:u,sub:(s,tf)=>({method:'SUBSCRIBE',params:[s.toLowerCase()+'@kline_'+G[tf]],id:sid++}),unsub:(s,tf)=>({method:'UNSUBSCRIBE',params:[s.toLowerCase()+'@kline_'+G[tf]],id:sid++}),
  parse:d=>d.e==='kline'&&d.k?{s:d.s,tf:inv(G)[d.k.i],bars:[bar([d.k.t,d.k.o,d.k.h,d.k.l,d.k.c,d.k.v])]}:null});
@@ -579,6 +583,10 @@ const ADP={
   kl:async(s,tf,n)=>{const e=Date.now();return(await HLP({type:'candleSnapshot',req:{coin:s,interval:G_HL[tf],startTime:e-Math.min(n,5000)*TFS[tf]*1000,endTime:e}})).map(x=>bar([x.t,x.o,x.h,x.l,x.c,x.v]))},
   ws:{url:'wss://api.hyperliquid.xyz/ws',sub:(s,tf)=>({method:'subscribe',subscription:{type:'candle',coin:s,interval:G_HL[tf]}}),unsub:(s,tf)=>({method:'unsubscribe',subscription:{type:'candle',coin:s,interval:G_HL[tf]}}),
    parse:d=>d.channel==='candle'&&d.data?{s:d.data.s,tf:inv(G_HL)[d.data.i],bars:[bar([d.data.t,d.data.o,d.data.h,d.data.l,d.data.c,d.data.v])]}:null,ping:[50000,'{"method":"ping"}']}},
+ BINGXP:{lst:async()=>{const d=await bxList();return d.P||[]},kl:async(s,tf,n)=>bxKl('P',s,tf,n),ws:{url:'wss://open-api-swap.bingx.com/swap-market',gz:1,sub:(s,tf)=>({id:String(sid++),reqType:'sub',dataType:`${s}@kline_${tf}`}),unsub:(s,tf)=>({id:String(sid++),reqType:'unsub',dataType:`${s}@kline_${tf}`}),
+   raw:(t,ws)=>{if(t==='Ping'){ws.send('Pong');return 1}},parse:d=>{if(!d.dataType||!Array.isArray(d.data))return null;const[s,k]=d.dataType.split('@kline_');return{s,tf:k,bars:d.data.map(x=>bar([x.T,x.o,x.h,x.l,x.c,x.v]))}}}},
+ BINGXS:{lst:async()=>{const d=await bxList();return d.S||[]},kl:async(s,tf,n)=>bxKl('S',s,tf,n),ws:{url:'wss://open-api-ws.bingx.com/market',gz:1,sub:(s,tf)=>({id:String(sid++),reqType:'sub',dataType:`${s}@kline_${BXW[tf]}`}),unsub:(s,tf)=>({id:String(sid++),reqType:'unsub',dataType:`${s}@kline_${BXW[tf]}`}),
+   raw:(t,ws)=>{if(t.length<120&&t.includes('"ping"')){try{const j=JSON.parse(t);ws.send(JSON.stringify({pong:j.ping,time:j.time}))}catch(e){}return 1}},parse:d=>{const K=d.data&&d.data.K;if(!K)return null;return{s:K.s,tf:inv(BXW)[K.i],bars:[bar([K.t,K.o,K.h,K.l,K.c,K.v])]}}}},
  YAHOOD:{lst:async()=>{const d=await J('data/yh.json?t='+Math.floor(Date.now()/3e5));return(d.rows||[]).map(r=>({s:r.s,p:r.p,o24:r.o24,v:r.v||0,hi:r.hi,lo:r.lo}))},
   kl:async(s,tf,n)=>(await J(`data/yk/${s}_${tf}.json?t=${Math.floor(Date.now()/3e5)}`)).slice(-n).map(x=>bar([x[0]*1000,x[1],x[2],x[3],x[4],x[5]])),ws:null,poll:300000},
  KRAKENF:{lst:async()=>{const d=await J('https://api.kraken.com/0/public/Ticker?pair=EURUSD,GBPUSD,USDJPY,USDCHF,AUDUSD,USDCAD,EURJPY,EURGBP');
@@ -586,7 +594,7 @@ const ADP={
   kl:async(s,tf,n)=>{const d=await J(`https://api.kraken.com/0/public/OHLC?pair=${s}&interval=${G_KR[tf]}`);if(d.error&&d.error.length)throw new Error(d.error[0]);const k=Object.keys(d.result||{}).find(x=>x!=='last');return(d.result[k]||[]).slice(-n).map(x=>bar([x[0]*1000,x[1],x[2],x[3],x[4],x[6]]))},ws:null,poll:20000}
 };
 const MKS={P:'永續',S:'現貨',F:'外匯',D:'延遲'};
-for(const[id,g]of Object.entries({BITGETP:G_BG,BITGETS:G_BGS,BINANCEP:G_BN,BINANCES:G_BNS,OKXP:G_OK,OKXS:G_OK,BYBITP:G_BY,BYBITS:G_BY,GATEP:G_GT,GATES:G_GT,HLP:G_HL,KRAKENF:G_KR,YAHOOD:{'1h':'1h','1d':'1d'}}))ADP[id].g=g;
+for(const[id,g]of Object.entries({BITGETP:G_BG,BITGETS:G_BGS,BINANCEP:G_BN,BINANCES:G_BNS,OKXP:G_OK,OKXS:G_OK,BYBITP:G_BY,BYBITS:G_BY,GATEP:G_GT,GATES:G_GT,HLP:G_HL,KRAKENF:G_KR,BINGXP:G_BX,BINGXS:G_BX,YAHOOD:{'1h':'1h','1d':'1d'}}))ADP[id].g=g;
 
 
 /* ---------- 行情狀態 ---------- */
@@ -619,10 +627,10 @@ async function pollAll(){
 }
 /* 即時串流中心：每個交易所一條連線，訂閱 K 線；沒有串流的交易所改成每 3 秒輪詢 */
 const HUB={};
-function hubConnect(h){const w=h.a.ws;let ws;try{ws=new WebSocket(w.url)}catch(e){return}h.ws=ws;
+function hubConnect(h){const w=h.a.ws;let ws;try{ws=new WebSocket(w.url)}catch(e){return}h.ws=ws;if(w.gz)ws.binaryType='arraybuffer';
  ws.onopen=()=>{for(const key of h.subs.keys()){const i=key.lastIndexOf('|');ws.send(JSON.stringify(w.sub(key.slice(0,i),key.slice(i+1))))}
   if(w.ping)h.pi=setInterval(()=>{if(ws.readyState===1)ws.send(typeof w.ping[1]==='function'?w.ping[1]():w.ping[1])},w.ping[0])};
- ws.onmessage=m=>{if(typeof m.data!=='string'||m.data==='pong')return;let d;try{d=JSON.parse(m.data)}catch(e){return}const r=w.parse(d);if(!r||!r.tf)return;const set=h.subs.get(r.s+'|'+r.tf);if(set)for(const b of r.bars)if(isFinite(b.close))for(const cb of[...set])cb(b)};
+ ws.onmessage=async m=>{let tx=m.data;if(typeof tx!=='string'){if(!w.gz)return;try{tx=await new Response(new Blob([tx]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}catch(e){return}}if(tx==='pong')return;if(w.raw&&w.raw(tx,ws))return;let d;try{d=JSON.parse(tx)}catch(e){return}const r=w.parse(d);if(!r||!r.tf)return;const set=h.subs.get(r.s+'|'+r.tf);if(set)for(const b of r.bars)if(isFinite(b.close))for(const cb of[...set])cb(b)};
  ws.onclose=()=>{clearInterval(h.pi);setTimeout(()=>hubConnect(h),3000)}}
 function bucket(tf,t){const u=t-TZ;if(tf.endsWith('M')){const d=new Date(u*1000),n=+tf.slice(0,-1)||1;const m=Math.floor((d.getUTCFullYear()*12+d.getUTCMonth())/n)*n;return Date.UTC(Math.floor(m/12),m%12,1)/1000+TZ}
  const s=tfSec(tf);if(tf.endsWith('w')){const an=345600;return Math.floor((u-an)/s)*s+an+TZ}return Math.floor(u/s)*s+TZ}
@@ -2096,10 +2104,10 @@ loadJSON('calendar.json').then(j=>{CAL=j;R.forEach(sched)});
 
 /* ---------- 匯入使用者 TradingView「GOSU」版面設定（只做一次） ---------- */
 const TVW={
- '💵Crypto虛擬幣':['#比特幣期貨','YAHOO|D|BTC1','#CME','YAHOO|D|MNQ','YAHOO|D|MES','YAHOO|D|MGC','BITGET|P|XAUUSDT','#關注','BITGET|S|ONDOUSDT','BITGET|P|SOLUSDT','BITGET|S|ZECUSDT','BITGET|S|NEARUSDT',
-  '#BINGX','BITGET|P|BTCUSDT','BITGET|P|ETHUSDT','BITGET|S|LINKUSDT','BITGET|P|DOGEUSDT','BITGET|P|BNBUSDT','BITGET|P|WIFUSDT','BITGET|P|AAVEUSDT','BITGET|P|AVAXUSDT','BITGET|P|SUIUSDT','BITGET|P|DOTUSDT','BITGET|P|WLDUSDT','BITGET|P|ARBUSDT','BITGET|S|SIGNUSDT','BITGET|P|APTUSDT','BITGET|S|XRPUSDT','BITGET|P|SUSHIUSDT','BITGET|P|SEIUSDT','BITGET|P|PYTHUSDT','BITGET|P|ADAUSDT','BITGET|P|OPUSDT','BITGET|P|LUNAUSDT','BITGET|P|GMTUSDT','BITGET|P|GALAUSDT','BINANCE|S|YGGUSDT','BINANCE|P|TACUSDT','BITGET|S|RATSUSDT','GATE|S|BONE_USDT','BITGET|P|ORDIUSDT','OKX|S|TON-USDT','BITGET|P|LTCUSDT'],
+ '💵Crypto虛擬幣':['#比特幣期貨','YAHOO|D|BTC1','#CME','YAHOO|D|MNQ','YAHOO|D|MES','YAHOO|D|MGC','BITGET|P|XAUUSDT','#關注','BINGX|S|ONDO-USDT','BINGX|P|SOL-USDT','BINGX|S|ZEC-USDT','BINGX|S|NEAR-USDT',
+  '#BINGX','BINGX|P|BTC-USDT','BINGX|P|ETH-USDT','BINGX|S|LINK-USDT','BINGX|P|DOGE-USDT','BINGX|P|BNB-USDT','BINGX|P|WIF-USDT','BINGX|P|AAVE-USDT','BINGX|P|AVAX-USDT','BINGX|P|SUI-USDT','BINGX|P|DOT-USDT','BINGX|P|WLD-USDT','BINGX|P|ARB-USDT','BINGX|S|SIGN-USDT','BINGX|P|APT-USDT','BINGX|S|XRP-USDT','BINGX|P|SUSHI-USDT','BINGX|P|SEI-USDT','BINGX|P|PYTH-USDT','BINGX|P|ADA-USDT','BINGX|P|OP-USDT','BINGX|P|LUNA-USDT','BINGX|P|GMT-USDT','BINGX|P|GALA-USDT','BINANCE|S|YGGUSDT','BINGX|P|TAC-USDT','BINGX|S|RATS-USDT','GATE|S|BONE_USDT','BINGX|P|ORDI-USDT','OKX|S|TON-USDT','BINGX|P|LTC-USDT'],
  '🇬🇧Forex外匯':['YAHOO|D|DXY','YAHOO|D|USOIL','YAHOO|D|AUDNZD','YAHOO|D|AUDCHF','KRAKEN|F|AUDUSD','YAHOO|D|AUDCAD','YAHOO|D|XAGUSD','KRAKEN|F|USDCAD','YAHOO|D|GBPJPY','KRAKEN|F|GBPUSD','YAHOO|D|GBPCAD','YAHOO|D|GBPNZD','KRAKEN|F|USDCHF','#待觀察👁️','YAHOO|D|NZDUSD','KRAKEN|F|USDJPY','#OPEN TRADES📈📉','KRAKEN|F|EURUSD','YAHOO|D|AUDJPY','YAHOO|D|GBPAUD'],
- '📊 Stock':['#0050正二','YAHOO|D|00631L','#QQQ正二','YAHOO|D|QLD','#大盤ETF','YAHOO|D|0050','YAHOO|D|00878','YAHOO|D|TWII','YAHOO|D|QQQ','YAHOO|D|VOO','#個股','YAHOO|D|2327','HL|P|xyz:SPCX','HL|P|xyz:GOOGL','HL|P|xyz:AMD','HL|P|xyz:TSLA','HL|P|xyz:RKLB','HL|P|xyz:NVDA','HL|P|xyz:MSFT','YAHOO|D|M2K','HL|P|xyz:AMZN','HL|P|xyz:AAPL','YAHOO|D|2330','YAHOO|D|2317','HL|P|xyz:MU','YAHOO|D|DXY','BINANCE|S|BTCUSDT','HL|P|xyz:MSTR','#美股槓桿','YAHOO|D|TSLL','YAHOO|D|GGLL','YAHOO|D|NVDL','YAHOO|D|MSFU','YAHOO|D|AMZU','YAHOO|D|2303']};
+ '📊 Stock':['#0050正二','YAHOO|D|00631L','#QQQ正二','YAHOO|D|QLD','#大盤ETF','YAHOO|D|0050','YAHOO|D|00878','YAHOO|D|TWII','YAHOO|D|QQQ','YAHOO|D|VOO','#個股','YAHOO|D|2327','HL|P|xyz:SPCX','HL|P|xyz:GOOGL','HL|P|xyz:AMD','HL|P|xyz:TSLA','HL|P|xyz:RKLB','HL|P|xyz:NVDA','HL|P|xyz:MSFT','YAHOO|D|M2K','HL|P|xyz:AMZN','HL|P|xyz:AAPL','YAHOO|D|2330','YAHOO|D|2317','HL|P|xyz:MU','YAHOO|D|DXY','BINANCE|S|BTCUSDT','HL|P|xyz:MSTR','#美股槓桿','YAHOO|D|SPCH','YAHOO|D|TSLL','YAHOO|D|GGLL','YAHOO|D|NVDL','YAHOO|D|MSFU','YAHOO|D|AMZU','YAHOO|D|2303']};
 function tvImport(){
  S.wls=S.wls||{};for(const[n,l]of Object.entries(TVW))S.wls[n]=l.slice();S.wl='💵Crypto虛擬幣';S.watch=S.wls[S.wl];
  for(const k of TVW['💵Crypto虛擬幣'].slice(7))if(k[0]!=='#')S.flags[k]=S.flags[k]||'#f23645';
@@ -2113,6 +2121,7 @@ function tvImport(){
  S.cf.tr.btn=0;S.tvImp=1;S.tvImp2=1;save();location.reload()}
 if(!S.tvImp)setTimeout(tvImport,0);
 if(S.tvImp&&!S.tvImp2){S.cf.tr.btn=0;S.tvImp2=1;save()}
+if(S.tvImp&&!S.tvImp3){for(const n of['💵Crypto虛擬幣','📊 Stock'])if(S.wls&&S.wls[n])S.wls[n]=TVW[n].slice();if(S.wls)S.watch=S.wls[S.wl]||S.watch;for(const k of TVW['💵Crypto虛擬幣'])if(k[0]!=='#'&&!/^YAHOO|XAU/.test(k))S.flags[k]=S.flags[k]||'#f23645';S.tvImp3=1;save()}
 
 /* ---------- 時間鬧鐘 ---------- */
 S.clocks=S.clocks||[];

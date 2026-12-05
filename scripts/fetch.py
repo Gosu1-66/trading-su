@@ -285,7 +285,7 @@ YH = [  # (自己的代號, Yahoo 代號, 名稱, 類別)
     ('0056', '0056.TW', '元大高股息', 'tw'), ('00919', '00919.TW', '群益台灣精選高息', 'tw'), ('TWII', '^TWII', '台灣加權指數', 'idx'),
     ('QQQ', 'QQQ', 'Invesco 那斯達克100 ETF', 'stk'), ('VOO', 'VOO', 'Vanguard S&P 500 ETF', 'stk'), ('SPY', 'SPY', 'SPDR S&P 500 ETF', 'stk'),
     ('QLD', 'QLD', 'ProShares 那斯達克100 兩倍', 'stk'), ('TSLL', 'TSLL', '特斯拉 兩倍做多', 'stk'), ('GGLL', 'GGLL', 'Google 兩倍做多', 'stk'),
-    ('NVDL', 'NVDL', '輝達 兩倍做多', 'stk'), ('MSFU', 'MSFU', '微軟 兩倍做多', 'stk'), ('AMZU', 'AMZU', '亞馬遜 兩倍做多', 'stk'),
+    ('NVDL', 'NVDL', '輝達 兩倍做多', 'stk'), ('MSFU', 'MSFU', '微軟 兩倍做多', 'stk'), ('AMZU', 'AMZU', '亞馬遜 兩倍做多', 'stk'), ('SPCH', 'SPCH', 'SpaceX 兩倍做多', 'stk'),
     ('DXY', 'DX-Y.NYB', '美元指數', 'idx'), ('NDX', '^NDX', '那斯達克100 指數', 'idx'), ('SPX', '^GSPC', 'S&P 500 指數', 'idx'), ('VIX', '^VIX', '恐慌指數 VIX', 'idx'),
     ('MNQ', 'MNQ=F', '微型那斯達克期貨 MNQ', 'idx'), ('MES', 'MES=F', '微型標普期貨 MES', 'idx'), ('MGC', 'MGC=F', '微型黃金期貨 MGC', 'cmdty'),
     ('M2K', 'M2K=F', '微型羅素2000期貨', 'idx'), ('BTC1', 'BTC=F', 'CME 比特幣期貨', 'crypto'), ('NQ', 'NQ=F', '那斯達克期貨 NQ', 'idx'), ('ES', 'ES=F', '標普期貨 ES', 'idx'),
