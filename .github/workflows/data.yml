@@ -35,5 +35,5 @@ jobs:
           git add data/
           if git diff --cached --quiet; then echo "沒有變更"; exit 0; fi
           git commit -m "更新資料 $(date -u +'%Y-%m-%d %H:%M')"
-          git pull --rebase --autostash || true
+          git pull --rebase -X theirs || { git rebase --abort; git reset --soft origin/main 2>/dev/null; git fetch; git reset --soft origin/main; git add data/; git commit -m "更新資料"; }
           git push
