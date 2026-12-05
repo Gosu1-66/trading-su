@@ -372,7 +372,7 @@ const ADP={
    parse:d=>d.channel==='candle'&&d.data?{s:d.data.s,tf:d.data.i,bars:[bar([d.data.t,d.data.o,d.data.h,d.data.l,d.data.c,d.data.v])]}:null,ping:[50000,'{"method":"ping"}']}},
  KRAKENF:{lst:async()=>{const d=await J('https://api.kraken.com/0/public/Ticker?pair=EURUSD,GBPUSD,USDJPY,USDCHF,AUDUSD,USDCAD,EURJPY,EURGBP');
    return Object.entries(d.result||{}).map(([k,t])=>({s:k.length===8&&/^[XZ]/.test(k)?k.slice(1,4)+k.slice(5):k,p:+t.c[0],o24:+t.o,v:+t.v[1]*+t.c[0],hi:+t.h[1],lo:+t.l[1]}))},
-  kl:async(s,tf,n)=>{const d=await J(`https://api.kraken.com/0/public/OHLC?pair=${s}&interval=${G_KR[tf]}`);const k=Object.keys(d.result||{}).find(x=>x!=='last');return(d.result[k]||[]).slice(-n).map(x=>bar([x[0]*1000,x[1],x[2],x[3],x[4],x[6]]))},ws:null}
+  kl:async(s,tf,n)=>{const d=await J(`https://api.kraken.com/0/public/OHLC?pair=${s}&interval=${G_KR[tf]}`);if(d.error&&d.error.length)throw new Error(d.error[0]);const k=Object.keys(d.result||{}).find(x=>x!=='last');return(d.result[k]||[]).slice(-n).map(x=>bar([x[0]*1000,x[1],x[2],x[3],x[4],x[6]]))},ws:null,poll:10000}
 };
 const MKS={P:'永續',S:'現貨',F:'外匯'};
 
@@ -417,7 +417,7 @@ function subK(k,tf,cb){
  const key=s+'|'+tf;let set=h.subs.get(key);
  if(!set){set=new Set();h.subs.set(key,set);
   if(a.ws){if(h.ws&&h.ws.readyState===1)h.ws.send(JSON.stringify(a.ws.sub(s,tf)))}
-  else set.poll=setInterval(async()=>{try{const d=(await a.kl(s,tf,3)).sort((x,y)=>x.time-y.time);for(const b of d)for(const c of[...set])c(b)}catch(e){}},3000)}
+  else set.poll=setInterval(async()=>{try{const d=(await a.kl(s,tf,3)).sort((x,y)=>x.time-y.time);for(const b of d)for(const c of[...set])c(b)}catch(e){}},a.poll||3000)}
  set.add(cb);
  return()=>{set.delete(cb);if(!set.size&&h.subs.get(key)===set){h.subs.delete(key);clearInterval(set.poll);if(a.ws&&h.ws&&h.ws.readyState===1)h.ws.send(JSON.stringify(a.ws.unsub(s,tf)))}}}
 async function kl(k,tf,n=600){const a=ADP[ex(k)+mk(k)];if(!a)return[];return(await a.kl(sy(k),tf,n)).sort((x,y)=>x.time-y.time).filter((b,i,arr)=>isFinite(b.close)&&(!i||b.time!==arr[i-1].time))}
@@ -514,9 +514,9 @@ async function load(r){
  try{
   const d=await kl(ps.sym,ps.tf,1000);if(g!==r.lg)return;
   if(!d.length)throw 0;
-  r.data=d;applyData(r);
+  r.data=d;r.fails=0;applyData(r);
   if(r.rng){setRange(r,r.rng);r.rng=0}else r.chart.timeScale().scrollToRealTime();
- }catch(e){if(g===r.lg){r.err='這個交易所沒有此商品或載入失敗';legend(r)}}
+ }catch(e){if(g===r.lg){r.fails=(r.fails||0)+1;if(r.fails<=3){r.err='載入中，重試第 '+r.fails+' 次…';legend(r);setTimeout(()=>{if(g===r.lg)load(r)},4000*r.fails);return}r.err='這個交易所沒有此商品或載入失敗';legend(r)}}
  if(g===r.lg)r.unsub=subK(ps.sym,ps.tf,b=>{if(g===r.lg)tick(r,b)});
 }
 function tick(r,b){
