@@ -249,7 +249,7 @@ body.bp #bpw{display:block}
 #mfc{display:none}
 @media(max-width:900px){
  body:not(.side) #top,body:not(.side) nav,body:not(.side) #bot{display:none}
- body:not(.side) #app{grid-template-rows:0 minmax(0,1fr) 0}
+ body:not(.side) #app{grid-template-rows:minmax(0,1fr)}
  body:not(.side) #center{grid-template-rows:minmax(0,1fr) auto 0;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
  body:not(.side) #mfc{display:block}
  .mfr{position:fixed;z-index:25;width:56px;height:56px;border-radius:50%;border:1px solid var(--ln);background:color-mix(in srgb,var(--pn2) 85%,transparent);color:var(--tx);display:grid;place-items:center;backdrop-filter:blur(8px)}
