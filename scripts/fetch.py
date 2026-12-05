@@ -163,6 +163,33 @@ GURUS = [('巴菲特 Warren Buffett', '波克夏 Berkshire Hathaway', 1067983), 
          ('吉姆·西蒙斯 Jim Simons', '文藝復興 Renaissance', 1037389), ('肯·格里芬 Ken Griffin', 'Citadel Advisors', 1423053),
          ('保羅·辛格 Paul Singer', 'Elliott Investment', 1791786), ('格倫·格林伯格 Glenn Greenberg', 'Brave Warrior', 1553733)]
 
+STK_ZH = {'ALPHABET': 'Google 母公司 Alphabet', 'META PLATFORMS': 'Meta（臉書）', 'AMAZON': '亞馬遜', 'TAIWAN SEMICONDUCTOR': '台積電 ADR', 'MICROSOFT': '微軟', 'NVIDIA': '輝達',
+ 'VISA': 'Visa', 'APPLE': '蘋果', 'BROADCOM': '博通', 'MICRON': '美光', 'INTEL': '英特爾', 'BERKSHIRE': '波克夏', 'UBER': 'Uber', 'LAM RESEARCH': '科林研發',
+ 'ADVANCED MICRO': 'AMD 超微', 'APPLIED MATLS': '應用材料', 'APPLIED MATERIALS': '應用材料', 'SPACE EXPLORATION': 'SpaceX', 'MASTERCARD': '萬事達卡', 'SPDR S&P 500': 'S&P 500 ETF（SPY）',
+ 'ISHARES': 'iShares ETF', 'SEAGATE': '希捷', 'SEA LTD': 'Sea（蝦皮母公司）', 'COUPANG': 'Coupang 酷澎', 'TESLA': '特斯拉', 'ETSY': 'Etsy', 'BANK OF AMER': '美國銀行',
+ 'CHEVRON': '雪佛龍', 'MOODYS': '穆迪', 'KRAFT HEINZ': '卡夫亨氏', 'LENNAR': 'Lennar 建商', 'VERISIGN': 'VeriSign', 'MOLINA': 'Molina 醫療', 'BROOKFIELD': '布魯克菲爾德',
+ 'RESTAURANT BRANDS': '餐飲品牌國際（漢堡王）', 'NEWMONT': '紐蒙特礦業', 'ORACLE': '甲骨文', 'ASML': '艾司摩爾', 'COREWEAVE': 'CoreWeave', 'ELEVANCE': 'Elevance 醫療',
+ 'HONEYWELL': '漢威聯合', 'BLOCK INC': 'Block（Square）', 'SHOPIFY': 'Shopify', 'TRANSOCEAN': 'Transocean 鑽油', 'FEDEX': '聯邦快遞', 'DANAHER': '丹納赫',
+ 'PROCTER': '寶僑 P&G', 'GE VERNOVA': 'GE Vernova', 'GE AEROSPACE': 'GE 航太', 'SALESFORCE': 'Salesforce', 'EQUINIX': 'Equinix', 'JPMORGAN': '摩根大通', 'AMERICAN EXPRESS': '美國運通',
+ 'COCA COLA': '可口可樂', 'OCCIDENTAL': '西方石油', 'CHUBB': '安達保險 Chubb', 'DELTA AIR': '達美航空', 'DAVITA': 'DaVita 洗腎', 'SIRIUSXM': '天狼星 XM', 'KROGER': '克羅格超市',
+ 'ALLY FINL': 'Ally 金融', 'NEW YORK TIMES': '紐約時報', 'LULULEMON': 'Lululemon', 'APPLOVIN': 'AppLovin', 'SHELL': '殼牌', 'VANGUARD': 'Vanguard ETF', 'QUALCOMM': '高通',
+ 'PETROLEO BRASILEIRO': '巴西石油', 'PG&E': '太平洋瓦電', 'ZSCALER': 'Zscaler', 'RIVIAN': 'Rivian', 'ALNYLAM': 'Alnylam 製藥', 'JD.COM': '京東', 'ALIBABA': '阿里巴巴',
+ 'BOEING': '波音', 'BAIDU': '百度', 'PDD': '拼多多', 'UNION PAC': '聯合太平洋鐵路', 'CME GROUP': '芝商所', 'CAPITAL ONE': '第一資本', 'SPDR GOLD': '黃金 ETF（GLD）',
+ 'VIATRIS': '暉致', 'STMICROELECTRONICS': '意法半導體', 'BARRICK': '巴里克黃金', 'AGNICO': 'Agnico 礦業', 'NETFLIX': '網飛', 'ELI LILLY': '禮來', 'LILLY': '禮來',
+ 'UNITEDHEALTH': '聯合健康', 'JOHNSON & JOHNSON': '嬌生', 'WALMART': '沃爾瑪', 'COSTCO': '好市多', 'HOME DEPOT': '家得寶', 'PALANTIR': 'Palantir', 'ADOBE': 'Adobe',
+ 'BOOKING': 'Booking', 'NIKE': 'Nike', 'STARBUCKS': '星巴克', 'DISNEY': '迪士尼', 'WALT DISNEY': '迪士尼', 'PFIZER': '輝瑞', 'MERCK': '默克', 'ABBVIE': '艾伯維',
+ 'EXXON': '埃克森美孚', 'CITIGROUP': '花旗', 'WELLS FARGO': '富國銀行', 'GOLDMAN': '高盛', 'MORGAN STANLEY': '摩根士丹利', 'S&P GLOBAL': '標普全球', 'CONSTELLATION': 'Constellation',
+ 'NATERA': 'Natera', 'WATERS': 'Waters', 'TORM': 'TORM 航運', 'WARRIOR MET': 'Warrior 煤礦', 'PHILLIPS 66': 'Phillips 66 煉油', 'ICAHN': '伊坎企業', 'ST JOE': 'St. Joe 地產',
+ 'ICON PUB': 'ICON 臨床研究', 'GREEN BRICK': 'Green Brick 建商', 'CAESARS': '凱薩娛樂', 'FOX CORP': '福斯', 'NEWS CORP': '新聞集團', 'TKO': 'TKO（UFC/WWE）', 'LIVE NATION': 'Live Nation'}
+
+
+def stk_zh(n):
+    u = n.upper()
+    for k in sorted(STK_ZH, key=len, reverse=True):
+        if u.startswith(k) or (' ' + k) in (' ' + u):
+            return STK_ZH[k]
+    return ''
+
 
 def holdings_of(cik, acc):
     folder = f'https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace("-", "")}/'
@@ -220,7 +247,7 @@ def gurus():
                 continue
             i0 = idx[0]
             prev_i = next((i for i in idx[1:] if f['reportDate'][i] != f['reportDate'][i0]), None)
-            if cik in old and old[cik].get('acc') == f['accessionNumber'][i0]:
+            if cik in old and old[cik].get('acc') == f['accessionNumber'][i0] and old[cik]['h'] and 'z' in old[cik]['h'][0]:
                 rows.append(old[cik])
                 print('unchanged', fund)
                 continue
@@ -238,8 +265,8 @@ def gurus():
                     chg = '加碼' if a['sh'] > p * 1.01 else '減碼' if a['sh'] < p * 0.99 else '不變'
                 elif prev is None:
                     chg = ''
-                out.append({'n': a['n'], 'cu': a['cu'], 'w': round(a['v'] / tot * 100, 2), 'v': a['v'], 'sh': a['sh'], 'chg': chg})
-            sold = [prev[c]['n'] for c in (prev or {}) if c not in cur][:20]
+                out.append({'n': a['n'], 'z': stk_zh(a['n']), 'cu': a['cu'], 'w': round(a['v'] / tot * 100, 2), 'v': a['v'], 'sh': a['sh'], 'chg': chg})
+            sold = [stk_zh(prev[c]['n']) or prev[c]['n'] for c in (prev or {}) if c not in cur][:20]
             rows.append({'cik': cik, 'zh': zh, 'fund': fund, 'acc': f['accessionNumber'][i0], 'date': f['reportDate'][i0], 'filed': f['filingDate'][i0],
                          'total': tot, 'count': len(cur), 'h': out, 'sold': sold})
             print('ok', fund, len(cur))
