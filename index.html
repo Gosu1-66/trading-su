@@ -387,6 +387,8 @@ body.bp #bpw{display:block}
      <button class="pri" id="tGo" style="width:100%;margin-top:8px">下單</button>
      <p class="mu">這是模擬帳戶，用即時行情成交，不會動到真的錢。手續費以 0.05% 計算。</p>
      <h4 class="sh4">持倉</h4><div id="tPos"></div><h4 class="sh4">委託</h4><div id="tOrd"></div><h4 class="sh4">成交紀錄</h4><div id="tHist"></div>
+     <h4 class="sh4" style="margin-top:22px">🔗 OKX 真實帳戶</h4>
+     <div id="okBox"></div>
     </div>
    </div>
    <div class="view" id="v-tree"><div class="ph"><b>物件樹</b></div><div class="pad" style="padding-top:0"><div id="treeL"></div><h4 class="sh4">資料視窗（十字線所在 K 棒）</h4><div id="dataW"></div></div></div>
@@ -2108,6 +2110,46 @@ setInterval(()=>{const now=Date.now();let ch=0;for(const c of S.clocks.slice()){
  if(ch){save();renderClocks()}},1000);
 renderClocks();
 {const d=new Date(Date.now()+36e5);d.setMinutes(0,0,0);const p=n=>String(n).padStart(2,'0');$('#ckT').value=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:00`}
+
+/* ---------- OKX 真實下單（API Key 只存在這台裝置的瀏覽器） ---------- */
+const OKK=()=>{try{return JSON.parse(localStorage.getItem('tsu-okx')||'null')}catch(e){return null}};
+async function okSign(sec,msg){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(sec),{name:'HMAC',hash:'SHA-256'},false,['sign']);const s=await crypto.subtle.sign('HMAC',k,new TextEncoder().encode(msg));return btoa(String.fromCharCode(...new Uint8Array(s)))}
+async function okReq(method,path,body){const c=OKK();if(!c)throw new Error('還沒連接 OKX');const ts=new Date().toISOString(),b=body?JSON.stringify(body):'';
+ const h={'OK-ACCESS-KEY':c.k,'OK-ACCESS-SIGN':await okSign(c.s,ts+method+path+b),'OK-ACCESS-TIMESTAMP':ts,'OK-ACCESS-PASSPHRASE':c.p,'Content-Type':'application/json'};if(c.demo)h['x-simulated-trading']='1';
+ const r=await fetch('https://www.okx.com'+path,{method,headers:h,body:b||undefined});const j=await r.json();if(j.code!=='0'){const d=j.data&&j.data[0];throw new Error((d&&d.sMsg)||j.msg||('錯誤代碼 '+j.code))}return j.data}
+function okInst(k){if(ex(k)==='OKX')return sy(k);const m=meta(k);if(m.cat!=='crypto')return null;return m.b.replace(/^1000(?=[A-Z])/,'')+'-USDT-SWAP'}
+let okSide=1,okData=null;
+function renderOK(){const c=OKK(),b=$('#okBox');if(!b)return;
+ if(!c){b.innerHTML=`<p class="mu">在 OKX 網站「API 管理」建立 API Key（權限勾「讀取」和「交易」，不要勾「提幣」），把三個值貼進來。資料只存在這台裝置，不會上傳到任何地方。建議先用「模擬盤」測試。</p>
+  <input class="in" id="okK" placeholder="API Key" autocomplete="off" style="width:100%;margin-top:6px"><input class="in" id="okS" type="password" placeholder="Secret Key" autocomplete="off" style="width:100%;margin-top:6px"><input class="in" id="okP" type="password" placeholder="Passphrase（建立 API 時自己設的密碼）" autocomplete="off" style="width:100%;margin-top:6px">
+  <label class="srow"><span>OKX 模擬盤（不會動到真的錢）</span><input type="checkbox" id="okD" checked></label><button class="pri" id="okC" style="width:100%">連接 OKX</button>`;return}
+ const k=S.panes[S.active].sym,inst=okInst(k);
+ b.innerHTML=`<div class="srow"><span>${c.demo?'<b style="color:#f7a600">模擬盤</b>':'<b style="color:#f23645">⚠ 真實帳戶</b>'} 已連接</span><button class="sec" id="okOut" style="height:26px">中斷連接</button></div>
+  <div id="okBal" class="mu">讀取餘額中…</div>
+  <div class="mu" style="margin:8px 0 4px">${inst?`下單商品：<b>${inst}</b>（OKX 永續，數量單位是「張」）`:'這個商品不能在 OKX 交易，請換成加密貨幣'}</div>
+  ${inst?`<div class="tside"><button class="${okSide>0?'on':''}" data-os="1">買入／做多</button><button class="${okSide<0?'on':''}" data-os="-1">賣出／做空</button></div>
+  <div style="display:flex;gap:6px;margin-top:8px"><select class="sec" id="okT"><option value="market">市價</option><option value="limit">限價</option></select><input class="in num" id="okPx" type="number" step="any" placeholder="價格" style="display:none"><input class="in num" id="okSz" type="number" step="any" placeholder="張數"></div>
+  <div style="display:flex;gap:6px;margin-top:6px"><input class="in num" id="okTp" type="number" step="any" placeholder="停利價（選填）"><input class="in num" id="okSl" type="number" step="any" placeholder="停損價（選填）"></div>
+  <button class="pri" id="okGo" style="width:100%;margin-top:8px;background:${okSide>0?'#089981':'#f23645'}">${okSide>0?'買入／做多':'賣出／做空'}（送出前會再確認一次）</button>`:''}
+  <h4 class="sh4">OKX 持倉</h4><div id="okPos" class="mu">—</div><h4 class="sh4">OKX 掛單</h4><div id="okOrd" class="mu">—</div>`;
+ $('#okT')&&($('#okT').onchange=e=>{$('#okPx').style.display=e.target.value==='limit'?'':'none'});okRefresh()}
+async function okRefresh(){if(!OKK()||!$('#okBal'))return;try{const[bal]=await okReq('GET','/api/v5/account/balance?ccy=USDT');const u=(bal.details||[])[0]||{};$('#okBal').innerHTML=`權益 <b>${(+bal.totalEq||0).toFixed(2)}</b> USD · USDT 可用 <b>${(+u.availBal||0).toFixed(2)}</b>`}catch(e){$('#okBal').innerHTML='<span class="dn">✗ '+e.message.replace(/[<>&]/g,'')+'</span>';return}
+ try{const ps=await okReq('GET','/api/v5/account/positions');$('#okPos').innerHTML=ps.filter(p=>+p.pos).map(p=>`<div class="al"><span class="grow"><b>${p.instId}</b> <span class="${+p.pos>0||p.posSide==='long'?'up':'dn'}">${p.posSide==='short'||+p.pos<0?'空':'多'} ${Math.abs(+p.pos)} 張</span><br><span class="mu">均價 ${p.avgPx} · 未實現 </span><span class="${+p.upl>=0?'up':'dn'}">${(+p.upl).toFixed(2)} (${(+p.uplRatio*100).toFixed(2)}%)</span></span><button class="sec" data-okc="${p.instId}|${p.mgnMode}|${p.posSide}" style="height:26px">市價平倉</button></div>`).join('')||'沒有持倉'}catch(e){}
+ try{const os=await okReq('GET','/api/v5/trade/orders-pending');$('#okOrd').innerHTML=os.map(o=>`<div class="al"><span class="grow"><b>${o.instId}</b> ${o.side==='buy'?'買':'賣'} ${o.sz} 張 @ ${o.px||'市價'}</span><button class="xb" data-okx="${o.instId}|${o.ordId}">✕</button></div>`).join('')||'沒有掛單'}catch(e){}}
+$('#okBox').addEventListener('click',async e=>{const t=e.target;
+ if(t.id==='okC'){const k=$('#okK').value.trim(),s=$('#okS').value.trim(),p=$('#okP').value;if(!k||!s||!p){toast('三個欄位都要填');return}localStorage.setItem('tsu-okx',JSON.stringify({k,s,p,demo:$('#okD').checked}));renderOK();return}
+ if(t.id==='okOut'){if(confirm('要中斷連接並刪除這台裝置上的 OKX API Key 嗎？')){localStorage.removeItem('tsu-okx');renderOK()}return}
+ const sd=t.closest('[data-os]');if(sd){okSide=+sd.dataset.os;renderOK();return}
+ if(t.id==='okGo'){const inst=okInst(S.panes[S.active].sym),ty=$('#okT').value,sz=$('#okSz').value,px=$('#okPx').value,tp=$('#okTp').value,sl=$('#okSl').value,c=OKK();
+  if(!(+sz>0)){toast('請輸入張數');return}if(ty==='limit'&&!(+px>0)){toast('請輸入價格');return}
+  const txt=`${c.demo?'【模擬盤】':'【⚠ 真實帳戶】'}\n${inst}\n${okSide>0?'買入／做多':'賣出／做空'} ${sz} 張，${ty==='limit'?'限價 '+px:'市價'}${tp?'\n停利 '+tp:''}${sl?'\n停損 '+sl:''}\n\n確定送出嗎？`;if(!confirm(txt))return;
+  const body={instId:inst,tdMode:'cross',side:okSide>0?'buy':'sell',ordType:ty,sz:String(sz)};if(ty==='limit')body.px=String(px);
+  if(tp||sl){const a={};if(tp){a.tpTriggerPx=String(tp);a.tpOrdPx='-1'}if(sl){a.slTriggerPx=String(sl);a.slOrdPx='-1'}body.attachAlgoOrds=[a]}
+  try{const r=await okReq('POST','/api/v5/trade/order',body);toast('✓ 已送出，訂單編號 '+r[0].ordId);if(CF().tr.snd)sndOnce('cash');setTimeout(okRefresh,800)}catch(err){toast('✗ 下單失敗：'+err.message)}return}
+ const cl=t.closest('[data-okc]');if(cl){const[inst,mm,ps]=cl.dataset.okc.split('|');if(!confirm(`${inst} 全部市價平倉？`))return;try{await okReq('POST','/api/v5/trade/close-position',{instId:inst,mgnMode:mm,posSide:ps});toast('✓ 已平倉');setTimeout(okRefresh,800)}catch(err){toast('✗ '+err.message)}return}
+ const cx=t.closest('[data-okx]');if(cx){const[inst,id]=cx.dataset.okx.split('|');try{await okReq('POST','/api/v5/trade/cancel-order',{instId:inst,ordId:id});toast('已取消');okRefresh()}catch(err){toast('✗ '+err.message)}}});
+{const _rt=renderTrade;renderTrade=function(...a){const x=_rt(...a);renderOK();return x}}
+setInterval(()=>{if(tab==='trade'&&document.body.classList.contains('side')||tab==='trade')okRefresh()},15000);
 
 /* ---------- 開始 ---------- */
 window.TSU={get R(){return R},get S(){return S},T,toS,kl};
