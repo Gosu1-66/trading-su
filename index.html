@@ -567,8 +567,6 @@ function build(r){
   rightPriceScale:{borderColor:ln,mode:S.panes[r.i].cmp&&S.panes[r.i].cmp.length?2:(S.sc||0)},timeScale:{borderColor:ln,timeVisible:true,secondsVisible:false,rightOffset:8}});
  r.cs=mkMain(r);
  r.mk=LW.createSeriesMarkers(r.cs,[]);
- r.chart.subscribeClick(q=>{r.lastClk=Date.now();onClick(r,q)});
- r.chart.subscribeDblClick(q=>{if(Date.now()-(r.lastClk||0)>40)onClick(r,q)});
  r.chart.subscribeCrosshairMove(q=>{r.mouse=q.point||null;r.mt=q.time;legend(r,q);sched(r);syncCross(r,q)});
  r.chart.timeScale().subscribeVisibleLogicalRangeChange(()=>{sched(r);syncTime(r)});
  if(!r.ro){r.ro=new ResizeObserver(()=>sched(r));r.ro.observe(r.cv)}
@@ -816,8 +814,7 @@ function ptAt(r,x,y){let t=tOf(r,x),p=r.cs.coordinateToPrice(y);if(t==null||p==n
  if(S.mag){const i=Math.round(r.chart.timeScale().coordinateToLogical(x)),b=r.data[i];if(b){t=b.time;let best=p,bd=1e9;for(const v of[b.open,b.high,b.low,b.close]){const yy=r.cs.priceToCoordinate(v);if(yy!=null&&Math.abs(yy-y)<bd){bd=Math.abs(yy-y);best=v}}if(bd<40)p=best}}
  return{t,p}}
 function onClick(r,q){
- if(dragDone){dragDone=false;return}
- if(!q.point||(q.paneIndex!=null&&q.paneIndex!==0))return;
+ if(!q.point)return;
  if(mode==='rp'){const lg=Math.round(r.chart.timeScale().coordinateToLogical(q.point.x));setMode(null);startRp(r,lg);return}
  if(!mode)return;
  const k=S.panes[r.i].sym,pt=ptAt(r,q.point.x,q.point.y);if(!pt)return;
@@ -884,6 +881,9 @@ function attachDrag(r){
  let dr=null;const loc=e=>{const b=r.cv.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};
  const block=e=>{if(r.blk){e.stopPropagation();if(e.type==='touchmove')e.preventDefault()}};
  for(const t of['mousedown','touchstart','mousemove','touchmove'])r.el.addEventListener(t,block,{capture:true,passive:false});
+ r.el.addEventListener('pointerdown',e=>{r.pd={x:e.clientX,y:e.clientY,t:Date.now()}},true);
+ r.el.addEventListener('pointerup',e=>{const p=r.pd;r.pd=null;if(!p||dragDone||e.button>0)return;if(Math.hypot(e.clientX-p.x,e.clientY-p.y)>6||Date.now()-p.t>700)return;
+  const b=r.cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let pw=0,ph=0;try{pw=r.chart.timeScale().width();ph=r.chart.panes()[0].getHeight()}catch(z){}if(x<0||y<0||x>pw||y>ph)return;onClick(r,{point:{x,y}})},true);
  r.el.addEventListener('pointerdown',e=>{
   if(mode||e.button>0||!r.data.length)return;const p=loc(e);let pw=0;try{pw=r.chart.timeScale().width()}catch(x){}if(p.x>pw)return;
   const h=hitD(r,p.x,p.y),k=S.panes[r.i].sym;
