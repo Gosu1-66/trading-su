@@ -564,13 +564,14 @@ function build(r){
  r.chart=LW.createChart(r.cv,{autoSize:true,
   layout:{background:{type:'solid',color:bg},textColor:tx,fontSize:11,fontFamily:'Inter, "Noto Sans TC", -apple-system, sans-serif',attributionLogo:true,panes:{separatorColor:ln,separatorHoverColor:ln,enableResize:true}},
   grid:{vertLines:{color:gd},horzLines:{color:gd}},crosshair:{mode:S.mag?1:0},
-  rightPriceScale:{borderColor:ln,mode:S.panes[r.i].cmp&&S.panes[r.i].cmp.length?2:(S.sc||0)},timeScale:{borderColor:ln,timeVisible:true,secondsVisible:false,rightOffset:8}});
+  rightPriceScale:{borderColor:ln},timeScale:{borderColor:ln,timeVisible:true,secondsVisible:false,rightOffset:8}});
  r.cs=mkMain(r);
  r.mk=LW.createSeriesMarkers(r.cs,[]);
  r.chart.subscribeCrosshairMove(q=>{r.mouse=q.point||null;r.mt=q.time;legend(r,q);sched(r);syncCross(r,q)});
  r.chart.timeScale().subscribeVisibleLogicalRangeChange(()=>{sched(r);syncTime(r)});
  if(!r.ro){r.ro=new ResizeObserver(()=>sched(r));r.ro.observe(r.cv)}
  r.pl=[];r.ex=[];setupInd(r);
+ try{r.chart.priceScale('right',0).applyOptions({mode:S.panes[r.i].cmp&&S.panes[r.i].cmp.length?2:(S.sc||0)})}catch(e){}
  for(const c of r.cmps||[])c.s=null;
 }
 function setupInd(r){
@@ -667,7 +668,7 @@ function drawCmp(r){
  for(const c of r.cmps||[]){if(!c.data.length)continue;
   if(!c.s)c.s=r.chart.addSeries(LW.LineSeries,{color:c.col,lineWidth:2,priceLineVisible:false,lastValueVisible:true},0);
   try{c.s.setData(c.data.filter(b=>b.time>=t0&&(!r.rp||b.time<=tE)).map(b=>({time:b.time,value:b.close})))}catch(e){}}
- r.chart.priceScale('right').applyOptions({mode:(r.cmps||[]).length?2:(S.sc||0)});
+ try{r.chart.priceScale('right',0).applyOptions({mode:(r.cmps||[]).length?2:(S.sc||0)})}catch(e){}
 }
 
 /* ---------- 多圖同步 ---------- */
@@ -1150,7 +1151,7 @@ $('#aList').addEventListener('click',e=>{const d=e.target.closest('[data-del]');
 $('#aAdd').onclick=()=>{const p=+$('#aP').value;if(!(p>0)){toast('請輸入價格');return}const k=S.panes[S.active].sym;addAlert(k,p);const a=S.alerts[S.alerts.length-1];a.dir=$('#aDir').value;save();renderAlerts();$('#aP').value=''};
 $('#aNoti').onclick=async()=>{try{const p=await Notification.requestPermission();toast(p==='granted'?'通知已開啟':'通知沒有被允許')}catch(e){toast('這個瀏覽器不支援通知；iPhone 要先「加入主畫面」再打開')}};
 const scBtn=()=>$$('[data-sc]').forEach(b=>b.classList.toggle('on',+b.dataset.sc===S.sc));
-$('#bot').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;S.sc=+b.dataset.sc;save();scBtn();R.forEach(r=>{try{r.chart.priceScale('right').applyOptions({mode:S.sc,autoScale:true})}catch(x){}})});
+$('#bot').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;S.sc=+b.dataset.sc;save();scBtn();R.forEach(r=>{try{r.chart.priceScale('right',0).applyOptions({mode:(r.cmps||[]).length?2:S.sc,autoScale:true})}catch(x){}})});
 const tick1=()=>{const d=new Date();$('#clock').textContent=d.toLocaleTimeString('en-GB',{hour12:false})+` (UTC${TZ>=0?'+':'-'}${Math.abs(TZ/3600)})`;R.forEach(updCd)};
 addEventListener('keydown',e=>{const tg=e.target,typing=tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'||tg.tagName==='SELECT');
  if(e.key==='Escape'){setMode(null);sel=null;selUI();R.forEach(sched);$$('.modal').forEach(m=>m.classList.remove('on'));return}
