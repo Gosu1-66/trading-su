@@ -694,6 +694,7 @@ function setupInd(r){
 }
 function drawInd(r){
  const d=vd(r);if(!d.length)return;
+ if(XFORM.has(ctOf(r))){for(const{s}of r.is)for(const x of s)try{x.setData([])}catch(e){}r.objs=[];sched(r);return}
  const o={t:d.map(b=>b.time),o:d.map(b=>b.open),h:d.map(b=>b.high),l:d.map(b=>b.low),c:d.map(b=>b.close),v:d.map(b=>b.volume||0)},B=TFS[S.panes[r.i].tf];
  for(const{d:x,s}of r.is){
   try{
@@ -752,7 +753,7 @@ function tick(r,b){
  if(nb)r.data.push(b);else r.data[r.data.length-1]=b;
  const k=S.panes[r.i].sym;if(T[k])setT(k,{p:b.close});else checkA(k,b.close);
  if(r.rp)return;
- const pt=ptS(r);if(pt)try{r.cs.update(pt);r.vol&&r.vol.update(vb(b))}catch(e){}else if(!r.xt)r.xt=setTimeout(()=>{r.xt=0;try{r.cs.setData(toS(r,vd(r)));r.vol&&r.vol.update(vb(b))}catch(e){}},800);
+ const pt=ptS(r);if(pt)try{r.cs.update(pt);r.vol&&r.vol.update(vb(b))}catch(e){}else if(!r.xt)r.xt=setTimeout(()=>{r.xt=0;try{r.cs.setData(toS(r,vd(r)));if(!XFORM.has(ctOf(r))&&r.vol)r.vol.update(vb(b))}catch(e){}},800);
  legend(r);if(nb)drawMarks(r);
  if(!r.th)r.th=setTimeout(()=>{r.th=0;drawInd(r)},1000);
 }
@@ -912,7 +913,7 @@ function drawMarks(r){
  const k=S.panes[r.i].sym,d=vd(r);
  for(const a of S.alerts)if(a.k===k&&(a.on||!CF().al.active))r.pl.push(r.cs.createPriceLine({price:a.p,color:a.on?CF().al.col:'#9598a1',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:a.on?'快訊':'已觸發'}));
  try{ptLines(r)}catch(e){}
- if(S.str&&d.length>20){
+ if(S.str&&d.length>20&&!XFORM.has(ctOf(r))){
   const Z=pivots(d);let lh=null,lo=null;const M=[];
   for(const z of Z){if(z.h){const tx=lh==null?'H':z.p>lh?'HH':'LH';lh=z.p;M.push({time:z.t,position:'aboveBar',color:tx==='HH'?C().u:'#787b86',shape:'circle',size:.4,text:tx})}else{const tx=lo==null?'L':z.p<lo?'LL':'HL';lo=z.p;M.push({time:z.t,position:'belowBar',color:tx==='LL'?C().d:'#787b86',shape:'circle',size:.4,text:tx})}}
   try{r.mk.setMarkers(M)}catch(e){}
