@@ -179,6 +179,7 @@ def holdings_of(cik, acc):
         return None
     raw = re.sub(r'\sxmlns(:\w+)?="[^"]+"', '', raw)
     raw = re.sub(r'<(/?)\w+:', r'<\1', raw)
+    raw = re.sub(r'\s[\w.-]+:[\w.-]+=("[^"]*"|\'[^\']*\')', '', raw)
     root = ET.fromstring(raw.encode('utf-8'))
     agg = {}
     for it in root.iter('infoTable'):
