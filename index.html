@@ -343,11 +343,13 @@ const okWs={url:'wss://ws.okx.com:443/ws/v5/business',sub:(s,tf)=>({op:'subscrib
  parse:d=>d.arg&&Array.isArray(d.data)&&/^candle/.test(d.arg.channel)?{s:d.arg.instId,tf:inv(G_OK)[d.arg.channel.slice(6)],bars:d.data.map(bar)}:null,ping:[25000,'ping']};
 const byWs=c=>({url:'wss://stream.bybit.com/v5/public/'+c,sub:(s,tf)=>({op:'subscribe',args:[`kline.${G_BY[tf]}.${s}`]}),unsub:(s,tf)=>({op:'unsubscribe',args:[`kline.${G_BY[tf]}.${s}`]}),
  parse:d=>{if(!d.topic||!Array.isArray(d.data))return null;const p=d.topic.split('.');return{s:p[2],tf:inv(G_BY)[p[1]],bars:d.data.map(x=>bar([x.start,x.open,x.high,x.low,x.close,x.volume]))}},ping:[20000,'{"op":"ping"}']});
+async function bgKl(base,params,n){let out=(await J(base+'candles?'+params+'&limit='+Math.min(n,1000))).data||[];let g=0;
+ while(out.length&&out.length<n&&g<4){const end=Math.min(...out.map(r=>+r[0]))-1;const more=(await J(base+'history-candles?'+params+'&endTime='+end+'&limit=200')).data||[];const add=more.filter(r=>+r[0]<=end);if(!add.length)break;out=add.concat(out);g++}return out.map(bar)}
 const ADP={
  BITGETP:{lst:async()=>(await J('https://api.bitget.com/api/v2/mix/market/tickers?productType=USDT-FUTURES')).data.map(t=>({s:t.symbol,p:+t.lastPr,o24:+t.open24h,v:+t.usdtVolume,hi:+t.high24h,lo:+t.low24h,fr:+t.fundingRate,oi:+t.holdingAmount*+t.lastPr})),
-  kl:async(s,tf,n)=>(await J(`https://api.bitget.com/api/v2/mix/market/candles?symbol=${s}&productType=USDT-FUTURES&granularity=${G_BG[tf]}&limit=${Math.min(n,1000)}`)).data.map(bar),ws:bgWs('USDT-FUTURES')},
+  kl:(s,tf,n)=>bgKl('https://api.bitget.com/api/v2/mix/market/',`symbol=${s}&productType=USDT-FUTURES&granularity=${G_BG[tf]}`,n),ws:bgWs('USDT-FUTURES')},
  BITGETS:{lst:async()=>(await J('https://api.bitget.com/api/v2/spot/market/tickers')).data.filter(t=>/USDT$/.test(t.symbol)).map(t=>({s:t.symbol,p:+t.lastPr,o24:+t.open,v:+t.usdtVolume,hi:+t.high24h,lo:+t.low24h})),
-  kl:async(s,tf,n)=>(await J(`https://api.bitget.com/api/v2/spot/market/candles?symbol=${s}&granularity=${G_BGS[tf]}&limit=${Math.min(n,1000)}`)).data.map(bar),ws:bgWs('SPOT')},
+  kl:(s,tf,n)=>bgKl('https://api.bitget.com/api/v2/spot/market/',`symbol=${s}&granularity=${G_BGS[tf]}`,n),ws:bgWs('SPOT')},
  BINANCEP:{lst:async()=>(await J('https://fapi.binance.com/fapi/v1/ticker/24hr')).filter(t=>/USDT$/.test(t.symbol)).map(t=>({s:t.symbol,p:+t.lastPrice,o24:+t.openPrice,v:+t.quoteVolume,hi:+t.highPrice,lo:+t.lowPrice})),
   kl:async(s,tf,n)=>(await J(`https://fapi.binance.com/fapi/v1/klines?symbol=${s}&interval=${tf}&limit=${Math.min(n,1500)}`)).map(bar),ws:bnWs('wss://fstream.binance.com/market/ws')},
  BINANCES:{lst:async()=>(await J('https://data-api.binance.vision/api/v3/ticker/24hr')).filter(t=>/USDT$/.test(t.symbol)&&+t.quoteVolume>0).map(t=>({s:t.symbol,p:+t.lastPrice,o24:+t.openPrice,v:+t.quoteVolume,hi:+t.highPrice,lo:+t.lowPrice})),
