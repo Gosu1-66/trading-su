@@ -750,10 +750,10 @@ const toast=m=>{const d=document.createElement('div');d.textContent=m;$('#toast'
 const hint=m=>{const h=$('#hint');h.textContent=m;h.style.display=m?'block':'none'};
 const mobile=()=>matchMedia('(max-width:900px)').matches;
 
-const T={};
+const T={},DOP={};
 function setT(k,x){if(!isFinite(x.p)||x.p<=0)return;const o=T[k];const n=Object.assign({},o,x);
  for(const f of['o24','v','hi','lo','fr','oi'])if(!isFinite(n[f]))n[f]=o?o[f]:undefined;
- n.c=n.o24>0?(n.p/n.o24-1)*100:0;n.ch=n.o24>0?n.p-n.o24:0;T[k]=n;
+ const bo=DOP[k]>0?DOP[k]:n.o24;n.c=bo>0?(n.p/bo-1)*100:0;n.ch=bo>0?n.p-bo:0;T[k]=n;
  if(o&&o.p!==n.p)dirty(k,n.p>o.p);checkA(k,n.p);try{ptCheck(k,n.p)}catch(e){}}
 let polled=0;
 async function pollAll(){
@@ -2785,6 +2785,19 @@ $('#dtbC').onclick=e=>{e.stopPropagation();const d=curD();if(!d)return;$('#dPal'
 document.addEventListener('click',e=>{const i=e.target.closest('input[type=color]');if(!i||i.classList.contains('tvpx'))return;e.preventDefault();e.stopPropagation();
  tvPal(i,{c:i.value,onC:c=>{i.value=c;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}})},true);
 {const _s=selUI;selUI=function(){_s();if(!curD())tvPalHide()}}
+
+/* ---------- 漲跌照 TV：加密貨幣以今天日 K 開盤（UTC 00:00）為基準，不是 24 小時滾動 ---------- */
+let dopDay=0,dopBusy=false;
+async function dopLoad(){if(dopBusy)return;dopBusy=true;try{
+ const day=Math.floor(Date.now()/864e5);if(day!==dopDay){for(const k in DOP)delete DOP[k];dopDay=day}
+ const ks=[...new Set([...S.watch.filter(k=>k[0]!=='#'),...S.panes.map(p=>p.sym)])].filter(k=>meta(k).cat==='crypto'&&!(DOP[k]>0));
+ const st=day*86400;let i=0;
+ const work=async()=>{while(i<ks.length){const k=ks[i++];try{const b=await kl(k,'1d',3);const L=b[b.length-1];if(L&&L.time>=st&&L.open>0){DOP[k]=L.open;if(T[k])setT(k,{p:T[k].p})}}catch(e){}}};
+ await Promise.all([work(),work(),work(),work()]);
+ try{for(const k of ks)if(DOP[k]&&VIS.get(k))for(const el of VIS.get(k))if(el.isConnected)fillRow(el,T[k]);detPrice()}catch(e){}
+}finally{dopBusy=false}}
+setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
+{const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 開始 ---------- */
 window.TSU={get R(){return R},get S(){return S},T,toS,kl};
