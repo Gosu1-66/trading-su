@@ -283,6 +283,11 @@ nav{display:none}
 #mAl .alv{display:flex;gap:8px;align-items:center}#mAl .alvL{flex:none;width:96px;height:34px;line-height:34px;border:1px solid #3a3a3a;border-radius:8px;padding:0 10px;color:#dbdbdb}#mAl .alv .in{flex:1;min-width:0}#mAl .alv select{flex:1;min-width:0}#mAl #alTry{height:34px;border-radius:8px;padding:0 12px}
 #mAl .alsep{height:1px;background:#2e2e2e;margin:12px 0}#mAl .alck{display:flex;align-items:center;gap:8px;height:24px;color:#dbdbdb}#mAl .alck input{width:18px;height:18px;accent-color:#dbdbdb}
 #mAl .setf{border-top:1px solid #2e2e2e;padding:14px 20px;display:flex;gap:10px}#mAl .setf .sec{height:34px;border-radius:8px;padding:0 16px;background:none;border:1px solid #3a3a3a;color:#dbdbdb}#mAl .setf .pri{height:34px;border-radius:8px;padding:0 16px;background:#dbdbdb!important;color:#131313!important;font-weight:600;border:0}
+#layMenu{position:fixed;z-index:95;display:none;background:#131313;border-radius:6px;box-shadow:0 2px 12px rgba(0,0,0,.6);padding:8px 10px;color:#b8b8b8;font-size:12px;user-select:none;max-height:calc(100vh - 60px);overflow:auto}
+#layMenu .lrw{display:flex;align-items:center;gap:2px;height:32px;border-bottom:1px solid #2e2e2e}#layMenu .ln{width:22px;flex:none;font-size:11px;color:#8c8c8c}
+#layMenu .lb{width:30px;height:28px;display:grid;place-items:center;border-radius:4px;color:#b8b8b8;background:none;border:0;cursor:pointer}#layMenu .lb:hover{background:#222}#layMenu .lb.on{background:#dbdbdb;color:#131313}
+#layMenu .lsh{font-size:11px;color:#8c8c8c;padding:12px 0 6px}#layMenu .lsy{display:flex;align-items:center;justify-content:space-between;height:28px;font-size:14px;color:#dbdbdb;cursor:pointer}
+#layMenu .lsw{width:30px;height:16px;border-radius:8px;background:#3a3a3a;position:relative;display:block}#layMenu .lsw b{position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#dbdbdb;transition:left .15s}#layMenu .lsw.on{background:#dbdbdb}#layMenu .lsw.on b{left:16px;background:#131313}
 #tvMenu2{position:fixed;z-index:96;display:none;min-width:200px;background:#131313;border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.4);padding:6px;color:#b8b8b8;font-size:14px}#tvMenu2 .tmI{display:flex;align-items:center;width:100%;height:32px;padding:2px 4px;border:0;border-radius:6px;background:none;color:#b8b8b8;font-size:14px;cursor:pointer;text-align:left;white-space:nowrap}#tvMenu2 .tmI:hover{background:#222;color:#dbdbdb}#tvMenu2 .tmN{width:28px;flex:none}#tvMenu2 span{flex:1;padding-left:4px}#tvMenu2 em{font-style:normal;font-size:12px;color:#8c8c8c;padding-left:24px}#tvMenu2 .tmS{height:1px;background:#2e2e2e;margin:6px 0}
 #tvMenu .tmI.dis{opacity:1;color:#5a5a5a;pointer-events:none}#tvMenu .tmArr{font-size:16px!important;color:#8c8c8c!important}
 #dtbT .tcb{position:absolute;left:7px;right:7px;bottom:3px;height:3px;border-radius:1px}
@@ -2966,7 +2971,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796581417';
+const BUILD='1796581562';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3297,6 +3302,24 @@ const CTG=[['bar','candle','hollow','vcandle'],['line','lmark','step'],['area','
 const ctMenuRender=()=>{S.ui=S.ui||{};const fav=S.ui.ctFav||(S.ui.ctFav=['candle','line']);const cur=S.panes[S.active].ct||'candle';$('#ctMenu').innerHTML=CTG.map(g=>g.map(v=>{const n=(CT.find(c=>c[0]===v)||[])[1]||v;return `<div class="cti${cur===v?' on':''}" data-ct="${v}"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)">${CTI[v]||''}</g></svg><span>${n}</span><i class="tfs${fav.includes(v)?' f':''}" data-cfav="${v}">${TFSTAR}</i></div>`}).join('')).join('<div class="ctsep"></div>')};
 $('#bCt').onclick=e=>{e.stopPropagation();ctMenuRender();pop($('#bCt'),$('#ctMenu'))};
 $('#ctMenu').onclick=e=>{e.stopPropagation();const f=e.target.closest('[data-cfav]');if(f){const v=f.dataset.cfav,L=S.ui.ctFav,i=L.indexOf(v);if(i>=0)L.splice(i,1);else L.push(v);save();f.classList.toggle('f',L.includes(v));return}const b=e.target.closest('[data-ct]');if(!b)return;S.panes[S.active].ct=b.dataset.ct;save();refresh(R[S.active]);setActive(S.active);$('#ctMenu').style.display='none'};
+/* ---------- 版面選單：照 TV（1~16 格、每種數量多種排法、同步開關） ---------- */
+const LR=(...k)=>({r:k}),LC=(...k)=>({c:k}),LX=(...a)=>({a});
+const LAYV={1:[LR(1)],2:[LC(2),LR(1,1)],3:[LC(3),LR(1,1,1),LX('a b','a c'),LX('a c','b c'),LR(1,2),LR(2,1)],4:[LR(2,2),LC(4),LR(1,1,1,1),LX('a b','a c','a d'),LR(1,3),LR(3,1),LX('b a','c a','d a')],
+ 5:[LC(5),LR(1,1,1,1,1),LR(2,3),LR(3,2),LX('a b','a c','a d','a e'),LR(1,4),LR(4,1)],6:[LR(3,3),LR(2,2,2),LC(6),LR(1,1,1,1,1,1),LR(1,5)],7:[LR(3,4),LR(4,3),LR(2,3,2)],8:[LR(4,4),LR(2,2,2,2),LR(3,2,3),LC(8)],
+ 9:[LR(3,3,3),LR(4,5),LR(5,4),LC(9)],10:[LR(5,5),LR(2,2,2,2,2),LR(3,4,3)],12:[LR(4,4,4),LR(3,3,3,3),LR(6,6)],14:[LR(5,4,5),LR(7,7)],16:[LR(4,4,4,4),LR(8,8)]};
+const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a*b/gcd(a,b);
+function layAreas(v){if(v.a)return v.a;const k=v.r||v.c,L=k.reduce(lcm,1);let id=0;const rows=k.map(n=>{const out=[];for(let i=0;i<n;i++){const ch='p'+id++;for(let j=0;j<L/n;j++)out.push(ch)}return out});if(v.r)return rows.map(r=>r.join(' '));const T=[];for(let y=0;y<L;y++)T.push(rows.map(r=>r[y]).join(' '));return T}
+function layNorm(a){const map={};let id=0;return a.map(row=>row.split(/\s+/).map(t=>{if(!(t in map))map[t]='p'+id++;return map[t]}).join(' '))}
+function layIcon(v){const A=layNorm(layAreas(v)),R2=A.length,C=A[0].split(' ').length,W=18,H=14;const cells={};A.forEach((row,y)=>row.split(' ').forEach((t,x)=>{const c=cells[t]||(cells[t]={x0:x,y0:y,x1:x,y1:y});c.x0=Math.min(c.x0,x);c.y0=Math.min(c.y0,y);c.x1=Math.max(c.x1,x);c.y1=Math.max(c.y1,y)}));return `<svg viewBox="0 0 ${W+1} ${H+1}" width="${W+1}" height="${H+1}" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)">${Object.values(cells).map(c=>{const x=Math.round(c.x0*W/C),y=Math.round(c.y0*H/R2),x2=Math.round((c.x1+1)*W/C),y2=Math.round((c.y1+1)*H/R2);return `<rect x="${x}" y="${y}" width="${x2-x}" height="${y2-y}" rx="1"/>`}).join('')}</g></svg>`}
+const _lg0=layoutGrid;layoutGrid=function(){const n=S.layout,v=(LAYV[n]||[])[(S.layV||{})[n]||0];const g=$('#grid');if(mobile()||!v){R.forEach(r=>r.el.style.gridArea='');g.style.gridTemplateAreas='';_lg0();return}const A=layNorm(layAreas(v));g.style.gridTemplateAreas=A.map(r=>`"${r}"`).join(' ');g.style.gridTemplateColumns=`repeat(${A[0].split(' ').length},minmax(0,1fr))`;g.style.gridTemplateRows=`repeat(${A.length},minmax(0,1fr))`;R.forEach(r=>r.el.style.gridArea='p'+r.i)};
+const SWT=on=>`<i class="lsw${on?' on':''}"><b></b></i>`;
+$('#bLay').onclick=e=>{e.stopPropagation();S.sy=S.sy||{};S.layV=S.layV||{};let m=$('#layMenu');if(!m){m=document.createElement('div');m.id='layMenu';document.body.appendChild(m)}
+ if(m.style.display==='block'){m.style.display='none';return}
+ const render=()=>{m.innerHTML=Object.keys(LAYV).map(n=>`<div class="lrw"><span class="ln">${n}</span>${LAYV[n].map((v,i)=>`<button class="lb${S.layout==n&&((S.layV[n]||0)===i)?' on':''}" data-l="${n}|${i}">${layIcon(v)}</button>`).join('')}</div>`).join('')+`<div class="lsh">同步到所有圖表</div>`+[['s','商品'],['i','週期'],['x','十字準線'],['t','時間'],['d','日期範圍']].map(([k,n])=>`<div class="lsy" data-s="${k}"><span>${n}</span>${SWT(!!S.sy[k])}</div>`).join('')};
+ render();m.style.display='block';const bb=$('#bLay').getBoundingClientRect();m.style.top=(bb.bottom+4)+'px';m.style.left=Math.max(8,Math.min(bb.left,innerWidth-m.offsetWidth-8))+'px';
+ m.onclick=ev=>{ev.stopPropagation();const b=ev.target.closest('[data-l]');if(b){const[n,i]=b.dataset.l.split('|').map(Number);S.layV[n]=i;if(S.layout!==n)setLayout(n);else{layoutGrid();save()}setTimeout(()=>R.forEach(r=>r.chart&&r.chart.applyOptions({})),50);render();return}const s=ev.target.closest('[data-s]');if(s){const k=s.dataset.s;S.sy[k]=!S.sy[k];if(k==='d')S.sy.t=S.sy.d;save();render()}}};
+document.addEventListener('mousedown',e=>{const m=$('#layMenu');if(m&&m.style.display==='block'&&!e.target.closest('#layMenu')&&!e.target.closest('#bLay'))m.style.display='none'},true);
+if(S.layout>1)layoutGrid();
 
 /* ---------- 開始 ---------- */
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid()};
