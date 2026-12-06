@@ -233,6 +233,7 @@ nav{display:none}
 .menu{background:#131313!important;border-radius:6px!important;box-shadow:0 2px 4px rgba(0,0,0,.4)!important;padding:6px!important;color:#b8b8b8}
 .menu .mi{height:32px;padding:0 8px;border-radius:6px;font-size:14px;color:#b8b8b8;display:flex;align-items:center}.menu .mi:hover{background:#222;color:#dbdbdb}.menu .mi.on{color:#fff;font-weight:400}.menu .mi.on::after{content:""}
 .menu .mh{font-size:11px;color:#8c8c8c;padding:8px 8px 4px;font-weight:400;letter-spacing:0}
+@media(min-width:901px){#hint{display:none!important}}
 .cd{position:absolute;right:0;z-index:4;display:none;color:#fff;font-size:11px;text-align:center;padding:1px 0;pointer-events:none}
 .menu{position:fixed;z-index:45;display:none;background:var(--pn);border-radius:8px;box-shadow:var(--sh);padding:6px 0;min-width:180px}
 .mi{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 16px;cursor:pointer}.mi:hover{background:var(--hv)}.mi.on{color:var(--ac);font-weight:600}.mi.on::after{content:" ✓"}
@@ -1261,7 +1262,7 @@ let LWB=2;
 function drawD(r,c,pw,ph){
  r.gm={};const k=S.panes[r.i].sym;if(S.hide)return;
  const list=(S.draws[k]||[]).map(mig).filter(x=>!x.hid).slice();
- if(pend&&pend.r===r.i&&r.mouse&&TL[pend.k]?.n!==0){const pt=ptAt(r,r.mouse.x,r.mouse.y);if(pt){let pts=pend.pts.concat([pt]);if((pend.k==='long'||pend.k==='short')&&pts.length===2)pts=[pts[0],pts[1],{t:pts[1].t,p:2*pts[0].p-pts[1].p}];list.push({id:'_p',k:pend.k,pts,c:'#2962ff',w:2,txt:'…',...toolDef(pend.k)})}}
+ if(pend&&pend.r===r.i&&r.mouse&&TL[pend.k]?.n!==0){const pt=ptAt(r,r.mouse.x,r.mouse.y);if(pt){let pts=pend.pts.concat([pt]);if((pend.k==='long'||pend.k==='short')&&pts.length===2)pts=[pts[0],pts[1],{t:pts[1].t,p:2*pts[0].p-pts[1].p}];list.push({id:'_p',k:pend.k,pts,c:'#2962ff',w:2,txt:TL[pend.k]?.tx?'…':'',...toolDef(pend.k)})}}
  if(pend&&pend.fh)list.push({id:'_p',k:pend.k,pts:pend.pts,c:pend.k==='hl'?'#f7a600':'#2962ff',w:pend.k==='hl'?14:2});
  const B=TFS[S.panes[r.i].tf],X=t=>xOf(r,t),DK=devicePixelRatio||1,Y=p=>{const v=r.cs.priceToCoordinate(p);if(v==null)return v;return(Math.round(v*DK)+(Math.round(LWB*DK)%2?.5:0))/DK},PR=y=>r.cs.coordinateToPrice(y),txc=cssv('--tx');
  for(const x of list){
@@ -2815,7 +2816,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796568767';
+const BUILD='1796568845';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -2896,8 +2897,23 @@ $('#dtbC').onclick=e=>{e.stopPropagation();const d=curD();if(!d)return;if(tvPalE
  const pw=r.chart.timeScale().width(),ph=r.chart.panes()[0].getHeight();const ys=d.pts.map(p=>r.cs.priceToCoordinate(p.p)).filter(v=>v!=null),xs=d.k==='h'?[]:d.pts.map(p=>xOf(r,p.t)).filter(v=>v!=null);
  const BL='rgba(41,98,255,0.25)',BS='#2962ff';c.font='11px -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,sans-serif';c.textBaseline='middle';
  if(ys.length&&d.k!=='v'){const y1=Math.min(...ys),y2=Math.max(...ys);c.fillStyle=BL;if(y2>y1)c.fillRect(pw,y1,W-pw,y2-y1);for(const p of d.pts){const y=r.cs.priceToCoordinate(p.p);if(y==null)continue;c.fillStyle=BS;c.fillRect(pw,y-9,W-pw,18);c.fillStyle='#fff';c.textAlign='left';c.fillText(fmt(p.p),pw+5,y)}}
- if(xs.length&&d.k!=='h'&&d.k!=='hr'){const x1=Math.min(...xs),x2=Math.max(...xs);c.fillStyle=BL;if(x2>x1)c.fillRect(x1,ph,x2-x1,H-ph);for(const p of d.pts){const x=xOf(r,p.t);if(x==null)continue;const s=new Date(p.t*1000),lab=`${['週日','週一','週二','週三','週四','週五','週六'][s.getDay()]} ${String(s.getFullYear()).slice(2)}/${String(s.getMonth()+1).padStart(2,'0')}/${String(s.getDate()).padStart(2,'0')} ${String(s.getHours()).padStart(2,'0')}:${String(s.getMinutes()).padStart(2,'0')}`;const tw=c.measureText(lab).width+12;c.fillStyle=BS;c.fillRect(x-tw/2,ph+1,tw,H-ph-2);c.fillStyle='#fff';c.textAlign='center';c.fillText(lab,x,ph+(H-ph)/2)}}
+ if(xs.length&&d.k!=='h'&&d.k!=='hr'){const x1=Math.min(...xs),x2=Math.max(...xs);c.fillStyle=BL;if(x2>x1)c.fillRect(x1,ph,x2-x1,H-ph);for(const p of d.pts){const x=xOf(r,p.t);if(x==null)continue;const s=new Date(p.t*1000),lab=`${['週日','週一','週二','週三','週四','週五','週六'][s.getDay()]} ${s.getFullYear()}-${String(s.getMonth()+1).padStart(2,'0')}-${String(s.getDate()).padStart(2,'0')} ${String(s.getHours()).padStart(2,'0')}:${String(s.getMinutes()).padStart(2,'0')}`;const tw=c.measureText(lab).width+12;c.fillStyle=BS;c.fillRect(x-tw/2,ph+1,tw,H-ph-2);c.fillStyle='#fff';c.textAlign='center';c.fillText(lab,x,ph+(H-ph)/2)}}
 }catch(e){}}}
+
+/* 浮動工具列順序照 TV：模板｜線色｜背景｜文字色｜粗細｜樣式｜設定｜快訊｜鎖定｜刪除｜更多 */
+{const mk=(id,t,d)=>{const b=document.createElement('button');b.className='dtb-b';b.id=id;b.title=t;b.innerHTML=`<svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1">${d}</svg>`;return b};
+ const more=mk('dtbM','更多','<circle cx="8" cy="14" r="1.2" fill="currentColor"/><circle cx="14" cy="14" r="1.2" fill="currentColor"/><circle cx="20" cy="14" r="1.2" fill="currentColor"/>');
+ const tb=$('#dtb');tb.append(more);
+ const ord=['dtbG','dtbC','dtbF','dtbT','dtbW','dtbS','dtbA','dtbL','dtbDel','dtbM'];for(const id of ord){const e=$('#'+id);if(e)tb.append(e)}
+ for(const id of ['dtbE','dtbCl','dtbH'])$('#'+id).style.display='none';$$('#dtb .dtb-d').forEach(e=>e.remove());
+ $('#dtbT').title='文字';
+ more.onclick=e=>{e.stopPropagation();const d=curD();if(!d)return;const L=TL[d.k]||{};
+  tvMenu(more,[{t:'移到最上層',f:()=>{const k=sel.k;snap(k);S.draws[k]=[...S.draws[k].filter(z=>z.id!==d.id),d];save();redrawSym(k)}},{t:'移到最下層',f:()=>{const k=sel.k;snap(k);S.draws[k]=[d,...S.draws[k].filter(z=>z.id!==d.id)];save();redrawSym(k)}},'-',
+   ...(L.ln||d.k==='fib'||d.k==='rect'?[{t:['延伸：無','延伸：向右','延伸：向左','延伸：兩邊'][(d.ext||0)%4]+'　→ 切換',f:()=>$('#dtbE').click()}]:[]),
+   {t:'克隆',k:'Ctrl + Drag',f:()=>$('#dtbCl').click()},{t:'複製',k:'Ctrl + C',f:()=>{try{window._clipD=JSON.parse(JSON.stringify(d));toast('已複製畫線，Ctrl+V 貼上')}catch(x){}}},'-',
+   {t:'隱藏',f:()=>$('#dtbH').click()},{t:'刪除',k:'Delete',f:()=>delSel()}],'l')}}
+document.addEventListener('keydown',e=>{if(e.target.matches?.('input,textarea'))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='c'&&curD()){window._clipD=JSON.parse(JSON.stringify(curD()))}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='v'&&window._clipD){const k=S.panes[S.active].sym;snap(k);const n={...JSON.parse(JSON.stringify(window._clipD)),id:rid()};(S.draws[k]=S.draws[k]||[]).push(n);sel={k,id:n.id};save();redrawSym(k);selUI()}});
 
 /* ---------- 開始 ---------- */
 window.TSU={get R(){return R},get S(){return S},T,toS,kl};
