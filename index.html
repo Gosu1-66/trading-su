@@ -15,7 +15,7 @@
 [data-th=dark] .lg .ts{color:rgba(255,255,255,.62)}[data-th=dark] .lg{color:#d1d4dc}
 [data-th=dark]{--gap:#222;--bg:#000;--pn:#000;--pn2:#2e2e2e;--hv:#2e2e2e;--ln:#2e2e2e;--tx:#b8b8b8;--tx1:#dbdbdb;--mu:#8c8c8c;--ac:#2962ff;--up:#22ab94;--dn:#f7525f;--wm:rgba(209,212,220,.06);--sh:0 8px 28px rgba(0,0,0,.5)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,"PingFang TC","Microsoft JhengHei",-apple-system,"Segoe UI","Microsoft JhengHei",sans-serif;font-feature-settings:"tnum","cv11";-webkit-font-smoothing:antialiased;overflow:hidden;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,"PingFang TC","Microsoft JhengHei",-apple-system,"Segoe UI","Microsoft JhengHei",sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit;color:inherit}
 svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .num,.p,.c,.ch{font-variant-numeric:tabular-nums}
@@ -281,6 +281,8 @@ nav{display:none}
 #xcard{position:fixed;z-index:60;display:none;min-width:150px;background:rgba(19,19,19,.92);border:1px solid #2e2e2e;border-radius:8px;padding:6px 8px;font-size:11px;color:#b8b8b8;pointer-events:none}#xcard div{display:flex;justify-content:space-between;gap:10px;line-height:17px}#xcard b{color:#dbdbdb;font-weight:500}#xcard .xct{color:#8c8c8c;margin-bottom:2px}
 @media(max-width:900px){body.mnobar #mfc .mfb{display:none}}
 @media(min-width:901px){#lt .i,#top .i,#rail .i,#dtb .i,.tb .i{width:24px;height:24px;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter}}
+/* 圖例文字改成不透明色：半透明文字在 Windows 會失去 ClearType 變糊 */
+[data-th=dark] .lg .t,[data-th=dark] .lg .ts,[data-th=dark] .lg .lsym,[data-th=dark] .lg .ltf,[data-th=dark] .lg .in2,[data-th=dark] .ir2{color:#919192!important}
 .cd{position:absolute;right:0;z-index:4;display:none;color:#fff;font-size:11px;text-align:center;padding:1px 0;pointer-events:none}
 .menu{position:fixed;z-index:45;display:none;background:var(--pn);border-radius:8px;box-shadow:var(--sh);padding:6px 0;min-width:180px}
 .mi{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 16px;cursor:pointer}.mi:hover{background:var(--hv)}.mi.on{color:var(--ac);font-weight:600}.mi.on::after{content:" ✓"}
@@ -2867,7 +2869,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796572724';
+const BUILD='1796572929';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
