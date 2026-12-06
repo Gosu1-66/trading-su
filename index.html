@@ -187,15 +187,15 @@ nav{display:none}
 @media(max-width:900px){#mSrch .sbox{border-radius:0;width:100%;height:100%}#mSrch .sr{padding:0 14px;gap:12px}#mSrch .sh{padding:12px 14px 6px}#mSrch .sc{padding:6px 14px 0}#mSrch .sbg{display:none}#mSrch .sa{opacity:1}#mSrch .sd{display:block}}
 
 /* TV 浮動畫線工具列 */
-#dtb{background:#1e1e1e;border:1px solid #2e2e2e;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.5);padding:4px;gap:2px;height:38px;box-sizing:border-box;color:#dbdbdb;transform:none;left:auto}
+#dtb{background:#131313;border:0;border-radius:6px;box-shadow:0 0 2px #000,0 3px 6px rgba(0,0,0,.4);padding:4px;gap:2px;height:38px;box-sizing:border-box;color:#dbdbdb;transform:none;left:auto}
 #dtb .dtb-b,#favBar button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:2px;min-width:28px;height:28px;padding:0 2px;border:0;border-radius:4px;background:none;color:#dbdbdb;cursor:pointer;font-size:12px;box-shadow:none}
 #dtb .dtb-b:hover,#favBar button:hover{background:#2e2e2e}#dtb .dtb-b.on,#favBar button.on{color:#3179f5}#dtb .dtb-b svg{flex:none}
 #dtb .dtb-b .i{width:20px;height:20px}
 #dtbC{width:auto;border-radius:4px}#dtbCb{position:absolute;left:5px;right:5px;bottom:3px;height:3px;border-radius:1px;background:#2962ff}
 .dtb-w span{padding-right:4px}.dtb-d{width:1px;height:22px;background:#2e2e2e;margin:0 2px}
 .dtb-g{display:inline-flex;width:18px;height:28px;align-items:center;justify-content:center;color:#6a6a6a;cursor:grab;overflow:hidden}.dtb-g svg{flex:none}
-#favBar{position:fixed;z-index:34;display:none;align-items:center;background:#1e1e1e;border:1px solid #2e2e2e;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.5);padding:4px;height:38px;box-sizing:border-box}
-#fbL{display:flex;gap:2px}#favBar svg{width:28px;height:28px}
+#favBar{position:fixed;z-index:34;display:none;align-items:center;background:#131313;border-radius:6px;box-shadow:0 0 2px #000,0 3px 6px rgba(0,0,0,.4);padding:0;height:38px;box-sizing:border-box}
+#fbL{display:flex;gap:0}#favBar svg{width:28px;height:28px}#favBar button{width:38px;height:38px;border-radius:0;color:#b8b8b8;padding:0}#favBar button:hover{background:#2e2e2e;color:#fff}#favBar .dtb-g{width:24px;height:38px}#favBar button:last-child:hover{border-radius:0 6px 6px 0}
 @media(max-width:900px){#favBar{display:none!important}#dtb{left:50%!important;top:calc(48px + env(safe-area-inset-top))!important;transform:translateX(-50%)}}
 #dPal{background:#1e1e1e;border:1px solid #2e2e2e;border-radius:6px}#dPal .pal{grid-template-columns:repeat(10,20px);gap:4px}#dPal .pal button{width:20px;height:20px;border-radius:3px;border:1px solid rgba(255,255,255,.08)}#dPal .pal button:hover{outline:2px solid #fff;outline-offset:1px}
 #tFly .tvmi{display:flex;align-items:center;gap:10px;width:100%;min-width:250px;height:36px;padding:0 10px}#tFly .tvmi svg{width:28px;height:28px;flex:none}#tFly .tvmi span{flex:1;text-align:left}
@@ -2650,7 +2650,7 @@ dragBar($('#dtb'),$('#dtbG'),'dtX','dtY');dragBar($('#favBar'),$('#fbG'),'fbX','
 function barPos(el,kx,ky,dx,dy){S.ui=S.ui||{};const x=S.ui[kx],y=S.ui[ky];el.style.left=(x!=null?Math.min(x,innerWidth-80):dx())+'px';el.style.top=(y!=null?Math.min(y,innerHeight-40):dy())+'px'}
 {const _s=selUI;selUI=function(){_s();if(mobile())return;const g=$('#grid').getBoundingClientRect();barPos($('#dtb'),'dtX','dtY',()=>g.left+g.width/2-180,()=>g.top+10)}}
 function renderFav(){const b=$('#favBar');const ks=(S.favT||[]).filter(k=>TL[k]);if(mobile()||!ks.length||S.ui?.fbOff){b.style.display='none';return}
- $('#fbL').innerHTML=ks.map(k=>`<button data-fk="${k}" title="${TL[k].l}" class="${mode===k?'on':''}">${ico(ICK[k]||'trend')}</button>`).join('');b.style.display='flex';
+ $('#fbL').innerHTML=ks.map(k=>`<button data-fk="${k}" title="${TL[k].l}" class="${(TL[k].g==='cur'?!mode&&(S.cur||'cross')===k:mode===k)?'on':''}">${ico(ICK[k]||'trend')}</button>`).join('');b.style.display='flex';
  const g=$('#grid').getBoundingClientRect();barPos(b,'fbX','fbY',()=>g.right-b.offsetWidth-70,()=>g.top+10)}
 $('#fbL').onclick=e=>{const t=e.target.closest('[data-fk]');if(t){const k=t.dataset.fk;setMode(mode===k?null:k)}};
 {const _t=toolUI;toolUI=function(){_t();try{renderFav()}catch(x){}}}
@@ -2658,6 +2658,8 @@ $('#fbL').onclick=e=>{const t=e.target.closest('[data-fk]');if(t){const k=t.data
 document.addEventListener('click',e=>{const f=e.target.closest('#tFly [data-fv]');if(!f)return;e.stopPropagation();e.preventDefault();const k=f.dataset.fv;S.favT=S.favT||[];S.favT=S.favT.includes(k)?S.favT.filter(x=>x!==k):[...S.favT,k];f.classList.toggle('on',S.favT.includes(k));save();renderFav()},true);
 addEventListener('resize',()=>{try{renderFav()}catch(x){}});
 setTimeout(()=>{try{renderFav()}catch(x){}},500);
+/* 常用工具：照使用者 TV 的常用工具列 */
+if(!S.tvImp7){S.favT=['arrowc','rect','brush','t','hr','cross','path','short','long','circle','fib','gsq','curve','plabel','dprange','v','ext'];S.tvImp7=1;save();setTimeout(()=>{try{renderFav()}catch(x){}},600)}
 
 /* ---------- 開始 ---------- */
 window.TSU={get R(){return R},get S(){return S},T,toS,kl};
