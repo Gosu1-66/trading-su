@@ -299,6 +299,8 @@ nav{display:none}
 #v-tree>.ph,#v-tree .sh4{display:none!important}.trseg{margin:8px 12px!important}
 .otr{display:flex;align-items:center;gap:6px;height:38px;padding:0 6px 0 10px;font-size:14px;color:#dbdbdb;cursor:pointer;border-radius:4px}.otr:hover{background:#1e1e1e}.otr.cur{background:#2e2e2e}.otr>svg{flex:none;color:#dbdbdb}.otr>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.otr.ser>span{font-weight:600}
 .otr.hid>span,.otr.hid>svg:first-child{color:#6a6a6a}.otr .xb{width:28px;height:28px;display:none;place-items:center;color:#8c8c8c}.otr:hover .xb{display:grid}.otr .xb:hover{color:#dbdbdb}.otr.hid .ey,.otr .xb.pin{display:grid}.otr.hid .ey{color:#8c8c8c}
+.patg{margin:0 0 8px}.patT{display:flex;gap:6px;margin-bottom:6px}.patT button{height:30px;padding:0 12px;border-radius:6px;border:1px solid var(--ln);background:none;color:var(--tx);font-size:13px}.patT button.on{background:#dbdbdb;color:#131313;border-color:#dbdbdb}
+.patC{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.patC button{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:76px;padding:6px 6px 5px;border-radius:6px;border:1px solid var(--ln);background:none;color:var(--tx);font-size:11px;line-height:1.2}.patC button svg{color:#ff6a1a}.patC button.on{border-color:#ff6a1a;background:rgba(255,106,26,.12)}.patC button span{max-width:90px;text-align:center}#pDesc{font-size:12px;margin-top:4px;min-height:16px}
 #tvMenu2{position:fixed;z-index:96;display:none;min-width:200px;background:#131313;border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.4);padding:6px;color:#b8b8b8;font-size:14px}#tvMenu2 .tmI{display:flex;align-items:center;width:100%;height:32px;padding:2px 4px;border:0;border-radius:6px;background:none;color:#b8b8b8;font-size:14px;cursor:pointer;text-align:left;white-space:nowrap}#tvMenu2 .tmI:hover{background:#222;color:#dbdbdb}#tvMenu2 .tmN{width:28px;flex:none}#tvMenu2 span{flex:1;padding-left:4px}#tvMenu2 em{font-style:normal;font-size:12px;color:#8c8c8c;padding-left:24px}#tvMenu2 .tmS{height:1px;background:#2e2e2e;margin:6px 0}
 #tvMenu .tmI.dis{opacity:1;color:#5a5a5a;pointer-events:none}#tvMenu .tmArr{font-size:16px!important;color:#8c8c8c!important}
 #dtbT .tcb{position:absolute;left:7px;right:7px;bottom:3px;height:3px;border-radius:1px}
@@ -2986,7 +2988,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796586113';
+const BUILD='1796586891';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3368,6 +3370,30 @@ if(S.layout>1)layoutGrid();
   S.inds.map((d,j)=>`<div class="otr${d.hid?' hid':''}">${SVg('<path d="M5 17l5-5 4 3 9-8"/>')}<span>${IND[d.t]?.l||d.t}</span><button class="xb" data-tig="${j}" title="設定">${SVg(GEAR)}</button><button class="xb" data-tix="${j}" title="移除">${SVg(DEL)}</button><button class="xb ey" data-tie="${j}" title="顯示/隱藏">${SVg(d.hid?EYEX:EYE)}</button></div>`).join('')+
   D.slice().reverse().map(d=>`<div class="otr${d.hid?' hid':''}${sel?.id===d.id?' cur':''}" data-tds="${d.id}">${tIco(d.k)}<span>${TL[d.k]?.l||d.k}${d.txt&&TL[d.k]?.tx?' · '+String(d.txt).slice(0,14).replace(/[<>&]/g,''):''}</span><button class="xb${d.lk?' pin':''}" data-tdl="${d.id}" title="鎖定">${SVg(LCK)}</button><button class="xb" data-tdx="${d.id}" title="刪除">${SVg(DEL)}</button><button class="xb ey" data-tdh="${d.id}" title="顯示/隱藏">${SVg(d.hid?EYEX:EYE)}</button></div>`).join('');dataWin()};
  renderTree()}}
+/* ---------- 手畫找形態：加「古典型態」與「SMC / ICT 模型」範例，點一下就套用並開始找 ---------- */
+const PATS={'古典型態':[
+ ['頭肩頂',[.2,.6,.42,.88,.42,.6,.15],'左肩、頭、右肩，跌破頸線看跌'],['頭肩底',[.8,.4,.58,.12,.58,.4,.85],'倒過來的頭肩，突破頸線看漲'],
+ ['雙頂 M頭',[.2,.85,.5,.85,.15],'兩次碰到同一高點失敗，看跌'],['雙底 W底',[.8,.15,.5,.15,.85],'兩次守住同一低點，看漲'],
+ ['三重頂',[.2,.82,.5,.82,.5,.82,.15],'三次碰高失敗'],['三重底',[.8,.18,.5,.18,.5,.18,.85],'三次守住低點'],
+ ['對稱三角收斂',[.1,.9,.25,.75,.38,.62,.48,.55],'高點越來越低、低點越來越高，等突破'],['上升三角',[.1,.8,.35,.8,.55,.8,.7,.95],'壓力水平、低點墊高，常向上突破'],
+ ['下降三角',[.9,.2,.65,.2,.45,.2,.3,.05],'支撐水平、高點下壓，常向下跌破'],['上升楔形',[.1,.45,.3,.6,.48,.7,.62,.74,.4],'兩條上升線收斂，看跌'],
+ ['下降楔形',[.9,.55,.7,.4,.52,.3,.38,.26,.6],'兩條下降線收斂，看漲'],['多頭旗形',[.05,.75,.65,.7,.6,.65,.55,.95],'急漲旗桿後小幅回檔，續漲'],
+ ['空頭旗形',[.95,.25,.35,.3,.4,.35,.45,.05],'急跌旗桿後小幅反彈，續跌'],['杯柄',[.85,.55,.32,.25,.32,.55,.85,.72,.76,.95],'圓弧杯底加小柄，看漲'],
+ ['圓弧底',[.9,.6,.38,.24,.2,.24,.38,.6,.9],'慢慢打底翻多'],['V 型反轉',[.9,.55,.1,.55,.92],'急跌後急漲'],['矩形整理',[.3,.7,.3,.7,.3,.7,.3],'在區間上下來回']],
+'SMC / ICT':[
+ ['ICT 2022 模型（多）',[.6,.7,.45,.55,.18,.62,.46,.92],'掃前低流動性 → 結構轉變 MSS → 回到 FVG → 上漲'],['ICT 2022 模型（空）',[.4,.3,.55,.45,.82,.38,.54,.08],'掃前高流動性 → MSS 向下 → 回到 FVG → 下跌'],
+ ['獨角獸模型（多）',[.5,.3,.62,.14,.72,.46,.96],'掃低 → 突破形成 Breaker → 回測 Breaker 與 FVG 重疊區 → 上漲'],['獨角獸模型（空）',[.5,.7,.38,.86,.28,.54,.04],'掃高 → 跌破形成 Breaker → 回測重疊區 → 下跌'],
+ ['AMD 三段式（多）',[.5,.55,.47,.53,.49,.22,.6,.95],'盤整吸籌 → 假跌破操縱 → 拉升派發'],['AMD 三段式（空）',[.5,.45,.53,.47,.51,.78,.4,.05],'盤整 → 假突破操縱 → 下殺'],
+ ['結構轉變 CHoCH（多）',[.9,.6,.75,.4,.55,.24,.72,.6,.88],'下跌結構中第一次突破前高'],['結構轉變 CHoCH（空）',[.1,.4,.25,.6,.45,.76,.28,.4,.12],'上漲結構中第一次跌破前低'],
+ ['流動性掃蕩 海龜湯（多）',[.6,.38,.55,.4,.52,.22,.8],'跌破等低點掃停損後快速收回'],['流動性掃蕩 海龜湯（空）',[.4,.62,.45,.6,.48,.78,.2],'突破等高點掃停損後快速跌回'],
+ ['訂單塊回測 OB（多）',[.3,.24,.82,.7,.38,.95],'強勢上漲前最後一根跌K，回測後續漲'],['訂單塊回測 OB（空）',[.7,.76,.18,.3,.62,.05],'強勢下跌前最後一根漲K，回測後續跌'],
+ ['FVG 回補（多）',[.2,.3,.75,.8,.55,.9],'急漲留下缺口，回補缺口後續漲'],['FVG 回補（空）',[.8,.7,.25,.2,.45,.1],'急跌留下缺口，回補後續跌']]};
+{const pc=$('#padc');if(pc){pc.insertAdjacentHTML('beforebegin','<div class="patg"><div class="patT"></div><div class="patC"></div><div class="mu" id="pDesc"></div></div>');
+ let pg=Object.keys(PATS)[0];const box=pc.previousElementSibling;
+ const ren=()=>{box.querySelector('.patT').innerHTML=Object.keys(PATS).map(g=>`<button class="${g===pg?'on':''}" data-pg="${g}">${g}</button>`).join('');box.querySelector('.patC').innerHTML=PATS[pg].map(([n,v],i)=>{const W=44,H=18;return `<button data-pi="${i}"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><polyline fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" points="${v.map((y,j)=>`${(j/(v.length-1)*(W-2)+1).toFixed(1)},${((1-y)*(H-2)+1).toFixed(1)}`).join(' ')}"/></svg><span>${n}</span></button>`}).join('')};
+ box.onclick=e=>{const g=e.target.closest('[data-pg]');if(g){pg=g.dataset.pg;ren();return}const b=e.target.closest('[data-pi]');if(!b)return;const[n,v,ds]=PATS[pg][+b.dataset.pi];box.querySelectorAll('.patC button').forEach(x=>x.classList.toggle('on',x===b));$('#pDesc').textContent=n+'：'+ds;
+  const r=pc.getBoundingClientRect(),W=r.width,H=r.height,px=W*.08,py=H*.12;pts=[];const N=120;for(let i=0;i<=N;i++){const x=i/N*(v.length-1),j=Math.min(v.length-2,Math.floor(x)),f=x-j,y=v[j]+(v[j+1]-v[j])*f;pts.push([px+i/N*(W-2*px),py+(1-y)*(H-2*py)])}padDraw();scan()};
+ ren()}}
 
 /* ---------- 開始 ---------- */
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid()};
