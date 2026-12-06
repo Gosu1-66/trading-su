@@ -1386,8 +1386,16 @@ function drawD(r,c,pw,ph){
    case 'cyc':{const dx=Math.abs(b.x-a.x)||20;for(let xx=a.x;xx<pw+dx;xx+=dx)L({x:xx,y:0},{x:xx,y:ph});break}
    case 'tcyc':{const dx=Math.abs(b.x-a.x)||20,hh=Math.abs(b.y-a.y)||40;for(let xx=Math.min(a.x,b.x);xx<pw;xx+=dx){c.beginPath();c.ellipse(xx+dx/2,a.y,dx/2,hh,0,Math.PI,0);c.stroke()}g.segs.push([a.x,a.y,b.x,a.y]);break}
    case 'sine':{const dx=Math.abs(b.x-a.x)||20,am=(b.y-a.y);c.beginPath();for(let xx=Math.min(a.x,b.x);xx<pw;xx+=2){const yy=a.y+am*Math.sin((xx-a.x)/dx*Math.PI-Math.PI/2+Math.PI/2);xx===Math.min(a.x,b.x)?c.moveTo(xx,yy):c.lineTo(xx,yy)}c.stroke();g.segs.push([a.x,a.y,b.x,b.y]);break}
-   case 'long':case 'short':{if(P.length<3)break;const x1=Math.min(a.x,b.x),x2=Math.max(a.x,b.x,a.x+60),e=pa.p,tp=pb.p,sl=x.pts[2].p;BX(x1,a.y,x2,b.y,x.pf||'rgba(8,153,129,.18)');BX(x1,a.y,x2,d.y,x.sf||'rgba(242,54,69,.18)');c.strokeStyle=x.c||'#787b86';c.lineWidth=1;L({x:x1,y:a.y},{x:x2,y:a.y});const rr=Math.abs(tp-e)/(Math.abs(e-sl)||1e-12);
-    TX(`目標 ${fmt(tp)} (${((tp-e)/e*100).toFixed(2)}%)`,x1+4,b.y+(b.y<a.y?14:-5),{col:'#089981',fs:11,b:1});TX(`停損 ${fmt(sl)} (${((sl-e)/e*100).toFixed(2)}%)`,x1+4,d.y+(d.y<a.y?14:-5),{col:'#f23645',fs:11,b:1});TX(`${x.k==='long'?'多':'空'} ${fmt(e)}  風報比 ${rr.toFixed(2)}`,x1+4,a.y-4,{col:txc,fs:11});break}
+   case 'long':case 'short':{if(P.length<3)break;const x1=Math.min(a.x,b.x),x2=Math.max(a.x,b.x,a.x+60),e=pa.p,tp=pb.p,sl=x.pts[2].p,xm=(x1+x2)/2;
+    const PF=x.pf||'rgba(8,153,129,.18)',SF=x.sf||'rgba(242,54,69,.18)',solid=cc=>a2c(c2a(cc).h,1);BX(x1,a.y,x2,b.y,PF);BX(x1,a.y,x2,d.y,SF);
+    const lb=r.data[r.data.length-1];let pnlP=null;if(lb&&lb.time>=pa.t){const lx=Math.min(x2,X(lb.time)??x2),ly=Y(lb.close);if(ly!=null){const win=(x.k==='long')===(lb.close>=e);BX(x1,a.y,lx,ly,win?PF:SF);c.save();c.setLineDash([3,3]);c.strokeStyle=x.c||'#808080';c.lineWidth=1;L(a,{x:lx,y:ly});c.restore();pnlP=lb.close}}
+    c.setLineDash([]);c.strokeStyle=x.c||'#808080';c.lineWidth=x.w||1;L({x:x1,y:a.y},{x:x2,y:a.y});
+    const dec=(String(fmt(e)).split('.')[1]||'').length,tick=Math.pow(10,-dec),acc=x.acc??1000,riskP=x.risk??25,rAmt=acc*riskP/100,tpd=Math.abs(tp-e),sld=Math.abs(e-sl),qty=rAmt/(sld||1e-12),rr=tpd/(sld||1e-12),nf=v=>v.toLocaleString('en-US',{maximumFractionDigits:2});
+    const tl=`目標：${fmt(tpd)} (${(tpd/e*100).toFixed(3)}%) ${nf(Math.round(tpd/tick))}, 金額：${nf(acc+qty*tpd)}`,sl2=`停損：${fmt(sld)} (${(sld/e*100).toFixed(3)}%) ${nf(Math.round(sld/tick))}, 金額：${nf(acc-rAmt)}`;
+    const pnl=pnlP==null?0:(x.k==='long'?pnlP-e:e-pnlP)*qty,ml=`${pnlP==null?'未平倉盈虧':'已平倉盈虧'}：${nf(pnl)}, 數量：${nf(qty)}\n風險/報酬比：${rr.toFixed(2).replace(/\.?0+$/,'')}`;
+    const fs=x.fs||12,tY=Math.min(b.y,d.y),bY=Math.max(b.y,d.y),up=b.y<a.y;
+    TX(tl,xm,(up?tY-8:bY+fs+8),{al:'c',bg:solid(PF),col:x.tc||'#fff',fs});TX(sl2,xm,(up?bY+fs+8:tY-8),{al:'c',bg:solid(SF),col:x.tc||'#fff',fs});TX(ml,xm,a.y+fs+6,{al:'c',bg:solid(pnl>=0?PF:SF),bd:'#fff',col:x.tc||'#fff',fs});
+    if(x.plab!==0){AXP(tp,b.y,solid(PF));AXP(e,a.y,x.c||'#808080');AXP(sl,d.y,solid(SF))}break}
    case 'pfc':{L(a,b);AH(a,b);const dp=pb.p-pa.p,bars=Math.round((pb.t-pa.t)/B);TX(`${dp>=0?'+':''}${fmt(dp,pa.p)} (${(dp/pa.p*100).toFixed(2)}%) · ${bars} 根`,b.x+6,b.y,{bg:dp>=0?'#089981':'#f23645',col:'#fff',b:1,fs:11});break}
    case 'barsp':{const dd=r.data.filter(z=>z.time>=Math.min(pa.t,pb.t)&&z.time<=Math.max(pa.t,pb.t));if(!dd.length)break;const sh=Math.max(pa.t,pb.t)+B,dp=dd[dd.length-1].close-dd[0].open;BX(a.x,Y(Math.max(...dd.map(z=>z.high))),b.x,Y(Math.min(...dd.map(z=>z.low))),al(col,.06),al(col,.5));
     dd.forEach((z,i)=>{const xx=X(sh+i*B),bw=Math.max(1,(X(sh+B)-X(sh))*.6),off=dd[dd.length-1].close-dd[0].open;const o=Y(z.open+off),cc=Y(z.close+off),hi=Y(z.high+off),lo=Y(z.low+off);if([xx,o,cc,hi,lo].some(v=>v==null))return;c.strokeStyle=al(col,.6);c.lineWidth=1;c.beginPath();c.moveTo(xx,hi);c.lineTo(xx,lo);c.stroke();c.fillStyle=al(col,z.close>=z.open?.25:.6);c.fillRect(xx-bw/2,Math.min(o,cc),bw,Math.max(1,Math.abs(cc-o)))});break}
@@ -2886,7 +2894,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796578826';
+const BUILD='1796578960';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3022,7 +3030,7 @@ function dsRender(){const d=dsD;if(!d)return;const B=dlg.querySelector('.dsBody'
   else if(k==='v'){h+=dsLineRow(d,'線形圖')+`<div class="dsR">${dsCk('tlab',d.tlab,'時間標籤')}</div>`}
   else if(k==='crossl'){h+=dsLineRow(d,'線形圖')+`<div class="dsR">${dsCk('plab',d.plab!==0,'價格標籤')}</div><div class="dsR">${dsCk('tlab',d.tlab!==0,'時間標籤')}</div>`}
   else if(k==='fib'){const lv=d.lv||FIB.map((l,i)=>[l,FIBC[i]]);h+=`<div class="dsR"><span class="dsL">趨勢線</span>${dsCol('c',d.c)}${dsSel('w',[[1,'1px'],[2,'2px'],[3,'3px'],[4,'4px']],d.w||1)}</div><div class="dsR"><span class="dsL">延伸</span>${dsSel('ext',[[0,'不要延長'],[1,'向右延長線']],d.ext||0)}</div><div class="dsR">${dsCk('fill',d.fill,'背景')}${dsCk('rev',d.rev,'反轉')}</div><div class="dsR">${dsCk('pct',d.pct,'百分比')}</div><div class="dsHd2">水平</div><div class="dsLv">${lv.map((l,i)=>`<div class="dsR"><input class="dsN" data-lv="${i}" value="${l[0]}">${dsCol('lv'+i,l[1])}<button class="dsDel" data-lvx="${i}">✕</button></div>`).join('')}<button class="dsAdd">＋ 新增水平</button></div>`}
-  else if(k==='long'||k==='short'){h+=`<div class="dsR"><span class="dsL">線條</span>${dsCol('c',d.c||'#808080')}</div><div class="dsR"><span class="dsL">停損顏色</span>${dsCol('sf',d.sf||'rgba(242,54,69,.18)')}</div><div class="dsR"><span class="dsL">目標顏色</span>${dsCol('pf',d.pf||'rgba(8,153,129,.18)')}</div><div class="dsHd2">輸入</div><div class="dsR"><span class="dsL">帳戶大小</span><input class="dsN" data-n2="acc" value="${d.acc??1000}"></div><div class="dsR"><span class="dsL">風險</span><input class="dsN" data-n2="risk" value="${d.risk??1}"><span>%</span></div>`}
+  else if(k==='long'||k==='short'){h+=`<div class="dsR"><span class="dsL">線條</span>${dsCol('c',d.c||'#808080')}</div><div class="dsR"><span class="dsL">停損顏色</span>${dsCol('sf',d.sf||'rgba(242,54,69,.18)')}</div><div class="dsR"><span class="dsL">目標顏色</span>${dsCol('pf',d.pf||'rgba(8,153,129,.18)')}</div><div class="dsR">${dsCk('plab',d.plab!==0,'價格標籤')}</div><div class="dsHd2">輸入</div><div class="dsR"><span class="dsL">帳戶大小</span><input class="dsN" data-n2="acc" value="${d.acc??1000}"></div><div class="dsR"><span class="dsL">風險</span><input class="dsN" data-n2="risk" value="${d.risk??25}"><span>%</span></div>`}
   else{if(isRect||k==='rect')h+=`<div class="dsR"><span class="dsL">延伸</span>${dsSel('ext',[[0,'不要延長'],[2,'向左延長'],[1,'向右延長'],[3,'左右延長']],d.ext||0)}</div>`;
    h+=dsLineRow(d,isRect||fill?'框線':'線形圖');
    if(isRect)h+=`<div class="dsR"><label class="dsCk"><input type="checkbox" data-k="mlOn" ${d.ml?'checked':''}>中線</label>${dsCol('ml',d.ml||'rgba(149,152,161,1)')}</div>`;
