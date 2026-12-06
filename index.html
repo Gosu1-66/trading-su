@@ -271,7 +271,7 @@ nav{display:none}
 #mInd h3{font-size:20px;font-weight:600;color:#dbdbdb;padding:18px 20px 12px;margin:0;display:flex;justify-content:space-between;align-items:center}
 #mInd .sh{margin:0 20px 10px;border:1px solid #3a3a3a;border-radius:8px;height:38px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#131313}#mInd .sh input{background:none;border:0;color:#dbdbdb;font-size:14px;flex:1;outline:0}
 #mInd .indw{display:flex;flex:1;min-height:0;border-top:1px solid #2e2e2e}
-#indTabs{width:200px;flex:none;padding:10px;overflow:auto;border-right:1px solid #2e2e2e}#indTabs .ih{font-size:11px;color:#8c8c8c;padding:8px 8px 4px}
+#indTabs{display:block!important;width:200px;flex:none;padding:10px;overflow:auto;border-right:1px solid #2e2e2e}#indTabs .ih{font-size:11px;color:#8c8c8c;padding:8px 8px 4px}
 #indTabs .ig{display:flex;align-items:center;gap:10px;width:100%;height:36px;padding:0 10px;border-radius:6px;color:#dbdbdb;font-size:14px;background:none;border:0;cursor:pointer;text-align:left}#indTabs .ig:hover{background:#222}#indTabs .ig.on{background:#2e2e2e}#indTabs .ig svg{width:20px;height:20px;color:#b8b8b8}
 #mInd .indR{flex:1;min-width:0;display:flex;flex-direction:column}#indChips{display:flex;gap:6px;padding:10px 14px 4px;flex-wrap:wrap}#indChips:empty{display:none}#indChips .chip{height:28px;border-radius:6px;padding:0 10px;font-size:13px;background:none;border:1px solid #3a3a3a;color:#dbdbdb}#indChips .chip.on{background:#dbdbdb;color:#131313;border-color:#dbdbdb}
 #indL{flex:1;overflow:auto;padding:4px 6px 10px}#indL .lh{font-size:11px;color:#8c8c8c;padding:8px 10px 4px}
@@ -2962,7 +2962,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796581276';
+const BUILD='1796581342';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
