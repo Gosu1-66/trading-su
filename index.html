@@ -2814,12 +2814,12 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796568180';
+const BUILD='1796568427';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
  try{for(const x of await navigator.serviceWorker?.getRegistrations?.()||[])await x.update()}catch(e){}
- location.reload()}catch(e){}}
+ if(sessionStorage.getItem('tsuRl')===m[1])return;sessionStorage.setItem('tsuRl',m[1]);const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}catch(e){}}
 setInterval(verChk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verChk()});
 if(!S.tvImp8){S.mag=0;S.tvImp8=1;save();try{toolUI()}catch(e){}}
 
