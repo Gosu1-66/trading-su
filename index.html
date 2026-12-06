@@ -277,6 +277,7 @@ nav{display:none}
 #mMenu .oct button{flex:none;display:flex!important;flex-direction:column!important;align-items:center;gap:3px;width:58px;height:58px;padding:6px 0!important;border:0;border-radius:12px;background:none!important;color:var(--tx);font-size:10px}#mMenu .oct button svg{width:22px;height:22px}#mMenu .oct button.on{background:rgba(41,98,255,.15)!important;color:#5b9cf6;box-shadow:inset 0 0 0 1px #2962ff}
 #mMenu .oseg{display:flex;background:var(--pn2,#2e2e2e);border-radius:10px;padding:3px}#mMenu .oseg button{flex:1;height:30px;border:0;border-radius:8px;background:none!important;color:var(--tx);font-size:13px}#mMenu .oseg button.on{background:var(--tx1,#dbdbdb)!important;color:#000;font-weight:600}
 #mMenu .ochips{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--pn2,#2e2e2e);border-radius:10px;padding:3px}#mMenu .ochips button{height:30px;border:0;border-radius:8px;background:none!important;color:var(--tx);font-size:12px;padding:0 4px!important;width:auto}#mMenu .ochips button.on{background:var(--tx1,#dbdbdb)!important;color:#000;font-weight:600}
+#mMenu .otile2 span,#mMenu .oct button span{font-size:11px!important;white-space:nowrap;line-height:1.2}#mMenu .oct button{width:64px}#mMenu .ochips button{font-size:12px!important;white-space:nowrap}
 #xcard{position:fixed;z-index:60;display:none;min-width:150px;background:rgba(19,19,19,.92);border:1px solid #2e2e2e;border-radius:8px;padding:6px 8px;font-size:11px;color:#b8b8b8;pointer-events:none}#xcard div{display:flex;justify-content:space-between;gap:10px;line-height:17px}#xcard b{color:#dbdbdb;font-weight:500}#xcard .xct{color:#8c8c8c;margin-bottom:2px}
 @media(max-width:900px){body.mnobar #mfc .mfb{display:none}}
 .cd{position:absolute;right:0;z-index:4;display:none;color:#fff;font-size:11px;text-align:center;padding:1px 0;pointer-events:none}
@@ -2865,7 +2866,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796571615';
+const BUILD='1796571673';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
