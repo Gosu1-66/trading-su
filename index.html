@@ -2839,7 +2839,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796570859';
+const BUILD='1796570938';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3009,7 +3009,7 @@ document.addEventListener('mousemove',e=>{if(mode||pend||document.body.classList
   const tgt=[r.cv,...r.cv.querySelectorAll('canvas,td,tr')];if(cur!==curHover||true){tgt.forEach(el=>el.style.cursor=cur)}if(!cur)applyCursor();curHover=cur;
   /* 矩形選取中、沒文字 → 滑進去顯示「＋ 新增文字」 */
   const d=curD();r._addTx=!!(d&&d.k==='rect'&&!d.txt&&h&&h.d.id===d.id&&h.j<0);if(r._addTx!==r._addTxP){r._addTxP=r._addTx;sched(r)}}});
-{const _o=ovDraw;ovDraw=function(r){_o(r);try{if(!r._addTx)return;const d=curD();const g=d&&r.gm?.[d.id];if(!g||!g.HX)return;const c=r.ov.getContext('2d');const cx=(g.HX[0][0]+g.HX[1][0])/2,cy=(g.HX[0][1]+g.HX[1][1])/2;c.font='italic 14px -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,"PingFang TC",sans-serif';c.fillStyle='rgba(219,219,219,.55)';c.textAlign='center';c.textBaseline='middle';c.fillText('＋ 新增文字',cx,cy)}catch(e){}}}
+{const _o=ovDraw;ovDraw=function(r){_o(r);try{if(!r._addTx)return;const d=curD();const g=d&&r.gm?.[d.id];if(!g||!g.HX||d.txt||dsD)return;const c=r.ov.getContext('2d');const cx=(g.HX[0][0]+g.HX[1][0])/2,cy=(g.HX[0][1]+g.HX[1][1])/2;c.font='italic 14px -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,"PingFang TC",sans-serif';c.fillStyle='rgba(219,219,219,.55)';c.textAlign='center';c.textBaseline='middle';c.fillText('＋ 新增文字',cx,cy)}catch(e){}}}
 
 /* ---------- 開始 ---------- */
 window.TSU={get R(){return R},get S(){return S},T,toS,kl};
