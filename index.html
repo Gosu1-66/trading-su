@@ -300,7 +300,7 @@ nav{display:none}
 .otr{display:flex;align-items:center;gap:6px;height:38px;padding:0 6px 0 10px;font-size:14px;color:#dbdbdb;cursor:pointer;border-radius:4px}.otr:hover{background:#1e1e1e}.otr.cur{background:#2e2e2e}.otr>svg{flex:none;color:#dbdbdb}.otr>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.otr.ser>span{font-weight:600}
 .otr.hid>span,.otr.hid>svg:first-child{color:#6a6a6a}.otr .xb{width:28px;height:28px;display:none;place-items:center;color:#8c8c8c}.otr:hover .xb{display:grid}.otr .xb:hover{color:#dbdbdb}.otr.hid .ey,.otr .xb.pin{display:grid}.otr.hid .ey{color:#8c8c8c}
 .patg{margin:0 0 8px}.patT{display:flex;gap:6px;margin-bottom:6px}.patT button{height:30px;padding:0 12px;border-radius:6px;border:1px solid var(--ln);background:none;color:var(--tx);font-size:13px}.patT button.on{background:#dbdbdb;color:#131313;border-color:#dbdbdb}
-.patC{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.patC button{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:76px;padding:6px 6px 5px;border-radius:6px;border:1px solid var(--ln);background:none;color:var(--tx);font-size:11px;line-height:1.2}.patC button svg{color:#ff6a1a}.patC button.on{border-color:#ff6a1a;background:rgba(255,106,26,.12)}.patC button span{max-width:90px;text-align:center}#pDesc{font-size:12px;margin-top:4px;min-height:16px}
+.patC{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.patC button{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:76px;padding:6px 6px 5px;border-radius:6px;border:1px solid var(--ln);background:none;color:var(--tx);font-size:11px;line-height:1.2}.patC button svg{color:#ff6a1a}.patC button.on{border-color:#ff6a1a;background:rgba(255,106,26,.12)}.patC button span{max-width:90px;text-align:center}#pDesc{font-size:12px;margin-top:4px;min-height:16px}#patSel{width:100%;height:36px;border-radius:8px;font-size:14px}
 #tvMenu2{position:fixed;z-index:96;display:none;min-width:200px;background:#131313;border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.4);padding:6px;color:#b8b8b8;font-size:14px}#tvMenu2 .tmI{display:flex;align-items:center;width:100%;height:32px;padding:2px 4px;border:0;border-radius:6px;background:none;color:#b8b8b8;font-size:14px;cursor:pointer;text-align:left;white-space:nowrap}#tvMenu2 .tmI:hover{background:#222;color:#dbdbdb}#tvMenu2 .tmN{width:28px;flex:none}#tvMenu2 span{flex:1;padding-left:4px}#tvMenu2 em{font-style:normal;font-size:12px;color:#8c8c8c;padding-left:24px}#tvMenu2 .tmS{height:1px;background:#2e2e2e;margin:6px 0}
 #tvMenu .tmI.dis{opacity:1;color:#5a5a5a;pointer-events:none}#tvMenu .tmArr{font-size:16px!important;color:#8c8c8c!important}
 #dtbT .tcb{position:absolute;left:7px;right:7px;bottom:3px;height:3px;border-radius:1px}
@@ -1776,6 +1776,7 @@ function shape(){
  for(let i=0;i<M;i++)if(v[i]==null){let a=i-1,b=i+1;while(a>=0&&v[a]==null)a--;while(b<M&&v[b]==null)b++;v[i]=a<0?v[b]:b>=M?v[a]:v[a]+(v[b]-v[a])*(i-a)/(b-a)}
  return zn(v);
 }
+const cspark=d=>{const b=d.length>44?d.slice(-44):d,mn=Math.min(...b.map(x=>x.low)),mx=Math.max(...b.map(x=>x.high)),W=110,H=32,w=W/b.length,Y=v=>(H-1-(v-mn)/((mx-mn)||1)*(H-2)).toFixed(1);return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${b.map((x,i)=>{const cx=(i+.5)*w,up=x.close>=x.open,col=up?'#22ab94':'#f7525f',t=Y(Math.max(x.open,x.close)),bt=Y(Math.min(x.open,x.close));return `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${Y(x.high)}" y2="${Y(x.low)}" stroke="${col}" stroke-width=".6"/><rect x="${(cx-w*.35).toFixed(1)}" y="${t}" width="${(w*.7).toFixed(1)}" height="${Math.max(.6,bt-t).toFixed(1)}" fill="${col}"/>`}).join('')}</svg>`};
 const spark=c=>{const mn=Math.min(...c),mx=Math.max(...c)||1;return `<svg viewBox="0 0 110 32" width="110" height="32"><polyline fill="none" stroke="#ff6a1a" stroke-width="1.5" points="${c.map((v,i)=>`${(i/(c.length-1)*108+1).toFixed(1)},${(31-(v-mn)/((mx-mn)||1)*30).toFixed(1)}`).join(' ')}"/></svg>`};
 let scanning=false;
 async function scan(){
@@ -1784,11 +1785,11 @@ async function scan(){
  const U=u==='w'?S.watch.filter(k=>k[0]!=='#'):Object.keys(T).filter(k=>ex(k)===ex(S.panes[S.active].sym)&&mk(k)===mk(S.panes[S.active].sym)).sort((a,b)=>T[b].v-T[a].v).slice(0,+u);
  if(!U.length){$('#pProg').textContent='行情還在載入，稍等再試';return}
  scanning=true;const res=[],q=U.slice();let n=0;$('#pRes').innerHTML='';
- const run=async()=>{while(q.length){const k=q.shift();try{const d=await kl(k,tf,L);if(d.length>=L*.8){const c=d.map(b=>b.close),z=zn(resample(c,M));res.push({k,s:z.reduce((s,x,i)=>s+x*sh[i],0)/M,c})}}catch(e){}n++;$('#pProg').textContent=`掃描中 ${n}/${U.length}（${TF[tf][2]}線）`}};
+ const run=async()=>{while(q.length){const k=q.shift();try{const d=await kl(k,tf,L);if(d.length>=L*.8){const c=d.map(b=>b.close),z=zn(resample(c,M));res.push({k,s:z.reduce((s,x,i)=>s+x*sh[i],0)/M,c,d})}}catch(e){}n++;$('#pProg').textContent=`掃描中 ${n}/${U.length}（${TF[tf][2]}線）`}};
  await Promise.all(Array.from({length:6},run));
  res.sort((a,b)=>b.s-a.s);scanning=false;
  $('#pProg').textContent=`找完了：${U.length} 個商品，${TF[tf][2]}線最近 ${L} 根，相似度最高的：`;
- $('#pRes').innerHTML=res.slice(0,12).map(x=>`<div class="res" data-go="${x.k}"><div><b>${nm(x.k)}</b> <span class="mu">${EXN[ex(x.k)]}</span></div>${spark(x.c)}<b class="num" style="text-align:right">${Math.max(0,x.s*100).toFixed(0)}%</b></div>`).join('');
+ $('#pRes').innerHTML=res.slice(0,12).map(x=>`<div class="res" data-go="${x.k}"><div><b>${nm(x.k)}</b> <span class="mu">${EXN[ex(x.k)]}</span></div>${cspark(x.d)}<b class="num" style="text-align:right">${Math.max(0,x.s*100).toFixed(0)}%</b></div>`).join('');
 }
 $('#pGo').onclick=scan;$('#pClr').onclick=()=>{pts=[];padDraw()};
 $('#pRes').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){$('#mPat').classList.remove('on');setSym(g.dataset.go)}});
@@ -2988,7 +2989,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796586891';
+const BUILD='1796598632';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3371,7 +3372,7 @@ if(S.layout>1)layoutGrid();
   D.slice().reverse().map(d=>`<div class="otr${d.hid?' hid':''}${sel?.id===d.id?' cur':''}" data-tds="${d.id}">${tIco(d.k)}<span>${TL[d.k]?.l||d.k}${d.txt&&TL[d.k]?.tx?' · '+String(d.txt).slice(0,14).replace(/[<>&]/g,''):''}</span><button class="xb${d.lk?' pin':''}" data-tdl="${d.id}" title="鎖定">${SVg(LCK)}</button><button class="xb" data-tdx="${d.id}" title="刪除">${SVg(DEL)}</button><button class="xb ey" data-tdh="${d.id}" title="顯示/隱藏">${SVg(d.hid?EYEX:EYE)}</button></div>`).join('');dataWin()};
  renderTree()}}
 /* ---------- 手畫找形態：加「古典型態」與「SMC / ICT 模型」範例，點一下就套用並開始找 ---------- */
-const PATS={'古典型態':[
+const PATS={'傳統型態':[
  ['頭肩頂',[.2,.6,.42,.88,.42,.6,.15],'左肩、頭、右肩，跌破頸線看跌'],['頭肩底',[.8,.4,.58,.12,.58,.4,.85],'倒過來的頭肩，突破頸線看漲'],
  ['雙頂 M頭',[.2,.85,.5,.85,.15],'兩次碰到同一高點失敗，看跌'],['雙底 W底',[.8,.15,.5,.15,.85],'兩次守住同一低點，看漲'],
  ['三重頂',[.2,.82,.5,.82,.5,.82,.15],'三次碰高失敗'],['三重底',[.8,.18,.5,.18,.5,.18,.85],'三次守住低點'],
@@ -3388,12 +3389,17 @@ const PATS={'古典型態':[
  ['流動性掃蕩 海龜湯（多）',[.6,.38,.55,.4,.52,.22,.8],'跌破等低點掃停損後快速收回'],['流動性掃蕩 海龜湯（空）',[.4,.62,.45,.6,.48,.78,.2],'突破等高點掃停損後快速跌回'],
  ['訂單塊回測 OB（多）',[.3,.24,.82,.7,.38,.95],'強勢上漲前最後一根跌K，回測後續漲'],['訂單塊回測 OB（空）',[.7,.76,.18,.3,.62,.05],'強勢下跌前最後一根漲K，回測後續跌'],
  ['FVG 回補（多）',[.2,.3,.75,.8,.55,.9],'急漲留下缺口，回補缺口後續漲'],['FVG 回補（空）',[.8,.7,.25,.2,.45,.1],'急跌留下缺口，回補後續跌']]};
-{const pc=$('#padc');if(pc){pc.insertAdjacentHTML('beforebegin','<div class="patg"><div class="patT"></div><div class="patC"></div><div class="mu" id="pDesc"></div></div>');
- let pg=Object.keys(PATS)[0];const box=pc.previousElementSibling;
- const ren=()=>{box.querySelector('.patT').innerHTML=Object.keys(PATS).map(g=>`<button class="${g===pg?'on':''}" data-pg="${g}">${g}</button>`).join('');box.querySelector('.patC').innerHTML=PATS[pg].map(([n,v],i)=>{const W=44,H=18;return `<button data-pi="${i}"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><polyline fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" points="${v.map((y,j)=>`${(j/(v.length-1)*(W-2)+1).toFixed(1)},${((1-y)*(H-2)+1).toFixed(1)}`).join(' ')}"/></svg><span>${n}</span></button>`}).join('')};
- box.onclick=e=>{const g=e.target.closest('[data-pg]');if(g){pg=g.dataset.pg;ren();return}const b=e.target.closest('[data-pi]');if(!b)return;const[n,v,ds]=PATS[pg][+b.dataset.pi];box.querySelectorAll('.patC button').forEach(x=>x.classList.toggle('on',x===b));$('#pDesc').textContent=n+'：'+ds;
-  const r=pc.getBoundingClientRect(),W=r.width,H=r.height,px=W*.08,py=H*.12;pts=[];const N=120;for(let i=0;i<=N;i++){const x=i/N*(v.length-1),j=Math.min(v.length-2,Math.floor(x)),f=x-j,y=v[j]+(v[j+1]-v[j])*f;pts.push([px+i/N*(W-2*px),py+(1-y)*(H-2*py)])}padDraw();scan()};
- ren()}}
+{const pc=$('#padc');if(pc){pc.insertAdjacentHTML('beforebegin','<div class="patg"><div class="patT"></div><select class="sec" id="patSel"></select><div class="mu" id="pDesc"></div></div>');
+ let pg=Object.keys(PATS)[0],cand=null;const box=pc.previousElementSibling,sl=$('#patSel');
+ const drawC=()=>{if(!cand)return;const c=pc.getContext('2d'),k=devicePixelRatio,r=pc.getBoundingClientRect(),W=r.width,H=r.height;c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,W,H);const mn=Math.min(...cand.map(x=>x.l)),mx=Math.max(...cand.map(x=>x.h)),px=W*.06,py=H*.08,w=(W-2*px)/cand.length,Y=v=>py+(1-(v-mn)/((mx-mn)||1))*(H-2*py);cand.forEach((x,i)=>{const cx=px+(i+.5)*w,up=x.c>=x.o,col=up?'#22ab94':'#f7525f';c.strokeStyle=col;c.fillStyle=col;c.lineWidth=1;c.beginPath();c.moveTo(Math.round(cx)+.5,Y(x.h));c.lineTo(Math.round(cx)+.5,Y(x.l));c.stroke();const t=Y(Math.max(x.o,x.c)),bt=Y(Math.min(x.o,x.c));c.fillRect(cx-w*.35,t,w*.7,Math.max(1,bt-t))})};
+ const ren=()=>{box.querySelector('.patT').innerHTML=Object.keys(PATS).map(g=>`<button class="${g===pg?'on':''}" data-pg="${g}">${g}</button>`).join('');sl.innerHTML='<option value="">選擇型態…</option>'+PATS[pg].map(([n],i)=>`<option value="${i}">${n}</option>`).join('');$('#pDesc').textContent=''};
+ box.querySelector('.patT').onclick=e=>{const g=e.target.closest('[data-pg]');if(g){pg=g.dataset.pg;ren()}};
+ sl.onchange=()=>{if(sl.value==='')return;const[n,v,ds]=PATS[pg][+sl.value];$('#pDesc').textContent=n+'：'+ds;
+  const r=pc.getBoundingClientRect(),W=r.width,H=r.height,px=W*.08,py=H*.12;pts=[];const N=120,f=t=>{const x=t*(v.length-1),j=Math.min(v.length-2,Math.floor(x)),q=x-j;return v[j]+(v[j+1]-v[j])*q};for(let i=0;i<=N;i++)pts.push([px+i/N*(W-2*px),py+(1-f(i/N))*(H-2*py)]);
+  let s=n.length*7;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};const NC=36;cand=[];let pv=f(0);for(let i=1;i<=NC;i++){const cl=f(i/NC)+(rnd()-.5)*.03,o=pv,hi=Math.max(o,cl)+rnd()*.025,lo=Math.min(o,cl)-rnd()*.025;cand.push({o,c:cl,h:hi,l:lo});pv=cl}
+  drawC();scan()};
+ pc.addEventListener('pointerdown',()=>{cand=null;sl.value='';$('#pDesc').textContent=''},true);$('#pClr').addEventListener('click',()=>{cand=null;sl.value=''});
+ addEventListener('resize',()=>setTimeout(drawC,50));ren()}}
 
 /* ---------- 開始 ---------- */
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid()};
