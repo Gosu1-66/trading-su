@@ -1245,14 +1245,15 @@ function toolUI(){$$('#lt [data-g]').forEach(b=>{const g=b.dataset.g,cur=g==='cu
 
 /* 繪製 */
 const al=(c,a)=>{if(!c)return c;if(c.startsWith('#')&&c.length===7){return c+Math.round(Math.max(0,Math.min(1,a))*255).toString(16).padStart(2,'0')}return c};
+let LWB=2;
 function drawD(r,c,pw,ph){
  r.gm={};const k=S.panes[r.i].sym;if(S.hide)return;
  const list=(S.draws[k]||[]).map(mig).filter(x=>!x.hid).slice();
  if(pend&&pend.r===r.i&&r.mouse&&TL[pend.k]?.n!==0){const pt=ptAt(r,r.mouse.x,r.mouse.y);if(pt){let pts=pend.pts.concat([pt]);if((pend.k==='long'||pend.k==='short')&&pts.length===2)pts=[pts[0],pts[1],{t:pts[1].t,p:2*pts[0].p-pts[1].p}];list.push({id:'_p',k:pend.k,pts,c:'#2962ff',w:2,txt:'…'})}}
  if(pend&&pend.fh)list.push({id:'_p',k:pend.k,pts:pend.pts,c:pend.k==='hl'?'#f7a600':'#2962ff',w:pend.k==='hl'?14:2});
- const B=TFS[S.panes[r.i].tf],X=t=>xOf(r,t),Y=p=>r.cs.priceToCoordinate(p),PR=y=>r.cs.coordinateToPrice(y),txc=cssv('--tx');
+ const B=TFS[S.panes[r.i].tf],X=t=>xOf(r,t),DK=devicePixelRatio||1,Y=p=>{const v=r.cs.priceToCoordinate(p);if(v==null)return v;return(Math.round(v*DK)+(Math.round(LWB*DK)%2?.5:0))/DK},PR=y=>r.cs.coordinateToPrice(y),txc=cssv('--tx');
  for(const x of list){
-  const P=x.pts.map(p=>({x:x.k==='h'?pw/2:X(p.t),y:Y(p.p)}));if(P.some(p=>p.x==null||p.y==null))continue;
+  LWB=x.w||2;const P=x.pts.map(p=>({x:x.k==='h'?pw/2:X(p.t),y:Y(p.p)}));if(P.some(p=>p.x==null||p.y==null))continue;
   const col=x.c||'#2962ff',lw=(x.w||2)*(x.id===sel?.id?1.25:1),g={segs:[],boxes:[],P};r.gm[x.id]=g;const dash=x.st===1?[2,3]:x.st===2?[7,5]:[];
   c.lineWidth=lw;c.strokeStyle=col;c.fillStyle=col;c.setLineDash(dash);c.lineCap='round';c.lineJoin='round';
   const L=(a,b,d)=>{c.setLineDash(d?[5,4]:dash);c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();c.setLineDash(dash);g.segs.push([a.x,a.y,b.x,b.y])};
@@ -2800,7 +2801,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796567659';
+const BUILD='1796567775';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
