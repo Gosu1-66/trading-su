@@ -298,6 +298,8 @@ body.bp #bpw{display:block}
  .row{font-size:14px}#wl .row .p,#ml .row .p{color:var(--tx)}
  [data-th=dark] #tfs .tb.on,[data-th=dark] #lt .tb.on,[data-th=dark] #top .tb.on{color:#fff;background:#2e2e2e}[data-th=dark] #rail .tb.on{color:#fff;background:#2e2e2e}
 }
+@media(min-width:901px){.ctT-hide{display:none}#bDraw{display:none}.tvTrade{flex:none;height:28px;margin:0 6px 0 8px;padding:0 14px;border:0;border-radius:14px;background:var(--tx1,#fff);color:#000;font-size:14px;font-weight:600;cursor:pointer}[data-th=light] .tvTrade{background:#000;color:#fff}#det .big{font-weight:500}}
+.tvTrade{display:none}@media(min-width:901px){.tvTrade{display:inline-block}}
 @container (max-width:460px){body.one .lg .ir2{display:flex}body.one .lg{font-size:11px}body.one .lg .ts{font-size:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -346,29 +348,30 @@ body.bp #bpw{display:block}
 <div id="app">
 <header id="top">
  <span class="brand" aria-label="Trading SU" title="Trading SU"><svg viewBox="0 0 34 30" width="34" height="30"><rect width="34" height="30" rx="8" class="lb"/><text x="17" y="18.2" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-weight="600" font-size="13" letter-spacing="-.2" class="lf">SU</text><path d="M7.5 24.3l5-2.5 4 1.4 5.5-3.5 4.5 1.2" fill="none" stroke="#22c55e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
- <button class="tb sym" id="bSym"><svg class="i"><use href="#i-search"/></svg><b id="symT">BTCUSDT</b></button>
+ <button class="tb sym" id="bSym"><b id="symT">BTCUSDT</b></button>
  <button class="tb" id="bCmp" title="加入比較商品"><svg class="i"><use href="#i-cmp"/></svg></button>
  <span class="dv"></span>
  <span id="tfs" style="display:flex;gap:0;flex:none"></span>
  <span class="dv"></span>
- <button class="tb" id="bCt" title="圖表類型"><svg class="i"><use href="#i-chart"/></svg><span id="ctT">K 線</span></button>
+ <button class="tb" id="bCt" title="圖表類型"><svg class="i"><use href="#i-chart"/></svg><span id="ctT" class="ctT-hide">K 線</span></button>
  <span class="dv"></span>
  <button class="tb" id="bInd"><svg class="i"><use href="#i-ind"/></svg>技術指標</button>
  <button class="tb" id="bPat"><svg class="i"><use href="#i-pat"/></svg>形態</button>
  <button class="tb" id="bStr"><svg class="i"><use href="#i-str"/></svg>結構</button>
  <button class="tb" id="bAl"><svg class="i"><use href="#i-clock"/></svg>快訊</button>
  <button class="tb" id="bRp" title="K 線重播＋模擬下單"><svg class="i"><use href="#i-rp"/></svg>重播</button>
- <button class="tb" id="bLay" title="版面設定（分割、同步）"><svg class="i"><use href="#i-grid"/></svg></button>
  <button class="tb" id="bSync" style="display:none"></button>
  <span class="dv"></span>
  <button class="tb" id="bUndo" title="復原 Ctrl+Z"><svg class="i"><use href="#i-undo"/></svg></button><button class="tb" id="bRedo" title="重做 Ctrl+Y"><svg class="i"><use href="#i-redo"/></svg></button>
  <span class="sp"></span>
+ <button class="tb" id="bLay" title="版面設定（分割、同步）"><svg class="i"><use href="#i-grid"/></svg></button>
  <button class="tb" id="bLn" title="管理版面"><span id="lnT">未命名</span> ▾</button>
  <button class="tb" id="bQS" title="快速搜尋 Ctrl+K"><svg class="i"><use href="#i-search"/></svg></button>
  <button class="tb" id="bDraw" title="畫圖工具"><svg class="i"><use href="#i-pen"/></svg></button>
- <button class="tb" id="bCam" title="下載截圖"><svg class="i"><use href="#i-cam"/></svg></button>
- <button class="tb" id="bFull" title="全螢幕"><svg class="i"><use href="#i-full"/></svg></button>
  <button class="tb" id="bSet" title="設定"><svg class="i"><use href="#i-gear"/></svg></button>
+ <button class="tb" id="bFull" title="全螢幕"><svg class="i"><use href="#i-full"/></svg></button>
+ <button class="tb" id="bCam" title="下載截圖"><svg class="i"><use href="#i-cam"/></svg></button>
+ <button class="tvTrade" id="bTrade">交易</button>
 </header>
 <div id="mid">
  <div id="lt">
@@ -404,7 +407,7 @@ body.bp #bpw{display:block}
    <span class="sp"></span>
    <button class="tb" id="bGo" title="跳到日期 Alt+G"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></button><button class="tb" id="bCsv" title="下載這張圖的 K 線資料 CSV"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>
    <span id="clock" class="num" title="點一下切換時區" style="cursor:pointer"></span>
-   <button class="tb" data-sc="2">%</button><button class="tb" data-sc="1">log</button><button class="tb" data-sc="0">自動</button>
+   <span class="scb" style="display:none"><button class="tb" data-sc="2">%</button><button class="tb" data-sc="1">log</button><button class="tb" data-sc="0">自動</button></span>
   </footer>
  </section>
  <aside id="rp">
@@ -884,7 +887,7 @@ function indVals(r,q,j){const e=r.is.find(x=>x.j===j);if(!e)return'';const out=[
 function legend(r,q){
  const ps=S.panes[r.i],k=ps.sym,d=vd(r),L=d[d.length-1],m=meta(k),cf=CF(),sl=cf.sl;
  let b=q&&q.time!=null?d.find(x=>x.time===q.time):null;if(!b)b=L;
- const ttl=sl.title==='none'?'':`<u class="lsym">${sl.title==='ticker'?m.d:m.desc}</u> · <u class="ltf">${tfLab(ps.tf)}</u> · ${EXN[ex(k)]}${sl.name&&sl.title==='ticker'?' · '+m.desc:''}`;
+ const ttl=sl.title==='none'?'':`<u class="lsym">${sl.title==='ticker'?m.d:m.d+' · '+m.desc}</u> · <u class="ltf">${tfLab(ps.tf)}</u> · ${EXN[ex(k)]}${sl.name&&sl.title==='ticker'?' · '+m.desc:''}`;
  let h=`<div class="l1">${sl.logo?coin(k):''}<span class="t">${ttl}</span><span class="ts">${m.d} · ${TF[ps.tf][2]} · ${EXN[ex(k)]}</span><span class="dot" style="background:${r.err?'var(--dn)':r.rp?'#f7a600':'var(--up)'}"></span>`;
  if(r.err)h+=`<span class="dn">${r.err}</span>`;
  else if(b&&b.open!=null){const cl=b.close>=b.open?'up':'dn',ch=b.close-b.open;
@@ -1428,7 +1431,7 @@ function renderSrch(soft){
 /* ---------- 商品資訊 ---------- */
 const DC={};
 function detPrice(){const k=S.panes[S.active].sym,t=T[k];const p=$('#dP'),c=$('#dC');if(!p)return;
- p.textContent=t?fmt(t.p):'—';if(t){c.textContent=`${t.ch>=0?'+':''}${fmt(t.ch,t.p)} (${t.c>=0?'+':''}${t.c.toFixed(2)}%)`;c.className=t.c>=0?'up':'dn'}}
+ p.textContent=t?fmt(t.p):'—';if(t){c.textContent=`${t.ch>=0?'+':''}${fmt(t.ch,t.p)} (${t.c>=0?'+':''}${t.c.toFixed(2)}%)`;c.className=t.c>=0?'up':'dn';p.className='num '+(t.c>=0?'up':'dn')}}
 async function renderDetail(){
  const k=S.panes[S.active].sym,t=T[k]||{},m=meta(k),E=ex(k);
  const same=EXO.map(e=>Object.keys(T).find(x=>ex(x)===e&&mk(x)===mk(k)&&meta(x).b===m.b&&/^USD/.test(meta(x).q))).filter(Boolean);
@@ -2582,6 +2585,8 @@ uiApply();addEventListener('resize',uiApply);
   const rest=W.filter(x=>!items.includes(x));let di=rest.indexOf(dst);if(di<0)return;if(below){if(dst[0]==='#'&&src[0]!=='#'){di=di+1}else{di=di+1;if(src[0]==='#')while(di<rest.length&&rest[di][0]!=='#')di++}}
   rest.splice(di,0,...items);W.splice(0,W.length,...rest);if(S.wls&&S.wl)S.wls[S.wl]=W;save();renderLists();
   addEventListener('click',ev=>{ev.stopPropagation();ev.preventDefault()},{capture:true,once:true})})}
+
+$('#bTrade').onclick=()=>{setTab('trade')};
 
 /* ---------- 開始 ---------- */
 window.TSU={get R(){return R},get S(){return S},T,toS,kl};
