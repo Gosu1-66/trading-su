@@ -204,6 +204,23 @@ nav{display:none}
 .row .s em{font-size:14px;text-overflow:clip;color:var(--tx)}.row .s{gap:8px}.row .s .cn{width:18px;height:18px;font-size:9px}
 .dly{font-size:10px;line-height:1;color:#f7a600;margin-left:-4px;align-self:flex-start;margin-top:5px}
 #det .big{font-size:28px;line-height:36px;font-weight:600;letter-spacing:0}
+
+/* TV 調色盤 */
+#tvPal{position:fixed;z-index:90;display:none;width:248px;box-sizing:border-box;background:#131313;border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.4);padding:12px 12px 6px;color:#b8b8b8;font-size:14px}
+#tvPal .tpg{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}#tvPal .tpg+.tpg{margin-top:6px}
+#tvPal .tpr{display:flex;gap:6px;align-items:center;min-height:17px}
+#tvPal .tps{width:17px;height:17px;border-radius:2px;border:0;padding:0;cursor:pointer;flex:none}
+#tvPal .tps[data-tc="#000000"],#tvPal .tps[data-tc="#222222"]{box-shadow:inset 0 0 0 1px #3a3a3a}
+#tvPal .tps:hover{transform:scale(1.18)}#tvPal .tps.on{box-shadow:0 0 0 1px #131313,0 0 0 2px #3179f5}
+#tvPal .tpl{height:1px;background:#2e2e2e;margin:10px 0}
+#tvPal .tpa{width:17px;height:17px;border:0;background:none;color:#b8b8b8;padding:0;display:grid;place-items:center;cursor:pointer}#tvPal .tpa svg{width:18px;height:18px}#tvPal .tpa:hover{color:#fff}
+#tvPal .tvpx{position:absolute;width:0;height:0;opacity:0;pointer-events:none}
+#tvPal .tpt{font-size:12px;color:#8c8c8c;margin:12px 0 4px;line-height:14px}
+#tvPal .tpo{display:flex;align-items:center;gap:0;height:26px;margin-bottom:6px}
+#tvPal .tpk{position:relative;width:169px;height:10px;border-radius:5px;cursor:pointer;background:repeating-conic-gradient(#555 0 25%,#999 0 50%) 0 0/8px 8px}
+#tvPal .tpgr{position:absolute;inset:0;border-radius:4px;border:1px solid #d1d4dc;box-sizing:border-box}
+#tvPal .tpp{position:absolute;top:-1px;width:12px;height:12px;border-radius:50%;background:#000;border:2px solid #fff;box-sizing:border-box}
+#tvPal .tpi{width:47px;height:26px;margin-left:8px;box-sizing:border-box;border:1px solid #3a3a3a;border-radius:6px;background:none;color:#dbdbdb;font-size:14px;text-align:center;outline:0}#tvPal .tpi:focus{border-color:#3179f5}
 .cd{position:absolute;right:0;z-index:4;display:none;color:#fff;font-size:11px;text-align:center;padding:1px 0;pointer-events:none}
 .menu{position:fixed;z-index:45;display:none;background:var(--pn);border-radius:8px;box-shadow:var(--sh);padding:6px 0;min-width:180px}
 .mi{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 16px;cursor:pointer}.mi:hover{background:var(--hv)}.mi.on{color:var(--ac);font-weight:600}.mi.on::after{content:" ✓"}
@@ -886,7 +903,7 @@ function build(r){
  const DW=['日','一','二','三','四','五','六'];
  r.chart=LW.createChart(r.cv,{autoSize:true,
   layout:{background:cv.bg2?{type:'gradient',topColor:bg,bottomColor:cv.bg2}:{type:'solid',color:bg},textColor:tx,fontSize:+cv.fs||11,fontFamily:'-apple-system, sans-serif',attributionLogo:false,panes:{separatorColor:cv.sepC||ln,separatorHoverColor:cv.sepC||ln,enableResize:true}},
-  grid:{vertLines:{color:gd,visible:cv.grid==='both'||cv.grid==='vert'},horzLines:{color:gd,visible:cv.grid==='both'||cv.grid==='horz'}},crosshair:{mode:S.mag?1:0,vertLine:ch,horzLine:ch},
+  grid:{vertLines:{color:gd,visible:cv.grid==='both'||cv.grid==='vert'},horzLines:{color:gd,visible:cv.grid==='both'||cv.grid==='horz'}},crosshair:{mode:0,vertLine:ch,horzLine:ch},
   rightPriceScale:{borderColor:ln,visible:side==='right',invertScale:!!cf.sc.inv,scaleMargins:sm},leftPriceScale:{borderColor:ln,visible:side==='left',invertScale:!!cf.sc.inv,scaleMargins:sm},
   localization:{timeFormatter:t=>{const d=new Date((t)*1000),p2=x=>String(x).padStart(2,'0');let h=d.getUTCHours(),ap='';if(!cf.sc.h24){ap=h<12?' 上午':' 下午';h=h%12||12}return `${cf.sc.dow?'週'+DW[d.getUTCDay()]+' ':''}${String(d.getUTCFullYear()).slice(2)}/${p2(d.getUTCMonth()+1)}/${p2(d.getUTCDate())}${S.panes[r.i].tf==='1d'||S.panes[r.i].tf==='1w'?'':ap+' '+p2(h)+':'+p2(d.getUTCMinutes())}`},priceFormatter:cf.prec==='auto'?undefined:p=>(+p).toFixed(+cf.prec)},
   timeScale:{borderColor:ln,timeVisible:true,secondsVisible:false,rightOffset:+cv.ro||0}});
@@ -1604,7 +1621,7 @@ const fly=(btn,html,onpick)=>{const m=$('#tFly');m.innerHTML=html;m.onclick=e=>{
 $$('#lt [data-g]').forEach(b=>b.onclick=e=>{e.stopPropagation();const g=b.dataset.g;let html='';for(const[k,v]of Object.entries(TL))if(v.g===g){if(v.sec)html+=`<div class="mh">${v.sec}</div>`;html+=`<button class="mi tvmi${(g==='cur'?(S.cur||'cross'):mode)===k?' on':''}" data-v="${k}">${tIco(k)}<span>${v.l}</span>${g==='cur'?'':`<i class="fs${(S.favT||[]).includes(k)?' on':''}" data-fv="${k}">★</i>`}</button>`}
  if(g==='note')html+=`<div class="pal" style="grid-template-columns:repeat(10,26px)">${EMO.map(s=>`<button data-v="emo:${s}" style="font-size:16px;border:0;background:none">${s}</button>`).join('')}</div>`;
  fly(b,html,v=>{if(v.startsWith('emo:')){S.emo=v.slice(4);setMode('emoji');return}setMode(v)})});
-$('#bMag').onclick=e=>{e.stopPropagation();fly($('#bMag'),[[0,'關閉磁鐵'],[1,'弱磁鐵（靠近 K 棒才吸附）'],[2,'強磁鐵（一定吸附開高低收）']].map(([v,n])=>`<button class="mi${(S.mag||0)===v?' on':''}" data-v="${v}">${n}</button>`).join(''),v=>{S.mag=+v;save();toolUI();R.forEach(r=>r.chart.applyOptions({crosshair:{mode:S.mag?1:0}}))})};
+$('#bMag').onclick=e=>{e.stopPropagation();fly($('#bMag'),[[0,'關閉磁鐵'],[1,'弱磁鐵（靠近 K 棒才吸附）'],[2,'強磁鐵（一定吸附開高低收）']].map(([v,n])=>`<button class="mi${(S.mag||0)===v?' on':''}" data-v="${v}">${n}</button>`).join(''),v=>{S.mag=+v;save();toolUI();0})};
 $('#bKeep').onclick=()=>{S.keep=!S.keep;save();toolUI();toast(S.keep?'連續畫線：開（畫完一條可以接著畫）':'連續畫線：關')};
 $('#bLock').onclick=()=>{S.lockD=!S.lockD;save();toolUI();toast(S.lockD?'已鎖定所有畫線（不能拖動）':'已解除鎖定')};
 $('#bEye').onclick=e=>{e.stopPropagation();fly($('#bEye'),[['hide','隱藏畫線'],['hideI','隱藏指標'],['hideP','隱藏持倉和委託'],['all','全部隱藏'],['none','全部顯示']].map(([v,n])=>`<button class="mi${v!=='all'&&v!=='none'&&S[v]?' on':''}" data-v="${v}">${n}</button>`).join(''),v=>{if(v==='all'){S.hide=S.hideI=S.hideP=true}else if(v==='none'){S.hide=S.hideI=S.hideP=false}else S[v]=!S[v];save();toolUI();refreshAll()})};
@@ -2732,6 +2749,42 @@ sticker:'<path d="M5 4h14v10l-6 6H5z"/><path d="M13 20v-6h6"/>',
 icon:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4l-5.3 3 1.2-6-4.5-4.1 6-.7z"/>'
 };
 const tIco=k=>TI[k]?SV(TI[k]):ico(ICK[k]||'trend');
+
+/* ---------- TV 調色盤（照 TV 量測：17px 色塊、間距 6、#131313 底、不透明度滑桿） ---------- */
+const TVPAL=[["#ffffff","#dbdbdb","#b8b8b8","#9c9c9c","#808080","#636363","#464646","#222222","#000000","#000000"],["#f23645","#ff9800","#ffeb3b","#4caf50","#089981","#00bcd4","#2962ff","#673ab7","#9c27b0","#e91e63"],
+["#fccbcd","#ffe0b2","#fff9c4","#c8e6c9","#ace5dc","#b2ebf2","#bbd9fb","#d1c4e9","#e1bee7","#f8bbd0"],["#faa1a4","#ffcc80","#fff59d","#a5d6a7","#70ccbd","#80deea","#90bff9","#b39ddb","#ce93d8","#f48fb1"],
+["#f77c80","#ffb74d","#fff176","#81c784","#42bda8","#4dd0e1","#5b9cf6","#9575cd","#ba68c8","#f06292"],["#f7525f","#ffa726","#ffee58","#66bb6a","#22ab94","#26c6da","#3179f5","#7e57c2","#ab47bc","#ec407a"],
+["#b22833","#f57c00","#fbc02d","#388e3c","#056656","#0097a7","#1848cc","#512da8","#7b1fa2","#c2185b"],["#801922","#e65100","#f57f17","#1b5e20","#00332a","#006064","#0c3299","#311b92","#4a148c","#880e4f"]];
+const tvPalEl=document.createElement('div');tvPalEl.id='tvPal';document.body.appendChild(tvPalEl);
+let tvPO=null;
+function tvPalHide(){tvPalEl.style.display='none';tvPO=null}
+function tvPal(anchor,o){tvPO=o;S.custC=S.custC||[];const cur=String(o.c||'').toLowerCase().slice(0,7);
+ const sw=c=>`<button class="tps${c===cur?' on':''}" data-tc="${c}" style="background:${c}"></button>`;
+ const rw=r=>`<div class="tpr">${r.map(sw).join('')}</div>`;
+ tvPalEl.innerHTML=`<div class="tpg">${TVPAL.slice(0,2).map(rw).join('')}</div><div class="tpg">${TVPAL.slice(2).map(rw).join('')}</div><div class="tpl"></div>
+ <div class="tpr">${S.custC.slice(0,9).map(sw).join('')}<button class="tpa" title="自訂顏色">${SV('<path d="M12 6v12M6 12h12"/>')}</button><input type="color" class="tvpx" value="${cur||'#2962ff'}"></div>
+ ${o.onO?`<div class="tpt">不透明度</div><div class="tpo"><div class="tpk"><div class="tpgr" style="background:linear-gradient(90deg,transparent,${cur||'#d1d4dc'})"></div><div class="tpp"></div></div><input class="tpi" value="${Math.round((o.op??1)*100)}%"></div>`:''}`;
+ const setP=v=>{v=Math.max(0,Math.min(1,v));const k=tvPalEl.querySelector('.tpk');if(!k)return;tvPalEl.querySelector('.tpp').style.left=(v*(k.offsetWidth-12))+'px';tvPalEl.querySelector('.tpi').value=Math.round(v*100)+'%'};
+ tvPalEl.style.display='block';const b=anchor.getBoundingClientRect();
+ let x=b.left,y=b.bottom+4;if(x+tvPalEl.offsetWidth>innerWidth-8)x=innerWidth-tvPalEl.offsetWidth-8;if(y+tvPalEl.offsetHeight>innerHeight-8)y=Math.max(8,b.top-tvPalEl.offsetHeight-4);
+ tvPalEl.style.left=Math.max(8,x)+'px';tvPalEl.style.top=y+'px';
+ if(o.onO){setP(o.op??1);const k=tvPalEl.querySelector('.tpk');
+  k.onpointerdown=e=>{k.setPointerCapture(e.pointerId);const f=ev=>{const r=k.getBoundingClientRect();const v=(ev.clientX-r.left-6)/(r.width-12);setP(v);o.onO(Math.max(0,Math.min(1,v)))};f(e);k.onpointermove=f;k.onpointerup=()=>k.onpointermove=null};
+  tvPalEl.querySelector('.tpi').onchange=e=>{const v=parseFloat(e.target.value)/100;if(!isNaN(v)){setP(v);o.onO(Math.max(0,Math.min(1,v)))}}}
+ const px=tvPalEl.querySelector('.tvpx');tvPalEl.querySelector('.tpa').onclick=e=>{e.stopPropagation();px.click()};
+ px.onchange=()=>{const c=px.value.toLowerCase();S.custC=[c,...(S.custC||[]).filter(x=>x!==c)].slice(0,9);save();o.onC(c);tvPal(anchor,{...o,c})};
+}
+tvPalEl.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-tc]');if(!b||!tvPO)return;const c=b.dataset.tc;tvPO.onC(c);tvPalEl.querySelectorAll('.tps').forEach(x=>x.classList.toggle('on',x.dataset.tc===c));const g=tvPalEl.querySelector('.tpgr');if(g)g.style.background=`linear-gradient(90deg,transparent,${c})`});
+tvPalEl.addEventListener('pointerdown',e=>e.stopPropagation());
+document.addEventListener('pointerdown',e=>{if(tvPalEl.style.display==='block'&&!tvPalEl.contains(e.target)&&!e.target.closest('#dtbC'))tvPalHide()});
+/* 畫線顏色 → TV 調色盤 */
+$('#dtbC').onclick=e=>{e.stopPropagation();const d=curD();if(!d)return;$('#dPal').style.display='none';
+ if(tvPalEl.style.display==='block'){tvPalHide();return}
+ tvPal($('#dtbC'),{c:d.c||'#2962ff',op:d.op??.15,onC:c=>editD(z=>z.c=c),onO:v=>editD(z=>z.op=v)})};
+/* 全站的顏色選擇框也改用 TV 調色盤 */
+document.addEventListener('click',e=>{const i=e.target.closest('input[type=color]');if(!i||i.classList.contains('tvpx'))return;e.preventDefault();e.stopPropagation();
+ tvPal(i,{c:i.value,onC:c=>{i.value=c;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}})},true);
+{const _s=selUI;selUI=function(){_s();if(!curD())tvPalHide()}}
 
 /* ---------- 開始 ---------- */
 window.TSU={get R(){return R},get S(){return S},T,toS,kl};
