@@ -1702,7 +1702,7 @@ function renderInd(){
  const q=($('#indQ').value||'').trim().toUpperCase();
  $('#indTabs').innerHTML=INDG.map(g=>`<button class="chip${indG===g&&!q?' on':''}" data-g="${g}">${g}</button>`).join('');
  if(indG==='已加入'&&!q){
-  $('#indL').innerHTML=S.inds.map((d,i)=>{const I=IND[d.t];if(!I)return'';return `<div class="ir"><b style="min-width:120px">${I.l}</b>${I.n.map((n,j)=>`<label>${n}<input type="number" min="0" step="${d.p[j]%1?'0.01':'1'}" data-i="${i}" data-j="${j}" value="${d.p[j]}"></label>`).join('')}${I.s&&I.s[0][0]!=='hist'?`<input type="color" data-c="${i}" value="${d.c||I.s[0][1]}" aria-label="顏色">`:''}<span style="flex:1"></span><button class="xb" data-rm="${i}" aria-label="移除">✕</button></div>`}).join('')||'<p class="mu">還沒有加入指標，點上面的分類挑選</p>';
+  $('#indL').innerHTML=S.inds.map((d,i)=>{const I=IND[d.t];if(!I)return'';return `<div class="ir"><b style="min-width:120px">${I.l}</b>${(I.n||[]).map((n,j)=>{const pv=(d.p||I.d||[])[j]??'';return `<label>${n}<input type="number" min="0" step="${pv%1?'0.01':'1'}" data-i="${i}" data-j="${j}" value="${pv}"></label>`}).join('')}${I.s&&I.s[0]&&I.s[0][0]!=='hist'?`<input type="color" data-c="${i}" value="${d.c||I.s[0][1]}" aria-label="顏色">`:''}<span style="flex:1"></span><button class="xb" data-rm="${i}" aria-label="移除">✕</button></div>`}).join('')||'<p class="mu">還沒有加入指標，點上面的分類挑選</p>';
  }else{
   const ks=Object.keys(IND).filter(t=>q?(IND[t].l.toUpperCase().includes(q)||t.includes(q)):IND[t].g===indG);
   $('#indL').innerHTML=ks.map(t=>{const n=S.inds.filter(d=>d.t===t).length;return `<div class="ir il" data-add="${t}"><b>${IND[t].l}</b><span class="mu">${IND[t].g}${IND[t].pane?' · 副圖':' · 主圖'}</span><span style="flex:1"></span>${n?`<span class="mu">已加 ${n}</span>`:''}<button class="xb" data-add="${t}" aria-label="加入">＋</button></div>`}).join('')||'<p class="mu">找不到</p>';
@@ -2946,7 +2946,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796581099';
+const BUILD='1796581192';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
