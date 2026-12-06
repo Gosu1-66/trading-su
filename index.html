@@ -2651,7 +2651,7 @@ function barPos(el,kx,ky,dx,dy){S.ui=S.ui||{};const x=S.ui[kx],y=S.ui[ky];el.sty
 {const _s=selUI;selUI=function(){_s();if(mobile())return;const g=$('#grid').getBoundingClientRect();barPos($('#dtb'),'dtX','dtY',()=>g.left+g.width/2-180,()=>g.top+10)}}
 function renderFav(){const b=$('#favBar');const ks=(S.favT||[]).filter(k=>TL[k]);if(mobile()||!ks.length||S.ui?.fbOff){b.style.display='none';return}
  $('#fbL').innerHTML=ks.map(k=>`<button data-fk="${k}" title="${TL[k].l}" class="${(TL[k].g==='cur'?!mode&&(S.cur||'cross')===k:mode===k)?'on':''}">${ico(ICK[k]||'trend')}</button>`).join('');b.style.display='flex';
- const g=$('#grid').getBoundingClientRect();barPos(b,'fbX','fbY',()=>g.right-b.offsetWidth-70,()=>g.top+10)}
+ const g=$('#grid').getBoundingClientRect();barPos(b,'fbX','fbY',()=>Math.round(innerWidth*.51),()=>g.top+62)}
 $('#fbL').onclick=e=>{const t=e.target.closest('[data-fk]');if(t){const k=t.dataset.fk;setMode(mode===k?null:k)}};
 {const _t=toolUI;toolUI=function(){_t();try{renderFav()}catch(x){}}}
 /* 左側選單的星號：加入/移除常用 */
