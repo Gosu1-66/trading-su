@@ -2911,7 +2911,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796579563';
+const BUILD='1796579644';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3214,7 +3214,7 @@ document.addEventListener('keydown',e=>{if(e.target.matches?.('input,textarea'))
 {const _a=applyCf;applyCf=function(){_a();try{R.forEach(r=>r.cs.applyOptions({title:CF().sc.nameLbl?nm(S.panes[r.i].sym):''}))}catch(e){}}}
 
 /* ---------- 開始 ---------- */
-window.TSU={get R(){return R},get S(){return S},T,toS,kl};
+window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid()};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(pollAll,15000)}
 
 }
