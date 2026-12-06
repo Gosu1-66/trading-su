@@ -1596,7 +1596,7 @@ $('#rngs').innerHTML=RG.map((x,i)=>`<button class="tb" data-r="${i}">${x[0]}</bu
 $('#rngs').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const[,sec,tf]=RG[+b.dataset.r];if(S.panes[S.active].tf===tf)setRange(R[S.active],sec);else setTF(tf,sec)});
 $$('#lt [data-m]').forEach(b=>b.onclick=()=>{setMode(mode===b.dataset.m?null:b.dataset.m);if(mobile())document.body.classList.remove('tools')});
 const fly=(btn,html,onpick)=>{const m=$('#tFly');m.innerHTML=html;m.onclick=e=>{const it=e.target.closest('[data-v]');if(!it)return;e.stopPropagation();m.style.display='none';onpick(it.dataset.v);if(mobile())document.body.classList.remove('tools')};$$('.menu').forEach(z=>z!==m&&(z.style.display='none'));const bb=btn.getBoundingClientRect();m.style.display='block';m.style.left=(bb.right+6)+'px';m.style.top=Math.max(8,Math.min(bb.top,innerHeight-m.offsetHeight-8))+'px';if(bb.right+m.offsetWidth>innerWidth)m.style.left=Math.max(8,innerWidth-m.offsetWidth-8)+'px'};
-$$('#lt [data-g]').forEach(b=>b.onclick=e=>{e.stopPropagation();const g=b.dataset.g;let html='';for(const[k,v]of Object.entries(TL))if(v.g===g){if(v.sec)html+=`<div class="mh">${v.sec}</div>`;html+=`<button class="mi tvmi${(g==='cur'?(S.cur||'cross'):mode)===k?' on':''}" data-v="${k}">${ico(ICK[k]||'trend')}<span>${v.l}</span>${g==='cur'?'':`<i class="fs${(S.favT||[]).includes(k)?' on':''}" data-fv="${k}">★</i>`}</button>`}
+$$('#lt [data-g]').forEach(b=>b.onclick=e=>{e.stopPropagation();const g=b.dataset.g;let html='';for(const[k,v]of Object.entries(TL))if(v.g===g){if(v.sec)html+=`<div class="mh">${v.sec}</div>`;html+=`<button class="mi tvmi${(g==='cur'?(S.cur||'cross'):mode)===k?' on':''}" data-v="${k}">${tIco(k)}<span>${v.l}</span>${g==='cur'?'':`<i class="fs${(S.favT||[]).includes(k)?' on':''}" data-fv="${k}">★</i>`}</button>`}
  if(g==='note')html+=`<div class="pal" style="grid-template-columns:repeat(10,26px)">${EMO.map(s=>`<button data-v="emo:${s}" style="font-size:16px;border:0;background:none">${s}</button>`).join('')}</div>`;
  fly(b,html,v=>{if(v.startsWith('emo:')){S.emo=v.slice(4);setMode('emoji');return}setMode(v)})});
 $('#bMag').onclick=e=>{e.stopPropagation();fly($('#bMag'),[[0,'關閉磁鐵'],[1,'弱磁鐵（靠近 K 棒才吸附）'],[2,'強磁鐵（一定吸附開高低收）']].map(([v,n])=>`<button class="mi${(S.mag||0)===v?' on':''}" data-v="${v}">${n}</button>`).join(''),v=>{S.mag=+v;save();toolUI();R.forEach(r=>r.chart.applyOptions({crosshair:{mode:S.mag?1:0}}))})};
@@ -2518,7 +2518,7 @@ function drawSheet(){const all=dTab==='all';let html='';
  else for(const[g,gn]of TGRP){const ks=Object.keys(TL).filter(k=>TL[k].g===g);html+=`<div class="lhd lg1">${gn}</div>`;for(const k of ks){if(TL[k].sec)html+=`<div class="lhd">${TL[k].sec}</div>`;html+=drow(k)}}
  mMenu(`<div class="lsh"><div class="lttl">繪圖<button id="dshX" aria-label="關閉">${SV('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div><div class="lseg"><button data-dt="fav" class="${!all?'on':''}">收藏</button><button data-dt="all" class="${all?'on':''}">全部工具</button></div><div class="lbody">${html}
  <div class="lhd">設定</div><button class="lrow" data-mm2="mag">${ico('magnet')}<span>磁鐵模式</span><em>${S.mag?'開':'關'}</em></button><button class="lrow" data-mm2="lock">${ico('lock')}<span>鎖定所有畫線</span></button><button class="lrow" data-mm2="hide">${ico('eye')}<span>隱藏所有畫線</span></button><button class="lrow" data-mm2="clr">${ico('trash')}<span>移除所有畫線</span></button></div></div>`)}
-const drow=k=>`<button class="lrow" data-dk="${k}">${ico(ICK[k])}<span>${TL[k].l}</span><i class="st${S.favT.includes(k)?' on':''}" data-fv="${k}">${SV(S.favT.includes(k)?'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1-4.5-4.3 6.1-.8z" fill="currentColor"/>':'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1-4.5-4.3 6.1-.8z"/>')}</i></button>`;
+const drow=k=>`<button class="lrow" data-dk="${k}">${tIco(k)}<span>${TL[k].l}</span><i class="st${S.favT.includes(k)?' on':''}" data-fv="${k}">${SV(S.favT.includes(k)?'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1-4.5-4.3 6.1-.8z" fill="currentColor"/>':'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1-4.5-4.3 6.1-.8z"/>')}</i></button>`;
 $('#mfPen').onclick=drawSheet;
 $('#mMenu').addEventListener('click',e=>{if(e.target.id==='dshX'||e.target.id==='mshX'){mMenuX();return}
  const fv=e.target.closest('[data-fv]');if(fv){e.stopPropagation();const k=fv.dataset.fv;S.favT=S.favT.includes(k)?S.favT.filter(x=>x!==k):[...S.favT,k];save();drawSheet();return}
@@ -2650,7 +2650,7 @@ dragBar($('#dtb'),$('#dtbG'),'dtX','dtY');dragBar($('#favBar'),$('#fbG'),'fbX','
 function barPos(el,kx,ky,dx,dy){S.ui=S.ui||{};const x=S.ui[kx],y=S.ui[ky];el.style.left=(x!=null?Math.min(x,innerWidth-80):dx())+'px';el.style.top=(y!=null?Math.min(y,innerHeight-40):dy())+'px'}
 {const _s=selUI;selUI=function(){_s();if(mobile())return;const g=$('#grid').getBoundingClientRect();barPos($('#dtb'),'dtX','dtY',()=>g.left+g.width/2-180,()=>g.top+10)}}
 function renderFav(){const b=$('#favBar');const ks=(S.favT||[]).filter(k=>TL[k]);if(mobile()||!ks.length||S.ui?.fbOff){b.style.display='none';return}
- $('#fbL').innerHTML=ks.map(k=>`<button data-fk="${k}" title="${TL[k].l}" class="${(TL[k].g==='cur'?!mode&&(S.cur||'cross')===k:mode===k)?'on':''}">${ico(ICK[k]||'trend')}</button>`).join('');b.style.display='flex';
+ $('#fbL').innerHTML=ks.map(k=>`<button data-fk="${k}" title="${TL[k].l}" class="${(TL[k].g==='cur'?!mode&&(S.cur||'cross')===k:mode===k)?'on':''}">${tIco(k)}</button>`).join('');b.style.display='flex';
  const g=$('#grid').getBoundingClientRect();barPos(b,'fbX','fbY',()=>Math.round(innerWidth*.51),()=>g.top+62)}
 $('#fbL').onclick=e=>{const t=e.target.closest('[data-fk]');if(t){const k=t.dataset.fk;setMode(mode===k?null:k)}};
 {const _t=toolUI;toolUI=function(){_t();try{renderFav()}catch(x){}}}
@@ -2660,6 +2660,59 @@ addEventListener('resize',()=>{try{renderFav()}catch(x){}});
 setTimeout(()=>{try{renderFav()}catch(x){}},500);
 /* 常用工具：照使用者 TV 的常用工具列 */
 if(!S.tvImp7){S.favT=['arrowc','rect','brush','t','hr','cross','path','short','long','circle','fib','gsq','curve','plabel','dprange','v','ext'];S.tvImp7=1;save();setTimeout(()=>{try{renderFav()}catch(x){}},600)}
+
+/* ---------- 每個畫圖工具各自的圖示（不重複） ---------- */
+const TI={
+cross:'<path d="M12 3v18M3 12h18"/>',dot:'<circle cx="12" cy="12" r="2.4" fill="currentColor"/>',
+arrowc:'<path d="M7 4l11 7.5-5 1 3 5.3-2 1.2-3-5.4L7 17z"/>',erase:'<path d="M4 15l9-9 7 7-6 6H8z"/><path d="M9.5 9.5l7 7M8 19h12"/>',
+ray:'<path d="M5 19L20 4"/><path d="M14.5 4H20v5.5"/><circle cx="5" cy="19" r="1.6"/>',
+info:'<path d="M4 20L14 10"/><circle cx="4" cy="20" r="1.6"/><circle cx="14" cy="10" r="1.6"/><rect x="14" y="3" width="7" height="5" rx="1"/>',
+ext:'<path d="M2 22l2.5-2.5M19.5 4.5L22 2" stroke-dasharray="1.5 1.8"/><path d="M6 18L18 6"/><circle cx="6" cy="18" r="1.6"/><circle cx="18" cy="6" r="1.6"/>',
+angle:'<path d="M4 19L19 7M4 19h16"/><path d="M12 19a8 8 0 0 0-1.7-5"/><circle cx="4" cy="19" r="1.6"/>',
+crossl:'<path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="1.8"/>',
+reg:'<path d="M3 13L21 5M3 21l18-8"/><path d="M3 17l18-8" stroke-dasharray="2 2"/>',
+flat:'<path d="M3 6h18"/><path d="M3 20L21 11"/><circle cx="3" cy="20" r="1.4"/><circle cx="21" cy="11" r="1.4"/>',
+disj:'<path d="M3 5l18 6M3 20l18-6"/><circle cx="3" cy="5" r="1.4"/><circle cx="3" cy="20" r="1.4"/>',
+pfs:'<path d="M3 19l9-8M12 11l9-6M12 11l9 6M3 19l18-5"/>',
+pfm:'<path d="M4 20l8-9M12 11l9-7M12 11l9 5M12 11h9"/>',
+pfi:'<path d="M4 18L21 9M4 18L21 4M4 18h17"/><circle cx="4" cy="18" r="1.5"/>',
+fibx:'<path d="M3 20l5-12 4 7"/><path d="M13 4h8M13 9h8M13 14h8M13 19h8"/>',
+fibch:'<path d="M3 11L21 3M3 16l18-8M3 21l18-8"/>',
+fibtz:'<path d="M3 3v18M5 3v18M8 3v18M13 3v18M21 3v18"/>',
+fibfan:'<path d="M3 21L21 3M3 21l18-9M3 21l18-4M3 21L12 3"/>',
+fibtt:'<path d="M3 19l5-11 4 7"/><path d="M14 3v18M17 3v18M21 3v18"/>',
+fibc:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2.2"/>',
+fibarc:'<path d="M2 20h20"/><path d="M3 20a9 9 0 0 1 18 0M7 20a5 5 0 0 1 10 0"/><circle cx="12" cy="20" r="1.3"/>',
+fibw:'<path d="M3 12L21 4M3 12l18 8M10 9v6M15 7v10M20 5v14"/>',
+pfan:'<path d="M3 20L21 6M3 20l18-3M3 20l9-17"/><path d="M12 3l9 3v11" stroke-dasharray="1.5 1.8"/>',
+gbox:'<rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
+gsqf:'<rect x="3" y="3" width="18" height="18"/><path d="M3 21L21 3M3 3l18 18M12 3v18M3 12h18"/>',
+gsq:'<rect x="3" y="3" width="18" height="18"/><path d="M3 21L21 3M3 3l18 18"/>',
+gfan:'<path d="M3 21L21 3M3 21l18-9M3 21l9-18M3 21h18M3 21V3"/>',
+xabcd:'<path d="M3 18L8 6l5 9 4-11 4 14"/><path d="M3 18l10-3M8 6l9-2" stroke-dasharray="1.5 1.8"/>',
+cypher:'<path d="M3 16L8 5l4 12 4-9 5 11"/><path d="M3 16l9 1" stroke-dasharray="1.5 1.8"/>',
+abcd:'<path d="M3 18L9 6l5 8 7-11"/><circle cx="3" cy="18" r="1.3"/><circle cx="9" cy="6" r="1.3"/><circle cx="14" cy="14" r="1.3"/><circle cx="21" cy="3" r="1.3"/>',
+tri:'<path d="M3 4l18 7L3 19"/><path d="M3 4l5 13 4-10 4 7"/>',
+td:'<path d="M3 20l3-8 3 4 4-10 3 6 5-9"/>',
+ew5:'<path d="M2 19l4-7 3 3 5-10 3 5 5-7"/>',ewc:'<path d="M3 5l7 12 4-6 7 10"/>',ewt:'<path d="M3 5l4 14 4-11 4 8 3-5 3 3"/>',
+eww:'<path d="M3 18l5-13 4 9 4-6 5 10"/><circle cx="12" cy="14" r="1.2"/>',ewz:'<path d="M2 18l3-12 3 8 3-6 3 7 3-5 5 8"/>',
+tcyc:'<path d="M3 17a4 4 0 0 1 8 0a4 4 0 0 1 8 0"/><path d="M3 17v4M11 17v4M19 17v4"/>',
+long:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 15h16"/><path d="M12 12V6M9.5 8.5L12 6l2.5 2.5"/>',
+short:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 9h16"/><path d="M12 12v6M9.5 15.5L12 18l2.5-2.5"/>',
+barsp:'<path d="M6 3v18M12 6v13M18 3v15"/><rect x="4.5" y="7" width="3" height="8"/><rect x="16.5" y="6" width="3" height="7"/>',
+sector:'<path d="M4 20L20 6M4 20h16"/><path d="M14 20a10 10 0 0 0-2.6-6.8"/>',
+avwap:'<path d="M3 17c4-1 5-8 9-8s5 5 9 3"/><circle cx="3" cy="17" r="1.6"/><path d="M3 21h18" stroke-dasharray="1.5 1.8"/>',
+avp:'<path d="M4 3v18"/><path d="M4 6h8M4 10h13M4 14h6M4 18h10"/><circle cx="4" cy="3" r="1.4"/>',
+arrowm:'<path d="M4 20l9-9"/><path d="M13 11l-1 4.5M13 11l-4.5 1"/><circle cx="17" cy="7" r="3.2"/>',
+poly:'<path d="M3 18l5-10 6 6 7-10"/><circle cx="3" cy="18" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="14" cy="14" r="1.3"/><circle cx="21" cy="4" r="1.3"/>',
+dcurve:'<path d="M3 18c3-13 7-13 9-6s6 7 9-6"/>',
+pnote:'<path d="M4 5h16v11h-9l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/><path d="M20 21h2" />',
+atxt:'<path d="M8 5h11M13.5 5v11"/><circle cx="5" cy="19" r="1.6"/><path d="M6.3 17.8l3-2.5"/>',
+comment:'<path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9l-5 4V6a1 1 0 0 1 1-1z"/>',
+sticker:'<path d="M5 4h14v10l-6 6H5z"/><path d="M13 20v-6h6"/>',
+icon:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4l-5.3 3 1.2-6-4.5-4.1 6-.7z"/>'
+};
+const tIco=k=>TI[k]?SV(TI[k]):ico(ICK[k]||'trend');
 
 /* ---------- 開始 ---------- */
 window.TSU={get R(){return R},get S(){return S},T,toS,kl};
