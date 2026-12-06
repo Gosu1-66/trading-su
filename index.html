@@ -2971,7 +2971,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796581562';
+const BUILD='1796581625';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3304,9 +3304,9 @@ $('#bCt').onclick=e=>{e.stopPropagation();ctMenuRender();pop($('#bCt'),$('#ctMen
 $('#ctMenu').onclick=e=>{e.stopPropagation();const f=e.target.closest('[data-cfav]');if(f){const v=f.dataset.cfav,L=S.ui.ctFav,i=L.indexOf(v);if(i>=0)L.splice(i,1);else L.push(v);save();f.classList.toggle('f',L.includes(v));return}const b=e.target.closest('[data-ct]');if(!b)return;S.panes[S.active].ct=b.dataset.ct;save();refresh(R[S.active]);setActive(S.active);$('#ctMenu').style.display='none'};
 /* ---------- 版面選單：照 TV（1~16 格、每種數量多種排法、同步開關） ---------- */
 const LR=(...k)=>({r:k}),LC=(...k)=>({c:k}),LX=(...a)=>({a});
-const LAYV={1:[LR(1)],2:[LC(2),LR(1,1)],3:[LC(3),LR(1,1,1),LX('a b','a c'),LX('a c','b c'),LR(1,2),LR(2,1)],4:[LR(2,2),LC(4),LR(1,1,1,1),LX('a b','a c','a d'),LR(1,3),LR(3,1),LX('b a','c a','d a')],
- 5:[LC(5),LR(1,1,1,1,1),LR(2,3),LR(3,2),LX('a b','a c','a d','a e'),LR(1,4),LR(4,1)],6:[LR(3,3),LR(2,2,2),LC(6),LR(1,1,1,1,1,1),LR(1,5)],7:[LR(3,4),LR(4,3),LR(2,3,2)],8:[LR(4,4),LR(2,2,2,2),LR(3,2,3),LC(8)],
- 9:[LR(3,3,3),LR(4,5),LR(5,4),LC(9)],10:[LR(5,5),LR(2,2,2,2,2),LR(3,4,3)],12:[LR(4,4,4),LR(3,3,3,3),LR(6,6)],14:[LR(5,4,5),LR(7,7)],16:[LR(4,4,4,4),LR(8,8)]};
+const LAYV={1:[LR(1)],2:[LR(2),LR(1,1)],3:[LR(3),LR(1,1,1),LX('a b','a c'),LX('a c','b c'),LR(1,2),LR(2,1)],4:[LR(2,2),LR(4),LR(1,1,1,1),LX('a b','a c','a d'),LR(1,3),LR(3,1),LX('b a','c a','d a')],
+ 5:[LR(5),LR(1,1,1,1,1),LR(2,3),LR(3,2),LX('a b','a c','a d','a e'),LR(1,4),LR(4,1)],6:[LR(3,3),LR(2,2,2),LR(6),LR(1,1,1,1,1,1),LR(1,5)],7:[LR(3,4),LR(4,3),LR(2,3,2)],8:[LR(4,4),LR(2,2,2,2),LR(3,2,3),LR(8)],
+ 9:[LR(3,3,3),LR(4,5),LR(5,4),LR(9)],10:[LR(5,5),LR(2,2,2,2,2),LR(3,4,3)],12:[LR(4,4,4),LR(3,3,3,3),LR(6,6)],14:[LR(5,4,5),LR(7,7)],16:[LR(4,4,4,4),LR(8,8)]};
 const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a*b/gcd(a,b);
 function layAreas(v){if(v.a)return v.a;const k=v.r||v.c,L=k.reduce(lcm,1);let id=0;const rows=k.map(n=>{const out=[];for(let i=0;i<n;i++){const ch='p'+id++;for(let j=0;j<L/n;j++)out.push(ch)}return out});if(v.r)return rows.map(r=>r.join(' '));const T=[];for(let y=0;y<L;y++)T.push(rows.map(r=>r[y]).join(' '));return T}
 function layNorm(a){const map={};let id=0;return a.map(row=>row.split(/\s+/).map(t=>{if(!(t in map))map[t]='p'+id++;return map[t]}).join(' '))}
