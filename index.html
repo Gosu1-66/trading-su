@@ -2531,6 +2531,7 @@ function pickSheet(kind){const ttl={emoji:'表情符號',sticker:'貼圖',icon:'
 $('#mMenu').addEventListener('click',e=>{const dk=e.target.closest('[data-dk]');if(dk&&!e.target.closest('[data-fv]')&&['emoji','sticker','icon'].includes(dk.dataset.dk)){e.stopImmediatePropagation();pickSheet(dk.dataset.dk);return}
  const cc=e.target.closest('[data-icc]');if(cc){e.stopImmediatePropagation();S.icoC=cc.dataset.icc;save();pickSheet('icon');return}
  const pk=e.target.closest('[data-pk]');if(pk){e.stopImmediatePropagation();const kind=pk.closest('.pkg').dataset.kind,v=pk.dataset.pk;if(kind==='emoji')S.emo=v;else if(kind==='sticker')S.stk=v;else S.icoK=v;save();mMenuX();setMode(kind)}},true);
+if(S.tvImp&&!S.tvImp6){const w=S.inds.find(d=>d.t==='WM');if(w)w.hid=1;S.tvImp6=1;save();try{rebuild&&0}catch(e){}}
 
 /* ---------- 手機畫線：十字準星（像 TV／OX：拖動移動十字，點一下定點） ---------- */
 const TD={on:false,r:null,st:null};
