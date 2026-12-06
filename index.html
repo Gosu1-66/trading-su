@@ -2780,7 +2780,7 @@ document.addEventListener('pointerdown',e=>{if(tvPalEl.style.display==='block'&&
 /* 畫線顏色 → TV 調色盤 */
 $('#dtbC').onclick=e=>{e.stopPropagation();const d=curD();if(!d)return;$('#dPal').style.display='none';
  if(tvPalEl.style.display==='block'){tvPalHide();return}
- tvPal($('#dtbC'),{c:d.c||'#2962ff',op:d.op??.15,onC:c=>editD(z=>z.c=c),onO:v=>editD(z=>z.op=v)})};
+ tvPal($('#dtbC'),{c:d.c||'#2962ff',op:d.op??.15,onC:c=>editD(z=>z.c=c),onO:(TL[d.k]?.ln||['h','hr','v','t','ray','ext','info','angle','crossl','brush','path','poly','curve','dcurve','arc'].includes(d.k))?null:v=>editD(z=>z.op=v)})};
 /* 全站的顏色選擇框也改用 TV 調色盤 */
 document.addEventListener('click',e=>{const i=e.target.closest('input[type=color]');if(!i||i.classList.contains('tvpx'))return;e.preventDefault();e.stopPropagation();
  tvPal(i,{c:i.value,onC:c=>{i.value=c;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}})},true);
