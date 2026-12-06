@@ -268,6 +268,17 @@ nav{display:none}
 #mMenu .ofoot{display:flex;align-items:center;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--ln);font-size:14px;color:var(--tx)}#mMenu .ofoot span{flex:1}#mMenu .ofoot svg{width:20px;height:20px}
 #mMenu .ofoot input{display:none}#mMenu .osw{width:40px;height:24px;border-radius:12px;background:#3a3a3a;position:relative;transition:.2s}#mMenu .osw::after{content:"";position:absolute;left:2px;top:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}#mMenu .ofoot input:checked+.osw{background:#2962ff}#mMenu .ofoot input:checked+.osw::after{left:18px}
 @media(max-width:900px){#favBar.mshow{display:flex!important;left:8px!important;right:8px!important;top:auto!important;bottom:calc(64px + env(safe-area-inset-bottom))!important;overflow-x:auto;scrollbar-width:none}#favBar.mshow .dtb-g{display:none}#favBar.mshow #fbL{flex-wrap:nowrap}#favBar.mshow button{flex:none}}
+
+/* 手機「更多」面板（照 OX） */
+#mMenu .ogrid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#mMenu .otile2{display:flex!important;flex-direction:column!important;align-items:center;gap:4px;border:0;background:none!important;color:var(--tx);font-size:11px;padding:6px 0!important;height:auto;width:auto}
+#mMenu .otile2 svg{width:40px;height:40px;padding:9px;box-sizing:border-box;border-radius:50%;background:var(--pn2,#2e2e2e)}
+#mMenu .oct{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#mMenu .oct::-webkit-scrollbar{display:none}
+#mMenu .oct button{flex:none;display:flex!important;flex-direction:column!important;align-items:center;gap:3px;width:58px;height:58px;padding:6px 0!important;border:0;border-radius:12px;background:none!important;color:var(--tx);font-size:10px}#mMenu .oct button svg{width:22px;height:22px}#mMenu .oct button.on{background:rgba(41,98,255,.15)!important;color:#5b9cf6;box-shadow:inset 0 0 0 1px #2962ff}
+#mMenu .oseg{display:flex;background:var(--pn2,#2e2e2e);border-radius:10px;padding:3px}#mMenu .oseg button{flex:1;height:30px;border:0;border-radius:8px;background:none!important;color:var(--tx);font-size:13px}#mMenu .oseg button.on{background:var(--tx1,#dbdbdb)!important;color:#000;font-weight:600}
+#mMenu .ochips{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--pn2,#2e2e2e);border-radius:10px;padding:3px}#mMenu .ochips button{height:30px;border:0;border-radius:8px;background:none!important;color:var(--tx);font-size:12px;padding:0 4px!important;width:auto}#mMenu .ochips button.on{background:var(--tx1,#dbdbdb)!important;color:#000;font-weight:600}
+#xcard{position:fixed;z-index:60;display:none;min-width:150px;background:rgba(19,19,19,.92);border:1px solid #2e2e2e;border-radius:8px;padding:6px 8px;font-size:11px;color:#b8b8b8;pointer-events:none}#xcard div{display:flex;justify-content:space-between;gap:10px;line-height:17px}#xcard b{color:#dbdbdb;font-weight:500}#xcard .xct{color:#8c8c8c;margin-bottom:2px}
+@media(max-width:900px){body.mnobar #mfc .mfb{display:none}}
 .cd{position:absolute;right:0;z-index:4;display:none;color:#fff;font-size:11px;text-align:center;padding:1px 0;pointer-events:none}
 .menu{position:fixed;z-index:45;display:none;background:var(--pn);border-radius:8px;box-shadow:var(--sh);padding:6px 0;min-width:180px}
 .mi{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 16px;cursor:pointer}.mi:hover{background:var(--hv)}.mi.on{color:var(--ac);font-weight:600}.mi.on::after{content:" ✓"}
@@ -2854,7 +2865,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796571499';
+const BUILD='1796571615';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3049,6 +3060,44 @@ $('#mMenu').addEventListener('change',e=>{if(e.target.id==='oFavT'){S.ui=S.ui||{
 /* 手機：在圖表上顯示收藏 */
 {const _r=renderFav;renderFav=function(){if(mobile()){const b=$('#favBar');const ks=(S.favT||[]).filter(k=>TL[k]);if(!S.ui?.mFav||!ks.length){b.classList.remove('mshow');b.style.display='none';return}$('#fbL').innerHTML=ks.map(k=>`<button data-fk="${k}" title="${TL[k].l}" class="${(TL[k].g==='cur'?!mode&&(S.cur||'cross')===k:mode===k)?'on':''}">${tIco(k)}</button>`).join('');b.classList.add('mshow');b.style.display='flex';return}_r()}}
 setTimeout(()=>{try{renderFav()}catch(e){}},700);
+/* 左右滑動切換分頁（不用點上面） */
+{let sx=0,sy=0,st=0;const M=$('#mMenu');
+ M.addEventListener('touchstart',e=>{if(!e.target.closest('.osh .obody')||!M.querySelector('[data-dt2]'))return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
+ M.addEventListener('touchend',e=>{if(!st||!M.querySelector('[data-dt2]'))return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;st=0;if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.4)return;
+  const i=DTABS.findIndex(d=>d[0]===dTab2),j=i+(dx<0?1:-1);if(j<0||j>=DTABS.length)return;dTab2=DTABS[j][0];drawSheet();const b=M.querySelector('.obody');if(b){b.style.transition='none';b.style.transform=`translateX(${dx<0?40:-40}px)`;b.style.opacity='.3';requestAnimationFrame(()=>{b.style.transition='transform .18s ease-out,opacity .18s';b.style.transform='';b.style.opacity=''})}},{passive:true})}
+
+/* ---------- 手機「更多」面板：照 OX（工具方格／K線樣式橫捲／價格座標／手機操作／下方按鈕） ---------- */
+S.ui=S.ui||{};if(!S.ui.mbtn)S.ui.mbtn=['pen','ind'];
+const MBTN=[['pen','畫線','<path d="M14.5 5.5l4 4L8 20H4v-4z"/><path d="M3 22c3-1 5-1 8 0"/>'],['ind','指標','<path d="M3 14l4-4 4 4 4-6 6 6"/><path d="M3 19l4-4 4 3 4-5 6 5"/>'],['rp','K線重播','<path d="M11 6L5 12l6 6M19 6l-6 6 6 6"/>'],['ct','K線樣式','<path d="M8 4v16M16 4v16"/><rect x="6" y="8" width="4" height="7"/><rect x="14" y="7" width="4" height="9"/>'],['tf','週期','<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>']];
+const MOPS=[['two','上下兩張圖'],['dbl','點兩下開設定'],['xcard','十字游標資訊卡'],['bar','圖下快捷列']];
+function moreSheet(){const ct=S.panes[S.active].ct||'candle',sm=+CF().sc.mode||0,u=S.ui;
+ const tl=(v,i,n)=>`<button class="otile2" data-mm="${v}">${ico(i)}<span>${n}</span></button>`;
+ const opOn=k=>k==='two'?S.layout===2:k==='bar'?u.mbar!==0:!!u[k];
+ mMenu(`<div class="lsh osh"><div class="lttl">更多<button id="mshX" aria-label="關閉">${SV('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div><div class="lbody obody">
+ <div class="ohd">工具</div><div class="ogrid4">${tl('al','alarm','快訊')+tl('pat','search','形態找幣')+tl('rp','replay','K線重播')+tl('cam','camera','分享圖片')+tl('cmp','compare','比較商品')+tl('trade','trade','連交易所')+tl('go','cal','前往日期')+tl('set','gear','圖表設定')+tl('str','struct','自動結構')+tl('lay','layout','多圖版面')+tl('pine','code','Pine')+tl('scr','filter','選股器')}</div>
+ <div class="ohd">K線樣式</div><div class="oct">${CTL.map(([v,i,n])=>`<button data-ct2="${v}" class="${ct===v?'on':''}">${ico(i)}<span>${n}</span></button>`).join('')}</div>
+ <div class="ohd">價格座標</div><div class="oseg">${[[0,'一般'],[1,'對數'],[2,'百分比']].map(([v,n])=>`<button data-sm2="${v}" class="${sm===v?'on':''}">${n}</button>`).join('')}</div>
+ <div class="ohd">手機操作</div><div class="ochips">${MOPS.map(([k,n])=>`<button data-mop="${k}" class="${opOn(k)?'on':''}">${n}</button>`).join('')}</div>
+ <div class="ohd">下方按鈕（點一下加入／拿掉）</div><div class="ochips">${MBTN.map(([k,n])=>`<button data-mbt="${k}" class="${u.mbtn.includes(k)?'on':''}">${u.mbtn.includes(k)?'✓ ':''}${n}</button>`).join('')}</div>
+ <div class="ohd">更多功能</div><div class="ogrid4">${tl('news','news','新聞')+tl('cal','cal','經濟日曆')+tl('hm','heat','熱力圖')+tl('st','strat','策略測試')+tl('guru','bank','大師持倉')+tl('book','book','訂單簿')+tl('jr','journal','交易日誌')+tl('tree','tree','物件樹')+tl('laysave','save','儲存版面')}</div>
+ </div></div>`)}
+$('#mfMore').onclick=moreSheet;
+$('#mMenu').addEventListener('click',e=>{const o=e.target.closest('[data-mop]');if(o){e.stopImmediatePropagation();const k=o.dataset.mop;
+  if(k==='two'){setLayout(S.layout===2?1:2)}else if(k==='bar'){S.ui.mbar=S.ui.mbar===0?1:0;mbarApply()}else S.ui[k]=S.ui[k]?0:1;save();moreSheet();return}
+ const b=e.target.closest('[data-mbt]');if(b){e.stopImmediatePropagation();const k=b.dataset.mbt,L=S.ui.mbtn;S.ui.mbtn=L.includes(k)?L.filter(x=>x!==k):MBTN.map(z=>z[0]).filter(x=>L.includes(x)||x===k);save();mbarApply();moreSheet();return}
+ const t=e.target.closest('[data-mm="trade"]');if(t&&t.closest('.osh')){e.stopImmediatePropagation();mMenuX();setView('trade')}},true);
+/* 下方按鈕 */
+function mbarApply(){const pill=$('#mfPen').parentElement;pill.querySelectorAll('.mbx').forEach(x=>x.remove());const L=S.ui.mbtn||['pen','ind'];$('#mfPen').style.display=L.includes('pen')?'':'none';$('#mfInd').style.display=L.includes('ind')?'':'none';
+ for(const[k,n,d]of MBTN){if(k==='pen'||k==='ind'||!L.includes(k))continue;const btn=document.createElement('button');btn.className='mbx';btn.title=n;btn.innerHTML=`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7">${d}</svg>`;btn.onclick=()=>{if(k==='rp')$('#bRp').click();else if(k==='ct'){moreSheet()}else if(k==='tf')tfPick()};pill.insertBefore(btn,$('#mfMore'))}
+ document.body.classList.toggle('mnobar',S.ui.mbar===0)}
+setTimeout(mbarApply,600);
+/* 點兩下開設定 */
+document.addEventListener('dblclick',e=>{if(!mobile()||!S.ui.dbl)return;const r=R.find(z=>z.cv.contains(e.target));if(!r)return;const b=r.cv.getBoundingClientRect();if(hitD(r,e.clientX-b.left,e.clientY-b.top))return;$('#bSet').click()});
+/* 十字游標資訊卡 */
+const xc=document.createElement('div');xc.id='xcard';document.body.appendChild(xc);
+{const _l=legend;legend=function(r,q){const o=_l.apply(this,arguments);try{if(!mobile()||!S.ui.xcard||!q||q.time==null||!q.point){xc.style.display='none';return o}const b=vd(r).find(x=>x.time===q.time);if(!b){xc.style.display='none';return o}const ch=b.close-b.open,pc=ch/b.open*100,c=ch>=0?'var(--up)':'var(--dn)';const d=new Date(q.time*1000),p2=x=>String(x).padStart(2,'0');
+ xc.innerHTML=`<div class="xct">${d.getUTCFullYear()}-${p2(d.getUTCMonth()+1)}-${p2(d.getUTCDate())} ${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}</div><div><span>開</span><b>${fmt(b.open)}</b></div><div><span>高</span><b>${fmt(b.high)}</b></div><div><span>低</span><b>${fmt(b.low)}</b></div><div><span>收</span><b>${fmt(b.close)}</b></div><div><span>漲跌</span><b style="color:${c}">${ch>=0?'+':''}${fmt(ch,b.close)} (${pc.toFixed(2)}%)</b></div>${b.volume!=null?`<div><span>量</span><b>${ab(b.volume)}</b></div>`:''}`;
+ const rb=r.cv.getBoundingClientRect();xc.style.display='block';xc.style.top=(rb.top+8)+'px';xc.style.left=(q.point.x<rb.width/2?rb.left+rb.width-xc.offsetWidth-70:rb.left+8)+'px'}catch(e){}return o}}
 
 /* ---------- 開始 ---------- */
 window.TSU={get R(){return R},get S(){return S},T,toS,kl};
