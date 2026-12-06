@@ -249,6 +249,13 @@ nav{display:none}
 #dSet .dsCk{display:flex;align-items:center;gap:8px;cursor:pointer;width:66px}#dSet .dsCk input{width:18px;height:18px;margin:0;accent-color:#dbdbdb}
 #dSet .dsB{width:34px;height:34px;border:1px solid #3a3a3a;border-radius:8px;background:none;color:#dbdbdb;cursor:pointer;font-size:15px}#dSet .dsB.on{background:#8c8c8c;color:#131313;border-color:#8c8c8c}
 #dSet .dsTx{width:100%;box-sizing:border-box;height:90px;border:1px solid #3a3a3a;border-radius:8px;background:#131313;color:#dbdbdb;font:14px -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,"PingFang TC",sans-serif;padding:8px;resize:vertical;outline:0;margin-bottom:16px}#dSet .dsTx:focus{border-color:#3179f5}
+/* 圖表設定視窗：照 TV（#131313、標題 20/600、左側選單 14px、列高 40） */
+#mSet .box{background:#131313!important;border-radius:6px!important;color:#b8b8b8;box-shadow:0 2px 12px rgba(0,0,0,.6)!important}
+#mSet h3{font-size:20px;font-weight:600;color:#b8b8b8}
+#setNav .sn{height:40px;font-size:14px;border-radius:6px;color:#b8b8b8;gap:10px;padding:0 12px}#setNav .sn.on{background:#2e2e2e;color:#dbdbdb}#setNav .sn .i{width:24px;height:24px}
+#setBody .sh4{font-size:11px;color:#8c8c8c;font-weight:400;text-transform:uppercase;margin:16px 0 4px;letter-spacing:.3px}
+#setBody .srow{min-height:40px;font-size:14px;color:#b8b8b8}#setBody .srow select,#setBody .srow .in{height:34px;border:1px solid #3a3a3a;border-radius:8px;background:#131313;color:#dbdbdb;padding:0 8px}
+#setBody .srow input[type=checkbox]{width:18px;height:18px;accent-color:#dbdbdb}#setBody .srow input[type=color]{width:34px;height:34px;border:1px solid #3a3a3a;border-radius:8px;background:#131313;padding:4px;cursor:pointer}
 #tvMenu2{position:fixed;z-index:96;display:none;min-width:200px;background:#131313;border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.4);padding:6px;color:#b8b8b8;font-size:14px}#tvMenu2 .tmI{display:flex;align-items:center;width:100%;height:32px;padding:2px 4px;border:0;border-radius:6px;background:none;color:#b8b8b8;font-size:14px;cursor:pointer;text-align:left;white-space:nowrap}#tvMenu2 .tmI:hover{background:#222;color:#dbdbdb}#tvMenu2 .tmN{width:28px;flex:none}#tvMenu2 span{flex:1;padding-left:4px}#tvMenu2 em{font-style:normal;font-size:12px;color:#8c8c8c;padding-left:24px}#tvMenu2 .tmS{height:1px;background:#2e2e2e;margin:6px 0}
 #tvMenu .tmI.dis{opacity:1;color:#5a5a5a;pointer-events:none}#tvMenu .tmArr{font-size:16px!important;color:#8c8c8c!important}
 #dtbT .tcb{position:absolute;left:7px;right:7px;bottom:3px;height:3px;border-radius:1px}
@@ -1831,32 +1838,31 @@ const TZL=[['local','電腦時間'],['UTC','UTC'],['Asia/Taipei','台北 (UTC+8)
 const PS=()=>CF().sc.side==='left'?'left':'right';
 const SETT=[
  ['商品','i-chart',[
-  ['h','K 線（不選＝跟著配色主題）'],
-  ['c','kc.u','上漲實體'],['c','kc.d','下跌實體'],['c','kc.ub','上漲邊框'],['c','kc.db','下跌邊框'],['c','kc.wu','上漲影線'],['c','kc.wd','下跌影線'],
-  ['b','prevC','依照前一根收盤價決定漲跌顏色'],
-  ['h','資料修改'],
-  ['s','prec','價格精度',[['auto','自動'],['0','1'],['1','0.1'],['2','0.01'],['3','0.001'],['4','0.0001'],['5','0.00001'],['6','0.000001'],['8','0.00000001']]],
+  ['h','K線'],['b','prevC','K線顏色基於前一收盤價'],
+  ['cc','kc.u|kc.d','主體'],['cc','kc.ub|kc.db','邊框'],['cc','kc.wu|kc.wd','燭芯'],
+  ['h','數據修改'],
+  ['s','prec','精確度',[['auto','系統預設'],['0','1'],['1','0.1'],['2','0.01'],['3','0.001'],['4','0.0001'],['5','0.00001'],['6','0.000001'],['8','0.00000001']]],
   ['s','tz','時區',TZL]]],
  ['狀態列','i-list',[
-  ['b','sl.logo','商品圖示'],['s','sl.title','標題',[['desc','描述'],['ticker','商品代碼'],['none','不顯示']]],
-  ['b','sl.ohlc','開高低收'],['b','sl.chg','K 棒漲跌'],['b','sl.vol','成交量'],
-  ['b','sl.indT','指標名稱'],['b','sl.indA','指標參數'],['b','sl.indV','指標數值'],['b','sl.bg','狀態列背景']]],
+  ['h','商品'],['b','sl.logo','Logo'],['s','sl.title','標題',[['desc','商品和名稱'],['ticker','商品'],['none','隱藏']]],
+  ['b','sl.ohlc','圖表值'],['b','sl.chg','K棒漲跌值'],['b','sl.vol','成交量'],['b','tr.btn','買入/賣出按鈕'],
+  ['h','技術指標'],['b','sl.indT','標題'],['b','sl.indA','輸入'],['b','sl.indV','數值'],['b','sl.bg','背景']]],
  ['比例和線條','i-meas',[
-  ['h','價格軸'],['s','sc.mode','座標模式',[[0,'一般'],[2,'百分比'],[3,'指數化到 100'],[1,'對數']]],['s','sc.side','座標位置',[['right','右邊'],['left','左邊']]],['b','sc.inv','反轉座標'],
-  ['h','價格標籤和線條'],['b','sc.lastLbl','商品最新價標籤'],['b','sc.lastLine','商品最新價線'],['b','sc.cd','K 棒收盤倒數'],['b','sc.plus','價格軸「＋」按鈕（快訊、下單、畫線）'],['b','sc.hl','畫面內最高／最低價標籤'],['b','sc.indLbl','指標數值標籤'],
-  ['h','時間軸'],['b','sc.dow','十字線時間顯示星期'],['b','sc.h24','24 小時制']]],
+  ['h','價格刻度'],['s','sc.mode','坐標模式',[[0,'常規'],[2,'百分比'],[3,'基準100'],[1,'對數']]],['s','sc.side','刻度放置',[['right','右'],['left','左']]],['b','sc.inv','翻轉刻度'],
+  ['h','價格標籤和價格線'],['b','sc.plus','加號按鈕'],['b','sc.cd','K棒關閉倒數計時'],['b','sc.lastLbl','商品價格標籤'],['b','sc.lastLine','商品價格線'],['b','sc.indLbl','指標和財務數據'],['b','sc.hl','高價和低價'],
+  ['h','時間刻度'],['b','sc.dow','標籤上的星期幾'],['b','sc.h24','24小時制']]],
  ['版面','i-pen',[
-  ['h','圖表基本樣式'],['t','theme','主題'],['c','cv.bg','背景顏色'],['c','cv.bg2','漸層底色（選了就變漸層）'],
-  ['s','cv.grid','格線',[['both','垂直和水平'],['vert','只有垂直'],['horz','只有水平'],['none','不顯示']]],['c','cv.gridC','格線顏色'],['c','cv.sepC','窗格分隔線顏色'],
-  ['c','cv.chC','十字線顏色'],['s','cv.chS','十字線樣式',[[0,'實線'],[1,'點線'],[2,'虛線'],[3,'大虛線']]],['s','cv.chW','十字線粗細',[[1,'1'],[2,'2'],[3,'3'],[4,'4']]],
-  ['b','cv.wm','浮水印'],['x','cv.wmT','浮水印標題（空白＝商品名稱）'],['s','cv.wmP','浮水印位置',[['center','中間'],['top','上方'],['bottom','下方']]],['c','cv.wmC','浮水印顏色'],
-  ['h','座標'],['s','cv.fs','文字大小',[[10,'10'],[11,'11'],[12,'12'],[13,'13'],[14,'14'],[16,'16']]],['c','cv.txC','文字顏色'],
-  ['h','邊距'],['n','cv.mt','上邊距 %'],['n','cv.mb','下邊距 %'],['n','cv.ro','右邊距（K 棒數）']]],
+  ['h','圖表基本樣式'],['t','theme','主題'],['c','cv.bg','背景'],['c','cv.bg2','背景漸層（第二色）'],
+  ['s','cv.grid','網格線',[['both','垂直和水平'],['vert','垂直網格線'],['horz','水平網格線'],['none','隱藏']]],['c','cv.gridC','網格線顏色'],['c','cv.sepC','窗格分隔線'],
+  ['c','cv.chC','十字準線'],['s','cv.chS','十字準線樣式',[[0,'實線'],[1,'點虛線'],[2,'短虛線'],[3,'長虛線']]],['s','cv.chW','十字準線寬度',[[1,'1px'],[2,'2px'],[3,'3px'],[4,'4px']]],
+  ['b','cv.wm','浮水印'],['x','cv.wmT','浮水印文字（空白＝商品名稱）'],['s','cv.wmP','浮水印位置',[['center','中間'],['top','頂部'],['bottom','底部']]],['c','cv.wmC','浮水印顏色'],
+  ['h','刻度'],['s','cv.fs','文字',[[10,'10'],[11,'11'],[12,'12'],[13,'13'],[14,'14'],[16,'16']]],['c','cv.txC','文字顏色'],
+  ['h','利益率'],['n','cv.mt','頂部 %'],['n','cv.mb','底部 %'],['n','cv.ro','右（根K棒）']]],
  ['交易','i-long',[
-  ['h','一般'],['b','tr.btn','圖上買賣按鈕'],['b','tr.instant','一鍵下單（不跳確認）'],['b','tr.snd','成交音效'],['s','tr.noti','通知',[['all','所有事件'],['rej','只有被拒絕']]],
-  ['h','外觀'],['s','tr.pnl','部位損益顯示',[['pct','百分比'],['money','金額 USDT']]],['b','tr.ord','顯示委託單'],['b','tr.exe','顯示成交箭頭'],['b','tr.ext','部位和委託線延伸到左邊']]],
- ['快訊','i-bell',[['c','al.col','快訊線顏色'],['b','al.active','只顯示有效的快訊線'],['n','al.vol','提示音量（0~100）'],['b','al.hide','通知 20 秒後自動隱藏']]],
- ['事件','i-clock',[['b','ev.eco','在圖表上顯示經濟事件'],['b','ev.news','最新新聞提示'],['note','股息、分割、財報、社群觀點只適用於個股，目前的加密貨幣和合約沒有這些資料。']]]];
+  ['h','一般'],['b','tr.btn','買入/賣出按鈕'],['b','tr.instant','一鍵交易（無需確認即可下單）'],['b','tr.snd','執行音效'],['s','tr.noti','通知',[['all','全部'],['rej','僅顯示拒絕通知']]],
+  ['h','外觀'],['s','tr.pnl','獲利和虧損值',[['pct','百分比'],['money','資金']]],['b','tr.ord','持倉和訂單'],['b','tr.exe','執行標記'],['b','tr.ext','延伸價格線至整個圖表寬度']]],
+ ['快訊','i-bell',[['h','圖表線可見性'],['c','al.col','快訊線'],['b','al.active','僅有效快訊'],['h','通知'],['n','al.vol','快訊成交量（0~100）'],['b','al.hide','自動隱藏提示']]],
+ ['事件','i-clock',[['h','事件'],['b','ev.eco','經濟事件'],['b','ev.news','最新消息（新聞通知）'],['note','股息、分割、財報、投資想法只適用於個股，加密貨幣和合約沒有這些資料。']]]];
 let cfTab=0,cfBak=null;
 const gp=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
 const sp=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();const t=ks.reduce((a,k)=>a[k]=a[k]||{},o);if(v===''||v==null)delete t[l];else t[l]=v};
@@ -1872,6 +1878,7 @@ function renderSet(){
   if(ty==='x')return `<label class="srow"><span>${l}</span><input class="in" style="width:140px" data-p="${p}" value="${String(v??'').replace(/"/g,'&quot;')}"></label>`;
   if(ty==='n')return `<label class="srow"><span>${l}</span><input class="in" style="width:90px" type="number" data-p="${p}" value="${v}"></label>`;
   if(ty==='t')return `<label class="srow"><span>${l}</span><select class="sec" data-th><option value="light" ${S.th==='light'?'selected':''}>淺色</option><option value="dark" ${S.th==='dark'?'selected':''}>深色</option></select></label><label class="srow"><span>K 線配色主題</span><select class="sec" data-cc><option value="mono" ${S.cc==='mono'?'selected':''}>黑白</option><option value="gr" ${S.cc==='gr'?'selected':''}>綠漲紅跌</option><option value="rg" ${S.cc==='rg'?'selected':''}>紅漲綠跌</option></select></label>`;
+  if(ty==='cc'){const[p1,p2]=p.split('|');return `<div class="srow"><span>${l}</span><span style="display:flex;gap:8px"><input type="color" data-p="${p1}" value="${gp(cf,p1)||'#888888'}"><input type="color" data-p="${p2}" value="${gp(cf,p2)||'#888888'}"></span></div>`}
   if(ty==='c')return `<label class="srow"><span>${l}</span><span style="display:flex;gap:6px;align-items:center"><input type="color" data-p="${p}" value="${v||'#888888'}" ${v?'':'data-empty="1"'}><button class="xb" data-clr="${p}" title="清除，用預設">↺</button></span></label>`;
  }).join('');
 }
@@ -2902,7 +2909,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796579342';
+const BUILD='1796579498';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
