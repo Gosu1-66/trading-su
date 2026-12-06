@@ -267,6 +267,15 @@ nav{display:none}
 #ctMenu .cti{display:flex;align-items:center;gap:8px;height:32px;padding:0 6px 0 4px;margin:0 4px;border-radius:4px;font-size:14px;color:#b8b8b8;cursor:pointer}#ctMenu .cti span{flex:1}#ctMenu .cti:hover{background:#222}#ctMenu .cti.on{background:#dbdbdb;color:#131313}
 #ctMenu .tfs{display:grid;place-items:center;width:22px;height:22px;color:#6a6a6a;opacity:0;font-style:normal}#ctMenu .cti:hover .tfs{opacity:1}#ctMenu .tfs.f{opacity:1;color:#dbdbdb}#ctMenu .cti.on .tfs.f{color:#131313}#ctMenu .tfs:hover{color:#f5c400}
 #ctMenu .ctsep{height:1px;background:#2e2e2e;margin:6px 0}
+#mInd .ind2{width:min(840px,96vw)!important;max-width:none!important;height:min(645px,92vh)!important;background:#131313!important;border-radius:6px!important;display:flex;flex-direction:column;padding:0!important}
+#mInd h3{font-size:20px;font-weight:600;color:#dbdbdb;padding:18px 20px 12px;margin:0;display:flex;justify-content:space-between;align-items:center}
+#mInd .sh{margin:0 20px 10px;border:1px solid #3a3a3a;border-radius:8px;height:38px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#131313}#mInd .sh input{background:none;border:0;color:#dbdbdb;font-size:14px;flex:1;outline:0}
+#mInd .indw{display:flex;flex:1;min-height:0;border-top:1px solid #2e2e2e}
+#indTabs{width:200px;flex:none;padding:10px;overflow:auto;border-right:1px solid #2e2e2e}#indTabs .ih{font-size:11px;color:#8c8c8c;padding:8px 8px 4px}
+#indTabs .ig{display:flex;align-items:center;gap:10px;width:100%;height:36px;padding:0 10px;border-radius:6px;color:#dbdbdb;font-size:14px;background:none;border:0;cursor:pointer;text-align:left}#indTabs .ig:hover{background:#222}#indTabs .ig.on{background:#2e2e2e}#indTabs .ig svg{width:20px;height:20px;color:#b8b8b8}
+#mInd .indR{flex:1;min-width:0;display:flex;flex-direction:column}#indChips{display:flex;gap:6px;padding:10px 14px 4px;flex-wrap:wrap}#indChips:empty{display:none}#indChips .chip{height:28px;border-radius:6px;padding:0 10px;font-size:13px;background:none;border:1px solid #3a3a3a;color:#dbdbdb}#indChips .chip.on{background:#dbdbdb;color:#131313;border-color:#dbdbdb}
+#indL{flex:1;overflow:auto;padding:4px 6px 10px}#indL .lh{font-size:11px;color:#8c8c8c;padding:8px 10px 4px}
+#indL .il2{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:4px;font-size:14px;color:#dbdbdb;cursor:pointer}#indL .il2:hover{background:#222}#indL .il2 .st{width:18px;height:18px;color:#6a6a6a;display:grid;place-items:center}#indL .il2 .st.f{color:#dbdbdb}#indL .il2 .st:hover{color:#f5c400}#indL .il2 .nn{flex:1}#indL .il2 .mu{font-size:12px;color:#8c8c8c}
 #tvMenu2{position:fixed;z-index:96;display:none;min-width:200px;background:#131313;border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.4);padding:6px;color:#b8b8b8;font-size:14px}#tvMenu2 .tmI{display:flex;align-items:center;width:100%;height:32px;padding:2px 4px;border:0;border-radius:6px;background:none;color:#b8b8b8;font-size:14px;cursor:pointer;text-align:left;white-space:nowrap}#tvMenu2 .tmI:hover{background:#222;color:#dbdbdb}#tvMenu2 .tmN{width:28px;flex:none}#tvMenu2 span{flex:1;padding-left:4px}#tvMenu2 em{font-style:normal;font-size:12px;color:#8c8c8c;padding-left:24px}#tvMenu2 .tmS{height:1px;background:#2e2e2e;margin:6px 0}
 #tvMenu .tmI.dis{opacity:1;color:#5a5a5a;pointer-events:none}#tvMenu .tmArr{font-size:16px!important;color:#8c8c8c!important}
 #dtbT .tcb{position:absolute;left:7px;right:7px;bottom:3px;height:3px;border-radius:1px}
@@ -646,7 +655,7 @@ body.bp #bpw{display:block}
 </nav>
 </div>
 
-<div class="modal" id="mInd"><div class="box" style="height:min(640px,92vh)"><h3>技術指標（不限數量）<button class="xb" data-close>✕</button></h3><div class="sh"><svg class="i"><use href="#i-search"/></svg><input id="indQ" placeholder="搜尋指標，例如 RSI、布林、ICT" autocomplete="off"></div><div class="chips sc" id="indTabs" style="padding-bottom:10px;border-bottom:1px solid var(--ln)"></div><div class="bd" style="flex:1"><div id="indL"></div></div></div></div>
+<div class="modal" id="mInd"><div class="box ind2"><h3>指標、衡量標準和策略<button class="xb" data-close>✕</button></h3><div class="sh"><svg class="i"><use href="#i-search"/></svg><input id="indQ" placeholder="搜尋" autocomplete="off"></div><div class="indw"><nav id="indTabs"></nav><div class="indR"><div class="chips" id="indChips"></div><div id="indL"></div></div></div></div></div>
 <div class="menu" id="ctMenu"></div>
 <div class="menu" id="syMenu"><div class="mh">多圖同步</div><button class="mi" data-sy="x">同步十字線</button><button class="mi" data-sy="t">同步時間捲動</button><button class="mi" data-sy="s">同步商品</button></div>
 <div id="rpBar"><button class="sec" id="rpPlay">▶ 播放</button><button class="sec" id="rpStep" title="下一根（→）">⏭</button><button class="sec" id="rpSp">1x</button><span class="rdv"></span><button class="pri bu" id="rpBuy">買進</button><button class="pri se2" id="rpSell">賣出</button><button class="sec" id="rpFlat">平倉</button><span id="rpInfo"></span><button class="xb" id="rpExit" title="結束重播">✕</button></div>
@@ -1697,18 +1706,25 @@ function setSym(k){sel=null;selUI();const targets=S.sy?.s?R:[R[S.active]];for(co
 function setTF(tf,rng){const tg=S.sy?.i?R:[R[S.active]];for(const r of tg){S.panes[r.i].tf=tf;r.rng=rng||0;load(r)}save();setActive(S.active);renderTfs()}
 
 /* ---------- 指標視窗 ---------- */
-const INDG=['已加入','ICT','趨勢','震盪','波動','量能'];let indG='已加入';
+const INDG=['ICT','趨勢','震盪','波動','量能'];let indG='已加入',indC='全部';
+const INDNAV=[['個人的',[['收藏','<path d="M10 2.5l2.3 4.7 5.2.8-3.8 3.6.9 5.2-4.6-2.4-4.6 2.4.9-5.2L2.5 8l5.2-.8z" fill="none" stroke="currentColor"/>'],['已加入','<path d="M4 5h12M4 10h12M4 15h8" stroke="currentColor" fill="none"/>']]],['內建',[['技術分析','<path d="M3 16l4-5 3 3 4-6 3 4" stroke="currentColor" fill="none"/>']]]];
 function renderInd(){
- const q=($('#indQ').value||'').trim().toUpperCase();
- $('#indTabs').innerHTML=INDG.map(g=>`<button class="chip${indG===g&&!q?' on':''}" data-g="${g}">${g}</button>`).join('');
+ const q=($('#indQ').value||'').trim().toUpperCase();S.ui=S.ui||{};const fav=S.ui.indFav||(S.ui.indFav=[]);
+ $('#indTabs').innerHTML=INDNAV.map(([hd,its])=>`<div class="ih">${hd}</div>`+its.map(([n,ic])=>`<button class="ig${indG===n&&!q?' on':''}" data-g="${n}"><svg viewBox="0 0 20 20">${ic}</svg>${n}</button>`).join('')).join('');
+ $('#indChips').innerHTML=indG==='技術分析'&&!q?['全部',...INDG].map(g=>`<button class="chip${indC===g?' on':''}" data-c2="${g}">${g}</button>`).join(''):'';
+ const STAR=t=>`<i class="st${fav.includes(t)?' f':''}" data-fav="${t}"><svg viewBox="0 0 18 18" width="16" height="16"><path fill="currentColor" d="M9 1.6l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L1.8 6.9l5-.7z"/></svg></i>`;
+ const row=t=>{const n=S.inds.filter(d=>d.t===t).length;return `<div class="il2" data-add="${t}">${STAR(t)}<span class="nn">${IND[t].l}</span>${n?`<span class="mu">已加入 ${n}</span>`:''}</div>`};
  if(indG==='已加入'&&!q){
-  $('#indL').innerHTML=S.inds.map((d,i)=>{const I=IND[d.t];if(!I)return'';return `<div class="ir"><b style="min-width:120px">${I.l}</b>${(I.n||[]).map((n,j)=>{const pv=(d.p||I.d||[])[j]??'';return `<label>${n}<input type="number" min="0" step="${pv%1?'0.01':'1'}" data-i="${i}" data-j="${j}" value="${pv}"></label>`}).join('')}${I.s&&I.s[0]&&I.s[0][0]!=='hist'?`<input type="color" data-c="${i}" value="${d.c||I.s[0][1]}" aria-label="顏色">`:''}<span style="flex:1"></span><button class="xb" data-rm="${i}" aria-label="移除">✕</button></div>`}).join('')||'<p class="mu">還沒有加入指標，點上面的分類挑選</p>';
+  $('#indL').innerHTML=S.inds.map((d,i)=>{const I=IND[d.t];if(!I)return'';return `<div class="ir"><b style="min-width:120px">${I.l}</b>${(I.n||[]).map((n,j)=>{const pv=(d.p||I.d||[])[j]??'';return `<label>${n}<input type="number" min="0" step="${pv%1?'0.01':'1'}" data-i="${i}" data-j="${j}" value="${pv}"></label>`}).join('')}${I.s&&I.s[0]&&I.s[0][0]!=='hist'?`<input type="color" data-c="${i}" value="${d.c||I.s[0][1]}" aria-label="顏色">`:''}<span style="flex:1"></span><button class="xb" data-rm="${i}" aria-label="移除">✕</button></div>`}).join('')||'<p class="mu" style="padding:12px">還沒有加入指標，點左邊「技術分析」挑選</p>';
  }else{
-  const ks=Object.keys(IND).filter(t=>q?(IND[t].l.toUpperCase().includes(q)||t.includes(q)):IND[t].g===indG);
-  $('#indL').innerHTML=ks.map(t=>{const n=S.inds.filter(d=>d.t===t).length;return `<div class="ir il" data-add="${t}"><b>${IND[t].l}</b><span class="mu">${IND[t].g}${IND[t].pane?' · 副圖':' · 主圖'}</span><span style="flex:1"></span>${n?`<span class="mu">已加 ${n}</span>`:''}<button class="xb" data-add="${t}" aria-label="加入">＋</button></div>`}).join('')||'<p class="mu">找不到</p>';
+  let ks=Object.keys(IND);if(q)ks=ks.filter(t=>IND[t].l.toUpperCase().includes(q)||t.includes(q));else if(indG==='收藏')ks=ks.filter(t=>fav.includes(t));else if(indC!=='全部')ks=ks.filter(t=>IND[t].g===indC);
+  ks.sort((a,b)=>IND[a].l.localeCompare(IND[b].l,'zh-Hant'));
+  $('#indL').innerHTML=(ks.length?'<div class="lh">腳本名稱</div>':'')+(ks.map(row).join('')||`<p class="mu" style="padding:12px">${indG==='收藏'?'點星號把指標加入收藏':'找不到'}</p>`);
  }
 }
 $('#indTabs').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){indG=b.dataset.g;$('#indQ').value='';renderInd()}});
+$('#indChips').addEventListener('click',e=>{const b=e.target.closest('[data-c2]');if(b){indC=b.dataset.c2;renderInd()}});
+$('#indL').addEventListener('click',e=>{const f=e.target.closest('[data-fav]');if(f){e.stopPropagation();const t=f.dataset.fav,L=S.ui.indFav,i=L.indexOf(t);if(i>=0)L.splice(i,1);else L.push(t);save();renderInd()}},true);
 $('#indQ').addEventListener('input',renderInd);
 $('#mInd').addEventListener('click',e=>{
  const ad=e.target.closest('[data-add]'),rm=e.target.closest('[data-rm]');
@@ -2946,7 +2962,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796581192';
+const BUILD='1796581276';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
