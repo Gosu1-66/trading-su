@@ -1302,7 +1302,7 @@ function finishD(r){if(!pend)return;const k=S.panes[r.i].sym,m=pend.k,T2=TL[m];i
  if(m==='atxt'){try{const p0=pend.pts[0],X=xOf(r,p0.t),Y=r.cs.priceToCoordinate(p0.p),pw2=r.chart.timeScale().width(),ph2=r.chart.panes()[0].getHeight();x.fx=X/pw2;x.fy=Y/ph2}catch(e){}}
  if(m==='img'){const pk=document.createElement('input');pk.type='file';pk.accept='image/*';const xx=x;pk.onchange=()=>{const f=pk.files[0];if(!f)return;const im=new Image();im.onload=()=>{const s=Math.min(1,480/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*s;cv.height=im.height*s;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);xx.src=cv.toDataURL('image/jpeg',.82);save();redrawSym(k)};im.src=URL.createObjectURL(f)};pk.click()}
  if((m==='long'||m==='short')&&x.pts.length===2){const[a,b]=x.pts;x.pts=[a,b,{t:b.t,p:2*a.p-b.p}]}
- if((m==='long'||m==='short')&&x.pts.length===1){const a=x.pts[0],sec=tfSec(S.panes[r.i].tf),vr=r.data.slice(-80);const hi=Math.max(...vr.map(z=>z.high)),lo=Math.min(...vr.map(z=>z.low)),d=Math.max((hi-lo)*.06,a.p*.002),s=m==='long'?1:-1;x.pts=[a,{t:a.t+20*sec,p:a.p+s*2*d},{t:a.t+20*sec,p:a.p-s*d}]}
+ if((m==='long'||m==='short')&&x.pts.length===1){const a=x.pts[0],sec=tfSec(S.panes[r.i].tf),vr=r.data.slice(-80);let vt=null,vb=null;try{const ph0=r.chart.panes()[0].getHeight();vt=r.cs.coordinateToPrice(0);vb=r.cs.coordinateToPrice(ph0)}catch(e){}const hi=vt??Math.max(...vr.map(z=>z.high)),lo=vb??Math.min(...vr.map(z=>z.low)),d=Math.max(Math.abs(hi-lo)*.22,a.p*.002),s=m==='long'?1:-1;x.pts=[a,{t:a.t+25*sec,p:a.p+s*d},{t:a.t+25*sec,p:a.p-s*d}]}
  snap(k);dl(k).push(x);sel={k,id:x.id};save();const keep=S.keep?m:null;pend=null;setMode(keep);redrawSym(k);selUI()}
 function setMode(m){if(m&&TL[m]&&TL[m].g==='cur'){curC=m;S.cur=m;applyCursor();m=m==='erase'?'erase':null}
  mode=m;pend=null;if(m&&TL[m])S.tg[TL[m].g]=m;toolUI();
@@ -1388,11 +1388,12 @@ function drawD(r,c,pw,ph){
    case 'sine':{const dx=Math.abs(b.x-a.x)||20,am=(b.y-a.y);c.beginPath();for(let xx=Math.min(a.x,b.x);xx<pw;xx+=2){const yy=a.y+am*Math.sin((xx-a.x)/dx*Math.PI-Math.PI/2+Math.PI/2);xx===Math.min(a.x,b.x)?c.moveTo(xx,yy):c.lineTo(xx,yy)}c.stroke();g.segs.push([a.x,a.y,b.x,b.y]);break}
    case 'long':case 'short':{if(P.length<3)break;const x1=Math.min(a.x,b.x),x2=Math.max(a.x,b.x,a.x+60),e=pa.p,tp=pb.p,sl=x.pts[2].p,xm=(x1+x2)/2;
     const PF=x.pf||'rgba(8,153,129,.18)',SF=x.sf||'rgba(242,54,69,.18)',solid=cc=>a2c(c2a(cc).h,1);BX(x1,a.y,x2,b.y,PF);BX(x1,a.y,x2,d.y,SF);
-    const lb=r.data[r.data.length-1];let pnlP=null;if(lb&&lb.time>=pa.t){const lx=Math.min(x2,X(lb.time)??x2),ly=Y(lb.close);if(ly!=null){const win=(x.k==='long')===(lb.close>=e);BX(x1,a.y,lx,ly,win?PF:SF);c.save();c.setLineDash([3,3]);c.strokeStyle=x.c||'#808080';c.lineWidth=1;L(a,{x:lx,y:ly});c.restore();pnlP=lb.close}}
+    let pnlP=null,closed=false,endT=null;{const L0=x.k==='long';for(const z of r.data){if(z.time<pa.t)continue;const hitS=L0?z.low<=sl:z.high>=sl,hitT=L0?z.high>=tp:z.low<=tp;if(hitS){pnlP=sl;closed=true;endT=z.time;break}if(hitT){pnlP=tp;closed=true;endT=z.time;break}pnlP=z.close;endT=z.time}}
+    if(pnlP!=null&&endT!=null){const lx=Math.min(x2,X(endT)??x2),ly=Y(pnlP);if(ly!=null){const win=(x.k==='long')===(pnlP>=e);BX(x1,a.y,lx,ly,win?PF:SF);c.save();c.setLineDash([3,3]);c.strokeStyle=x.c||'#808080';c.lineWidth=1;L(a,{x:lx,y:ly});c.restore()}}
     c.setLineDash([]);c.strokeStyle=x.c||'#808080';c.lineWidth=x.w||1;L({x:x1,y:a.y},{x:x2,y:a.y});
     const dec=(String(fmt(e)).split('.')[1]||'').length,tick=Math.pow(10,-dec),acc=x.acc??1000,riskP=x.risk??25,rAmt=acc*riskP/100,tpd=Math.abs(tp-e),sld=Math.abs(e-sl),qty=rAmt/(sld||1e-12),rr=tpd/(sld||1e-12),nf=v=>v.toLocaleString('en-US',{maximumFractionDigits:2});
     const tl=`目標：${fmt(tpd)} (${(tpd/e*100).toFixed(3)}%) ${nf(Math.round(tpd/tick))}, 金額：${nf(acc+qty*tpd)}`,sl2=`停損：${fmt(sld)} (${(sld/e*100).toFixed(3)}%) ${nf(Math.round(sld/tick))}, 金額：${nf(acc-rAmt)}`;
-    const pnl=pnlP==null?0:(x.k==='long'?pnlP-e:e-pnlP)*qty,ml=`${pnlP==null?'未平倉盈虧':'已平倉盈虧'}：${nf(pnl)}, 數量：${nf(qty)}\n風險/報酬比：${rr.toFixed(2).replace(/\.?0+$/,'')}`;
+    const pnl=pnlP==null?0:(x.k==='long'?pnlP-e:e-pnlP)*qty,ml=`${closed?'已平倉盈虧':'未平倉盈虧'}：${nf(pnl)}, 數量：${nf(qty)}\n風險/報酬比：${rr.toFixed(2).replace(/\.?0+$/,'')}`;
     const fs=x.fs||12,tY=Math.min(b.y,d.y),bY=Math.max(b.y,d.y),up=b.y<a.y;
     TX(tl,xm,(up?tY-8:bY+fs+8),{al:'c',bg:solid(PF),col:x.tc||'#fff',fs});TX(sl2,xm,(up?bY+fs+8:tY-8),{al:'c',bg:solid(SF),col:x.tc||'#fff',fs});TX(ml,xm,a.y+fs+6,{al:'c',bg:solid(pnl>=0?PF:SF),bd:'#fff',col:x.tc||'#fff',fs});
     if(x.plab!==0){AXP(tp,b.y,solid(PF));AXP(e,a.y,x.c||'#808080');AXP(sl,d.y,solid(SF))}break}
@@ -2894,7 +2895,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796578960';
+const BUILD='1796579035';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
