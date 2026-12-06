@@ -283,6 +283,10 @@ nav{display:none}
 @media(min-width:901px){#lt .i,#top .i,#rail .i,#dtb .i,.tb .i{width:24px;height:24px;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter}}
 /* 圖例文字改成不透明色：半透明文字在 Windows 會失去 ClearType 變糊 */
 [data-th=dark] .lg .t,[data-th=dark] .lg .ts,[data-th=dark] .lg .lsym,[data-th=dark] .lg .ltf,[data-th=dark] .lg .in2,[data-th=dark] .ir2{color:#919192!important}
+/* 右下價格區照 TV 量測：價格 28/600/36、USDT 12 #b8b8b8 左距 4、漲跌 16/600 兩個數字間距 8 */
+#det .big{font-size:28px!important;line-height:36px;font-weight:600!important;letter-spacing:0;margin-top:6px}#det .big small{font-size:12px;color:#b8b8b8;font-weight:400;margin-left:4px}
+#dC{font-size:16px;font-weight:600;line-height:24px}#dC i{font-style:normal;margin-left:8px}
+#det .dsub{font-size:12px;color:#b8b8b8;line-height:22px;margin-top:2px}
 .cd{position:absolute;right:0;z-index:4;display:none;color:#fff;font-size:11px;text-align:center;padding:1px 0;pointer-events:none}
 .menu{position:fixed;z-index:45;display:none;background:var(--pn);border-radius:8px;box-shadow:var(--sh);padding:6px 0;min-width:180px}
 .mi{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 16px;cursor:pointer}.mi:hover{background:var(--hv)}.mi.on{color:var(--ac);font-weight:600}.mi.on::after{content:" ✓"}
@@ -423,7 +427,7 @@ body.bp #bpw{display:block}
  .row{font-size:14px}#wl .row .p,#ml .row .p{color:var(--tx)}
  [data-th=dark] #tfs .tb.on,[data-th=dark] #lt .tb.on,[data-th=dark] #top .tb.on{color:#fff;background:#2e2e2e}[data-th=dark] #rail .tb.on{color:#fff;background:#2e2e2e}
 }
-@media(min-width:901px){.ctT-hide{display:none}#bDraw{display:none}.tvTrade{flex:none;height:28px;margin:0 6px 0 8px;padding:0 14px;border:0;border-radius:14px;background:var(--tx1,#fff);color:#000;font-size:14px;font-weight:600;cursor:pointer}[data-th=light] .tvTrade{background:#000;color:#fff}#det .big{font-weight:500}}
+@media(min-width:901px){.ctT-hide{display:none}#bDraw{display:none}.tvTrade{flex:none;height:28px;margin:0 6px 0 8px;padding:0 14px;border:0;border-radius:14px;background:var(--tx1,#fff);color:#000;font-size:14px;font-weight:600;cursor:pointer}[data-th=light] .tvTrade{background:#000;color:#fff}}
 .tvTrade{display:none}@media(min-width:901px){.tvTrade{display:inline-block}}
 @container (max-width:460px){body.one .lg .ir2{display:flex}body.one .lg{font-size:11px}body.one .lg .ts{font-size:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -1568,11 +1572,15 @@ $('#sClr').onclick=()=>{$('#sq').value='';renderSrch();$('#sq').focus()};
 /* ---------- 商品資訊 ---------- */
 const DC={};
 function detPrice(){const k=S.panes[S.active].sym,t=T[k];const p=$('#dP'),c=$('#dC');if(!p)return;
- p.textContent=t?fmt(t.p):'—';if(t){c.textContent=`${t.ch>=0?'+':''}${fmt(t.ch,t.p)} (${t.c>=0?'+':''}${t.c.toFixed(2)}%)`;c.className=t.c>=0?'up':'dn';p.className='num '+(t.c>=0?'up':'dn')}}
+ const nv=t?fmt(t.p):'—',ov=p.dataset.v||'';if(p._k!==k){p._k=k;p._dir=t&&t.c>=0?'up':'dn';p._v=null}
+ if(t&&p._v!=null&&t.p!==p._v)p._dir=t.p>p._v?'up':'dn';
+ if(t&&ov&&ov!==nv&&ov.length===nv.length){let i=0;while(i<nv.length&&nv[i]===ov[i])i++;p.innerHTML=nv.slice(0,i)+`<span>${nv.slice(i)}</span>`}else p.textContent=nv;p.dataset.v=nv;if(t)p._v=t.p;
+ p.className='num '+(p._dir||'');
+ if(t){c.innerHTML=`${t.ch>=0?'+':''}${fmt(t.ch,t.p)}<i>${t.c>=0?'+':''}${t.c.toFixed(2)}%</i>`;c.className='num '+(t.c>=0?'up':'dn')}}
 async function renderDetail(){
  const k=S.panes[S.active].sym,t=T[k]||{},m=meta(k),E=ex(k);
  const same=EXO.map(e=>Object.keys(T).find(x=>ex(x)===e&&mk(x)===mk(k)&&meta(x).b===m.b&&/^USD/.test(meta(x).q))).filter(Boolean);
- $('#det').innerHTML=`<div class="dh">${coin(k)}<b>${m.d}</b></div><div class="mu" style="margin-top:2px">${m.desc} · ${EXN[E]}</div>
+ $('#det').innerHTML=`<div class="dh">${coin(k)}<b>${m.d}</b></div><div class="dsub">${m.desc} · ${String(EXN[E]).replace(/（.*/,'').toUpperCase()}</div>
  <div class="big"><span id="dP" class="num"></span><small>${m.q}</small></div><div id="dC" class="num"></div>
  <div class="kv num"><span>24h 高</span><span>${fmt(t.hi)}</span><span>24h 低</span><span>${fmt(t.lo)}</span><span>成交額</span><span>${ab(t.v)}</span><span>資金費率</span><span>${t.fr!=null&&isFinite(t.fr)?(t.fr*100).toFixed(4)+'%':'—'}</span><span>未平倉量</span><span>${ab(t.oi)}</span><span></span><span></span></div>
  <h5>績效</h5><div class="perf" id="dPerf">${['1 週','1 月','3 月','6 月','今年','1 年'].map(x=>`<div><span class="mu">—</span><small>${x}</small></div>`).join('')}</div>
@@ -2869,7 +2877,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796573241';
+const BUILD='1796573354';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
