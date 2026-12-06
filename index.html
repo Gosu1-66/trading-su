@@ -1318,7 +1318,7 @@ function drawD(r,c,pw,ph){
   const L=(a,b,d)=>{c.setLineDash(d?[5,4]:dash);c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();c.setLineDash(dash);g.segs.push([a.x,a.y,b.x,b.y])};
   const PL=(pts,close,fill)=>{if(pts.length<2)return;c.beginPath();c.moveTo(pts[0].x,pts[0].y);for(const p of pts.slice(1))c.lineTo(p.x,p.y);if(close)c.closePath();if(fill){c.fillStyle=fill;c.fill()}c.stroke();for(let i=1;i<pts.length;i++)g.segs.push([pts[i-1].x,pts[i-1].y,pts[i].x,pts[i].y]);if(close)g.segs.push([pts.at(-1).x,pts.at(-1).y,pts[0].x,pts[0].y])};
   const BX=(x1,y1,x2,y2,fill,stroke)=>{const a=Math.min(x1,x2),b=Math.min(y1,y2),w=Math.abs(x2-x1),h=Math.abs(y2-y1);if(fill){c.fillStyle=fill;c.fillRect(a,b,w,h)}if(stroke){c.strokeStyle=stroke;c.strokeRect(a,b,w,h)}g.boxes.push([a,b,a+w,b+h])};
-  const TX=(s,x0,y0,o={})=>{c.font=`${o.i?'italic ':''}${o.b?'600 ':''}${o.fs||12}px -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,"PingFang TC",sans-serif`;const lines=String(s).split('\n'),lh=(o.fs||12)*1.35;let w=0;for(const l of lines)w=Math.max(w,c.measureText(l).width);
+  const TX=(s,x0,y0,o={})=>{c.textAlign='left';c.textBaseline='alphabetic';c.font=`${o.i?'italic ':''}${o.b?'600 ':''}${o.fs||12}px -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,"PingFang TC",sans-serif`;const lines=String(s).split('\n'),lh=(o.fs||12)*1.35;let w=0;for(const l of lines)w=Math.max(w,c.measureText(l).width);
    let bx=x0,by=y0;if(o.al==='c')bx=x0-w/2;if(o.al==='r')bx=x0-w;if(o.bg){c.fillStyle=o.bg;const pd=5;c.fillRect(bx-pd,by-(o.fs||12)-pd+2,w+pd*2,lh*lines.length+pd*2-4)}
    c.fillStyle=o.col||col;lines.forEach((l,i)=>c.fillText(l,bx,by+i*lh));g.boxes.push([bx-4,by-(o.fs||12)-4,bx+w+4,by+lh*(lines.length-1)+6]);return w};
   const CI=(cx,cy,rx,ry,fill,a0=0,a1=6.2832)=>{c.beginPath();c.ellipse(cx,cy,Math.abs(rx),Math.abs(ry),0,a0,a1);if(fill){c.fillStyle=fill;c.fill()}c.stroke();g.boxes.push([cx-Math.abs(rx),cy-Math.abs(ry),cx+Math.abs(rx),cy+Math.abs(ry)])};
@@ -2866,7 +2866,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796571673';
+const BUILD='1796572402';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -2943,12 +2943,12 @@ $('#dtbC').onclick=e=>{e.stopPropagation();const d=curD();if(!d)return;if(tvPalE
  tvPal($('#dtbC'),{c:cur.h,op:cur.a,onC:h=>editD(z=>{z.c=a2c(h,c2a(z.c||h).a||1)}),onO:v=>editD(z=>{z.c=a2c(c2a(z.c).h,v)})});tvPalEl._f=0};
 {const _s=selUI;selUI=function(){_s();const d=curD();const f=$('#dtbF');if(!d||!f)return;f.style.display=FILLK.includes(d.k)?'':'none';const fc=d.k==='long'||d.k==='short'?d.pf:d.f;$('#dtbFb').style.background=fc||al(d.c||'#2962ff',d.op??.15);$('#dtbCb').style.background=d.c||'#2962ff'}}
 /* 選取時在價格軸、時間軸標出範圍（同 TV） */
-{const _o=ovDraw;ovDraw=function(r){_o(r);try{const d=curD();if(!d||!sel||sel.k!==S.panes[r.i].sym||!d.pts?.length)return;const cv=r.ov,c=cv.getContext('2d'),W=r.cv.clientWidth,H=r.cv.clientHeight;
+{const _o=ovDraw;ovDraw=function(r){_o(r);const c0=r.ov.getContext('2d');c0.save();try{const d=curD();if(!d||!sel||sel.k!==S.panes[r.i].sym||!d.pts?.length)return;const cv=r.ov,c=cv.getContext('2d'),W=r.cv.clientWidth,H=r.cv.clientHeight;
  const pw=r.chart.timeScale().width(),ph=r.chart.panes()[0].getHeight();const ys=d.pts.map(p=>r.cs.priceToCoordinate(p.p)).filter(v=>v!=null),xs=d.k==='h'?[]:d.pts.map(p=>xOf(r,p.t)).filter(v=>v!=null);
  const BL='rgba(41,98,255,0.25)',BS='#2962ff';c.font='11px -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,sans-serif';c.textBaseline='middle';
  if(ys.length&&d.k!=='v'){const y1=Math.min(...ys),y2=Math.max(...ys);c.fillStyle=BL;if(y2>y1)c.fillRect(pw,y1,W-pw,y2-y1);for(const p of d.pts){const y=r.cs.priceToCoordinate(p.p);if(y==null)continue;c.fillStyle=BS;c.fillRect(pw,y-9,W-pw,18);c.fillStyle='#fff';c.textAlign='left';c.fillText(fmt(p.p),pw+5,y)}}
  if(xs.length&&d.k!=='h'&&d.k!=='hr'){const x1=Math.min(...xs),x2=Math.max(...xs);c.fillStyle=BL;if(x2>x1)c.fillRect(x1,ph,x2-x1,H-ph);for(const p of d.pts){const x=xOf(r,p.t);if(x==null)continue;const s=new Date(p.t*1000),lab=`${['週日','週一','週二','週三','週四','週五','週六'][s.getUTCDay()]} ${s.getUTCFullYear()}-${String(s.getUTCMonth()+1).padStart(2,'0')}-${String(s.getUTCDate()).padStart(2,'0')} ${String(s.getUTCHours()).padStart(2,'0')}:${String(s.getUTCMinutes()).padStart(2,'0')}`;const tw=c.measureText(lab).width+12;c.fillStyle=BS;c.fillRect(x-tw/2,ph+1,tw,H-ph-2);c.fillStyle='#fff';c.textAlign='center';c.fillText(lab,x,ph+(H-ph)/2)}}
-}catch(e){}}}
+}catch(e){}finally{c0.restore()}}}
 
 /* 浮動工具列順序照 TV：模板｜線色｜背景｜文字色｜粗細｜樣式｜設定｜快訊｜鎖定｜刪除｜更多 */
 {const mk=(id,t,d)=>{const b=document.createElement('button');b.className='dtb-b';b.id=id;b.title=t;b.innerHTML=`<svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1">${d}</svg>`;return b};
