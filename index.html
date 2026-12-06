@@ -1286,7 +1286,7 @@ const TL={
  avwap:{n:1,g:'fc',l:'錨定 VWAP',sec:'成交量'},fvp:{n:2,g:'fc',l:'固定範圍成交量分布'},avp:{n:1,g:'fc',l:'錨定成交量分布'},
  meas:{n:2,g:'fc',l:'價格範圍',sec:'測量'},drange:{n:2,g:'fc',l:'日期範圍'},dprange:{n:2,g:'fc',l:'日期與價格範圍'},
  brush:{n:0,g:'shape',l:'筆刷',sec:'筆刷'},hl:{n:0,g:'shape',l:'螢光筆'},arrowm:{n:2,g:'shape',l:'箭頭標記',sec:'箭頭'},arrow:{n:2,g:'shape',l:'箭頭'},aup:{n:1,g:'shape',l:'向上箭頭'},adn:{n:1,g:'shape',l:'向下箭頭'},
- rect:{n:2,g:'shape',l:'矩形',sec:'形狀'},rrect:{n:3,g:'shape',l:'旋轉矩形'},path:{n:-1,g:'shape',l:'路徑'},circle:{n:2,g:'shape',l:'圓形'},ellipse:{n:2,g:'shape',l:'橢圓'},poly:{n:-1,g:'shape',l:'折線'},triangle:{n:3,g:'shape',l:'三角形'},arc:{n:3,g:'shape',l:'弧形'},curve:{n:3,g:'shape',l:'曲線'},dcurve:{n:3,g:'shape',l:'雙曲線'},
+ rect:{n:2,g:'shape',l:'矩形',sec:'形狀'},rrect:{n:3,g:'shape',l:'旋轉矩形'},path:{n:-1,g:'shape',l:'路徑'},circle:{n:2,g:'shape',l:'圓形'},ellipse:{n:3,g:'shape',l:'橢圓'},poly:{n:-1,g:'shape',l:'折線'},triangle:{n:3,g:'shape',l:'三角形'},arc:{n:3,g:'shape',l:'弧形'},curve:{n:3,g:'shape',l:'曲線'},dcurve:{n:3,g:'shape',l:'雙曲線'},
  txt:{n:1,g:'note',l:'文字',sec:'文字與註記',tx:1},note:{n:1,g:'note',l:'註記',tx:1},pnote:{n:2,g:'note',l:'價格註記',tx:1},pin:{n:1,g:'note',l:'圖釘',tx:1},table:{n:1,g:'note',l:'表格',tx:1},callout:{n:2,g:'note',l:'對話框',tx:1},
  atxt:{n:1,g:'note',l:'錨定文字',tx:1},comment:{n:1,g:'note',l:'評論',tx:1},plabel:{n:1,g:'note',l:'價格標籤'},sign:{n:1,g:'note',l:'路標',tx:1},flag:{n:1,g:'note',l:'旗標'},emoji:{n:1,g:'note',l:'表情符號',sec:'圖示'},sticker:{n:1,g:'note',l:'貼圖'},icon:{n:1,g:'note',l:'圖示'},img:{n:2,g:'note',l:'圖片',sec:'內容'},
  a:{n:1,g:'al',l:'快訊線'}};
@@ -1467,8 +1467,8 @@ function drawD(r,c,pw,ph){
    case 'poly':PL(P,P.length>2,P.length>2?fl:null);break;
    case 'triangle':PL(P,P.length>2,P.length>2?fl:null);break;
    case 'circle':{const R0=Math.hypot(b.x-a.x,b.y-a.y);CI(a.x,a.y,R0,R0,fl);break}
-   case 'ellipse':CI((a.x+b.x)/2,(a.y+b.y)/2,(b.x-a.x)/2,(b.y-a.y)/2,fl);break;
-   case 'arc':case 'curve':{if(P.length<3){L(a,b);break}c.beginPath();c.moveTo(a.x,a.y);c.quadraticCurveTo(d.x,d.y,b.x,b.y);if(x.k==='arc'){c.fillStyle=fl;c.fill()}c.stroke();g.segs.push([a.x,a.y,d.x,d.y],[d.x,d.y,b.x,b.y]);break}
+   case 'ellipse':{if(P.length<3){CI((a.x+b.x)/2,(a.y+b.y)/2,(b.x-a.x)/2,(b.y-a.y)/2,fl);break}const m={x:(a.x+b.x)/2,y:(a.y+b.y)/2},ux=b.x-a.x,uy=b.y-a.y,ln=Math.hypot(ux,uy)||1,ry=Math.abs((d.x-a.x)*(-uy/ln)+(d.y-a.y)*(ux/ln));c.beginPath();c.ellipse(m.x,m.y,ln/2,Math.max(1,ry),Math.atan2(uy,ux),0,2*Math.PI);if(x.fill!==0){c.fillStyle=fl;c.fill()}c.stroke();g.boxes.push([m.x-ln/2,m.y-ry,m.x+ln/2,m.y+ry]);break}
+   case 'arc':case 'curve':{if(P.length<3){L(a,b);break}c.beginPath();c.moveTo(a.x,a.y);c.quadraticCurveTo(d.x,d.y,b.x,b.y);if(x.k==='arc'){c.fillStyle=fl;c.fill()}c.stroke();if(x.k==='curve'&&x.re!==0)AH(d,b);g.segs.push([a.x,a.y,d.x,d.y],[d.x,d.y,b.x,b.y]);break}
    case 'dcurve':{if(P.length<3){L(a,b);break}const m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};c.beginPath();c.moveTo(a.x,a.y);c.quadraticCurveTo(d.x,d.y,m.x,m.y);c.quadraticCurveTo(2*m.x-d.x,2*m.y-d.y,b.x,b.y);c.stroke();g.segs.push([a.x,a.y,m.x,m.y],[m.x,m.y,b.x,b.y]);break}
    case 'txt':TX(x.txt||'',a.x,a.y,{fs:x.fs||14,b:x.b??1,i:x.i,col:x.tc||col,bg:x.tbg||x.bg||null,bd:x.tbd||null});break;
    case 'note':{c.fillStyle=col;c.beginPath();c.arc(a.x,a.y,6,0,7);c.fill();TX(x.txt||'',a.x+12,a.y-10,{fs:12,bg:al('#fff8c5',.95),col:'#131722'});g.boxes.push([a.x-7,a.y-7,a.x+7,a.y+7]);break}
@@ -2938,7 +2938,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796580678';
+const BUILD='1796580736';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -2998,7 +2998,7 @@ const TVDEF={
  long:{c:'#808080',w:1,pf:'rgba(93,96,107,0.21)',sf:'rgba(178,40,51,0.52)'},short:{c:'#808080',w:1,pf:'rgba(99,99,99,0.22)',sf:'rgba(178,40,51,0.35)'},
  pfc:{c:'rgba(41,98,255,1)',w:3},meas:{c:'#2962FF',w:2,f:'rgba(41,98,255,0.15)'},drange:{c:'rgba(242,54,69,1)',w:2,f:'rgba(255,255,255,0.15)'},dprange:{c:'rgba(12,50,153,1)',w:2,f:'rgba(41,98,255,0.15)'},
  brush:{c:'rgba(144,191,249,1)',w:4},hl:{c:'rgba(242,54,69,0.2)',w:14},arrow:{c:'rgba(255,235,59,1)',w:4},aup:{c:'#089981'},adn:{c:'#CC2F3C'},
- rect:{c:'rgba(242,54,69,0)',w:1,f:'rgba(242,54,69,0.34)'},rrect:{c:'#4caf50',w:2,f:'rgba(76,175,80,0.2)'},path:{w:2},circle:{c:'rgba(242,54,69,1)',w:1,f:'rgba(242,54,69,0.2)'},
+ rect:{c:'rgba(156,39,176,0)',w:1,f:'rgba(93,96,107,0.39)',tc:'rgba(178,181,190,1)',fs:12,b:1,i:1,ta:'right',va:'bottom'},rrect:{c:'#4caf50',w:2,f:'rgba(76,175,80,0.2)'},path:{c:'rgba(255,235,59,1)',w:2},circle:{c:'rgba(242,54,69,1)',w:1,f:'rgba(242,54,69,0.2)'},
  ellipse:{c:'#F23645',w:2,f:'rgba(242,54,69,0.2)'},poly:{c:'#00bcd4',w:2,f:'rgba(0,188,212,0.2)'},triangle:{c:'#089981',w:2,f:'rgba(8,153,129,0.2)'},arc:{c:'#e91e63',w:2,f:'rgba(233,30,99,0.2)'},
  curve:{c:'rgba(120,123,134,1)',w:2},dcurve:{c:'#673ab7',w:2},txt:{c:'rgba(255,255,255,1)'},callout:{c:'rgba(156,156,156,1)',w:1,f:'rgba(242,54,69,0.68)'},
  plabel:{c:'rgba(41,98,255,0.75)'},note:{c:'rgba(242,54,69,0.7)'},icon:{c:'rgba(209,212,220,1)'}
