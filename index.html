@@ -276,6 +276,13 @@ nav{display:none}
 #mInd .indR{flex:1;min-width:0;display:flex;flex-direction:column}#indChips{display:flex;gap:6px;padding:10px 14px 4px;flex-wrap:wrap}#indChips:empty{display:none}#indChips .chip{height:28px;border-radius:6px;padding:0 10px;font-size:13px;background:none;border:1px solid #3a3a3a;color:#dbdbdb}#indChips .chip.on{background:#dbdbdb;color:#131313;border-color:#dbdbdb}
 #indL{flex:1;overflow:auto;padding:4px 6px 10px}#indL .lh{font-size:11px;color:#8c8c8c;padding:8px 10px 4px}
 #indL .il2{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:4px;font-size:14px;color:#dbdbdb;cursor:pointer}#indL .il2:hover{background:#222}#indL .il2 .st{width:18px;height:18px;color:#6a6a6a;display:grid;place-items:center}#indL .il2 .st.f{color:#dbdbdb}#indL .il2 .st:hover{color:#f5c400}#indL .il2 .nn{flex:1}#indL .il2 .mu{font-size:12px;color:#8c8c8c}
+#mAl .al2{width:min(480px,96vw)!important;background:#131313!important;border-radius:6px!important;padding:0!important}
+#mAl h3{font-size:20px;font-weight:600;color:#dbdbdb;padding:18px 20px 10px;margin:0;display:flex;justify-content:space-between;align-items:center}#mAl h3 b{font-size:14px;font-weight:600;color:#dbdbdb;margin-left:10px}
+#mAl .bd{padding:6px 20px 14px}#mAl .alr{display:grid;grid-template-columns:90px 1fr;align-items:start;gap:10px;margin:8px 0;font-size:14px;color:#b8b8b8}#mAl .alr>span{line-height:34px}
+#mAl .alc{display:flex;flex-direction:column;gap:8px}#mAl .alc select,#mAl .alc .in{height:34px;border:1px solid #3a3a3a;border-radius:8px;background:#131313;color:#dbdbdb;padding:0 10px;font-size:14px;width:100%}
+#mAl .alv{display:flex;gap:8px;align-items:center}#mAl .alvL{flex:none;width:96px;height:34px;line-height:34px;border:1px solid #3a3a3a;border-radius:8px;padding:0 10px;color:#dbdbdb}#mAl .alv .in{flex:1;min-width:0}#mAl .alv select{flex:1;min-width:0}#mAl #alTry{height:34px;border-radius:8px;padding:0 12px}
+#mAl .alsep{height:1px;background:#2e2e2e;margin:12px 0}#mAl .alck{display:flex;align-items:center;gap:8px;height:24px;color:#dbdbdb}#mAl .alck input{width:18px;height:18px;accent-color:#dbdbdb}
+#mAl .setf{border-top:1px solid #2e2e2e;padding:14px 20px;display:flex;gap:10px}#mAl .setf .sec{height:34px;border-radius:8px;padding:0 16px;background:none;border:1px solid #3a3a3a;color:#dbdbdb}#mAl .setf .pri{height:34px;border-radius:8px;padding:0 16px;background:#dbdbdb!important;color:#131313!important;font-weight:600;border:0}
 #tvMenu2{position:fixed;z-index:96;display:none;min-width:200px;background:#131313;border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.4);padding:6px;color:#b8b8b8;font-size:14px}#tvMenu2 .tmI{display:flex;align-items:center;width:100%;height:32px;padding:2px 4px;border:0;border-radius:6px;background:none;color:#b8b8b8;font-size:14px;cursor:pointer;text-align:left;white-space:nowrap}#tvMenu2 .tmI:hover{background:#222;color:#dbdbdb}#tvMenu2 .tmN{width:28px;flex:none}#tvMenu2 span{flex:1;padding-left:4px}#tvMenu2 em{font-style:normal;font-size:12px;color:#8c8c8c;padding-left:24px}#tvMenu2 .tmS{height:1px;background:#2e2e2e;margin:6px 0}
 #tvMenu .tmI.dis{opacity:1;color:#5a5a5a;pointer-events:none}#tvMenu .tmArr{font-size:16px!important;color:#8c8c8c!important}
 #dtbT .tcb{position:absolute;left:7px;right:7px;bottom:3px;height:3px;border-radius:1px}
@@ -680,18 +687,15 @@ body.bp #bpw{display:block}
  <div id="sList" class="slist"></div><div id="sFoot" class="sfoot mu"></div></div></div>
 <div class="modal" id="mIS"><div class="box"><h3><span id="isT">指標設定</span><button class="xb" data-close>✕</button></h3><div id="isNav" class="chips sc" style="padding-bottom:10px;border-bottom:1px solid var(--ln)"><button class="chip on" data-i="0">參數</button><button class="chip" data-i="1">樣式</button><button class="chip" data-i="2">可見性</button></div><div class="bd" id="isB"></div><div class="setf"><button class="sec" id="isDef">恢復預設</button><span class="sp"></span><button class="pri" data-close>確認</button></div></div></div>
 <div class="modal" id="mQS"><div class="box sbox" style="height:min(560px,90vh)"><div class="sh"><svg class="i"><use href="#i-search"/></svg><input id="qsI" placeholder="搜尋功能、畫圖工具、指標、週期、設定…" autocomplete="off"></div><div id="qsL" class="slist"></div></div></div>
-<div class="modal" id="mAl"><div class="box"><h3>建立快訊<button class="xb" data-close>✕</button></h3><div class="bd">
- <label class="srow"><span>商品</span><b id="alSym"></b></label>
- <label class="srow"><span>條件</span><select class="sec" id="alSrc"></select></label>
- <label class="srow"><span></span><select class="sec" id="alOp"></select></label>
- <div class="srow"><span>數值</span><span style="display:flex;gap:6px"><input class="in num" id="alV" type="number" step="any" style="width:130px"><input class="in num" id="alV2" type="number" step="any" placeholder="通道另一邊" style="width:130px;display:none"></span></div>
- <label class="srow"><span>觸發</span><select class="sec" id="alTr"></select></label>
- <label class="srow"><span>到期日</span><input class="in" id="alX" type="date" style="width:170px"></label>
- <label class="srow"><span>快訊名稱</span><input class="in" id="alN" placeholder="選填" style="width:200px"></label>
- <label class="srow"><span>訊息</span><input class="in" id="alM" placeholder="選填" style="width:200px"></label>
- <label class="srow"><span>跳出通知</span><input type="checkbox" id="alP" checked></label><label class="srow"><span>播放聲音</span><input type="checkbox" id="alS" checked></label>
- <div class="srow"><span>聲音</span><span style="display:flex;gap:6px"><select class="sec" id="alSnd"></select><select class="sec" id="alDur"></select><button class="sec" id="alTry" type="button">▶ 試聽</button></span></div>
- <p class="mu">指標條件用你目前這張圖的週期計算。網頁要開著快訊才會檢查。</p>
+<div class="modal" id="mAl"><div class="box al2"><h3><span>建立的快訊 <b id="alSym"></b></span><button class="xb" data-close>✕</button></h3><div class="bd">
+ <div class="alr"><span>條件</span><div class="alc"><select class="sec" id="alSrc"></select><select class="sec" id="alOp"></select><div class="alv"><span class="alvL">價格</span><input class="in num" id="alV" type="number" step="any"><input class="in num" id="alV2" type="number" step="any" placeholder="通道另一邊" style="display:none"></div></div></div>
+ <div class="alsep"></div>
+ <div class="alr"><span>觸發</span><div class="alc"><select class="sec" id="alTr"></select></div></div>
+ <div class="alr"><span>到期</span><div class="alc"><input class="in" id="alX" type="date"></div></div>
+ <div class="alr"><span>快訊名稱</span><div class="alc"><input class="in" id="alN" placeholder="選填"></div></div>
+ <div class="alr"><span>訊息</span><div class="alc"><input class="in" id="alM" placeholder="選填"></div></div>
+ <div class="alr"><span>通知</span><div class="alc"><label class="alck"><input type="checkbox" id="alP" checked>彈出提示</label><label class="alck"><input type="checkbox" id="alS" checked>聲音</label><div class="alv"><select class="sec" id="alSnd"></select><select class="sec" id="alDur"></select><button class="sec" id="alTry" type="button">▶</button></div></div></div>
+ <p class="mu" style="font-size:12px;margin:10px 0 0">指標條件用你目前這張圖的週期計算。網頁要開著快訊才會檢查。</p>
 </div><div class="setf"><span class="sp"></span><button class="sec" data-close>取消</button><button class="pri" id="alGo">建立</button></div></div></div>
 <div id="mfc"><button class="mfr" id="mfDown" title="回到商品頁"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l7 7 7-7"/></svg></button><button class="mfr" id="mfUndo" title="復原"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
 <div class="mfb"><div class="mpill" id="mfSym"><div class="whl" id="whS"></div><div class="whl" id="whT"></div></div><div class="mpill"><button id="mfPen" title="畫線工具"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14.5 5.5l4 4L8 20H4v-4z"/><path d="M3 22c3-1 5-1 8 0"/></svg></button><button id="mfInd" title="技術指標"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 14l4-4 4 4 4-6 6 6"/><path d="M3 19l4-4 4 3 4-5 6 5"/></svg></button><button id="mfMore" title="更多">⋯</button></div></div></div>
@@ -2092,9 +2096,9 @@ $('#bLay').onclick=e=>{e.stopPropagation();S.sy=S.sy||{};fly($('#bLay'),`<div cl
 $('#bLn').onclick=e=>{e.stopPropagation();const L=S.lays||{};fly($('#bLn'),`<button class="mi" data-v="+">儲存目前版面…</button><button class="mi" data-v="new">＋ 新版面（1 圖）</button><div class="mh">我的版面</div>${Object.keys(L).map(n=>`<div class="mir"><button class="mi${S.lname===n?' on':''}" data-v="o:${n.replace(/"/g,'')}">${n.replace(/[<>&]/g,'')}</button><button class="star" data-v="x:${n.replace(/"/g,'')}">✕</button></div>`).join('')||'<p class="mu pad">還沒有儲存的版面</p>'}`,v=>{if(v==='+')saveLayout();else if(v==='new'){S.lname='';setLayout(1);$('#lnT').textContent='未命名'}else if(v.startsWith('o:'))loadLayout(v.slice(2));else if(v.startsWith('x:')){delete S.lays[v.slice(2)];save();toast('已刪除版面')}})};
 
 /* ---------- 建立快訊視窗（條件） ---------- */
-const AOP=[['cross','穿越'],['up','向上穿越'],['dn','向下穿越'],['gt','大於'],['lt','小於'],['enter','進入通道'],['exit','離開通道'],['in','在通道內'],['out','在通道外'],['mup','上漲 %'],['mdn','下跌 %']];
-const ATR2=[['once','僅一次'],['bar','每根 K 棒一次'],['close','K 棒收盤時一次'],['every','每次']];
-function openAlert(k,p){k=k||S.panes[S.active].sym;const cur=T[k]?.p||0;$('#alSym').textContent=`${nm(k)} · ${EXN[ex(k)]}`;$('#alSym').dataset.k=k;
+const AOP=[['cross','交叉'],['up','向上交叉'],['dn','向下交叉'],['gt','大於'],['lt','小於'],['enter','進入通道'],['exit','離開通道'],['in','在通道內'],['out','在通道外'],['mup','移動向上 %'],['mdn','移動向下 %']];
+const ATR2=[['every','每次'],['once','僅一次'],['bar','每根K棒一次'],['close','K棒收盤時一次']];
+function openAlert(k,p){k=k||S.panes[S.active].sym;const cur=T[k]?.p||0;$('#alSym').textContent=nm(k);$('#alSym').dataset.k=k;
  $('#alSrc').innerHTML=`<option value="price">價格</option>`+S.inds.map((d,j)=>IND[d.t]?.f?(IND[d.t].s||[]).map((s,i)=>`<option value="${j}:${i}">${IND[d.t].l}${IND[d.t].s.length>1?' 線'+(i+1):''}</option>`).join(''):'').join('');
  $('#alSnd').innerHTML=SNDS.map(([v,n])=>`<option value="${v}" ${v===(S.alSnd||'alarm')?'selected':''}>${n}</option>`).join('');$('#alDur').innerHTML=DURS.map(([v,n])=>`<option value="${v}" ${v==(S.alDur??15)?'selected':''}>${n}</option>`).join('');
  $('#alOp').innerHTML=AOP.map(([v,n])=>`<option value="${v}">${n}</option>`).join('');$('#alTr').innerHTML=ATR2.map(([v,n])=>`<option value="${v}">${n}</option>`).join('');
@@ -2962,7 +2966,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796581342';
+const BUILD='1796581417';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
