@@ -2900,7 +2900,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796579141';
+const BUILD='1796579150';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3040,6 +3040,7 @@ function dsRender(){const d=dsD;if(!d)return;const B=dlg.querySelector('.dsBody'
   else{if(isRect||k==='rect')h+=`<div class="dsR"><span class="dsL">延伸</span>${dsSel('ext',[[0,'不要延長'],[2,'向左延長'],[1,'向右延長'],[3,'左右延長']],d.ext||0)}</div>`;
    h+=dsLineRow(d,isRect||fill?'框線':'線形圖');
    if(isRect)h+=`<div class="dsR"><label class="dsCk"><input type="checkbox" data-k="mlOn" ${d.ml?'checked':''}>中線</label>${dsCol('ml',d.ml||'rgba(149,152,161,1)')}</div>`;
+   if(['meas','drange','dprange'].includes(k))h+=`<div class="dsR"><span class="dsL">標籤</span>${dsCol('tc',d.tc||'#ffffff')}<span class="dsL" style="width:auto">標籤背景</span>${dsCol('lbg',d.lbg||(k==='dprange'?'#2a2e39':d.c||'#2962ff'))}</div>`;
    if(fill||FAM.shp.includes(k)||k==='brush')h+=`<div class="dsR"><label class="dsCk"><input type="checkbox" data-k="fOn" ${(d.f&&c2a(d.f).a>0)||(!d.f&&fill)?'checked':''}>背景</label>${dsCol('f',d.f||al(d.c||'#2962ff',d.op??.15))}</div>`}}
  else if(dsTab===1){const isT=FAM.txtk.includes(k);h+=`<div class="dsR">${dsCol('tc',d.tc||(isT?d.c:d.c)||'#b8b8b8')}${dsSel('fs',[10,11,12,14,16,20,24,28,32,40].map(v=>[v,v]),d.fs||14)}<button class="dsB${d.b?' on':''}" data-k="b"><b>B</b></button><button class="dsB${d.i?' on':''}" data-k="i"><i>I</i></button></div><textarea class="dsTx" placeholder="新增文字">${(d.txt||'').replace(/</g,'&lt;')}</textarea>`;
   if(isT)h+=`<div class="dsR"><label class="dsCk"><input type="checkbox" data-k="tbgOn" ${d.tbg?'checked':''}>背景</label>${dsCol('tbg',d.tbg||'rgba(41,98,255,0.7)')}</div><div class="dsR"><label class="dsCk"><input type="checkbox" data-k="tbdOn" ${d.tbd?'checked':''}>框線</label>${dsCol('tbd',d.tbd||'#2962ff')}</div><div class="dsR">${dsCk('wrap',d.wrap,'自動換行')}</div>`;
