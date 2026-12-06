@@ -221,6 +221,18 @@ nav{display:none}
 #tvPal .tpgr{position:absolute;inset:0;border-radius:4px;border:1px solid #d1d4dc;box-sizing:border-box}
 #tvPal .tpp{position:absolute;top:-1px;width:12px;height:12px;border-radius:50%;background:#000;border:2px solid #fff;box-sizing:border-box}
 #tvPal .tpi{width:47px;height:26px;margin-left:8px;box-sizing:border-box;border:1px solid #3a3a3a;border-radius:6px;background:none;color:#dbdbdb;font-size:14px;text-align:center;outline:0}#tvPal .tpi:focus{border-color:#3179f5}
+
+/* TV 下拉選單 */
+#tvMenu{position:fixed;z-index:95;display:none;min-width:214px;box-sizing:border-box;background:#131313;border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.4);padding:6px 6px;color:#b8b8b8;font-size:14px}
+#tvMenu .tmH{height:24px;line-height:16px;padding:4px 8px;box-sizing:border-box;font-size:11px;color:#8c8c8c}
+#tvMenu .tmI{display:flex;align-items:center;width:100%;height:32px;padding:2px 4px;box-sizing:border-box;border:0;border-radius:6px;background:none;color:#b8b8b8;font-size:14px;cursor:pointer;text-align:left;white-space:nowrap}
+#tvMenu .tmI:hover{background:#222;color:#dbdbdb}#tvMenu .tmI svg{flex:none}#tvMenu .tmN{width:28px;flex:none}
+#tvMenu .tmI span{flex:1;padding-left:4px}#tvMenu .tmI em{font-style:normal;font-size:12px;color:#8c8c8c;padding-left:24px}
+#tvMenu .tmI.on{color:#fff}#tvMenu .tmS{height:1px;background:#2e2e2e;margin:6px 0}
+/* 全站舊選單也改成 TV 樣式 */
+.menu{background:#131313!important;border-radius:6px!important;box-shadow:0 2px 4px rgba(0,0,0,.4)!important;padding:6px!important;color:#b8b8b8}
+.menu .mi{height:32px;padding:0 8px;border-radius:6px;font-size:14px;color:#b8b8b8;display:flex;align-items:center}.menu .mi:hover{background:#222;color:#dbdbdb}.menu .mi.on{color:#fff;font-weight:400}.menu .mi.on::after{content:""}
+.menu .mh{font-size:11px;color:#8c8c8c;padding:8px 8px 4px;font-weight:400;letter-spacing:0}
 .cd{position:absolute;right:0;z-index:4;display:none;color:#fff;font-size:11px;text-align:center;padding:1px 0;pointer-events:none}
 .menu{position:fixed;z-index:45;display:none;background:var(--pn);border-radius:8px;box-shadow:var(--sh);padding:6px 0;min-width:180px}
 .mi{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 16px;cursor:pointer}.mi:hover{background:var(--hv)}.mi.on{color:var(--ac);font-weight:600}.mi.on::after{content:" ✓"}
@@ -1688,10 +1700,11 @@ $('#dtbL').onclick=()=>editD(d=>d.lk=!d.lk);$('#dtbH').onclick=()=>{editD(d=>d.h
 $('#dtbCl').onclick=()=>{const d=curD();if(!d)return;const k=sel.k;snap(k);const B=TFS[S.panes[S.active].tf]*5;const n={...JSON.parse(JSON.stringify(d)),id:rid()};n.pts=n.pts.map(p=>({t:p.t+(d.k==='h'?0:B),p:p.p}));S.draws[k].push(n);sel={k,id:n.id};save();redrawSym(k);selUI()};
 $('#dtbDel').onclick=()=>delSel();
 $('#bFull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){toast('這個瀏覽器不支援全螢幕')}};
-$('#bCam').onclick=()=>{const r=R[S.active];try{const cv=r.chart.takeScreenshot(),o=document.createElement('canvas'),k=cv.width/r.cv.clientWidth;o.width=cv.width;o.height=cv.height+Math.round(28*k);const c=o.getContext('2d');
+function snapBlob(cb){const r=R[S.active];try{const cv=r.chart.takeScreenshot(),o=document.createElement('canvas'),k=cv.width/r.cv.clientWidth;o.width=cv.width;o.height=cv.height+Math.round(28*k);const c=o.getContext('2d');
  c.fillStyle=cssv('--bg');c.fillRect(0,0,o.width,o.height);c.drawImage(cv,0,Math.round(28*k));c.drawImage(r.ov,0,Math.round(28*k),cv.width,cv.height);
  c.fillStyle=cssv('--tx');c.font=`600 ${Math.round(13*k)}px -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,"PingFang TC",sans-serif`;const m=meta(S.panes[S.active].sym),L=r.data[r.data.length-1];c.fillText(`${m.desc} · ${TF[S.panes[S.active].tf][2]} · ${EXN[ex(S.panes[S.active].sym)]}   ${L?fmt(L.close):''}   Trading SU`,Math.round(10*k),Math.round(19*k));
- o.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`TradingSU-${m.d}-${new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')}.png`;document.body.append(a);a.click();a.remove();toast('已下載截圖')})}catch(e){toast('截圖失敗')}};
+ o.toBlob(b=>cb(b,`TradingSU-${m.d}-${new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')}.png`))}catch(e){toast('截圖失敗')}}
+function snapDl(){snapBlob((b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();toast('已下載圖片')})}
 $('#aList').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(!d)return;const a=S.alerts.find(x=>x.id===d.dataset.del);S.alerts=S.alerts.filter(x=>x!==a);save();renderAlerts();a&&redrawSym(a.k)});
 $('#aAdd').onclick=()=>{const p=+$('#aP').value;if(!(p>0)){toast('請輸入價格');return}const k=S.panes[S.active].sym;addAlert(k,p);const a=S.alerts[S.alerts.length-1];a.dir=$('#aDir').value;save();renderAlerts();$('#aP').value=''};
 $('#aNoti').onclick=async()=>{try{const p=await Notification.requestPermission();toast(p==='granted'?'通知已開啟':'通知沒有被允許')}catch(e){toast('這個瀏覽器不支援通知；iPhone 要先「加入主畫面」再打開')}};
@@ -1912,7 +1925,7 @@ $('#treeL').addEventListener('click',e=>{const t=e.target,k=S.panes[S.active].sy
 function qsItems(){const it=[];for(const[k,v]of Object.entries(TL))if(v.g!=='al')it.push(['畫圖',v.l,()=>setMode(k)]);for(const[t,I]of Object.entries(IND))it.push(['指標',I.l,()=>{S.inds.push({t,p:I.p.slice()});save();refreshAll()}]);
  for(const[v,n]of CT)it.push(['圖表類型',n,()=>{S.panes[S.active].ct=v;save();refresh(R[S.active]);setActive(S.active)}]);for(const t of[...new Set([...TFK,...S.ctf])])it.push(['週期',tfLab(t),()=>setTF(t)]);
  SETT.forEach(([n],i)=>it.push(['設定',n,()=>{cfTab=i;openSet()}]));
- [['動作','截圖',()=>$('#bCam').click()],['動作','全螢幕',()=>$('#bFull').click()],['動作','K 線重播',()=>$('#bRp').click()],['動作','手畫找形態',()=>$('#bPat').click()],['動作','比較商品',()=>openSrch('cmp')],['動作','建立快訊',()=>openAlert()],['動作','物件樹',()=>mobile()?setView('tree'):setTab('tree')],['動作','模擬交易',()=>mobile()?setView('trade'):setTab('trade')],['動作','儲存版面',()=>saveLayout()],['動作','跳到日期',()=>goDate()]].forEach(x=>it.push(x));return it}
+ [['動作','截圖',()=>snapDl()],['動作','全螢幕',()=>$('#bFull').click()],['動作','K 線重播',()=>$('#bRp').click()],['動作','手畫找形態',()=>$('#bPat').click()],['動作','比較商品',()=>openSrch('cmp')],['動作','建立快訊',()=>openAlert()],['動作','物件樹',()=>mobile()?setView('tree'):setTab('tree')],['動作','模擬交易',()=>mobile()?setView('trade'):setTab('trade')],['動作','儲存版面',()=>saveLayout()],['動作','跳到日期',()=>goDate()]].forEach(x=>it.push(x));return it}
 let QS=[];function openQS(){$('#mQS').classList.add('on');$('#qsI').value='';renderQS();setTimeout(()=>$('#qsI').focus(),30)}
 function renderQS(){const q=$('#qsI').value.trim().toLowerCase();QS=qsItems().filter(([g,n])=>!q||n.toLowerCase().includes(q)||g.includes(q)).slice(0,60);$('#qsL').innerHTML=QS.map(([g,n],i)=>`<div class="sr qs" data-qi="${i}"><span class="st" style="text-align:left">${g}</span><b>${n}</b></div>`).join('')||'<p class="pad mu">找不到</p>'}
 $('#qsI').addEventListener('input',renderQS);$('#qsI').addEventListener('keydown',e=>{if(e.key==='Enter'&&QS[0]){$('#mQS').classList.remove('on');QS[0][2]()}});
@@ -2801,7 +2814,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796567775';
+const BUILD='1796568180';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -2825,6 +2838,29 @@ document.addEventListener('mousemove',e=>{if(!drawing()||S.mag!==1)return;for(co
 /* 畫線的點：開磁鐵且在畫圖時一律照十字線位置吸附 */
 {const _p=ptAt;ptAt=function(r,x,y){const sv=S.mag;if(!drawing()){S.mag=0}const o=_p(r,x,y);S.mag=sv;return o}}
 setTimeout(magApply,800);
+
+/* ---------- TV 選單元件（照 TV 量測：#131313、圓角 6、列高 32、圖示 28、字 14、快捷鍵 12 灰、標題 11 灰、hover #222） ---------- */
+const tvMenuEl=document.createElement('div');tvMenuEl.id='tvMenu';document.body.appendChild(tvMenuEl);
+const TMI={dl:'<path d="M14 5v12M9 12.5l5 5 5-5M6 19v3h16v-3"/>',copy:'<rect x="10" y="10" width="12" height="12" rx="1"/><path d="M7 18H6V6h12v1"/>',link:'<path d="M12.5 15.5l-2 2a3.2 3.2 0 0 1-4.5-4.5l3-3a3.2 3.2 0 0 1 4.5 0M15.5 12.5l2-2a3.2 3.2 0 0 0-4.5-4.5l-2 2M11 17l6-6" transform="translate(1 1)"/>',
+ tab:'<path d="M13 6H6v16h16v-7M16 6h6v6M22 6l-9 9"/>',x:'<path d="M6 6l16 16M22 6L6 22" stroke-width="1.6"/>'};
+const mSV=d=>`<svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1">${d}</svg>`;
+function tvMenu(anchor,items,align){tvMenuEl.innerHTML=items.map((it,i)=>it==='-'?'<div class="tmS"></div>':it.h?`<div class="tmH">${it.h}</div>`:`<button class="tmI${it.on?' on':''}" data-i="${i}">${it.i?mSV(it.i):'<i class="tmN"></i>'}<span>${it.t}</span>${it.k?`<em>${it.k}</em>`:''}</button>`).join('');
+ tvMenuEl.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;tvMenuHide();items[+b.dataset.i].f()};
+ tvMenuEl.style.display='block';const r=anchor.getBoundingClientRect();let x=align==='r'?r.right-tvMenuEl.offsetWidth:r.left;x=Math.max(8,Math.min(x,innerWidth-tvMenuEl.offsetWidth-8));tvMenuEl.style.left=x+'px';tvMenuEl.style.top=(r.bottom+2)+'px';tvMenuEl._a=anchor}
+function tvMenuHide(){tvMenuEl.style.display='none';tvMenuEl._a=null}
+document.addEventListener('pointerdown',e=>{if(tvMenuEl.style.display==='block'&&!tvMenuEl.contains(e.target)&&!(tvMenuEl._a&&tvMenuEl._a.contains(e.target)))tvMenuHide()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')tvMenuHide()});
+/* 快照選單（同 TV） */
+const snapCopy=()=>snapBlob(async b=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);toast('已複製圖片')}catch(e){toast('瀏覽器不允許複製圖片')}});
+const snapTab=()=>snapBlob(b=>{const u=URL.createObjectURL(b);window.open(u,'_blank')});
+const snapLink=()=>{const ps=S.panes[S.active];const u=location.origin+location.pathname+'?s='+encodeURIComponent(ps.sym)+'&tf='+ps.tf;navigator.clipboard.writeText(u).then(()=>toast('已複製連結'),()=>toast('無法複製連結'))};
+const snapX=()=>{const ps=S.panes[S.active],m=meta(ps.sym);snapDl();window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(`${m.d} ${tfLab(ps.tf)} 圖表`),'_blank')};
+$('#bCam').onclick=e=>{e.stopPropagation();if(tvMenuEl.style.display==='block'&&tvMenuEl._a===$('#bCam')){tvMenuHide();return}
+ tvMenu($('#bCam'),[{h:'圖表快照'},{i:TMI.dl,t:'下載圖片',k:'Ctrl + Alt + S',f:snapDl},{i:TMI.copy,t:'複製圖片',k:'Ctrl + Shift + S',f:snapCopy},{i:TMI.link,t:'複製連結',k:'Alt + S',f:snapLink},{i:TMI.tab,t:'在新頁簽中打開',f:snapTab},{i:TMI.x,t:'發佈圖片',f:snapX}],'r')};
+document.addEventListener('keydown',e=>{if(e.target.matches?.('input,textarea'))return;const k=e.key.toLowerCase();if(k!=='s'&&e.code!=='KeyS')return;
+ if(e.ctrlKey&&e.altKey){e.preventDefault();snapDl()}else if(e.ctrlKey&&e.shiftKey){e.preventDefault();snapCopy()}else if(e.altKey&&!e.ctrlKey){e.preventDefault();snapLink()}});
+/* 網址帶 ?s=&tf= 時打開該商品 */
+try{const q=new URLSearchParams(location.search);if(q.get('s')&&T&&meta(q.get('s'))){setTimeout(()=>{try{setSym(q.get('s'));if(q.get('tf'))setTF(q.get('tf'))}catch(e){}},1200)}}catch(e){}
 
 /* ---------- 開始 ---------- */
 window.TSU={get R(){return R},get S(){return S},T,toS,kl};
