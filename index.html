@@ -2989,7 +2989,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796598632';
+const BUILD='1796598702';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3397,9 +3397,9 @@ const PATS={'傳統型態':[
  sl.onchange=()=>{if(sl.value==='')return;const[n,v,ds]=PATS[pg][+sl.value];$('#pDesc').textContent=n+'：'+ds;
   const r=pc.getBoundingClientRect(),W=r.width,H=r.height,px=W*.08,py=H*.12;pts=[];const N=120,f=t=>{const x=t*(v.length-1),j=Math.min(v.length-2,Math.floor(x)),q=x-j;return v[j]+(v[j+1]-v[j])*q};for(let i=0;i<=N;i++)pts.push([px+i/N*(W-2*px),py+(1-f(i/N))*(H-2*py)]);
   let s=n.length*7;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};const NC=36;cand=[];let pv=f(0);for(let i=1;i<=NC;i++){const cl=f(i/NC)+(rnd()-.5)*.03,o=pv,hi=Math.max(o,cl)+rnd()*.025,lo=Math.min(o,cl)-rnd()*.025;cand.push({o,c:cl,h:hi,l:lo});pv=cl}
-  drawC();scan()};
- pc.addEventListener('pointerdown',()=>{cand=null;sl.value='';$('#pDesc').textContent=''},true);$('#pClr').addEventListener('click',()=>{cand=null;sl.value=''});
- addEventListener('resize',()=>setTimeout(drawC,50));ren()}}
+  padDraw();scan()};
+ pc.addEventListener('pointerdown',()=>{cand=null;pts=[];sl.value='';$('#pDesc').textContent=''},true);$('#pClr').addEventListener('click',()=>{cand=null;sl.value=''});
+ addEventListener('resize',()=>setTimeout(drawC,50));const _pd=padDraw;padDraw=function(){if(cand)drawC();else _pd()};ren()}}
 
 /* ---------- 開始 ---------- */
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid()};
