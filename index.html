@@ -233,7 +233,7 @@ nav{display:none}
 .menu{background:#131313!important;border-radius:6px!important;box-shadow:0 2px 4px rgba(0,0,0,.4)!important;padding:6px!important;color:#b8b8b8}
 .menu .mi{height:32px;padding:0 8px;border-radius:6px;font-size:14px;color:#b8b8b8;display:flex;align-items:center}.menu .mi:hover{background:#222;color:#dbdbdb}.menu .mi.on{color:#fff;font-weight:400}.menu .mi.on::after{content:""}
 .menu .mh{font-size:11px;color:#8c8c8c;padding:8px 8px 4px;font-weight:400;letter-spacing:0}
-@media(min-width:901px){#hint{display:none!important}}
+@media(min-width:901px){#hint{display:none!important}}#dtbE,#dtbCl,#dtbH{display:none!important}
 .cd{position:absolute;right:0;z-index:4;display:none;color:#fff;font-size:11px;text-align:center;padding:1px 0;pointer-events:none}
 .menu{position:fixed;z-index:45;display:none;background:var(--pn);border-radius:8px;box-shadow:var(--sh);padding:6px 0;min-width:180px}
 .mi{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 16px;cursor:pointer}.mi:hover{background:var(--hv)}.mi.on{color:var(--ac);font-weight:600}.mi.on::after{content:" ✓"}
@@ -918,7 +918,7 @@ function build(r){
   layout:{background:cv.bg2?{type:'gradient',topColor:bg,bottomColor:cv.bg2}:{type:'solid',color:bg},textColor:tx,fontSize:+cv.fs||11,fontFamily:'-apple-system, sans-serif',attributionLogo:false,panes:{separatorColor:cv.sepC||ln,separatorHoverColor:cv.sepC||ln,enableResize:true}},
   grid:{vertLines:{color:gd,visible:cv.grid==='both'||cv.grid==='vert'},horzLines:{color:gd,visible:cv.grid==='both'||cv.grid==='horz'}},crosshair:{mode:0,vertLine:ch,horzLine:ch},
   rightPriceScale:{borderColor:ln,visible:side==='right',invertScale:!!cf.sc.inv,scaleMargins:sm},leftPriceScale:{borderColor:ln,visible:side==='left',invertScale:!!cf.sc.inv,scaleMargins:sm},
-  localization:{timeFormatter:t=>{const d=new Date((t)*1000),p2=x=>String(x).padStart(2,'0');let h=d.getUTCHours(),ap='';if(!cf.sc.h24){ap=h<12?' 上午':' 下午';h=h%12||12}return `${cf.sc.dow?'週'+DW[d.getUTCDay()]+' ':''}${String(d.getUTCFullYear()).slice(2)}/${p2(d.getUTCMonth()+1)}/${p2(d.getUTCDate())}${S.panes[r.i].tf==='1d'||S.panes[r.i].tf==='1w'?'':ap+' '+p2(h)+':'+p2(d.getUTCMinutes())}`},priceFormatter:cf.prec==='auto'?undefined:p=>(+p).toFixed(+cf.prec)},
+  localization:{timeFormatter:t=>{const d=new Date((t)*1000),p2=x=>String(x).padStart(2,'0');let h=d.getUTCHours(),ap='';if(!cf.sc.h24){ap=h<12?' 上午':' 下午';h=h%12||12}return `${cf.sc.dow?'週'+DW[d.getUTCDay()]+' ':''}${d.getUTCFullYear()}-${p2(d.getUTCMonth()+1)}-${p2(d.getUTCDate())}${S.panes[r.i].tf==='1d'||S.panes[r.i].tf==='1w'?'':ap+' '+p2(h)+':'+p2(d.getUTCMinutes())}`},priceFormatter:cf.prec==='auto'?undefined:p=>(+p).toFixed(+cf.prec)},
   timeScale:{borderColor:ln,timeVisible:true,secondsVisible:false,rightOffset:+cv.ro||0}});
  r.cs=mkMain(r);
  r.mk=LW.createSeriesMarkers(r.cs,[]);
@@ -2816,7 +2816,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796568845';
+const BUILD='1796568917';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -2897,7 +2897,7 @@ $('#dtbC').onclick=e=>{e.stopPropagation();const d=curD();if(!d)return;if(tvPalE
  const pw=r.chart.timeScale().width(),ph=r.chart.panes()[0].getHeight();const ys=d.pts.map(p=>r.cs.priceToCoordinate(p.p)).filter(v=>v!=null),xs=d.k==='h'?[]:d.pts.map(p=>xOf(r,p.t)).filter(v=>v!=null);
  const BL='rgba(41,98,255,0.25)',BS='#2962ff';c.font='11px -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,sans-serif';c.textBaseline='middle';
  if(ys.length&&d.k!=='v'){const y1=Math.min(...ys),y2=Math.max(...ys);c.fillStyle=BL;if(y2>y1)c.fillRect(pw,y1,W-pw,y2-y1);for(const p of d.pts){const y=r.cs.priceToCoordinate(p.p);if(y==null)continue;c.fillStyle=BS;c.fillRect(pw,y-9,W-pw,18);c.fillStyle='#fff';c.textAlign='left';c.fillText(fmt(p.p),pw+5,y)}}
- if(xs.length&&d.k!=='h'&&d.k!=='hr'){const x1=Math.min(...xs),x2=Math.max(...xs);c.fillStyle=BL;if(x2>x1)c.fillRect(x1,ph,x2-x1,H-ph);for(const p of d.pts){const x=xOf(r,p.t);if(x==null)continue;const s=new Date(p.t*1000),lab=`${['週日','週一','週二','週三','週四','週五','週六'][s.getDay()]} ${s.getFullYear()}-${String(s.getMonth()+1).padStart(2,'0')}-${String(s.getDate()).padStart(2,'0')} ${String(s.getHours()).padStart(2,'0')}:${String(s.getMinutes()).padStart(2,'0')}`;const tw=c.measureText(lab).width+12;c.fillStyle=BS;c.fillRect(x-tw/2,ph+1,tw,H-ph-2);c.fillStyle='#fff';c.textAlign='center';c.fillText(lab,x,ph+(H-ph)/2)}}
+ if(xs.length&&d.k!=='h'&&d.k!=='hr'){const x1=Math.min(...xs),x2=Math.max(...xs);c.fillStyle=BL;if(x2>x1)c.fillRect(x1,ph,x2-x1,H-ph);for(const p of d.pts){const x=xOf(r,p.t);if(x==null)continue;const s=new Date(p.t*1000),lab=`${['週日','週一','週二','週三','週四','週五','週六'][s.getUTCDay()]} ${s.getUTCFullYear()}-${String(s.getUTCMonth()+1).padStart(2,'0')}-${String(s.getUTCDate()).padStart(2,'0')} ${String(s.getUTCHours()).padStart(2,'0')}:${String(s.getUTCMinutes()).padStart(2,'0')}`;const tw=c.measureText(lab).width+12;c.fillStyle=BS;c.fillRect(x-tw/2,ph+1,tw,H-ph-2);c.fillStyle='#fff';c.textAlign='center';c.fillText(lab,x,ph+(H-ph)/2)}}
 }catch(e){}}}
 
 /* 浮動工具列順序照 TV：模板｜線色｜背景｜文字色｜粗細｜樣式｜設定｜快訊｜鎖定｜刪除｜更多 */
