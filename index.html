@@ -158,6 +158,33 @@ nav{display:none}
 .st{color:var(--mu);font-size:12px;text-align:right}.se{display:flex;align-items:center;justify-content:flex-end;gap:6px;font-size:12px}.se .xd{margin:0}
 .sa.on{color:var(--ac)}.sfoot{text-align:center;padding:8px;border-top:1px solid var(--ln);font-size:12px}
 @media(max-width:900px){#mSrch{padding:0}.sbox{width:100%;height:100%;max-height:none;border-radius:0}.sr{grid-template-columns:18px minmax(0,1fr) auto 30px}.sd,.st{display:none}}
+
+/* TV 商品搜尋（照 TV 截圖） */
+#mSrch .sbox{width:min(840px,100%);height:min(720px,92vh);background:#161616;border-radius:16px;font-size:14px;color:#dbdbdb}
+#mSrch .sh{padding:16px 20px 8px 20px;border:0;gap:12px;color:#dbdbdb}#mSrch .sh .i{width:24px;height:24px}
+#mSrch .sh input{font-size:17px;height:36px;color:#fff}
+#mSrch .sclr{border:0;background:none;color:#8c8c8c;font-size:14px;cursor:pointer;padding:0 10px;border-right:1px solid #3a3a3a}#mSrch .sclr:hover{color:#fff}
+#mSrch .sh .xb{font-size:18px;color:#8c8c8c}
+#mSrch .sc{padding:8px 20px 0;gap:6px}#mSrch #sEx{padding-bottom:10px;border:0}
+#mSrch .chip{height:28px;padding:0 12px;font-size:14px;border-radius:14px;background:#2e2e2e;color:#dbdbdb;border:0}
+#mSrch #sEx .chip{height:24px;font-size:12px;border-radius:12px;padding:0 10px}
+#mSrch .chip.on{background:#fff;color:#000;font-weight:500}#mSrch .chip:not(.on):hover{background:#3a3a3a}
+#mSrch .slist{padding:4px 0}
+#mSrch .sr{display:flex;height:58px;padding:0 20px;gap:16px;border:0}
+#mSrch .sr:hover{background:#2e2e2e}
+#mSrch .sr .cn{width:36px;height:36px;font-size:15px;flex:none}
+#mSrch .sm{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+#mSrch .sm b{font-size:15px;font-weight:500;color:#dbdbdb;line-height:20px}
+#mSrch .sm b em,#mSrch .sd em{font-style:normal;color:#3179f5}
+#mSrch .sl2{display:flex;align-items:center;gap:6px;min-width:0;font-size:13px;color:#b8b8b8;line-height:18px}
+#mSrch .sd{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mSrch .sbg{flex:none;font-style:normal;font-size:10px;font-weight:600;letter-spacing:.3px;color:#b8b8b8;background:#2e2e2e;border-radius:3px;padding:0 4px;line-height:15px}
+#mSrch .se{font-size:14px;color:#dbdbdb;gap:10px;flex:none}
+#mSrch .xl{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;overflow:hidden;position:relative}
+#mSrch .xl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff}
+#mSrch .sa{flex:none;width:28px;height:28px;font-size:18px;color:#8c8c8c;opacity:0}#mSrch .sr:hover .sa,#mSrch .sa.on{opacity:1}#mSrch .sa.on{color:#3179f5}
+#mSrch .sfoot{border:0;font-size:12px;color:#6a6a6a;padding:8px}
+@media(max-width:900px){#mSrch .sbox{border-radius:0;width:100%;height:100%}#mSrch .sr{padding:0 14px;gap:12px}#mSrch .sh{padding:12px 14px 6px}#mSrch .sc{padding:6px 14px 0}#mSrch .sbg{display:none}#mSrch .sa{opacity:1}#mSrch .sd{display:block}}
 .cd{position:absolute;right:0;z-index:4;display:none;color:#fff;font-size:11px;text-align:center;padding:1px 0;pointer-events:none}
 .menu{position:fixed;z-index:45;display:none;background:var(--pn);border-radius:8px;box-shadow:var(--sh);padding:6px 0;min-width:180px}
 .mi{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 16px;cursor:pointer}.mi:hover{background:var(--hv)}.mi.on{color:var(--ac);font-weight:600}.mi.on::after{content:" ✓"}
@@ -514,8 +541,8 @@ body.bp #bpw{display:block}
  </div>
  <div class="mu" id="pProg"></div><div id="pRes"></div>
 </div></div></div>
-<div class="modal" id="mSrch"><div class="box sbox"><h3><span id="sTitle">商品搜尋</span><button class="xb" data-close>✕</button></h3>
- <div class="sh"><svg class="i"><use href="#i-search"/></svg><input id="sq" placeholder="搜尋" autocomplete="off"></div>
+<div class="modal" id="mSrch"><div class="box sbox"><span id="sTitle" hidden>商品搜尋</span>
+ <div class="sh"><svg class="i"><use href="#i-search"/></svg><input id="sq" placeholder="商品代碼或名稱" autocomplete="off"><button class="sclr" id="sClr">清除</button><button class="xb" data-close aria-label="關閉">✕</button></div>
  <div class="chips sc" id="sCat"></div><div class="chips sc" id="sEx"></div>
  <div id="sList" class="slist"></div><div id="sFoot" class="sfoot mu"></div></div></div>
 <div class="modal" id="mIS"><div class="box"><h3><span id="isT">指標設定</span><button class="xb" data-close>✕</button></h3><div id="isNav" class="chips sc" style="padding-bottom:10px;border-bottom:1px solid var(--ln)"><button class="chip on" data-i="0">參數</button><button class="chip" data-i="1">樣式</button><button class="chip" data-i="2">可見性</button></div><div class="bd" id="isB"></div><div class="setf"><button class="sec" id="isDef">恢復預設</button><span class="sp"></span><button class="pri" data-close>確認</button></div></div></div>
@@ -1423,10 +1450,15 @@ function renderSrch(soft){
  ks.sort((a,b)=>{const A=meta(a),B=meta(b);if(q){const x=(B.b===q)-(A.b===q);if(x)return x}
   if(q&&A.b===B.b)return(mk(a)>mk(b)?1:mk(a)<mk(b)?-1:0)||ei(a)-ei(b);return(T[b].v||0)-(T[a].v||0)});
  const total=ks.length;ks=ks.slice(0,150);
- $('#sList').innerHTML=ks.map(k=>{const w=S.watch.includes(k),m=meta(k);return `<div class="sr" data-k="${k}">${coin(k)}<b>${m.d}</b><span class="sd">${m.desc}</span><span class="st">${typ(k)}</span><span class="se">${EXN[ex(k)]}<i class="xd" style="background:${EXC[ex(k)]}"></i></span><button class="xb sa${w?' on':''}" data-add="${k}" aria-label="加入自選">${w?'✓':'＋'}</button></div>`}).join('')||`<p class="pad mu">${polled?'找不到符合的商品':'行情載入中…'}</p>`;
+ const hl=s=>{s=String(s);if(!q)return s;const i=s.toUpperCase().indexOf(q);return i<0?s:s.slice(0,i)+'<em>'+s.slice(i,i+q.length)+'</em>'+s.slice(i+q.length)};
+ $('#sList').innerHTML=ks.map(k=>{const w=S.watch.includes(k),m=meta(k),e=ex(k);return `<div class="sr" data-k="${k}">${coin(k)}<div class="sm"><b>${hl(m.d)}</b><div class="sl2"><span class="sd">${hl(m.desc)}</span><i class="sbg">${typ(k)}</i></div></div><span class="se">${EXN[e]}${exLogo(e)}</span><button class="xb sa${w?' on':''}" data-add="${k}" aria-label="加入自選">${w?'✓':'＋'}</button></div>`}).join('')||`<p class="pad mu">${polled?'找不到符合的商品':'行情載入中…'}</p>`;
  $('#sFoot').textContent=EXO.map(e=>EXN[e]).join(' · ')+' · '+Object.keys(T).length.toLocaleString()+' 個商品'+(total>150?`（顯示前 150 個，共 ${total.toLocaleString()} 個符合）`:'');
 }
 
+
+const EXD={BITGET:'bitget.com',BINANCE:'binance.com',OKX:'okx.com',BYBIT:'bybit.com',GATE:'gate.io',BINGX:'bingx.com',HL:'hyperliquid.xyz',KRAKEN:'kraken.com',YAHOO:'finance.yahoo.com'};
+function exLogo(e){return `<span class="xl" style="background:${EXC[e]}">${(EXN[e]||'?')[0]}<img src="https://www.google.com/s2/favicons?domain=${EXD[e]}&sz=64" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>`}
+$('#sClr').onclick=()=>{$('#sq').value='';renderSrch();$('#sq').focus()};
 
 /* ---------- 商品資訊 ---------- */
 const DC={};
