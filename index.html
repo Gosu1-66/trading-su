@@ -320,6 +320,10 @@ nav{display:none}
 #mTI .tvss{display:flex;align-items:center;gap:6px}#mTI .tvss .tvin{width:96px}#mTI .tvss i{color:#8c8c8c;font-style:normal}
 #mTI .tvv .tvck{width:70px}#mTI .tvv .tvn{width:56px!important}#mTI .tvrg{flex:1;min-width:40px;accent-color:#dbdbdb}#mTI .tvv.off .tvn,#mTI .tvv.off .tvrg{opacity:.4}
 #mTI .tvft{display:flex;align-items:center;gap:10px;padding:14px 20px;border-top:1px solid #2e2e2e}#mTI .tvdef{display:flex;align-items:center;gap:4px;height:34px;border:1px solid #3a3a3a;border-radius:8px;background:none;color:#dbdbdb;padding:0 8px 0 12px}#mTI .tvc{height:34px;border:1px solid #3a3a3a;border-radius:8px;background:none;color:#dbdbdb;padding:0 16px;font-weight:600}#mTI .tvok{height:34px;border:0;border-radius:8px;background:#dbdbdb;color:#131313;padding:0 16px;font-weight:600}
+#emoP{position:fixed;z-index:96;display:none;flex-direction:column;width:300px;height:420px;background:#131313;border-radius:6px;box-shadow:0 2px 12px rgba(0,0,0,.6);overflow:hidden}
+#emoP .ebd{flex:1;overflow:auto;padding:0 8px}#emoP .ecs{display:flex;justify-content:space-between;position:sticky;top:0;background:#131313;padding:6px 0;border-bottom:1px solid #2e2e2e;z-index:1}#emoP .ec{width:28px;height:28px;border:0;background:none;border-radius:4px;font-size:16px;cursor:pointer;filter:grayscale(1);opacity:.7}#emoP .ec.on{filter:none;opacity:1;box-shadow:inset 0 -2px #2962ff}
+#emoP .eh{font-size:11px;color:#8c8c8c;padding:8px 2px 4px}#emoP .eg{display:grid;grid-template-columns:repeat(9,1fr)}#emoP .eg button{height:30px;border:0;background:none;border-radius:4px;font-size:20px;cursor:pointer;color:#dbdbdb;display:grid;place-items:center}#emoP .eg button:hover{background:#2e2e2e}#emoP .eg4{grid-template-columns:repeat(4,1fr)}#emoP .eg4 button{height:62px;font-size:44px}#emoP .eg6{grid-template-columns:repeat(6,1fr)}#emoP .eg6 button{height:40px}#emoP .eg6 svg{width:24px;height:24px}
+#emoP .etabs{display:flex;justify-content:center;gap:22px;border-top:1px solid #2e2e2e;height:40px;align-items:center}#emoP .etabs button{border:0;background:none;color:#b8b8b8;font-size:14px;height:40px;cursor:pointer;border-bottom:2px solid transparent}#emoP .etabs button.on{color:#2962ff;border-bottom-color:#2962ff}
 #tvMenu2{position:fixed;z-index:96;display:none;min-width:200px;background:#131313;border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.4);padding:6px;color:#b8b8b8;font-size:14px}#tvMenu2 .tmI{display:flex;align-items:center;width:100%;height:32px;padding:2px 4px;border:0;border-radius:6px;background:none;color:#b8b8b8;font-size:14px;cursor:pointer;text-align:left;white-space:nowrap}#tvMenu2 .tmI:hover{background:#222;color:#dbdbdb}#tvMenu2 .tmN{width:28px;flex:none}#tvMenu2 span{flex:1;padding-left:4px}#tvMenu2 em{font-style:normal;font-size:12px;color:#8c8c8c;padding-left:24px}#tvMenu2 .tmS{height:1px;background:#2e2e2e;margin:6px 0}
 #tvMenu .tmI.dis{opacity:1;color:#5a5a5a;pointer-events:none}#tvMenu .tmArr{font-size:16px!important;color:#8c8c8c!important}
 #dtbT .tcb{position:absolute;left:7px;right:7px;bottom:3px;height:3px;border-radius:1px}
@@ -3037,7 +3041,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796643472';
+const BUILD='1796644580';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3528,6 +3532,24 @@ document.body.insertAdjacentHTML('beforeend',`<div class="modal" id="mTI"><div c
  m.querySelector('.tvb').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(!b)return;e.stopPropagation();const d=S.inds[tvJ],k=b.dataset.col;const ca=c2a(d.o[k]||(k==='up'?K().vu:k==='dn'?K().vd:'#2962ff'));const upd=()=>{b.style.setProperty('--c',d.o[k]);clearTimeout(m._t);m._t=setTimeout(tvApply,80)};tvPal(b,{c:ca.h,op:ca.a,onC:c=>{d.o[k]=a2c(c,c2a(d.o[k]).a);upd()},onO:a=>{d.o[k]=a2c(c2a(d.o[k]).h,a);upd()}})})}
 /* 接上原本開設定的入口 */
 {const _o=openIS;openIS=function(j){const d=S.inds[j];if(d&&TVIN[d.t])openTV(j);else _o(j)}}
+/* ---------- 左側「圖示」群組：照 TV 的表情符號／貼紙／圖像選擇面板 ---------- */
+const EMOC=[['最近使用','🕘',null],['笑臉與人像','😀','😀😃😄😁😆😅🤣😂🙂🙃😉😊😇🥰😍🤩😘😗😚😙😋😛😜🤪😝🤑🤗🤭🤫🤔🤐🤨😐😑😶😏😒🙄😬🤥😌😔😪🤤😴😷🤒🤕🤢🤮🤧🥵🥶🥴😵🤯🤠🥳😎🤓🧐😕😟🙁😮😯😲😳🥺😦😧😨😰😥😢😭😱😖😣😞😓😩😫🥱😤😡😠🤬😈👿💀☠️💩🤡👹👺👻👽👾🤖😺😸😹😻😼😽🙀😿😾👋🤚🖐️✋🖖👌🤏✌️🤞🤟🤘🤙👈👉👆👇☝️👍👎✊👊🤛🤜👏🙌👐🤲🙏💪🧠👀'],['動物與自然','🐻','🐶🐱🐭🐹🐰🦊🐻🐼🐨🐯🦁🐮🐷🐸🐵🙈🙉🙊🐔🐧🐦🐤🦆🦅🦉🦇🐺🐗🐴🦄🐝🐛🦋🐌🐞🐜🦂🐢🐍🦎🐙🦑🦐🦀🐡🐠🐟🐬🐳🐋🦈🐊🐅🐆🦓🦍🐘🦛🦏🐪🐫🦒🐃🐂🐄🐎🐖🐏🐑🦙🐐🦌🐕🐩🐈🐓🦃🦚🦜🦢🕊️🐇🦝🦨🦡🦦🦥🐁🐀🐿️🦔🌵🎄🌲🌳🌴🌱🌿☘️🍀🍁🍂🍃🌺🌻🌹🌷🌼🌸💐🌞🌝🌛🌚🌙⭐🌟✨⚡🔥🌈☀️⛅☁️🌧️⛈️❄️☃️🌊💧'],['食物與飲料','🍔','🍏🍎🍐🍊🍋🍌🍉🍇🍓🍈🍒🍑🥭🍍🥥🥝🍅🍆🥑🥦🥬🥒🌶️🌽🥕🧄🧅🥔🍠🥐🥯🍞🥖🥨🧀🥚🍳🧈🥞🧇🥓🥩🍗🍖🌭🍔🍟🍕🥪🥙🧆🌮🌯🥗🥘🍝🍜🍲🍛🍣🍱🥟🍤🍙🍚🍘🍥🥠🥮🍢🍡🍧🍨🍦🥧🧁🍰🎂🍮🍭🍬🍫🍿🍩🍪🌰🥜🍯🥛🍼☕🍵🧃🥤🍶🍺🍻🥂🍷🥃🍸🍹🧉🍾'],['活動','⚽','⚽🏀🏈⚾🥎🎾🏐🏉🥏🎱🏓🏸🏒🏑🥍🏏⛳🏹🎣🥊🥋🎽🛹⛸️🥌🎿⛷️🏂🏋️🤼🤸⛹️🤺🤾🏌️🏇🧘🏄🏊🤽🚣🧗🚵🚴🏆🥇🥈🥉🏅🎖️🎗️🎫🎟️🎪🎭🎨🎬🎤🎧🎼🎹🥁🎷🎺🎸🪕🎻🎲♟️🎯🎳🎮🎰🧩'],['旅行與地點','🚀','🚗🚕🚙🚌🚎🏎️🚓🚑🚒🚐🚚🚛🚜🛴🚲🛵🏍️🚨🚔🚍🚘🚖🚡🚠🚟🚃🚋🚞🚝🚄🚅🚈🚂🚆🚇🚊🚉✈️🛫🛬🛩️💺🛰️🚀🛸🚁🛶⛵🚤🛥️🛳️⛴️🚢⚓⛽🚧🚦🚥🗺️🗿🗽🗼🏰🏯🏟️🎡🎢🎠⛲⛱️🏖️🏝️🏜️🌋⛰️🏔️🗻🏕️⛺🏠🏡🏘️🏚️🏗️🏭🏢🏬🏣🏤🏥🏦🏨🏪🏫🏩💒🏛️⛪🕌🕍🕋⛩️🌅🌄🌠🎇🎆🌇🌆🏙️🌃🌌🌉🌁'],['物品','💡','⌚📱💻⌨️🖥️🖨️🖱️💽💾💿📀📼📷📸📹🎥📞☎️📟📠📺📻🎙️🎚️🎛️⏱️⏲️⏰🕰️⌛⏳📡🔋🔌💡🔦🕯️🧯🛢️💸💵💴💶💷💰💳💎⚖️🧰🔧🔨⚒️🛠️⛏️🔩⚙️🧱⛓️🧲🔫💣🧨🔪🗡️⚔️🛡️🚬⚰️⚱️🏺🔮📿🧿💈⚗️🔭🔬🕳️💊💉🧬🦠🧫🧪🌡️🧹🧺🧻🚽🚰🚿🛁🧼🧽🧴🛎️🔑🗝️🚪🪑🛋️🛏️🧸🖼️🛍️🛒🎁🎈🎏🎀🎊🎉🎎🏮🎐🧧✉️📩📨📧💌📥📤📦🏷️📪📫📬📭📮📯📜📃📄📑🧾📊📈📉🗒️🗓️📆📅🗑️📇🗃️🗳️🗄️📋📁📂🗂️🗞️📰📓📔📒📕📗📘📙📚📖🔖🧷🔗📎🖇️📐📏🧮📌📍✂️🖊️🖋️✒️🖌️🖍️📝✏️🔍🔎🔏🔐🔒🔓'],['符號','❤️','❤️🧡💛💚💙💜🖤🤍🤎💔❣️💕💞💓💗💖💘💝💟☮️✝️☪️🕉️☸️✡️🔯🕎☯️☦️🛐⛎♈♉♊♋♌♍♎♏♐♑♒♓🆔⚛️🉑☢️☣️📴📳🈶🈚🈸🈺🈷️✴️🆚💮🉐㊙️㊗️🈴🈵🈹🈲🅰️🅱️🆎🆑🅾️🆘❌⭕🛑⛔📛🚫💯💢♨️🚷🚯🚳🚱🔞📵🚭❗❕❓❔‼️⁉️🔅🔆〽️⚠️🚸🔱⚜️🔰♻️✅🈯💹❇️✳️❎🌐💠Ⓜ️🌀💤🏧🚾♿🅿️🈳🈂️🛂🛃🛄🛅🚹🚺🚼🚻🚮🎦📶🈁🔣ℹ️🔤🔡🔠🆖🆗🆙🆒🆕🆓0️⃣1️⃣2️⃣3️⃣4️⃣5️⃣6️⃣7️⃣8️⃣9️⃣🔟🔢#️⃣*️⃣⏏️▶️⏸️⏯️⏹️⏺️⏭️⏮️⏩⏪⏫⏬◀️🔼🔽➡️⬅️⬆️⬇️↗️↘️↙️↖️↕️↔️↪️↩️⤴️⤵️🔀🔁🔂🔄🔃🎵🎶➕➖➗✖️♾️💲💱™️©️®️〰️➰➿🔚🔙🔛🔝🔜✔️☑️🔘🔴🟠🟡🟢🔵🟣⚫⚪🟤🔺🔻🔸🔹🔶🔷🔳🔲▪️▫️◾◽◼️◻️🟥🟧🟨🟩🟦🟪⬛⬜🟫🔈🔇🔉🔊🔔🔕📣📢💬💭🗯️♠️♣️♥️♦️🃏🎴🀄'],['旗幟','🏳️','🏳️🏴🏁🚩🏳️‍🌈🏴‍☠️🇹🇼🇨🇳🇭🇰🇯🇵🇰🇷🇺🇸🇬🇧🇪🇺🇩🇪🇫🇷🇮🇹🇪🇸🇨🇦🇦🇺🇹🇭🇻🇳🇸🇬🇲🇾🇮🇩🇵🇭🇮🇳🇷🇺🇧🇷🇲🇽🇦🇷🇨🇭🇳🇱🇸🇪🇹🇷🇦🇪🇸🇦🇮🇱🇿🇦']];
+const segE=s=>{try{return [...new Intl.Segmenter('zh',{granularity:'grapheme'}).segment(s)].map(x=>x.segment)}catch(e){return [...s]}};
+const STK=['🚀','🌙','💎','🐂','🐻','🔥','💰','📈','📉','🎯','🏆','⚡','🪙','💸','🤑','🐳','🦍','🧠','👑','🎉'];
+let emoTab='emo',emoCat=1;
+function emoPanel(b){S.ui=S.ui||{};const rec=S.ui.emoRec||[];let p=$('#emoP');if(!p){p=document.createElement('div');p.id='emoP';document.body.appendChild(p)}
+ let body='';if(emoTab==='emo'){const cats=EMOC.map(([n,ic],i)=>`<button class="ec${i===emoCat?' on':''}" data-ec="${i}" title="${n}">${ic}</button>`).join('');const list=emoCat===0?rec:segE(EMOC[emoCat][2]);body=`<div class="ecs">${cats}</div><div class="eh">${EMOC[emoCat][0]}</div><div class="eg">${list.map(s=>`<button data-em="${s}">${s}</button>`).join('')||'<span class="mu" style="grid-column:1/-1;padding:8px">還沒有使用紀錄</span>'}</div>`}
+ else if(emoTab==='stk')body=`<div class="eh">貼紙</div><div class="eg eg4">${STK.map(s=>`<button data-st="${s}">${s}</button>`).join('')}</div>`;
+ else body=`<div class="eh">圖像</div><div class="eg eg6">${ICSET.map(k=>`<button data-ic="${k}">${ico(k)}</button>`).join('')}</div>`;
+ p.innerHTML=`<div class="ebd">${body}</div><div class="etabs"><button class="${emoTab==='emo'?'on':''}" data-et="emo">表情符號</button><button class="${emoTab==='stk'?'on':''}" data-et="stk">貼紙</button><button class="${emoTab==='ico'?'on':''}" data-et="ico">圖像</button></div>`;
+ p.style.display='flex';const r=b.getBoundingClientRect();p.style.left=(r.right+4)+'px';p.style.top=Math.max(8,Math.min(r.top-10,innerHeight-p.offsetHeight-8))+'px'}
+{const ib=$('#lt [data-g="icon"]');if(ib){ib.onclick=e=>{e.stopPropagation();const p=$('#emoP');if(p&&p.style.display==='flex'){p.style.display='none';return}emoPanel(ib)};
+ document.addEventListener('click',e=>{const p=$('#emoP');if(!p||p.style.display!=='flex')return;if(!e.target.closest('#emoP')&&!e.target.closest('#lt [data-g="icon"]'))p.style.display='none'});
+ document.addEventListener('click',e=>{const p=e.target.closest('#emoP');if(!p)return;e.stopPropagation();const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.et){emoTab=t.dataset.et;emoPanel(ib);return}if(t.dataset.ec){emoCat=+t.dataset.ec;emoPanel(ib);return}
+  if(t.dataset.em){const v=t.dataset.em;S.emo=v;S.ui.emoRec=[v,...(S.ui.emoRec||[]).filter(x=>x!==v)].slice(0,18);S.tg=S.tg||{};S.tg.icon='emoji';save();$('#emoP').style.display='none';setMode('emoji');return}
+  if(t.dataset.st){S.stk=t.dataset.st;S.tg=S.tg||{};S.tg.icon='sticker';save();$('#emoP').style.display='none';setMode('sticker');return}
+  if(t.dataset.ic){S.icoK=t.dataset.ic;S.tg=S.tg||{};S.tg.icon='icon';save();$('#emoP').style.display='none';setMode('icon')}},true)}}
 
 /* ---------- 開始 ---------- */
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid()};
