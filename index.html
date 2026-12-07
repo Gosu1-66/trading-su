@@ -3041,7 +3041,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796644580';
+const BUILD='1796644588';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3535,11 +3535,11 @@ document.body.insertAdjacentHTML('beforeend',`<div class="modal" id="mTI"><div c
 /* ---------- 左側「圖示」群組：照 TV 的表情符號／貼紙／圖像選擇面板 ---------- */
 const EMOC=[['最近使用','🕘',null],['笑臉與人像','😀','😀😃😄😁😆😅🤣😂🙂🙃😉😊😇🥰😍🤩😘😗😚😙😋😛😜🤪😝🤑🤗🤭🤫🤔🤐🤨😐😑😶😏😒🙄😬🤥😌😔😪🤤😴😷🤒🤕🤢🤮🤧🥵🥶🥴😵🤯🤠🥳😎🤓🧐😕😟🙁😮😯😲😳🥺😦😧😨😰😥😢😭😱😖😣😞😓😩😫🥱😤😡😠🤬😈👿💀☠️💩🤡👹👺👻👽👾🤖😺😸😹😻😼😽🙀😿😾👋🤚🖐️✋🖖👌🤏✌️🤞🤟🤘🤙👈👉👆👇☝️👍👎✊👊🤛🤜👏🙌👐🤲🙏💪🧠👀'],['動物與自然','🐻','🐶🐱🐭🐹🐰🦊🐻🐼🐨🐯🦁🐮🐷🐸🐵🙈🙉🙊🐔🐧🐦🐤🦆🦅🦉🦇🐺🐗🐴🦄🐝🐛🦋🐌🐞🐜🦂🐢🐍🦎🐙🦑🦐🦀🐡🐠🐟🐬🐳🐋🦈🐊🐅🐆🦓🦍🐘🦛🦏🐪🐫🦒🐃🐂🐄🐎🐖🐏🐑🦙🐐🦌🐕🐩🐈🐓🦃🦚🦜🦢🕊️🐇🦝🦨🦡🦦🦥🐁🐀🐿️🦔🌵🎄🌲🌳🌴🌱🌿☘️🍀🍁🍂🍃🌺🌻🌹🌷🌼🌸💐🌞🌝🌛🌚🌙⭐🌟✨⚡🔥🌈☀️⛅☁️🌧️⛈️❄️☃️🌊💧'],['食物與飲料','🍔','🍏🍎🍐🍊🍋🍌🍉🍇🍓🍈🍒🍑🥭🍍🥥🥝🍅🍆🥑🥦🥬🥒🌶️🌽🥕🧄🧅🥔🍠🥐🥯🍞🥖🥨🧀🥚🍳🧈🥞🧇🥓🥩🍗🍖🌭🍔🍟🍕🥪🥙🧆🌮🌯🥗🥘🍝🍜🍲🍛🍣🍱🥟🍤🍙🍚🍘🍥🥠🥮🍢🍡🍧🍨🍦🥧🧁🍰🎂🍮🍭🍬🍫🍿🍩🍪🌰🥜🍯🥛🍼☕🍵🧃🥤🍶🍺🍻🥂🍷🥃🍸🍹🧉🍾'],['活動','⚽','⚽🏀🏈⚾🥎🎾🏐🏉🥏🎱🏓🏸🏒🏑🥍🏏⛳🏹🎣🥊🥋🎽🛹⛸️🥌🎿⛷️🏂🏋️🤼🤸⛹️🤺🤾🏌️🏇🧘🏄🏊🤽🚣🧗🚵🚴🏆🥇🥈🥉🏅🎖️🎗️🎫🎟️🎪🎭🎨🎬🎤🎧🎼🎹🥁🎷🎺🎸🪕🎻🎲♟️🎯🎳🎮🎰🧩'],['旅行與地點','🚀','🚗🚕🚙🚌🚎🏎️🚓🚑🚒🚐🚚🚛🚜🛴🚲🛵🏍️🚨🚔🚍🚘🚖🚡🚠🚟🚃🚋🚞🚝🚄🚅🚈🚂🚆🚇🚊🚉✈️🛫🛬🛩️💺🛰️🚀🛸🚁🛶⛵🚤🛥️🛳️⛴️🚢⚓⛽🚧🚦🚥🗺️🗿🗽🗼🏰🏯🏟️🎡🎢🎠⛲⛱️🏖️🏝️🏜️🌋⛰️🏔️🗻🏕️⛺🏠🏡🏘️🏚️🏗️🏭🏢🏬🏣🏤🏥🏦🏨🏪🏫🏩💒🏛️⛪🕌🕍🕋⛩️🌅🌄🌠🎇🎆🌇🌆🏙️🌃🌌🌉🌁'],['物品','💡','⌚📱💻⌨️🖥️🖨️🖱️💽💾💿📀📼📷📸📹🎥📞☎️📟📠📺📻🎙️🎚️🎛️⏱️⏲️⏰🕰️⌛⏳📡🔋🔌💡🔦🕯️🧯🛢️💸💵💴💶💷💰💳💎⚖️🧰🔧🔨⚒️🛠️⛏️🔩⚙️🧱⛓️🧲🔫💣🧨🔪🗡️⚔️🛡️🚬⚰️⚱️🏺🔮📿🧿💈⚗️🔭🔬🕳️💊💉🧬🦠🧫🧪🌡️🧹🧺🧻🚽🚰🚿🛁🧼🧽🧴🛎️🔑🗝️🚪🪑🛋️🛏️🧸🖼️🛍️🛒🎁🎈🎏🎀🎊🎉🎎🏮🎐🧧✉️📩📨📧💌📥📤📦🏷️📪📫📬📭📮📯📜📃📄📑🧾📊📈📉🗒️🗓️📆📅🗑️📇🗃️🗳️🗄️📋📁📂🗂️🗞️📰📓📔📒📕📗📘📙📚📖🔖🧷🔗📎🖇️📐📏🧮📌📍✂️🖊️🖋️✒️🖌️🖍️📝✏️🔍🔎🔏🔐🔒🔓'],['符號','❤️','❤️🧡💛💚💙💜🖤🤍🤎💔❣️💕💞💓💗💖💘💝💟☮️✝️☪️🕉️☸️✡️🔯🕎☯️☦️🛐⛎♈♉♊♋♌♍♎♏♐♑♒♓🆔⚛️🉑☢️☣️📴📳🈶🈚🈸🈺🈷️✴️🆚💮🉐㊙️㊗️🈴🈵🈹🈲🅰️🅱️🆎🆑🅾️🆘❌⭕🛑⛔📛🚫💯💢♨️🚷🚯🚳🚱🔞📵🚭❗❕❓❔‼️⁉️🔅🔆〽️⚠️🚸🔱⚜️🔰♻️✅🈯💹❇️✳️❎🌐💠Ⓜ️🌀💤🏧🚾♿🅿️🈳🈂️🛂🛃🛄🛅🚹🚺🚼🚻🚮🎦📶🈁🔣ℹ️🔤🔡🔠🆖🆗🆙🆒🆕🆓0️⃣1️⃣2️⃣3️⃣4️⃣5️⃣6️⃣7️⃣8️⃣9️⃣🔟🔢#️⃣*️⃣⏏️▶️⏸️⏯️⏹️⏺️⏭️⏮️⏩⏪⏫⏬◀️🔼🔽➡️⬅️⬆️⬇️↗️↘️↙️↖️↕️↔️↪️↩️⤴️⤵️🔀🔁🔂🔄🔃🎵🎶➕➖➗✖️♾️💲💱™️©️®️〰️➰➿🔚🔙🔛🔝🔜✔️☑️🔘🔴🟠🟡🟢🔵🟣⚫⚪🟤🔺🔻🔸🔹🔶🔷🔳🔲▪️▫️◾◽◼️◻️🟥🟧🟨🟩🟦🟪⬛⬜🟫🔈🔇🔉🔊🔔🔕📣📢💬💭🗯️♠️♣️♥️♦️🃏🎴🀄'],['旗幟','🏳️','🏳️🏴🏁🚩🏳️‍🌈🏴‍☠️🇹🇼🇨🇳🇭🇰🇯🇵🇰🇷🇺🇸🇬🇧🇪🇺🇩🇪🇫🇷🇮🇹🇪🇸🇨🇦🇦🇺🇹🇭🇻🇳🇸🇬🇲🇾🇮🇩🇵🇭🇮🇳🇷🇺🇧🇷🇲🇽🇦🇷🇨🇭🇳🇱🇸🇪🇹🇷🇦🇪🇸🇦🇮🇱🇿🇦']];
 const segE=s=>{try{return [...new Intl.Segmenter('zh',{granularity:'grapheme'}).segment(s)].map(x=>x.segment)}catch(e){return [...s]}};
-const STK=['🚀','🌙','💎','🐂','🐻','🔥','💰','📈','📉','🎯','🏆','⚡','🪙','💸','🤑','🐳','🦍','🧠','👑','🎉'];
+const STKS=['🚀','🌙','💎','🐂','🐻','🔥','💰','📈','📉','🎯','🏆','⚡','🪙','💸','🤑','🐳','🦍','🧠','👑','🎉'];
 let emoTab='emo',emoCat=1;
 function emoPanel(b){S.ui=S.ui||{};const rec=S.ui.emoRec||[];let p=$('#emoP');if(!p){p=document.createElement('div');p.id='emoP';document.body.appendChild(p)}
  let body='';if(emoTab==='emo'){const cats=EMOC.map(([n,ic],i)=>`<button class="ec${i===emoCat?' on':''}" data-ec="${i}" title="${n}">${ic}</button>`).join('');const list=emoCat===0?rec:segE(EMOC[emoCat][2]);body=`<div class="ecs">${cats}</div><div class="eh">${EMOC[emoCat][0]}</div><div class="eg">${list.map(s=>`<button data-em="${s}">${s}</button>`).join('')||'<span class="mu" style="grid-column:1/-1;padding:8px">還沒有使用紀錄</span>'}</div>`}
- else if(emoTab==='stk')body=`<div class="eh">貼紙</div><div class="eg eg4">${STK.map(s=>`<button data-st="${s}">${s}</button>`).join('')}</div>`;
+ else if(emoTab==='stk')body=`<div class="eh">貼紙</div><div class="eg eg4">${STKS.map(s=>`<button data-st="${s}">${s}</button>`).join('')}</div>`;
  else body=`<div class="eh">圖像</div><div class="eg eg6">${ICSET.map(k=>`<button data-ic="${k}">${ico(k)}</button>`).join('')}</div>`;
  p.innerHTML=`<div class="ebd">${body}</div><div class="etabs"><button class="${emoTab==='emo'?'on':''}" data-et="emo">表情符號</button><button class="${emoTab==='stk'?'on':''}" data-et="stk">貼紙</button><button class="${emoTab==='ico'?'on':''}" data-et="ico">圖像</button></div>`;
  p.style.display='flex';const r=b.getBoundingClientRect();p.style.left=(r.right+4)+'px';p.style.top=Math.max(8,Math.min(r.top-10,innerHeight-p.offsetHeight-8))+'px'}
