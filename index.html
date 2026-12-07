@@ -1427,7 +1427,7 @@ function setMode(m){if(m&&TL[m]&&TL[m].g==='cur'){curC=m;S.cur=m;applyCursor();m
  mode=m;pend=null;if(m&&TL[m])S.tg[TL[m].g]=m;toolUI();
  hint(m==='rp'?'點圖表選擇重播的起點':m==='erase'?'橡皮擦：點一下要刪掉的畫線':m==='a'?'點圖表設定快訊價格':m?`${TL[m].l}：${TL[m].n===0?'按住拖曳來畫':'點第 1 個點'}`:'');rpUI();R.forEach(sched)}
 function applyCursor(){const c=S.cur||'cross';R.forEach(r=>{try{const vis=c==='cross';r.chart.applyOptions({crosshair:{vertLine:{visible:vis},horzLine:{visible:vis,labelVisible:true}}})}catch(e){}r.cv.style.cursor=c==='arrowc'?'default':c==='dot'?'none':c==='erase'?'cell':''})}
-function toolUI(){$$('#lt [data-g]').forEach(b=>{const g=b.dataset.g,cur=g==='cur'?(S.cur||'cross'):(S.tg[g]||Object.keys(TL).find(k=>TL[k].g===g));b.classList.toggle('on',g==='cur'?(!mode||mode==='erase'):!!mode&&TL[mode]?.g===g);b.title=TL[cur]?.l||'';if(b.dataset.cur!==cur){const sv=b.querySelector('svg');if(sv&&typeof tIco==='function'){const t=document.createElement('span');t.innerHTML=g==='icon'&&cur==='emoji'?'<svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor"><g transform="translate(.5 .5)"><circle cx="14" cy="14" r="9"/><path d="M10 16c1 2 2.4 3 4 3s3-1 4-3"/><circle cx="11" cy="12" r=".8" fill="currentColor"/><circle cx="17" cy="12" r=".8" fill="currentColor"/></g></svg>':tIco(cur);const n=t.firstElementChild;if(n){n.classList.add('i');sv.replaceWith(n)}}}b.dataset.cur=cur});
+function toolUI(){$$('#lt [data-g]').forEach(b=>{const g=b.dataset.g,cur=g==='cur'?(S.cur||'cross'):(S.tg[g]&&TL[S.tg[g]]?.g===g?S.tg[g]:Object.keys(TL).find(k=>TL[k].g===g));b.classList.toggle('on',g==='cur'?(!mode||mode==='erase'):!!mode&&TL[mode]?.g===g);b.title=TL[cur]?.l||'';if(b.dataset.cur!==cur){const sv=b.querySelector('svg');if(sv&&typeof tIco==='function'){const t=document.createElement('span');t.innerHTML=g==='icon'&&cur==='emoji'?'<svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor"><g transform="translate(.5 .5)"><circle cx="14" cy="14" r="9"/><path d="M10 16c1 2 2.4 3 4 3s3-1 4-3"/><circle cx="11" cy="12" r=".8" fill="currentColor"/><circle cx="17" cy="12" r=".8" fill="currentColor"/></g></svg>':tIco(cur);const n=t.firstElementChild;if(n){n.classList.add('i');sv.replaceWith(n)}}}b.dataset.cur=cur});
  $$('#lt [data-m]').forEach(b=>b.classList.toggle('on',mode===b.dataset.m));$('#bMag').classList.toggle('on',!!S.mag);$('#bKeep').classList.toggle('on',!!S.keep);$('#bLock').classList.toggle('on',!!S.lockD);$('#bEye').classList.toggle('on',!!(S.hide||S.hideI||S.hideP))}
 
 /* 繪製 */
@@ -3057,7 +3057,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796644933';
+const BUILD='1796646033';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
