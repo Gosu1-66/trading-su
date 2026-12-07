@@ -308,7 +308,7 @@ nav{display:none}
 .lg .ir2{pointer-events:auto;border-radius:4px;padding:0 4px;margin-left:-4px;border:1px solid transparent}.lg .ir2:hover{border-color:#3a3a3a;background:rgba(19,19,19,.6)}
 .ir2 .ib button{border:0!important;background:none!important;width:22px!important;height:22px!important;color:#b8b8b8!important;border-radius:4px!important}.ir2 .ib button:hover{background:#2e2e2e!important;color:#dbdbdb!important}
 .ir2.hid .ib{display:inline-flex}.ir2.hid .ib button:not(.ie){display:none}.ir2.hid:hover .ib button{display:grid}.ir2.hid .ib .ie{color:#8c8c8c!important}
-.wm[data-p=tv]{display:block!important;inset:0!important;transform:none!important;width:auto!important;height:auto!important}.wm[data-p=tv] .wmb{position:absolute;padding:2px 6px}.wm[data-p=tv] b,.wm[data-p=tv] span{all:unset}
+.wm[data-p=tv]{display:block;inset:0!important;transform:none!important;width:auto!important;height:auto!important}.wm[data-p=tv] .wmb{position:absolute;padding:2px 6px}.wm[data-p=tv] b,.wm[data-p=tv] span{all:unset}
 #mTI .tvbox{width:min(420px,96vw)!important;max-height:90vh;background:#131313!important;border-radius:6px!important;padding:0!important;display:flex;flex-direction:column}
 #mTI .tvhd{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 8px}#mTI .tvt{font-size:20px;font-weight:600;color:#dbdbdb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mTI .tvtabs{display:flex;gap:20px;padding:0 20px;border-bottom:3px solid #2e2e2e}#mTI .tvtabs button{background:none;border:0;color:#dbdbdb;font-size:16px;font-weight:600;padding:6px 0;margin-bottom:-3px;border-bottom:3px solid transparent;cursor:pointer}#mTI .tvtabs button.on{border-bottom-color:#dbdbdb}
@@ -1003,7 +1003,7 @@ const TVIN={
  GOSU:{inp:[['h','時區設定'],['int','utc','UTC (+/-)',8],['h','文字設定'],['sel','tPos','標題位置','色塊上方',['色塊上方','色塊內部','色塊下方']],['sel','tSz','標題文字大小','Normal',['Tiny','Small','Normal','Large','Huge']],['col','tCol','標題文字顏色','#FFFFFF'],
   ...[['ATM','0700-0800'],['亞洲','0900-1300'],['倫敦','1500-1800'],['RTH','2000-2200'],['紐約','2200-0000']].flatMap(([n,s],i)=>[['h','時段 '+(i+1)],['bool','s'+i,'顯示 時段 '+(i+1),true],['txt','n'+i,'時段名稱',n],['sess','r'+i,'時間區間',s],['col','c'+i,'背景顏色','rgba(99,99,99,0.15)']])],
   sty:[],obj:['方框'],out:0,vis:{tk:1,s:[1,1,59],m:[1,1,59],h:[1,1,24],d:[0,1,366],w:[0,1,52],M:[0,1,12],rg:1}},
- VOL:{inp:[['int','ma','MA長度',20],['bool','prevC','顏色基於前一個收盤價',false]],sty:[['row',[['bool','vShow','成交量',true],['col','up','增長','rgba(8,153,129,0.5)'],['col','dn','下降','rgba(242,54,69,0.5)']]],['row',[['bool','maShow','Volume MA',true],['col','maC','','#2962FF']]]],obj:[],out:1,vis:null},
+ VOL:{inp:[['int','ma','MA長度',20],['bool','prevC','顏色基於前一個收盤價',false]],sty:[['row',[['bool','vShow','成交量',true],['col','up','增長',''],['col','dn','下降','']]],['row',[['bool','maShow','Volume MA',true],['col','maC','','#2962FF']]]],obj:[],out:1,vis:null},
  WM:{inp:[['h','TEXT'],['txt','title','Tittle','Gosu'],['txt','sub','Subtitle',''],['h','WATERMARK POSITION'],['bool','sym','Show Symbol Info',true],['sel','vp','Vertical Position','top',['top','middle','bottom']],['sel','hp','Horizontal Position','center',['left','center','right']],
   ['h','SYMBOL POSITION'],['sel','svp','Vertical Position','bottom',['top','middle','bottom']],['sel','shp','Horizontal Position','center',['left','center','right']],['h','CELL SIZE'],['int','cw','Width',50],['int','ch','Height',4],
   ['h','TITLE SETTINGS'],['col','tC','Title Color','rgba(93,96,107,1)'],['sel','tS','Title Size','huge',['tiny','small','normal','large','huge','auto']],['sel','tA','Title Alignment','center',['center','left','right']],
@@ -1102,7 +1102,7 @@ function drawInd(r){
  const o={t:d.map(b=>b.time),o:d.map(b=>b.open),h:d.map(b=>b.high),l:d.map(b=>b.low),c:d.map(b=>b.close),v:d.map(b=>b.volume||0)},B=TFS[S.panes[r.i].tf];
  for(const{d:x,s}of r.is){
   try{
-   if(x.t==='VOL'){const O=tvO(x);s[0].setData(d.map((b,i)=>{const o=vb(b),up=O.prevC?(i?b.close>=d[i-1].close:b.close>=b.open):b.close>=b.open;o.color=up?O.up:O.dn;return o}));if(s[1]){const L=Math.max(1,O.ma|0),mv=[];let sm=0;for(let i=0;i<d.length;i++){sm+=d[i].volume||0;if(i>=L)sm-=d[i-L].volume||0;if(i>=L-1)mv.push({time:d[i].time,value:sm/L})}s[1].setData(mv)}continue}
+   if(x.t==='VOL'){const O=tvO(x);s[0].setData(d.map((b,i)=>{const o=vb(b),up=O.prevC?(i?b.close>=d[i-1].close:b.close>=b.open):b.close>=b.open;o.color=up?(O.up||K().vu):(O.dn||K().vd);return o}));if(s[1]){const L=Math.max(1,O.ma|0),mv=[];let sm=0;for(let i=0;i<d.length;i++){sm+=d[i].volume||0;if(i>=L)sm-=d[i-L].volume||0;if(i>=L-1)mv.push({time:d[i].time,value:sm/L})}s[1].setData(mv)}continue}
    const I=IND[x.t],vals=I.f(o,x.p);let t=o.t;
    if(I.ext){const n=vals[0].length-t.length;t=t.concat(Array.from({length:n},(_,i)=>t[t.length-1]+(i+1)*B))}
    vals.forEach((v,j)=>{if(I.s[j][0]==='hist')s[j].setData(v.map((y,i)=>y==null?{time:t[i]}:{time:t[i],value:y,color:(y>=0?C().u:C().d)+'99'}));else s[j].setData(LN(t,v))});
@@ -3037,7 +3037,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796643389';
+const BUILD='1796643472';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3490,12 +3490,12 @@ function harmCheck(name,pr){const dd=(a,b)=>Math.abs(pr[b]-pr[a])||1e-12,key=Obj
  const rs=items.filter(i=>i.ok!=null);return{ok:rs.length?rs.every(i=>i.ok):null,items}}
 
 /* ---------- 指標設定視窗：照 TV（輸入／樣式／可見性），參數照使用者 TV 目前的值 ---------- */
-for(const d of S.inds)tvO(d);save();
+for(const d of S.inds)tvO(d);if(!S.tvImp10){const v=S.inds.find(d=>d.t==='VOL');if(v)v.hid=1;S.tvImp10=1}save();
 /* 對話框 */
 let tvJ=-1,tvTab=0,tvBak=null;
 function tvField(f,o,j){const[ty,k,l,,opt]=f,v=o[k],lb=l?`<span class="tvl">${l}</span>`:'';
  if(ty==='bool')return `<label class="tvck"><input type="checkbox" data-k="${k}" ${v?'checked':''}><span>${l}</span></label>`;
- if(ty==='col')return `${lb}<button class="tvsw" data-col="${k}" style="--c:${v}"><i></i></button>`;
+ if(ty==='col')return `${lb}<button class="tvsw" data-col="${k}" style="--c:${v||(k==='up'?K().vu:k==='dn'?K().vd:'#2962ff')}"><i></i></button>`;
  if(ty==='int')return `${lb}<input class="tvin" type="number" step="1" data-k="${k}" value="${v}">`;
  if(ty==='txt')return `${lb}<input class="tvin tvtx" data-k="${k}" value="${String(v).replace(/"/g,'&quot;')}">`;
  if(ty==='sess'){const[a,b]=String(v).split('-');const tt=x=>`${x.slice(0,2)}:${x.slice(2,4)}`;return `${lb}<span class="tvss"><input class="tvin" type="time" data-ss="${k}|0" value="${tt(a||'0000')}"><i>—</i><input class="tvin" type="time" data-ss="${k}|1" value="${tt(b||'0000')}"></span>`}
@@ -3525,7 +3525,7 @@ document.body.insertAdjacentHTML('beforeend',`<div class="modal" id="mTI"><div c
   if(t.dataset.vv){const u=t.dataset.vv;if(u==='tk'||u==='rg')d.tvv[u]=t.checked?1:0;else d.tvv[u][0]=t.checked?1:0;tvRender()}
   if(t.dataset.vr){const[u,i]=t.dataset.vr.split('|');d.tvv[u][+i]=Math.max(1,+t.value);if(d.tvv[u][1]>d.tvv[u][2])d.tvv[u][i==='1'?2:1]=d.tvv[u][+i];m.querySelectorAll(`[data-vr="${u}|${i}"]`).forEach(x=>{if(x!==t)x.value=t.value})}
   clearTimeout(m._t);m._t=setTimeout(tvApply,120)});
- m.querySelector('.tvb').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(!b)return;e.stopPropagation();const d=S.inds[tvJ],k=b.dataset.col;const ca=c2a(d.o[k]);const upd=()=>{b.style.setProperty('--c',d.o[k]);clearTimeout(m._t);m._t=setTimeout(tvApply,80)};tvPal(b,{c:ca.h,op:ca.a,onC:c=>{d.o[k]=a2c(c,c2a(d.o[k]).a);upd()},onO:a=>{d.o[k]=a2c(c2a(d.o[k]).h,a);upd()}})})}
+ m.querySelector('.tvb').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(!b)return;e.stopPropagation();const d=S.inds[tvJ],k=b.dataset.col;const ca=c2a(d.o[k]||(k==='up'?K().vu:k==='dn'?K().vd:'#2962ff'));const upd=()=>{b.style.setProperty('--c',d.o[k]);clearTimeout(m._t);m._t=setTimeout(tvApply,80)};tvPal(b,{c:ca.h,op:ca.a,onC:c=>{d.o[k]=a2c(c,c2a(d.o[k]).a);upd()},onO:a=>{d.o[k]=a2c(c2a(d.o[k]).h,a);upd()}})})}
 /* 接上原本開設定的入口 */
 {const _o=openIS;openIS=function(j){const d=S.inds[j];if(d&&TVIN[d.t])openTV(j);else _o(j)}}
 
