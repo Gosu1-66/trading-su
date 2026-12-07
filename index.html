@@ -405,7 +405,7 @@ nav{display:none}
 .lg.lbg{background:color-mix(in srgb,var(--bg) 85%,transparent);border-radius:6px;padding:2px 6px}
 .ir2{display:flex;align-items:center;gap:6px;font-size:12px;line-height:20px;width:max-content;max-width:100%}.ir2 .in2{color:var(--tx)}.ir2.hid,.ir2.hid *{color:#555!important}
 .ir2 .ib{display:none;gap:2px}.ir2:hover .ib{display:inline-flex}.ir2 .ib button{border:1px solid var(--ln);background:var(--pn);border-radius:4px;width:22px;height:20px;padding:0;display:grid;place-items:center;cursor:pointer;color:var(--tx);font-size:11px}.ir2 .ib svg{width:13px;height:13px}
-@media(hover:none){.ir2 .ib{display:inline-flex}}
+@media(hover:none){.ir2 .ib{display:inline-flex}*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.mpill,#mPlay{background:var(--pn2,#1e1e1e)!important}#swp{background:rgba(19,19,19,.92)!important}}
 .lg .lgc{pointer-events:auto;display:inline-flex!important;align-items:center;gap:4px;height:26px;min-width:32px;justify-content:center;padding:0 6px;margin-top:4px;border:1px solid #3a3a3a;border-radius:4px;background:rgba(19,19,19,.6);color:#b8b8b8;cursor:pointer;font-size:12px}.lg .lgc b{font-weight:400}
 @media(max-width:900px){.ir2 .ib{display:inline-flex!important;gap:4px}.lg .ir2{display:flex!important;font-size:13px!important;line-height:26px!important;gap:6px}.ir2 .ib button{display:grid!important;width:28px!important;height:26px!important}.ir2 .ib svg{width:18px!important;height:18px!important}.lg .lgc{height:32px;min-width:40px;border-radius:6px}.lg .lgc svg{width:20px;height:20px}}
 .lgc{border:1px solid var(--ln);background:var(--pn);border-radius:4px;height:20px;min-width:26px;font-size:11px;cursor:pointer;margin-top:2px;color:var(--tx)}
@@ -1165,7 +1165,7 @@ function legend(r,q){
  if(S.inds.length)h+=`<button class="lgc" data-lgc title="${S.lgc?'展開':'收合'}指標"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="${S.lgc?'M4.5 7l4.5 4.5L13.5 7':'M4.5 11L9 6.5l4.5 4.5'}"/></svg>${S.lgc?'<b>'+S.inds.length+'</b>':''}</button>`;
  for(const c of r.cmps||[])h+=`<div class="cmpl"><i class="xd" style="background:${c.col}"></i>${nm(c.k)} <span class="mu">${EXN[ex(c.k)]}</span><button class="cmpx" data-cx="${r.i}|${c.k}" title="移除比較">✕</button></div>`;
  if(r.rp)h+=`<div class="vl" style="color:#f7a600">重播中 · ${new Date((L.time-TZ)*1000).toLocaleString('zh-TW',{hour12:false})}</div>`;
- r.lgEl.innerHTML=h;r.lgEl.classList.toggle('lbg',!!sl.bg);
+ if(r._lgh!==h){r._lgh=h;r.lgEl.innerHTML=h}r.lgEl.classList.toggle('lbg',!!sl.bg);
  {const wi=S.inds.find(d=>d.t==='WM');r.wmEl.style.display=(wi?!wi.hid&&!S.hideI:cf.cv.wm)?'':'none'}
  {const wi=S.inds.find(d=>d.t==='WM');if(wi){const O=tvO(wi),pos=(v,hh)=>`${v==='top'?'top:6px':v==='bottom'?'bottom:28px':'top:50%;transform:translateY(-50%)'};${hh==='left'?'left:8px':hh==='right'?'right:70px':'left:0;right:0'};text-align:${hh}`,ft=(c,s,a)=>`color:${c};font-size:${TSZ[s]||14}px;text-align:${a};font-weight:600;line-height:1.15`,esc=s=>String(s).replace(/[<>&]/g,'');r.wmEl.dataset.p='tv';r.wmEl.style.color='';r.wmEl.innerHTML=`<div class="wmb" style="${pos(O.vp,O.hp)};background:${O.bg}"><div style="${ft(O.tC,O.tS,O.tA)}">${esc(O.title)}</div>${O.sub?`<div style="${ft(O.sC,O.sS,O.sA)}">${esc(O.sub)}</div>`:''}</div>${O.sym?`<div class="wmb" style="${pos(O.svp,O.shp)}"><div style="${ft(O.yC,O.yS,O.yA)}">${m.d}, ${TF[ps.tf][2]}</div></div>`:''}`;r.wmEl.style.display=(!wi.hid&&!S.hideI&&tvVisOK(wi,ps.tf))?'':'none';return}}
  const wt=cf.cv.wmT;r.wmEl.dataset.p=cf.cv.wmP||'center';r.wmEl.style.color=cf.cv.wmC||'';r.wmEl.innerHTML=wt?`<b>${String(wt).replace(/[<>&]/g,'')}</b><span>${m.d} · ${TF[ps.tf][2]} · ${m.desc}</span>`:`<b>${m.d}, ${TF[ps.tf][2]}</b><span>${m.desc}</span>`;
@@ -1261,7 +1261,7 @@ function updCd(r){if(!r.cdEl)return;const d=r.data,L=d[d.length-1];if(!L||r.rp||
  const y=r.cs.priceToCoordinate(L.close);let w=0;try{w=r.chart.priceScale(PS()).width()}catch(e){}
  if(y==null||!w||left>B){r.cdEl.style.display='none';return}
  const hh=Math.floor(left/3600),mm=Math.floor(left%3600/60),ss=left%60,p2=x=>String(x).padStart(2,'0');
- r.cdEl.textContent=(hh?p2(hh)+':':'')+p2(mm)+':'+p2(ss);r.cdEl.style.display='block';r.cdEl.style.top=(y+10)+'px';r.cdEl.style.width=w+'px';r.cdEl.style.left=PS()==='left'?'0':'auto';r.cdEl.style.right=PS()==='left'?'auto':'0';
+ {const tx=(hh?p2(hh)+':':'')+p2(mm)+':'+p2(ss);if(r.cdEl.textContent!==tx)r.cdEl.textContent=tx}r.cdEl.style.display='block';r.cdEl.style.top=(y+10)+'px';r.cdEl.style.width=w+'px';r.cdEl.style.left=PS()==='left'?'0':'auto';r.cdEl.style.right=PS()==='left'?'auto':'0';
  r.cdEl.style.background=L.close>=L.open?(S.cc==='mono'?'#131722':C().u):(S.cc==='mono'?'#131722':C().d)}
 
 /* ---------- ICT 指標（自己實作）：時區、Silver Bullet、NWOG/NDOG、EHPDA、時段 ---------- */
@@ -1324,7 +1324,7 @@ function xOf(r,t){const d=r.data,n=d.length,B=TFS[S.panes[r.i].tf];let idx;
  return r.chart.timeScale().logicalToCoordinate(idx)}
 function sched(r){if(r.rq)return;r.rq=requestAnimationFrame(()=>{r.rq=0;ovDraw(r)})}
 function ovDraw(r){
- const cv=r.ov;if(!cv||!r.chart)return;const W=r.cv.clientWidth,H=r.cv.clientHeight,k=devicePixelRatio||1;
+ const cv=r.ov;if(!cv||!r.chart)return;try{updCd(r)}catch(e){}const W=r.cv.clientWidth,H=r.cv.clientHeight,k=Math.min(2,devicePixelRatio||1);
  if(cv.width!==Math.round(W*k)||cv.height!==Math.round(H*k)){cv.width=Math.round(W*k);cv.height=Math.round(H*k)}
  const c=cv.getContext('2d');c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,W,H);
  if(!r.data.length)return;
@@ -3082,7 +3082,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796665755';
+const BUILD='1796665896';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
