@@ -1796,9 +1796,9 @@ async function scan(){
  scanning=true;const res=[],q=U.slice();let n=0;$('#pRes').innerHTML='';
  const run=async()=>{while(q.length){const k=q.shift();try{const d=await kl(k,tf,L);if(d.length>=L*.8){const c=d.map(b=>b.close),z=zn(resample(c,M));res.push({k,s:z.reduce((s,x,i)=>s+x*sh[i],0)/M,c,d})}}catch(e){}n++;$('#pProg').textContent=`掃描中 ${n}/${U.length}（${TF[tf][2]}線）`}};
  await Promise.all(Array.from({length:6},run));
- res.sort((a,b)=>b.s-a.s);scanning=false;patLast=res;
+ res.sort((a,b)=>b.s-a.s);if(typeof patCur!=='undefined'&&patCur&&patCur.g==='諧波型態'){for(const x of res){x.hc=harmCheck(patCur.n,patPivots(x.d,patCur.v).map(o=>o.p)).ok}res.sort((a,b)=>(b.hc===true)-(a.hc===true)||b.s-a.s)}scanning=false;patLast=res;
  $('#pProg').textContent=`找完了：${U.length} 個商品，${TF[tf][2]}線最近 ${L} 根，相似度最高的：`;
- $('#pRes').innerHTML=res.slice(0,12).map(x=>`<div class="res" data-go="${x.k}"><div><b>${nm(x.k)}</b> <span class="mu">${EXN[ex(x.k)]}</span></div>${cspark(x.d)}<b class="num" style="text-align:right">${Math.max(0,x.s*100).toFixed(0)}%</b></div>`).join('');
+ $('#pRes').innerHTML=res.slice(0,12).map(x=>`<div class="res" data-go="${x.k}"><div><b>${nm(x.k)}</b> <span class="mu">${EXN[ex(x.k)]}</span>${x.hc===true?' <span style="color:#22ab94;font-size:11px">✓比例符合</span>':x.hc===false?' <span style="color:#8c8c8c;font-size:11px">比例不符</span>':''}</div>${cspark(x.d)}<b class="num" style="text-align:right">${Math.max(0,x.s*100).toFixed(0)}%</b></div>`).join('');
 }
 $('#pGo').onclick=scan;$('#pClr').onclick=()=>{pts=[];padDraw()};
 $('#pRes').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){$('#mPat').classList.remove('on');setSym(g.dataset.go)}});
@@ -2998,7 +2998,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796642652';
+const BUILD='1796642748';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3426,7 +3426,7 @@ $('#pRes').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if
  const t0=Date.now(),tEnd=x.d[x.d.length-1].time,tick=()=>{const r=R[S.active];if(r&&S.panes[S.active].sym===x.k&&r.data&&r.data.length&&r.data.some(b=>b.time===tEnd))setTimeout(()=>patShow(r,x.d,pat,score),250);else if(Date.now()-t0<8000)setTimeout(tick,150)};setTimeout(tick,200)});
 function patShow(r,d,pat,score){
  const L=d.length,ts=r.chart.timeScale(),i1=r.data.findIndex(b=>b.time===d[L-1].time),i0=i1-L+1;if(i1<0)return;ts.setVisibleLogicalRange({from:i0-Math.round(L*.15),to:i1+Math.round(L*.25)});
- let piv=[];if(pat){const v=pat.v,n=v.length,rr=Math.max(1,Math.floor((L-1)/(n-1)/2));for(let j=0;j<n;j++){const c=Math.round(j/(n-1)*(L-1)),pk=(j===0?v[j]>=v[j+1]:j===n-1?v[j]>=v[j-1]:v[j]>=v[j-1]&&v[j]>=v[j+1]);let bi=-1,bv=pk?-Infinity:Infinity;for(let q=Math.max(0,c-rr);q<=Math.min(L-1,c+rr);q++){const val=pk?d[q].high:d[q].low;if(pk?val>bv:val<bv){bv=val;bi=q}}piv.push({t:d[bi].time,p:bv,pk})}}
+ const piv=pat?patPivots(d,pat.v):[];
  setTimeout(()=>{const W=r.el.clientWidth,H=r.el.clientHeight,cv=document.createElement('canvas'),k=devicePixelRatio;cv.width=W*k;cv.height=H*k;cv.className='patOv';r.el.appendChild(cv);const c=cv.getContext('2d');c.scale(k,k);
   const X=t=>ts.timeToCoordinate(t),Y=p=>r.cs.priceToCoordinate(p),F='600 12px -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,"PingFang TC",sans-serif';
   const xa=X(d[0].time),xb=X(d[L-1].time);if(xa!=null&&xb!=null){c.fillStyle='rgba(41,98,255,0.10)';c.fillRect(xa,0,xb-xa,H);c.strokeStyle='rgba(41,98,255,0.6)';c.setLineDash([4,4]);c.strokeRect(xa+.5,.5,xb-xa,H-1);c.setLineDash([])}
@@ -3437,10 +3437,18 @@ function patShow(r,d,pat,score){
   if(P.length){c.strokeStyle='#ff9800';c.lineWidth=2;c.beginPath();P.forEach((o,i)=>i?c.lineTo(o.x,o.y):c.moveTo(o.x,o.y));c.stroke();P.forEach(o=>{c.fillStyle='#ff9800';c.beginPath();c.arc(o.x,o.y,3.5,0,7);c.fill()})}
   if(harm&&P.length>=5){const isTD=/三驅/.test(nm2),isAB=/^ABCD/.test(nm2),isSh=/Shark/.test(nm2);const LB=isTD?['0','1','A','2','B','3','']:isAB?['A','B','C','D','']:isSh?['0','X','A','B','C','']:['X','A','B','C','D',''];
    P.forEach((o,i)=>{if(LB[i])box(LB[i],o.x,o.y,'#2962ff',o.pk)});
-   const pr=piv.map(o=>o.p),dd=(a,b)=>Math.abs(pr[b]-pr[a])||1e-12,RL=(a,b,val,tag)=>{if(!P[a]||!P[b])return;c.save();c.strokeStyle='rgba(255,255,255,0.7)';c.lineWidth=1;c.setLineDash([4,4]);c.beginPath();c.moveTo(P[a].x,P[a].y);c.lineTo(P[b].x,P[b].y);c.stroke();c.restore();box((tag?tag+' ':'')+val.toFixed(3),(P[a].x+P[b].x)/2,(P[a].y+P[b].y)/2+9,'rgba(19,19,19,0.9)',true)};
-   if(isAB){RL(0,2,dd(1,2)/dd(0,1),'');RL(1,3,dd(2,3)/dd(1,2),'')}else if(!isTD){RL(0,2,dd(1,2)/dd(0,1),'B');RL(1,3,dd(2,3)/dd(1,2),'C');RL(2,4,dd(3,4)/dd(2,3),'');RL(0,4,Math.abs(pr[4]-pr[1])/dd(0,1),'D')}else{RL(1,3,dd(2,3)/dd(1,2),'');RL(3,5,dd(4,5)/dd(3,4),'')}}
+   const hc=harmCheck(nm2,piv.map(o=>o.p));hc.items.forEach(it=>{const[a,b]=it.ln;if(!P[a]||!P[b])return;c.save();c.strokeStyle='rgba(255,255,255,0.7)';c.lineWidth=1;c.setLineDash([4,4]);c.beginPath();c.moveTo(P[a].x,P[a].y);c.lineTo(P[b].x,P[b].y);c.stroke();c.restore();box(`${it.tag} ${it.val.toFixed(3)}${it.rg?'（應 '+it.rg+'）':''}`,(P[a].x+P[b].x)/2,(P[a].y+P[b].y)/2+9,it.ok==null?'rgba(19,19,19,0.9)':it.ok?'#089981':'#f23645',true)});if(hc.ok!=null)box(hc.ok?'✓ 斐波比例符合':'✗ 斐波比例不符',P[4].x,P[4].y,hc.ok?'#089981':'#f23645',!piv[4].pk)}
   c.font='600 13px -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,"PingFang TC",sans-serif';const tt=`${nm2} · 相似度 ${score}%`,tw=c.measureText(tt).width+16;const tx=Math.max(4,Math.min((xa??20),W-tw-60));c.fillStyle='rgba(19,19,19,0.92)';c.beginPath();c.roundRect?c.roundRect(tx,8,tw,24,4):c.rect(tx,8,tw,24);c.fill();c.fillStyle='#ff9800';c.fillText(tt,tx+8,25);
   setTimeout(()=>{cv.style.opacity='0'},1500);setTimeout(()=>cv.remove(),2300)},120)}
+
+function patPivots(d,v){const L=d.length,n=v.length,rr=Math.max(1,Math.floor((L-1)/(n-1)/2)),out=[];for(let j=0;j<n;j++){const c=Math.round(j/(n-1)*(L-1)),pk=(j===0?v[j]>=v[j+1]:j===n-1?v[j]>=v[j-1]:v[j]>=v[j-1]&&v[j]>=v[j+1]);let bi=c,bv=pk?-Infinity:Infinity;for(let q=Math.max(0,c-rr);q<=Math.min(L-1,c+rr);q++){const val=pk?d[q].high:d[q].low;if(pk?val>bv:val<bv){bv=val;bi=q}}out.push({t:d[bi].time,p:bv,pk})}return out}
+const HRULE={'Gartley':{B:[.55,.68],C:[.382,.886],D:[.72,.85]},'蝙蝠':{B:[.382,.5],C:[.382,.886],D:[.84,.93]},'蝴蝶':{B:[.72,.85],C:[.382,.886],D:[1.2,1.65]},'深海螃蟹':{B:[.84,.93],C:[.382,.886],D:[1.5,1.7]},'螃蟹':{B:[.382,.618],C:[.382,.886],D:[1.5,1.7]},'Cypher':{B:[.382,.618],X:[1.272,1.414],DC:[.72,.85]},'ABCD':{C:[.382,.886],CD:[1.13,1.618]}};
+function harmCheck(name,pr){const dd=(a,b)=>Math.abs(pr[b]-pr[a])||1e-12,key=Object.keys(HRULE).find(k=>name.includes(k)),R0=key?HRULE[key]:null,items=[];const chk=(tag,val,ln,rg)=>{const ok=rg?val>=rg[0]&&val<=rg[1]:null;items.push({tag,val,ln,ok,rg:rg?`${rg[0]}~${rg[1]}`:''});return ok};
+ if(/三驅|Shark/.test(name)||pr.length<5){return{ok:null,items}}
+ if(key==='ABCD'){chk('C',dd(1,2)/dd(0,1),[0,2],R0.C);chk('D',dd(2,3)/dd(1,2),[1,3],R0.CD)}
+ else if(key==='Cypher'){chk('B',dd(1,2)/dd(0,1),[0,2],R0.B);chk('C',Math.abs(pr[3]-pr[0])/dd(0,1),[1,3],R0.X);chk('D',dd(3,4)/Math.abs(pr[3]-pr[0]||1e-12),[0,4],R0.DC)}
+ else if(R0){chk('B',dd(1,2)/dd(0,1),[0,2],R0.B);chk('C',dd(2,3)/dd(1,2),[1,3],R0.C);chk('',dd(3,4)/dd(2,3),[2,4],null);chk('D',Math.abs(pr[4]-pr[1])/dd(0,1),[0,4],R0.D)}
+ const rs=items.filter(i=>i.ok!=null);return{ok:rs.length?rs.every(i=>i.ok):null,items}}
 
 /* ---------- 開始 ---------- */
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid()};
