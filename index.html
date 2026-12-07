@@ -304,6 +304,7 @@ nav{display:none}
 .odel{display:flex;gap:8px;padding:8px 12px 4px}.odel button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:38px;border-radius:8px;border:1px solid #3a3a3a;background:none;color:#f7525f;font-size:14px}.odel button svg{width:20px;height:20px}
 .zbox{position:fixed;z-index:60;background:rgba(41,98,255,.15);border-left:1px solid #2962ff;border-right:1px solid #2962ff;pointer-events:none}
 #lt #bMag.on,#lt #bKeep.on,#lt #bLock.on,#lt #bEye.on,#lt #bSyncD.on{background:#dbdbdb!important;color:#131313!important;border-radius:6px}#lt hr{width:28px;margin:4px auto;border:0;border-top:1px solid #2e2e2e}
+.patOv{position:absolute;left:0;top:0;width:100%;height:100%;z-index:30;pointer-events:none;transition:opacity .7s ease}
 #tvMenu2{position:fixed;z-index:96;display:none;min-width:200px;background:#131313;border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.4);padding:6px;color:#b8b8b8;font-size:14px}#tvMenu2 .tmI{display:flex;align-items:center;width:100%;height:32px;padding:2px 4px;border:0;border-radius:6px;background:none;color:#b8b8b8;font-size:14px;cursor:pointer;text-align:left;white-space:nowrap}#tvMenu2 .tmI:hover{background:#222;color:#dbdbdb}#tvMenu2 .tmN{width:28px;flex:none}#tvMenu2 span{flex:1;padding-left:4px}#tvMenu2 em{font-style:normal;font-size:12px;color:#8c8c8c;padding-left:24px}#tvMenu2 .tmS{height:1px;background:#2e2e2e;margin:6px 0}
 #tvMenu .tmI.dis{opacity:1;color:#5a5a5a;pointer-events:none}#tvMenu .tmArr{font-size:16px!important;color:#8c8c8c!important}
 #dtbT .tcb{position:absolute;left:7px;right:7px;bottom:3px;height:3px;border-radius:1px}
@@ -1783,7 +1784,7 @@ function shape(){
 }
 const cspark=d=>{const b=d.length>44?d.slice(-44):d,mn=Math.min(...b.map(x=>x.low)),mx=Math.max(...b.map(x=>x.high)),W=110,H=32,w=W/b.length,Y=v=>(H-1-(v-mn)/((mx-mn)||1)*(H-2)).toFixed(1);return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${b.map((x,i)=>{const cx=(i+.5)*w,up=x.close>=x.open,col=up?'#22ab94':'#f7525f',t=Y(Math.max(x.open,x.close)),bt=Y(Math.min(x.open,x.close));return `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${Y(x.high)}" y2="${Y(x.low)}" stroke="${col}" stroke-width=".6"/><rect x="${(cx-w*.35).toFixed(1)}" y="${t}" width="${(w*.7).toFixed(1)}" height="${Math.max(.6,bt-t).toFixed(1)}" fill="${col}"/>`}).join('')}</svg>`};
 const spark=c=>{const mn=Math.min(...c),mx=Math.max(...c)||1;return `<svg viewBox="0 0 110 32" width="110" height="32"><polyline fill="none" stroke="#ff6a1a" stroke-width="1.5" points="${c.map((v,i)=>`${(i/(c.length-1)*108+1).toFixed(1)},${(31-(v-mn)/((mx-mn)||1)*30).toFixed(1)}`).join(' ')}"/></svg>`};
-let scanning=false;
+let scanning=false,patLast=[];
 async function scan(){
  if(scanning)return;const sh=shape();if(!sh){$('#pProg').textContent='先在框框裡由左到右畫一段走勢';return}
  const tf=S.panes[S.active].tf,L=+$('#pL').value,u=$('#pU').value;
@@ -1792,7 +1793,7 @@ async function scan(){
  scanning=true;const res=[],q=U.slice();let n=0;$('#pRes').innerHTML='';
  const run=async()=>{while(q.length){const k=q.shift();try{const d=await kl(k,tf,L);if(d.length>=L*.8){const c=d.map(b=>b.close),z=zn(resample(c,M));res.push({k,s:z.reduce((s,x,i)=>s+x*sh[i],0)/M,c,d})}}catch(e){}n++;$('#pProg').textContent=`掃描中 ${n}/${U.length}（${TF[tf][2]}線）`}};
  await Promise.all(Array.from({length:6},run));
- res.sort((a,b)=>b.s-a.s);scanning=false;
+ res.sort((a,b)=>b.s-a.s);scanning=false;patLast=res;
  $('#pProg').textContent=`找完了：${U.length} 個商品，${TF[tf][2]}線最近 ${L} 根，相似度最高的：`;
  $('#pRes').innerHTML=res.slice(0,12).map(x=>`<div class="res" data-go="${x.k}"><div><b>${nm(x.k)}</b> <span class="mu">${EXN[ex(x.k)]}</span></div>${cspark(x.d)}<b class="num" style="text-align:right">${Math.max(0,x.s*100).toFixed(0)}%</b></div>`).join('');
 }
@@ -2994,7 +2995,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796642482';
+const BUILD='1796642624';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3379,6 +3380,7 @@ if(S.layout>1)layoutGrid();
   D.slice().reverse().map(d=>`<div class="otr${d.hid?' hid':''}${sel?.id===d.id?' cur':''}" data-tds="${d.id}">${tIco(d.k)}<span>${TL[d.k]?.l||d.k}${d.txt&&TL[d.k]?.tx?' · '+String(d.txt).slice(0,14).replace(/[<>&]/g,''):''}</span><button class="xb${d.lk?' pin':''}" data-tdl="${d.id}" title="鎖定">${SVg(LCK)}</button><button class="xb" data-tdx="${d.id}" title="刪除">${SVg(DEL)}</button><button class="xb ey" data-tdh="${d.id}" title="顯示/隱藏">${SVg(d.hid?EYEX:EYE)}</button></div>`).join('');dataWin()};
  renderTree()}}
 /* ---------- 手畫找形態：加「古典型態」與「SMC / ICT 模型」範例，點一下就套用並開始找 ---------- */
+let patCur=null;
 const PATS={'傳統型態':[
  ['頭肩頂',[.2,.6,.42,.88,.42,.6,.15],'左肩、頭、右肩，跌破頸線看跌'],['頭肩底',[.8,.4,.58,.12,.58,.4,.85],'倒過來的頭肩，突破頸線看漲'],
  ['雙頂 M頭',[.2,.85,.5,.85,.15],'兩次碰到同一高點失敗，看跌'],['雙底 W底',[.8,.15,.5,.15,.85],'兩次守住同一低點，看漲'],
@@ -3405,8 +3407,8 @@ const PATS={'傳統型態':[
  sl.onchange=()=>{if(sl.value==='')return;const[n,v0,ds]=PATS[pg][+sl.value];const vmn=Math.min(...v0),vmx=Math.max(...v0),v=v0.map(x=>(x-vmn)/((vmx-vmn)||1));$('#pDesc').textContent=n+'：'+ds;
   const r=pc.getBoundingClientRect(),W=r.width,H=r.height,px=W*.08,py=H*.12;pts=[];const N=120,f=t=>{const x=t*(v.length-1),j=Math.min(v.length-2,Math.floor(x)),q=x-j;return v[j]+(v[j+1]-v[j])*q};for(let i=0;i<=N;i++)pts.push([px+i/N*(W-2*px),py+(1-f(i/N))*(H-2*py)]);
   let s=n.length*7;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};const NC=36;cand=[];let pv=f(0);for(let i=1;i<=NC;i++){const cl=f(i/NC)+(rnd()-.5)*.03,o=pv,hi=Math.max(o,cl)+rnd()*.025,lo=Math.min(o,cl)-rnd()*.025;cand.push({o,c:cl,h:hi,l:lo});pv=cl}
-  padDraw();scan()};
- pc.addEventListener('pointerdown',()=>{cand=null;pts=[];sl.value='';$('#pDesc').textContent=''},true);$('#pClr').addEventListener('click',()=>{cand=null;sl.value=''});
+  patCur={n,v,g:pg};padDraw();scan()};
+ pc.addEventListener('pointerdown',()=>{cand=null;pts=[];patCur=null;sl.value='';$('#pDesc').textContent=''},true);$('#pClr').addEventListener('click',()=>{cand=null;sl.value=''});
  addEventListener('resize',()=>setTimeout(drawC,50));const _pd=padDraw;padDraw=function(){if(cand)drawC();else _pd()};ren()}}
 /* ---------- 左側工具列：放大（框選）、同步繪圖 ---------- */
 {let zs=null,zb=null;const gr=$('#grid');
@@ -3415,6 +3417,27 @@ const PATS={'傳統型態':[
  addEventListener('pointerup',e=>{if(!zs)return;const{r,x0,b}=zs;zs=null;zb.remove();const a1=Math.min(x0,e.clientX)-b.left,a2=Math.max(x0,e.clientX)-b.left;if(a2-a1>8){const ts=r.chart.timeScale(),l1=ts.coordinateToLogical(a1),l2=ts.coordinateToLogical(a2);if(l1!=null&&l2!=null)ts.setVisibleLogicalRange({from:l1,to:l2})}setMode(null)},true);
  const sb=$('#bSyncD');if(sb){S.ui=S.ui||{};if(S.ui.syncD===undefined)S.ui.syncD=false;sb.classList.toggle('on',!!S.ui.syncD);sb.onclick=()=>{S.ui.syncD=!S.ui.syncD;sb.classList.toggle('on',S.ui.syncD);save();toast(S.ui.syncD?'繪圖會同步到所有版面中同商品的圖表':'已關閉繪圖同步')}}
  toolUI()}
+
+/* ---------- 點找形態結果：在圖上標出形態位置 1.5 秒後淡出（諧波顯示實際斐波比例） ---------- */
+$('#pRes').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const x=patLast.find(z=>z.k===g.dataset.go);if(!x||!x.d||!x.d.length)return;const pat=patCur,score=Math.max(0,x.s*100).toFixed(0);
+ const t0=Date.now(),tEnd=x.d[x.d.length-1].time,tick=()=>{const r=R[S.active];if(r&&S.panes[S.active].sym===x.k&&r.data&&r.data.length&&r.data.some(b=>b.time===tEnd))setTimeout(()=>patShow(r,x.d,pat,score),250);else if(Date.now()-t0<8000)setTimeout(tick,150)};setTimeout(tick,200)});
+function patShow(r,d,pat,score){
+ const L=d.length,ts=r.chart.timeScale(),i1=r.data.findIndex(b=>b.time===d[L-1].time),i0=i1-L+1;if(i1<0)return;ts.setVisibleLogicalRange({from:i0-Math.round(L*.15),to:i1+Math.round(L*.25)});
+ let piv=[];if(pat){const v=pat.v,n=v.length,rr=Math.max(1,Math.floor((L-1)/(n-1)/2));for(let j=0;j<n;j++){const c=Math.round(j/(n-1)*(L-1)),pk=(j===0?v[j]>=v[j+1]:j===n-1?v[j]>=v[j-1]:v[j]>=v[j-1]&&v[j]>=v[j+1]);let bi=-1,bv=pk?-Infinity:Infinity;for(let q=Math.max(0,c-rr);q<=Math.min(L-1,c+rr);q++){const val=pk?d[q].high:d[q].low;if(pk?val>bv:val<bv){bv=val;bi=q}}piv.push({t:d[bi].time,p:bv,pk})}}
+ setTimeout(()=>{const W=r.el.clientWidth,H=r.el.clientHeight,cv=document.createElement('canvas'),k=devicePixelRatio;cv.width=W*k;cv.height=H*k;cv.className='patOv';r.el.appendChild(cv);const c=cv.getContext('2d');c.scale(k,k);
+  const X=t=>ts.timeToCoordinate(t),Y=p=>r.cs.priceToCoordinate(p),F='600 12px -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,"PingFang TC",sans-serif';
+  const xa=X(d[0].time),xb=X(d[L-1].time);if(xa!=null&&xb!=null){c.fillStyle='rgba(41,98,255,0.10)';c.fillRect(xa,0,xb-xa,H);c.strokeStyle='rgba(41,98,255,0.6)';c.setLineDash([4,4]);c.strokeRect(xa+.5,.5,xb-xa,H-1);c.setLineDash([])}
+  const P=piv.map(o=>({x:X(o.t),y:Y(o.p),...o})).filter(o=>o.x!=null&&o.y!=null);
+  const box=(s,x,y,bg,up)=>{c.font=F;const w=c.measureText(s).width+10,h=18,by=up?y-h-6:y+6;c.fillStyle=bg;c.beginPath();c.roundRect?c.roundRect(x-w/2,by,w,h,3):c.rect(x-w/2,by,w,h);c.fill();c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(s,x,by+h/2+.5);c.textAlign='left';c.textBaseline='alphabetic'};
+  const harm=pat&&pat.g==='諧波型態',nm2=pat?pat.n:'手畫形態';
+  if(harm&&P.length>=5){c.fillStyle='rgba(41,98,255,0.22)';[[0,1,2],[2,3,4]].forEach(([a,b,e])=>{c.beginPath();c.moveTo(P[a].x,P[a].y);c.lineTo(P[b].x,P[b].y);c.lineTo(P[e].x,P[e].y);c.closePath();c.fill()})}
+  if(P.length){c.strokeStyle='#ff9800';c.lineWidth=2;c.beginPath();P.forEach((o,i)=>i?c.lineTo(o.x,o.y):c.moveTo(o.x,o.y));c.stroke();P.forEach(o=>{c.fillStyle='#ff9800';c.beginPath();c.arc(o.x,o.y,3.5,0,7);c.fill()})}
+  if(harm&&P.length>=5){const isTD=/三驅/.test(nm2),isAB=/^ABCD/.test(nm2),isSh=/Shark/.test(nm2);const LB=isTD?['0','1','A','2','B','3','']:isAB?['A','B','C','D','']:isSh?['0','X','A','B','C','']:['X','A','B','C','D',''];
+   P.forEach((o,i)=>{if(LB[i])box(LB[i],o.x,o.y,'#2962ff',o.pk)});
+   const pr=piv.map(o=>o.p),dd=(a,b)=>Math.abs(pr[b]-pr[a])||1e-12,RL=(a,b,val,tag)=>{if(!P[a]||!P[b])return;c.save();c.strokeStyle='rgba(255,255,255,0.7)';c.lineWidth=1;c.setLineDash([4,4]);c.beginPath();c.moveTo(P[a].x,P[a].y);c.lineTo(P[b].x,P[b].y);c.stroke();c.restore();box((tag?tag+' ':'')+val.toFixed(3),(P[a].x+P[b].x)/2,(P[a].y+P[b].y)/2+9,'rgba(19,19,19,0.9)',true)};
+   if(isAB){RL(0,2,dd(1,2)/dd(0,1),'');RL(1,3,dd(2,3)/dd(1,2),'')}else if(!isTD){RL(0,2,dd(1,2)/dd(0,1),'B');RL(1,3,dd(2,3)/dd(1,2),'C');RL(2,4,dd(3,4)/dd(2,3),'');RL(0,4,Math.abs(pr[4]-pr[1])/dd(0,1),'D')}else{RL(1,3,dd(2,3)/dd(1,2),'');RL(3,5,dd(4,5)/dd(3,4),'')}}
+  c.font='600 13px -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,"PingFang TC",sans-serif';const tt=`${nm2} · 相似度 ${score}%`,tw=c.measureText(tt).width+16;const tx=Math.max(4,Math.min((xa??20),W-tw-60));c.fillStyle='rgba(19,19,19,0.92)';c.beginPath();c.roundRect?c.roundRect(tx,8,tw,24,4):c.rect(tx,8,tw,24);c.fill();c.fillStyle='#ff9800';c.fillText(tt,tx+8,25);
+  setTimeout(()=>{cv.style.opacity='0'},1500);setTimeout(()=>cv.remove(),2300)},120)}
 
 /* ---------- 開始 ---------- */
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid()};
