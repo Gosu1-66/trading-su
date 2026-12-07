@@ -324,6 +324,20 @@ nav{display:none}
 #emoP .ebd{flex:1;overflow:auto;padding:0 8px}#emoP .ecs{display:flex;justify-content:space-between;position:sticky;top:0;background:#131313;padding:6px 0;border-bottom:1px solid #2e2e2e;z-index:1}#emoP .ec{width:28px;height:28px;border:0;background:none;border-radius:4px;font-size:16px;cursor:pointer;filter:grayscale(1);opacity:.7}#emoP .ec.on{filter:none;opacity:1;box-shadow:inset 0 -2px #2962ff}
 #emoP .eh{font-size:11px;color:#8c8c8c;padding:8px 2px 4px}#emoP .eg{display:grid;grid-template-columns:repeat(9,1fr)}#emoP .eg button{height:30px;border:0;background:none;border-radius:4px;font-size:20px;cursor:pointer;color:#dbdbdb;display:grid;place-items:center}#emoP .eg button:hover{background:#2e2e2e}#emoP .eg4{grid-template-columns:repeat(4,1fr)}#emoP .eg4 button{height:62px;font-size:44px}#emoP .eg6{grid-template-columns:repeat(6,1fr)}#emoP .eg6 button{height:40px}#emoP .eg6 svg{width:24px;height:24px}
 #emoP .etabs{display:flex;justify-content:center;gap:22px;border-top:1px solid #2e2e2e;height:40px;align-items:center}#emoP .etabs button{border:0;background:none;color:#b8b8b8;font-size:14px;height:40px;cursor:pointer;border-bottom:2px solid transparent}#emoP .etabs button.on{color:#2962ff;border-bottom-color:#2962ff}
+/* 設定視窗精確尺寸照 TV（750x562、左欄 206、列高 34 間距 16、色塊 34） */
+#mSet .box{width:750px!important;max-width:96vw!important;height:562px!important;max-height:94vh!important;display:flex;flex-direction:column;padding:0!important}
+#mSet h3{padding:20px 20px 14px!important;margin:0!important;border:0!important;display:flex;justify-content:space-between;align-items:center}
+#mSet .setw{flex:1;min-height:0;display:flex}#setNav{width:226px!important;flex:none;padding:0 0 0 20px!important;border:0!important}
+#setNav .sn{width:206px!important;height:40px!important;border-radius:8px!important;font-size:14px!important;color:#b8b8b8!important;padding:0 10px!important;gap:8px!important;margin:0!important}#setNav .sn.on{background:#222!important;color:#fff!important}#setNav .sn .i{width:28px!important;height:28px!important}
+#setBody{flex:1;padding:0 20px 0 26px!important;overflow:auto}#setBody .sh4{font-size:11px!important;color:#8c8c8c!important;margin:10px 0 12px!important}
+#setBody .srow{min-height:34px!important;margin:0 0 16px!important;padding:0!important;font-size:14px!important;color:#b8b8b8!important}#setBody .srow>span:first-child,#setBody .ccl{width:130px!important;flex:none}
+#setBody .ccl{display:flex;align-items:center;gap:8px}#setBody .srow input[type=color]{width:34px!important;height:34px!important;padding:5px!important;border:1px solid #3a3a3a!important;border-radius:8px!important}
+#mSet .setf{padding:14px 20px 20px!important;border:0!important}
+/* 全站對話框的下拉與勾選框照 TV */
+.modal select,#setBody select,#mTI select{-webkit-appearance:none;appearance:none;height:34px;border:1px solid #3a3a3a!important;border-radius:8px!important;background:#131313 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23b8b8b8' stroke-width='1.2'%3E%3Cpath d='M5 7l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 8px center/18px!important;color:#dbdbdb!important;font-size:14px!important;padding:0 32px 0 10px!important;min-width:150px}
+.modal input[type=checkbox],#mTI input[type=checkbox]{-webkit-appearance:none;appearance:none;width:18px!important;height:18px!important;margin:0;border:1px solid #b8b8b8;border-radius:4px;background:#131313;display:inline-grid;place-items:center;cursor:pointer;flex:none}
+.modal input[type=checkbox]:checked,#mTI input[type=checkbox]:checked{background:#dbdbdb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23131313' stroke-width='1.6'%3E%3Cpath d='M4.5 9.5l3 3 6-7'/%3E%3C/svg%3E") no-repeat center/16px;border-color:#dbdbdb}
+.modal,.modal *{-webkit-font-smoothing:auto}
 #tvMenu2{position:fixed;z-index:96;display:none;min-width:200px;background:#131313;border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.4);padding:6px;color:#b8b8b8;font-size:14px}#tvMenu2 .tmI{display:flex;align-items:center;width:100%;height:32px;padding:2px 4px;border:0;border-radius:6px;background:none;color:#b8b8b8;font-size:14px;cursor:pointer;text-align:left;white-space:nowrap}#tvMenu2 .tmI:hover{background:#222;color:#dbdbdb}#tvMenu2 .tmN{width:28px;flex:none}#tvMenu2 span{flex:1;padding-left:4px}#tvMenu2 em{font-style:normal;font-size:12px;color:#8c8c8c;padding-left:24px}#tvMenu2 .tmS{height:1px;background:#2e2e2e;margin:6px 0}
 #tvMenu .tmI.dis{opacity:1;color:#5a5a5a;pointer-events:none}#tvMenu .tmArr{font-size:16px!important;color:#8c8c8c!important}
 #dtbT .tcb{position:absolute;left:7px;right:7px;bottom:3px;height:3px;border-radius:1px}
@@ -1064,7 +1078,7 @@ function mkMain(r){
  if(t==='base')return A(LW.BaselineSeries,{topLineColor:c.u,bottomLineColor:c.d,topFillColor1:c.u+'40',topFillColor2:c.u+'08',bottomFillColor1:c.d+'08',bottomFillColor2:c.d+'40'});
  if(t==='bar')return A(LW.BarSeries,{upColor:S.cc==='mono'?k.ub:k.u,downColor:S.cc==='mono'?k.db:k.d,thinBars:false});
  if(t==='hollow')return A(LW.CandlestickSeries,{upColor:'rgba(0,0,0,0)',downColor:k.d,borderUpColor:k.ub,borderDownColor:k.db,wickUpColor:k.wu,wickDownColor:k.wd,borderVisible:true});
- return A(LW.CandlestickSeries,{upColor:k.u,downColor:k.d,borderUpColor:k.ub,borderDownColor:k.db,wickUpColor:k.wu,wickDownColor:k.wd,borderVisible:true});
+ return A(LW.CandlestickSeries,{upColor:k.bOff?'rgba(0,0,0,0)':k.u,downColor:k.bOff?'rgba(0,0,0,0)':k.d,borderUpColor:k.ub,borderDownColor:k.db,wickUpColor:k.wu,wickDownColor:k.wd,borderVisible:!k.bdOff,wickVisible:!k.wkOff});
 }
 function build(r){
  if(r.chart)r.chart.remove();
@@ -1265,7 +1279,7 @@ function calcOv(r){
     if(w.m>=1080&&!seen[w.d]){seen[w.d]=1;
      if(w.w===0&&fri!=null){G.push({k:'W',t:d[i].time,c:fri,op:d[i].open,day:w.d});fri=null}
      else if(w.w>=1&&w.w<=4&&pre[w.d]!=null)G.push({k:'D',t:d[i].time,c:pre[w.d],op:d[i].open,day:w.d})}}
-   const K=O.show==='NWOG'?'W':'D',show=G.filter(g=>g.k===K).slice(-Math.max(1,O.amt|0));
+   const GK=O.show==='NWOG'?'W':'D',show=G.filter(g=>g.k===GK).slice(-Math.max(1,O.amt|0));
    for(const g of show){const col=g.op>=g.c?O.gBull:O.gBear,hi=Math.max(g.c,g.op),lo=Math.min(g.c,g.op),nm=(g.k==='W'?'NWOG ':'NDOG ')+md(g.day),v=c2a(col);
     if(O.obj0!==false)o.push({t1:g.t,t2:end,hi,lo,fill:a2c(v.h,v.a*.18),stroke:a2c(v.h,v.a*.6),label:O.lbl?nm:'',tc:col});if(O.obj1!==false)o.push({line:(hi+lo)/2,t1:g.t,t2:end,stroke:col,dash:1})}
    if(O.ehpda&&O.obj1!==false){const gs=show.map(g=>({t:g.t,hi:Math.max(g.c,g.op),lo:Math.min(g.c,g.op)})).sort((a,b)=>a.lo-b.lo);
@@ -1971,7 +1985,7 @@ const PS=()=>CF().sc.side==='left'?'left':'right';
 const SETT=[
  ['商品','i-chart',[
   ['h','K線'],['b','prevC','K線顏色基於前一收盤價'],
-  ['cc','kc.u|kc.d','主體'],['cc','kc.ub|kc.db','邊框'],['cc','kc.wu|kc.wd','燭芯'],
+  ['cc','kc.u|kc.d','主體','kc.bOff'],['cc','kc.ub|kc.db','邊框','kc.bdOff'],['cc','kc.wu|kc.wd','燭芯','kc.wkOff'],
   ['h','數據修改'],
   ['s','prec','精確度',[['auto','系統預設'],['0','1'],['1','0.1'],['2','0.01'],['3','0.001'],['4','0.0001'],['5','0.00001'],['6','0.000001'],['8','0.00000001']]],
   ['s','tz','時區',TZL]]],
@@ -2010,7 +2024,7 @@ function renderSet(){
   if(ty==='x')return `<label class="srow"><span>${l}</span><input class="in" style="width:140px" data-p="${p}" value="${String(v??'').replace(/"/g,'&quot;')}"></label>`;
   if(ty==='n')return `<label class="srow"><span>${l}</span><input class="in" style="width:90px" type="number" data-p="${p}" value="${v}"></label>`;
   if(ty==='t')return `<label class="srow"><span>${l}</span><select class="sec" data-th><option value="light" ${S.th==='light'?'selected':''}>淺色</option><option value="dark" ${S.th==='dark'?'selected':''}>深色</option></select></label><label class="srow"><span>K 線配色主題</span><select class="sec" data-cc><option value="mono" ${S.cc==='mono'?'selected':''}>黑白</option><option value="gr" ${S.cc==='gr'?'selected':''}>綠漲紅跌</option><option value="rg" ${S.cc==='rg'?'selected':''}>紅漲綠跌</option></select></label>`;
-  if(ty==='cc'){const[p1,p2]=p.split('|');return `<div class="srow"><span>${l}</span><span style="display:flex;gap:8px"><input type="color" data-p="${p1}" value="${gp(cf,p1)||'#888888'}"><input type="color" data-p="${p2}" value="${gp(cf,p2)||'#888888'}"></span></div>`}
+  if(ty==='cc'){const[p1,p2]=p.split('|'),bp=opts;return `<div class="srow ccr"><label class="ccl">${bp?`<input type="checkbox" data-pn="${bp}" ${gp(cf,bp)?'':'checked'}>`:''}<span>${l}</span></label><span style="display:flex;gap:8px"><input type="color" data-p="${p1}" value="${gp(cf,p1)||'#888888'}"><input type="color" data-p="${p2}" value="${gp(cf,p2)||'#888888'}"></span></div>`}
   if(ty==='c')return `<label class="srow"><span>${l}</span><span style="display:flex;gap:6px;align-items:center"><input type="color" data-p="${p}" value="${v||'#888888'}" ${v?'':'data-empty="1"'}><button class="xb" data-clr="${p}" title="清除，用預設">↺</button></span></label>`;
  }).join('');
 }
@@ -2019,6 +2033,7 @@ function openSet(){cfBak=JSON.stringify({cf:S.cf,th:S.th,cc:S.cc});renderSet();$
 $('#setNav').onclick=e=>{const b=e.target.closest('[data-st]');if(b){cfTab=+b.dataset.st;renderSet()}};
 $('#setBody').addEventListener('change',e=>{const t=e.target;
  if(t.dataset.th!=null){S.th=t.value;applyCf();return}if(t.dataset.cc!=null){S.cc=t.value;applyCf();return}
+ if(t.dataset.pn){sp(S.cf,t.dataset.pn,t.checked?0:1);applyCf();return}
  const p=t.dataset.p;if(!p)return;let v=t.type==='checkbox'?(t.checked?1:0):t.type==='number'?+t.value:t.value;
  if(t.tagName==='SELECT'&&/^-?\d+$/.test(v)&&p!=='prec')v=+v;
  const oldTz=CF().tz;sp(S.cf,p,v);if(p==='tz'&&v!==oldTz){save();toast('時區已更換，重新整理中…');setTimeout(()=>location.reload(),600);return}applyCf()});
@@ -3041,7 +3056,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796644588';
+const BUILD='1796644717';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
