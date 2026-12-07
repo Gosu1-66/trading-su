@@ -2998,7 +2998,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796642748';
+const BUILD='1796642976';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3439,7 +3439,7 @@ function patShow(r,d,pat,score){
    P.forEach((o,i)=>{if(LB[i])box(LB[i],o.x,o.y,'#2962ff',o.pk)});
    const hc=harmCheck(nm2,piv.map(o=>o.p));hc.items.forEach(it=>{const[a,b]=it.ln;if(!P[a]||!P[b])return;c.save();c.strokeStyle='rgba(255,255,255,0.7)';c.lineWidth=1;c.setLineDash([4,4]);c.beginPath();c.moveTo(P[a].x,P[a].y);c.lineTo(P[b].x,P[b].y);c.stroke();c.restore();box(`${it.tag} ${it.val.toFixed(3)}${it.rg?'（應 '+it.rg+'）':''}`,(P[a].x+P[b].x)/2,(P[a].y+P[b].y)/2+9,it.ok==null?'rgba(19,19,19,0.9)':it.ok?'#089981':'#f23645',true)});if(hc.ok!=null)box(hc.ok?'✓ 斐波比例符合':'✗ 斐波比例不符',P[4].x,P[4].y,hc.ok?'#089981':'#f23645',!piv[4].pk)}
   c.font='600 13px -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,"PingFang TC",sans-serif';const tt=`${nm2} · 相似度 ${score}%`,tw=c.measureText(tt).width+16;const tx=Math.max(4,Math.min((xa??20),W-tw-60));c.fillStyle='rgba(19,19,19,0.92)';c.beginPath();c.roundRect?c.roundRect(tx,8,tw,24,4):c.rect(tx,8,tw,24);c.fill();c.fillStyle='#ff9800';c.fillText(tt,tx+8,25);
-  setTimeout(()=>{cv.style.opacity='0'},1500);setTimeout(()=>cv.remove(),2300)},120)}
+  setTimeout(()=>{cv.style.opacity='0'},3000);setTimeout(()=>cv.remove(),3800)},120)}
 
 function patPivots(d,v){const L=d.length,n=v.length,rr=Math.max(1,Math.floor((L-1)/(n-1)/2)),out=[];for(let j=0;j<n;j++){const c=Math.round(j/(n-1)*(L-1)),pk=(j===0?v[j]>=v[j+1]:j===n-1?v[j]>=v[j-1]:v[j]>=v[j-1]&&v[j]>=v[j+1]);let bi=c,bv=pk?-Infinity:Infinity;for(let q=Math.max(0,c-rr);q<=Math.min(L-1,c+rr);q++){const val=pk?d[q].high:d[q].low;if(pk?val>bv:val<bv){bv=val;bi=q}}out.push({t:d[bi].time,p:bv,pk})}return out}
 const HRULE={'Gartley':{B:[.55,.68],C:[.382,.886],D:[.72,.85]},'蝙蝠':{B:[.382,.5],C:[.382,.886],D:[.84,.93]},'蝴蝶':{B:[.72,.85],C:[.382,.886],D:[1.2,1.65]},'深海螃蟹':{B:[.84,.93],C:[.382,.886],D:[1.5,1.7]},'螃蟹':{B:[.382,.618],C:[.382,.886],D:[1.5,1.7]},'Cypher':{B:[.382,.618],X:[1.272,1.414],DC:[.72,.85]},'ABCD':{C:[.382,.886],CD:[1.13,1.618]}};
