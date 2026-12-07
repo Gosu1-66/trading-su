@@ -330,7 +330,7 @@ nav{display:none}
 #mSet .setw{flex:1;min-height:0;display:flex}#setNav{width:226px!important;flex:none;padding:0 0 0 20px!important;border:0!important}
 #setNav .sn{width:206px!important;height:40px!important;border-radius:8px!important;font-size:14px!important;color:#b8b8b8!important;padding:0 10px!important;gap:8px!important;margin:0!important}#setNav .sn.on{background:#222!important;color:#fff!important}#setNav .sn .i{width:28px!important;height:28px!important}
 #setBody{flex:1;padding:0 20px 0 26px!important;overflow:auto}#setBody .sh4{font-size:11px!important;color:#8c8c8c!important;margin:10px 0 12px!important}
-#setBody .srow{min-height:34px!important;margin:0 0 16px!important;padding:0!important;font-size:14px!important;color:#b8b8b8!important}#setBody .srow>span:first-child,#setBody .ccl{width:130px!important;flex:none}
+#setBody .srow{min-height:34px!important;margin:0 0 16px!important;padding:0!important;font-size:14px!important;color:#b8b8b8!important}#setBody{display:grid!important;grid-template-columns:max-content 1fr;column-gap:24px;row-gap:16px;align-content:start;align-items:center}#setBody .sh4{grid-column:1/-1;margin:10px 0 -4px!important}#setBody .srow{display:contents!important}#setBody .srow>*{min-height:34px;display:flex;align-items:center}#setBody .srow.sb>*{grid-column:1/-1}#setBody .srow>span:first-child,#setBody .ccl{width:auto!important}#setBody>p,#setBody>div:not(.srow){grid-column:1/-1}
 #setBody .ccl{display:flex;align-items:center;gap:8px}#setBody .srow input[type=color]{width:34px!important;height:34px!important;padding:5px!important;border:1px solid #3a3a3a!important;border-radius:8px!important}
 #mSet .setf{padding:14px 20px 20px!important;border:0!important}
 /* 全站對話框的下拉與勾選框照 TV */
@@ -3056,7 +3056,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796644717';
+const BUILD='1796644787';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
