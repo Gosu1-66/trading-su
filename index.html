@@ -3082,7 +3082,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796696091';
+const BUILD='1796696167';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3680,6 +3680,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lst]');con
  addEventListener('touchmove',e=>{if(!A)return;stop(e);A.y=e.touches[0].clientY;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!A)return;const f=Math.exp((A.y-A.y0)/180),c=(A.g.from+A.g.to)/2,hf=(A.g.to-A.g.from)/2*f;try{PSA(A.r).setVisibleRange({from:c-hf,to:c+hf})}catch(z){}sched(A.r)})},{capture:true,passive:false});
  const end=e=>{if(!A)return;stop(e);A=null};addEventListener('touchend',end,{capture:true,passive:false});addEventListener('touchcancel',end,{capture:true,passive:false});
  for(const t of['pointerdown','mousedown'])addEventListener(t,e=>{if(e.pointerType==='touch'||mobile()&&t==='mousedown'){if(hit(e,e))stop(e)}},true)}
+/* 價格座標一變（拖座標、上下拖圖、自動縮放），畫線馬上跟著重畫，不會留在原位 */
+{const fp=r=>{try{const L=r.data[r.data.length-1];if(!L)return'';const a=r.cs.priceToCoordinate(L.close),b=r.cs.priceToCoordinate(L.close*1.01);return a.toFixed(1)+','+b.toFixed(1)}catch(e){return''}};
+ const loop=()=>{if(!document.hidden)for(const r of R){if(!r||!r.chart||!r.cs)continue;const k=fp(r);if(k&&k!==r._pfp){r._pfp=k;try{ovDraw(r)}catch(e){}}}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 
 /* ---------- 開始 ---------- */
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t}};
