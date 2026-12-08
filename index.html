@@ -1615,9 +1615,9 @@ function drawD(r,c,pw,ph){
 }
 function hitD(r,x,y){const k=S.panes[r.i].sym,L=(S.draws[k]||[]).slice().reverse();
  for(const d of L){const g=r.gm?.[d.id];if(!g)continue;
-  if(sel&&sel.id===d.id&&g.HX){for(const q of g.HX)if(Math.hypot(q[0]-x,q[1]-y)<9)return{d,j:q[2]}}
-  else if(sel&&sel.id===d.id&&!(d.k==='brush'||d.k==='hl'))for(let j=0;j<g.P.length;j++){const p=d.k==='h'?{x:g.P[0].x,y:g.P[0].y}:d.k==='v'?{x:g.P[0].x,y:y}:g.P[j];if(Math.hypot(p.x-x,p.y-y)<9)return{d,j}}
-  if(g.segs.some(s=>dseg(x,y,...s)<6+(d.k==='hl'?6:0))||g.boxes.some(b=>x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]))return{d,j:-1}}
+  if(sel&&sel.id===d.id&&g.HX){for(const q of g.HX)if(Math.hypot(q[0]-x,q[1]-y)<(mobile()?22:9))return{d,j:q[2]}}
+  else if(sel&&sel.id===d.id&&!(d.k==='brush'||d.k==='hl'))for(let j=0;j<g.P.length;j++){const p=d.k==='h'?{x:g.P[0].x,y:g.P[0].y}:d.k==='v'?{x:g.P[0].x,y:y}:g.P[j];if(Math.hypot(p.x-x,p.y-y)<(mobile()?22:9))return{d,j}}
+  if(g.segs.some(s=>dseg(x,y,...s)<(mobile()?14:6)+(d.k==='hl'?6:0))||g.boxes.some(b=>x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]))return{d,j:-1}}
  return null}
 function attachDrag(r){
  let dr=null;const loc=e=>{const b=r.cv.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};
@@ -1645,8 +1645,8 @@ function attachDrag(r){
    if(dr.h.j>=0){const pt=ptAt(r,q.x,q.y);if(!pt)return;const J=dr.h.j;if(d.k==='h')d.pts[0].p=pt.p;else if(J<10)d.pts[J]=pt;else{const A=d.pts[0],B=d.pts[1];if(J===10){A.t=pt.t;B.p=pt.p}else if(J===11){B.t=pt.t;A.p=pt.p}else if(J===20)A.p=pt.p;else if(J===21)B.p=pt.p;else if(J===22)A.t=pt.t;else if(J===23)B.t=pt.t}}
    else{const t1=tOf(r,q.x),p1=r.cs.coordinateToPrice(q.y);if(t1==null||p1==null)return;const dt=d.k==='h'?0:t1-dr.t0,dp=p1-dr.pr0;d.pts=dr.o.map(o=>({t:o.t+dt,p:o.p+dp}))}
    sched(r)};
-  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);r.blk=false;if(dr.moved)save();dragDone=true;setTimeout(()=>dragDone=false,50);dr=null;sched(r)};
-  addEventListener('pointermove',mv);addEventListener('pointerup',up);
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);r.blk=false;if(dr&&dr.moved)save();dragDone=true;setTimeout(()=>dragDone=false,50);dr=null;sched(r)};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
  },true);
 }
 /* 選取畫線後的浮動工具列：顏色、粗細、樣式、延伸、文字、鎖定、複製、隱藏、刪除 */
@@ -3082,7 +3082,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796701723';
+const BUILD='1796701884';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
