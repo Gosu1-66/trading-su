@@ -5093,20 +5093,39 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
  function list(){try{return (window.TSU&&window.TSU.R)||[]}catch(e){return[]}}
  function paneOf(el){const R=list();for(let i=0;i<R.length;i++)if(R[i]&&R[i].el===el)return R[i];return null}
  function stopPan(r){if(r&&r._panRaf){cancelAnimationFrame(r._panRaf);r._panRaf=0}r._panAcc=0}
+ /* 右側空白上限：TV 最多留約半個畫面寬的未來空白，不會讓你滑進一片空白 */
+ function clampFuture(r,ts){
+  try{
+   const n=(r.data&&r.data.length)||0;if(!n)return;
+   const lr=ts.getVisibleLogicalRange();if(!lr)return;
+   const vis=lr.to-lr.from;if(!(vis>0))return;
+   const maxTo=(n-1)+vis*0.5;
+   if(lr.to>maxTo+0.001){const d=lr.to-maxTo;ts.setVisibleLogicalRange({from:lr.from-d,to:maxTo})}
+  }catch(e){}
+ }
  function pan(r,ts,dx){
-  r._panAcc=Math.max(-900,Math.min(900,(r._panAcc||0)+dx));
+  r._panAcc=Math.max(-400,Math.min(400,(r._panAcc||0)+dx*1.3));
   if(r._panRaf)return;
   const step=()=>{
    const acc=r._panAcc;
    if(!acc||!r.chart){r._panRaf=0;return}
-   const move=acc*0.18;
+   const move=acc*0.30;
    r._panAcc=acc-move;
    try{
-    const sp=Math.max(0.5,ts.options().barSpacing||6);
-    const pos=ts.scrollPosition();
-    ts.scrollToPosition(pos-move/sp,false);
+    const lr=ts.getVisibleLogicalRange();
+    if(lr){
+     const sp=Math.max(0.5,ts.options().barSpacing||6);
+     const shift=-move/sp;            /* deltaY<0（往近端滾）＝區間往後推，和 TV 同向 */
+     let f=lr.from+shift,t=lr.to+shift;
+     const n=(r.data&&r.data.length)||0;
+     if(n){                            /* 右側最多留半個畫面寬的未來空白 */
+      const maxTo=(n-1)+(t-f)*0.5;
+      if(t>maxTo){const d=t-maxTo;f-=d;t=maxTo}
+     }
+     ts.setVisibleLogicalRange({from:f,to:t});
+    }
    }catch(e){r._panRaf=0;r._panAcc=0;return}
-   if(Math.abs(r._panAcc)<0.3){r._panAcc=0;r._panRaf=0;return}
+   if(Math.abs(r._panAcc)<0.5){r._panAcc=0;r._panRaf=0;return}
    r._panRaf=requestAnimationFrame(step);
   };
   r._panRaf=requestAnimationFrame(step);
@@ -5139,6 +5158,16 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
  document.addEventListener('pointerdown',()=>{list().forEach(stopPan)},{capture:true,passive:true});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')list().forEach(stopPan)},{capture:true});
  addEventListener('blur',()=>list().forEach(stopPan));
+ /* 保險：若整片視窗都落在資料末端之後（全空白），自動拉回最新 */
+ setInterval(()=>{
+  list().forEach(r=>{
+   try{
+    if(!r||!r.chart||!r.data||!r.data.length)return;
+    const lr=r.chart.timeScale().getVisibleLogicalRange();if(!lr)return;
+    if(lr.from>r.data.length-1)r.chart.timeScale().scrollToRealTime();
+   }catch(e){}
+  })
+ },1500);
 })();
 </script>
 </body>
