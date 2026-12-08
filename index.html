@@ -3082,7 +3082,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796669926';
+const BUILD='1796696091';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3668,6 +3668,18 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lst]');con
  const st=r.err?['var(--dn)','連線中斷']:r.rp?['#f7a600','重播中']:['var(--up)','市場開放'];
  const d=document.createElement('div');d.id='lstPop';d.innerHTML=`<div><i style="background:${st[0]}"></i>狀態</div><span>${st[1]}</span><div>交易所</div><span>${EXN[x]||x}</span><div>種類</div><span>${kind}</span><div>交易時間</div><span>${tm}</span><div>${y?'<b class="dly">D</b>':'<b class="rt">≈</b>'}資料</div><span>${y?'延遲報價（Yahoo，約 10–20 分鐘）':'即時報價（直接連 '+(EXN[x]||x)+'）'}</span>`;
  document.body.appendChild(d);const rc=b.getBoundingClientRect();d.style.top=(rc.bottom+6)+'px';d.style.left=Math.max(8,Math.min(rc.left-20,innerWidth-d.offsetWidth-8))+'px'},true);
+/* 手機：自己處理「拖價格座標縮放」（內建的在 iPhone 會亂跳），像 TV/OX 一樣平滑 */
+{let A=null,raf=0;const PSA=r=>r.chart.priceScale(PS());
+ const hit=(e,t)=>{if(!mobile())return null;const r=R.find(x=>x&&x.el&&x.el.contains(e.target));if(!r||!r.chart||e.target.closest('button,.lg'))return null;const b=r.cv.getBoundingClientRect();let pw=0,ph=0;try{pw=r.chart.timeScale().width();ph=r.chart.panes()[0].getHeight()}catch(z){return null}const x=t.clientX-b.left,y=t.clientY-b.top;return(x>pw&&y>=0&&y<=ph)?{r,ph}:null};
+ const rng=(r,ph)=>{const ps=PSA(r);try{const v=ps.getVisibleRange&&ps.getVisibleRange();if(v&&isFinite(v.from)&&isFinite(v.to))return{from:Math.min(v.from,v.to),to:Math.max(v.from,v.to)}}catch(z){}const a=r.cs.coordinateToPrice(0),b2=r.cs.coordinateToPrice(ph);return a!=null&&b2!=null?{from:Math.min(a,b2),to:Math.max(a,b2)}:null};
+ const stop=e=>{e.stopImmediatePropagation();if(e.cancelable)e.preventDefault()};
+ addEventListener('touchstart',e=>{if(e.touches.length!==1){A=null;return}const h=hit(e,e.touches[0]);if(!h)return;const g=rng(h.r,h.ph);if(!g||!PSA(h.r).setVisibleRange)return;stop(e);
+  const now=Date.now();if(A0&&now-A0.t<300&&A0.r===h.r){try{PSA(h.r).applyOptions({autoScale:true})}catch(z){}A0=null;A=null;return}A0={t:now,r:h.r};
+  A={r:h.r,y0:e.touches[0].clientY,g,y:e.touches[0].clientY}},{capture:true,passive:false});
+ let A0=null;
+ addEventListener('touchmove',e=>{if(!A)return;stop(e);A.y=e.touches[0].clientY;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!A)return;const f=Math.exp((A.y-A.y0)/180),c=(A.g.from+A.g.to)/2,hf=(A.g.to-A.g.from)/2*f;try{PSA(A.r).setVisibleRange({from:c-hf,to:c+hf})}catch(z){}sched(A.r)})},{capture:true,passive:false});
+ const end=e=>{if(!A)return;stop(e);A=null};addEventListener('touchend',end,{capture:true,passive:false});addEventListener('touchcancel',end,{capture:true,passive:false});
+ for(const t of['pointerdown','mousedown'])addEventListener(t,e=>{if(e.pointerType==='touch'||mobile()&&t==='mousedown'){if(hit(e,e))stop(e)}},true)}
 
 /* ---------- 開始 ---------- */
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t}};
