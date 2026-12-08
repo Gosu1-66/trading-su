@@ -2864,7 +2864,7 @@ function swpShow(w,dy){const r=w.el.closest('.mpill').getBoundingClientRect();if
 function swpPos(w,dy){const its=swp.querySelectorAll('.it'),f=dy/STEP*FS;its.forEach((it,j)=>{const pos=(j-w.cur)*FS+f,a=Math.abs(pos);if(a>FS*4){it.style.visibility='hidden';return}it.style.visibility='';it.style.transform=`translate3d(0,${pos}px,0)`;it.style.opacity=Math.max(.15,1-a/FS*.28);it.style.fontWeight=a<FS/2?700:500})}
 function swpHide(w){swp.classList.add('snap');swpPos(w,0);setTimeout(()=>{swp.style.display='none';swp.dataset.w='';document.body.classList.remove('swping')},260)}
 function whRender(w,dy){const items=w.el.children;for(let j=0;j<items.length;j++){const pos=(j-w.cur)*STEP+dy,a=Math.abs(pos);const it=items[j];if(a>STEP*2.2){it.style.visibility='hidden';continue}it.style.visibility='';it.style.transform=`translate3d(0,${pos}px,0)`;it.style.opacity=a<1?1:Math.max(0,1-a/STEP*.7-(a>STEP?.3*(a-STEP)/STEP:0));const c=it.querySelector('.cn');if(c)c.style.opacity=a<STEP*.5?1:0}}
-function whBuild(){for(const w of Object.values(WH)){w.L=w.list();w.cur=Math.max(0,w.L.indexOf(w.get()));if(w.cur<0||!w.L.length){w.L=[w.get()];w.cur=0}w.el.innerHTML=w.L.map(x=>`<div class="wi">${w.lab(x)}</div>`).join('');whRender(w,0)}}
+function whBuild(){for(const w of Object.values(WH)){w.L=w.list();const g=w.get();if(!w.L.includes(g))w.L=[g,...w.L];w.cur=w.L.indexOf(g);w.el.innerHTML=w.L.map(x=>`<div class="wi">${w.lab(x)}</div>`).join('');whRender(w,0)}}
 for(const w of Object.values(WH)){let y0=null,dy=0,moved=false,t0=0;
  w.el.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;moved=false;t0=Date.now();w.el.classList.remove('snap');w.el.setPointerCapture(e.pointerId)});
  w.el.addEventListener('pointermove',e=>{if(y0==null)return;dy=e.clientY-y0;if(Math.abs(dy)>4)moved=true;if(!moved)return;const lo=-(w.L.length-1-w.cur)*STEP-STEP*.6,hi=w.cur*STEP+STEP*.6,d2=Math.max(lo,Math.min(hi,dy));whRender(w,d2);swpShow(w,d2)});
@@ -3082,7 +3082,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796696167';
+const BUILD='1796701723';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
