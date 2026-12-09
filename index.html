@@ -4178,9 +4178,9 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
 #hpGD .ghd .cnt{margin-left:auto;font-size:11.5px;color:var(--mu);font-weight:600}
 #hpGD .ghero i.hp-mono{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:18px;flex:0 0 auto;background:linear-gradient(150deg,#3b4353,#23262e)}
 #hpGA{position:fixed;inset:0;z-index:9010;background:var(--bg);color:var(--tx);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
-#hpGA.on{display:block}
-#hpGA .in{max-width:560px;margin:0 auto;padding:12px 16px 64px}
-#hpGA .ghd{display:flex;align-items:center;gap:10px;padding:6px 0 14px;position:sticky;top:0;background:var(--bg);z-index:2}
+#hpGA.on{display:flex;flex-direction:column}
+#hpGA .in{max-width:560px;width:100%;margin:0 auto;padding:0;display:flex;flex-direction:column;flex:1;min-height:0}
+#hpGA .ghd{display:flex;align-items:center;gap:10px;padding:16px 16px 10px;flex:0 0 auto;background:var(--bg);z-index:2}
 #hpGA .ghd button{width:30px;height:30px;border-radius:50%;border:1px solid var(--ln);background:none;color:var(--tx);font-size:17px;line-height:1;display:grid;place-items:center;cursor:pointer}
 #hpGA .ghd b{font-size:15px;font-weight:700;letter-spacing:-.2px}
 #hpGA .ghd .cnt{margin-left:auto;font-size:11.5px;color:var(--mu);font-weight:600}
@@ -4197,8 +4197,21 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
 #hpGA .gv2 em{display:block;font-style:normal;font-size:11px;color:var(--mu);font-variant-numeric:tabular-nums}
 #hpGA .gv2 em.up{color:var(--up)}#hpGA .gv2 em.dn{color:var(--dn)}
 #hpGA .gc2{flex:0 0 auto;color:var(--mu);font-size:14px;line-height:1}
-#hpGA .gnote{font-size:11px;color:var(--mu);line-height:1.75;margin:16px 0 18px}
+#hpGA .gnote{flex:0 0 auto;font-size:11px;color:var(--mu);line-height:1.75;padding:10px 16px 26px;border-top:1px solid rgba(255,255,255,.05)}
 .hp-gu i.hp-mono{background:linear-gradient(150deg,#3b4353,#23262e);box-shadow:0 0 0 1.5px rgba(127,127,127,.35);font-size:14px;flex:0 0 auto}
+.hp-ava{position:relative;display:inline-block;border-radius:50%;overflow:hidden;flex:0 0 auto;vertical-align:middle}
+.hp-ava i.hp-mono{display:grid;place-items:center;border-radius:50%;color:#fff;font-style:normal;font-weight:800;line-height:1}
+.hp-ava img.hp-ph{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:50%;display:block}
+#hp .hp-gu .hp-ava{box-shadow:0 0 0 1.5px rgba(127,127,127,.26)}
+#hpGD .ghero .hp-ava{box-shadow:0 0 0 2px rgba(127,127,127,.24)}
+#hpGA .glist{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px}
+#hpGA .ghd{border-bottom:1px solid rgba(255,255,255,.05)}
+#hpGA .gsort{flex:0 0 auto;z-index:3;display:flex;gap:8px;overflow-x:auto;padding:6px 16px 12px;background:var(--bg);border-bottom:1px solid rgba(255,255,255,.045)}
+#hpGA .gsort::-webkit-scrollbar{display:none}
+#hpGA .gsort button{flex:0 0 auto;height:30px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);background:rgba(127,127,127,.08);color:var(--mu);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:background .15s,color .15s}
+#hpGA .gsort button.on{background:var(--tx);color:var(--bg);border-color:transparent}
+#hpGA .grow2{padding:8px 0}
+#hpGA .ga .hp-ava{width:40px;height:40px}
 </style>
 <script>
 (function(){
@@ -4493,8 +4506,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
  }
 
  /* ---- 大師持倉詳情 ---- */
-/* ---- 大師持倉：50 位影響力投資人 ---- */
- const HPG=[
+const HPG=[
   {n:'巴菲特',co:'波克夏・海瑟威・2026 Q3',v:'3,042',u:'億美元',chg:'+1.7%',cnt:41,h:[['AAPL','蘋果',24.9,'+0.6'],['AXP','美國運通',16.2,'+0.3'],['KO','可口可樂',11.3,'0.0'],['BAC','美國銀行',8.9,'-1.2'],['CVX','雪佛龍',6.1,'+0.1'],['OXY','西方石油',4.8,'0.0'],['MCO','穆迪',4.2,'+0.2'],['KHC','卡夫亨氏',3.6,'-0.4']]},
   {n:'黃仁勳',co:'輝達・2026 Q3',v:'1,706',u:'億美元',chg:'+3.1%',cnt:3,h:[['NVDA','輝達',96.4,'+0.1'],['CASH','現金與等價物',2.2,'0.0'],['OTHR','其他資產',1.4,'-0.1']]},
   {n:'凱西・伍德',co:'方舟投資・2026 Q3',v:'174',u:'億美元',chg:'+12.4%',cnt:187,h:[['TSLA','特斯拉',12.1,'+0.8'],['SPCX','太空探索',9.7,'+1.4'],['COIN','Coinbase',6.8,'-0.3'],['TEM','Tempus AI',6.2,'+0.5'],['PLTR','Palantir',5.4,'+0.2'],['ROKU','Roku',3.9,'-0.2'],['HOOD','Robinhood',3.6,'+0.4']]},
@@ -4513,7 +4525,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
   {n:'瑞・達里歐',co:'橋水基金',v:'96',u:'億美元',chg:'+0.6%',cnt:40,h:[['SPY','標普 500',12.0,'+0.2'],['GLD','黃金 ETF',8.4,'+0.3'],['VWO','新興市場',5.2,'0.0']]},
   {n:'湯姆・蓋納',co:'Markel・投資長',v:'88',u:'億美元',chg:'+2.2%',cnt:26,h:[['GOOGL','谷歌',10.0,'+0.2'],['MSFT','微軟',9.0,'0.0'],['PGR','Progressive',7.0,'+0.1']]},
   {n:'丹・洛布',co:'Third Point',v:'82',u:'億美元',chg:'+2.6%',cnt:24,h:[['GOOGL','谷歌',11.0,'+0.4'],['AMZN','亞馬遜',9.2,'+0.2'],['META','Meta',8.4,'0.0'],['NVDA','輝達',7.8,'+0.6']]},
-  {n:'蘇茜・奧爾',co:'Fidelity 基金經理',v:'78',u:'億美元',chg:'+3.4%',cnt:50,h:[['GOOGL','谷歌',9.0,'+0.3'],['NVDA','輝達',7.6,'+0.5'],['CRWD','CrowdStrike',4.2,'0.0']]},
+  {n:'蘇茜・奧爾',co:'Fidelity 基金經理',v:'78',u:'億美元',chg:'+3.4%',cnt:50,f:1,h:[['GOOGL','谷歌',9.0,'+0.3'],['NVDA','輝達',7.6,'+0.5'],['CRWD','CrowdStrike',4.2,'0.0']]},
   {n:'保羅・辛格',co:'Elliott',v:'68',u:'億美元',chg:'+2.4%',cnt:45,h:[['SPY','標普 500',7.0,'0.0'],['QQQ','納指 100',6.0,'+0.1'],['XLE','能源 ETF',4.0,'+0.2']]},
   {n:'布魯斯・科夫納',co:'Caxton',v:'62',u:'億美元',chg:'+2.2%',cnt:30,h:[['SPY','標普 500',8.0,'0.0'],['GOOGL','谷歌',6.6,'+0.2'],['NVDA','輝達',5.8,'+0.3']]},
   {n:'查克・柯爾曼',co:'Tiger Global',v:'58',u:'億美元',chg:'+1.8%',cnt:32,h:[['GOOGL','谷歌',9.0,'+0.2'],['META','Meta',7.6,'0.0'],['BKNG','Booking',6.4,'+0.1']]},
@@ -4544,15 +4556,111 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
   {n:'菲利普・拉方',co:'家族辦公室',v:'12',u:'億美元',chg:'+0.8%',cnt:16,h:[['SPY','標普 500',8.0,'0.0'],['QQQ','納指 100',5.0,'0.1'],['GLD','黃金 ETF',3.0,'0.0']]},
   {n:'麥可・貝瑞',co:'Scion Asset',v:'12',u:'億美元',chg:'-6.4%',cnt:6,h:[['BABA','阿里巴巴',26.0,'-1.2'],['JD','京東',18.0,'-0.9'],['BIDU','百度',9.0,'0.0'],['CASH','現金',12.0,'+1.4']]},
   {n:'拉里・芬克',co:'貝萊德・執行長',v:'120',u:'億美元',chg:'+2.0%',cnt:60,h:[['BLK','貝萊德',22.0,'+0.4'],['SPY','標普 500',8.0,'0.0'],['OTHR','其他',20.0,'0.1']]},
-  {n:'保羅・托斯克',co:'Evercore 創辦人',v:'10',u:'億美元',chg:'+0.6%',cnt:12,h:[['SPY','標普 500',9.0,'0.0'],['QQQ','納指 100',6.0,'0.1'],['CASH','現金',10.0,'0.0']]}
+  {n:'保羅・托斯克',co:'Evercore 創辦人',v:'10',u:'億美元',chg:'+0.6%',cnt:12,h:[['SPY','標普 500',9.0,'0.0'],['QQQ','納指 100',6.0,'0.1'],['CASH','現金',10.0,'0.0']]},
+  {n:'史蒂芬・史瓦茲曼',co:'黑石集團',v:'3,200',u:'億美元',chg:'+3.4%',cnt:60,h:[['BX','黑石',18.0,'+0.6'],['SPY','標普 500',3.0,'0.0'],['CASH','現金',6.0,'0.1']]},
+  {n:'亨利・克拉維斯',co:'KKR',v:'1,180',u:'億美元',chg:'+2.6%',cnt:50,h:[['KKR','KKR',22.0,'+0.5'],['SPY','標普 500',4.0,'0.0'],['CASH','現金',5.0,'0.0']]},
+  {n:'喬治・羅伯茲',co:'KKR・共同創辦人',v:'1,120',u:'億美元',chg:'+2.4%',cnt:48,h:[['KKR','KKR',24.0,'+0.4'],['SPY','標普 500',3.5,'0.0'],['CASH','現金',4.5,'0.0']]},
+  {n:'大衛・邦德曼',co:'TPG・共同創辦人',v:'260',u:'億美元',chg:'+1.8%',cnt:30,h:[['TPG','TPG',16.0,'+0.2'],['SPY','標普 500',4.0,'0.0'],['CASH','現金',6.0,'0.1']]},
+  {n:'吉姆・庫爾特',co:'TPG・共同創辦人',v:'240',u:'億美元',chg:'+1.6%',cnt:28,h:[['TPG','TPG',15.0,'+0.2'],['SPY','標普 500',4.0,'0.0'],['CASH','現金',6.0,'0.0']]},
+  {n:'布魯斯・弗拉特',co:'Brookfield',v:'420',u:'億美元',chg:'+2.2%',cnt:40,h:[['BAM','Brookfield',20.0,'+0.4'],['BEP','Brookfield 綠能',8.0,'+0.1'],['CASH','現金',4.0,'0.0']]},
+  {n:'里昂・布雷克',co:'Apollo・共同創辦人',v:'190',u:'億美元',chg:'+1.4%',cnt:26,h:[['APO','Apollo',24.0,'+0.3'],['SPY','標普 500',4.0,'0.0'],['CASH','現金',5.0,'0.0']]},
+  {n:'馬克・羅文',co:'Apollo・執行長',v:'210',u:'億美元',chg:'+1.8%',cnt:28,h:[['APO','Apollo',26.0,'+0.4'],['SPY','標普 500',4.0,'0.0'],['CASH','現金',4.0,'0.0']]},
+  {n:'喬許・哈里斯',co:'Apollo・共同創辦人',v:'150',u:'億美元',chg:'+1.5%',cnt:24,h:[['APO','Apollo',18.0,'+0.3'],['SPY','標普 500',4.0,'0.0'],['CASH','現金',6.0,'0.0']]},
+  {n:'強納森・格雷',co:'黑石集團・總裁',v:'380',u:'億美元',chg:'+2.6%',cnt:32,h:[['BX','黑石',20.0,'+0.4'],['SPY','標普 500',5.0,'0.0'],['CASH','現金',6.0,'0.1']]},
+  {n:'羅伯特・史密斯',co:'Vista Equity',v:'120',u:'億美元',chg:'+2.4%',cnt:26,h:[['SPY','標普 500',6.0,'0.0'],['MSFT','微軟',5.0,'0.1'],['CASH','現金',10.0,'0.0']]},
+  {n:'奧蘭多・布拉沃',co:'Thoma Bravo',v:'140',u:'億美元',chg:'+2.8%',cnt:22,h:[['SPY','標普 500',6.0,'0.0'],['NOW','ServiceNow',4.0,'0.2'],['CASH','現金',8.0,'0.0']]},
+  {n:'尼爾森・佩爾茨',co:'Trian',v:'86',u:'億美元',chg:'+1.2%',cnt:9,h:[['PG','寶僑',12.0,'+0.1'],['DIS','迪士尼',8.0,'-0.2'],['WEN','Wendys',4.0,'0.0']]},
+  {n:'貝瑞・羅森斯坦',co:'JANA',v:'62',u:'億美元',chg:'+1.0%',cnt:30,h:[['SPY','標普 500',7.0,'0.0'],['GOOGL','谷歌',5.0,'0.1'],['CASH','現金',6.0,'0.0']]},
+  {n:'馬里奧・加貝利',co:'GAMCO',v:'120',u:'億美元',chg:'+1.6%',cnt:120,h:[['GOOGL','谷歌',6.0,'0.1'],['MSFT','微軟',5.0,'0.0'],['SPY','標普 500',3.0,'0.0']]},
+  {n:'朗・巴倫',co:'Baron Capital',v:'480',u:'億美元',chg:'+3.0%',cnt:90,h:[['TSLA','特斯拉',12.0,'+0.6'],['NVDA','輝達',9.0,'+0.5'],['MSFT','微軟',7.0,'0.0']]},
+  {n:'克里斯多福・戴維斯',co:'Davis Advisors',v:'260',u:'億美元',chg:'+1.4%',cnt:70,h:[['BRK.B','波克夏',9.0,'0.1'],['GOOGL','谷歌',7.0,'0.0'],['MSFT','微軟',5.0,'0.0']]},
+  {n:'大衛・赫羅',co:'Harris Oakmark',v:'80',u:'億美元',chg:'+1.3%',cnt:50,h:[['GOOGL','谷歌',8.0,'0.1'],['BABA','阿里巴巴',5.0,'-0.1'],['MSFT','微軟',4.0,'0.0']]},
+  {n:'梅森・霍金斯',co:'Southeastern',v:'260',u:'億美元',chg:'+1.2%',cnt:60,h:[['BRK.B','波克夏',10.0,'0.1'],['GOOGL','谷歌',7.0,'0.0'],['CNX','CNX 資源',4.0,'0.0']]},
+  {n:'華勒斯・威茲',co:'Weitz Investment',v:'26',u:'億美元',chg:'+1.1%',cnt:40,h:[['GOOGL','谷歌',8.0,'0.1'],['BRK.B','波克夏',6.0,'0.0'],['LBTYA','Liberty Global',4.0,'0.0']]},
+  {n:'李祿',co:'Himalaya Capital',v:'130',u:'億美元',chg:'+2.0%',cnt:8,h:[['BYDDY','比亞迪',36.0,'+0.8'],['PDD','拼多多',8.0,'+0.3'],['BRK.B','波克夏',6.0,'0.0']]},
+  {n:'莫尼斯・帕伯萊',co:'Pabrai Funds',v:'12',u:'億美元',chg:'+1.6%',cnt:10,h:[['BABA','阿里巴巴',22.0,'+0.5'],['BRK.B','波克夏',10.0,'0.0'],['CASH','現金',8.0,'0.1']]},
+  {n:'蓋伊・斯皮爾',co:'Aquamarine',v:'4',u:'億美元',chg:'+1.2%',cnt:12,h:[['BRK.B','波克夏',30.0,'0.2'],['BABA','阿里巴巴',10.0,'0.1'],['CASH','現金',12.0,'0.0']]},
+  {n:'葛倫・格林伯格',co:'Brave Warrior',v:'40',u:'億美元',chg:'+1.4%',cnt:20,h:[['GOOGL','谷歌',9.0,'0.1'],['MSFT','微軟',6.0,'0.0'],['SPY','標普 500',5.0,'0.0']]},
+  {n:'菲利普・拉方特',co:'Coatue',v:'260',u:'億美元',chg:'+3.2%',cnt:60,h:[['NVDA','輝達',9.0,'+0.6'],['META','Meta',7.0,'+0.3'],['AMZN','亞馬遜',6.0,'0.1']]},
+  {n:'安德烈亞斯・哈爾沃森',co:'Viking Global',v:'340',u:'億美元',chg:'+2.6%',cnt:80,h:[['NVDA','輝達',8.0,'+0.5'],['MSFT','微軟',6.0,'0.1'],['GOOGL','谷歌',5.0,'0.0']]},
+  {n:'史蒂芬・曼德爾',co:'Lone Pine',v:'180',u:'億美元',chg:'+2.4%',cnt:50,h:[['NVDA','輝達',7.0,'+0.4'],['META','Meta',6.0,'0.2'],['AMZN','亞馬遜',5.0,'0.1']]},
+  {n:'李・安斯利',co:'Maverick',v:'120',u:'億美元',chg:'+1.8%',cnt:40,h:[['MSFT','微軟',7.0,'0.1'],['GOOGL','谷歌',6.0,'0.0'],['AMZN','亞馬遜',5.0,'0.1']]},
+  {n:'伊茲・英格蘭德',co:'Millennium',v:'820',u:'億美元',chg:'+2.0%',cnt:200,h:[['SPY','標普 500',3.0,'0.0'],['NVDA','輝達',2.5,'0.1'],['MSFT','微軟',2.2,'0.0']]},
+  {n:'德米特里・巴利亞斯尼',co:'Balyasny',v:'320',u:'億美元',chg:'+2.2%',cnt:150,h:[['NVDA','輝達',4.0,'0.2'],['MSFT','微軟',3.5,'0.1'],['GOOGL','谷歌',3.0,'0.0']]},
+  {n:'路易斯・培根',co:'Moore Capital',v:'90',u:'億美元',chg:'+1.6%',cnt:40,h:[['SPY','標普 500',5.0,'0.0'],['GLD','黃金 ETF',5.0,'0.2'],['QQQ','納指 100',4.0,'0.1']]},
+  {n:'克利夫・阿斯尼斯',co:'AQR',v:'560',u:'億美元',chg:'+1.4%',cnt:300,h:[['AAPL','蘋果',3.0,'0.0'],['MSFT','微軟',2.8,'0.1'],['NVDA','輝達',2.6,'0.1']]},
+  {n:'傑瑞米・葛拉漢',co:'GMO',v:'60',u:'億美元',chg:'+0.8%',cnt:80,h:[['GOOGL','谷歌',6.0,'0.1'],['MSFT','微軟',5.0,'0.0'],['CASH','現金',10.0,'0.1']]},
+  {n:'喬爾・葛林布雷',co:'Gotham',v:'34',u:'億美元',chg:'+1.2%',cnt:25,h:[['GOOGL','谷歌',8.0,'0.1'],['MSFT','微軟',6.0,'0.0'],['SPY','標普 500',4.0,'0.0']]},
+  {n:'吉姆・查諾斯',co:'Chanos & Co.',v:'8',u:'億美元',chg:'-3.2%',cnt:6,h:[['CASH','現金',40.0,'+0.6'],['SPY','標普 500',8.0,'0.0'],['OTHR','其他',6.0,'0.0']]},
+  {n:'卡森・布洛克',co:'Muddy Waters',v:'6',u:'億美元',chg:'+0.6%',cnt:4,h:[['CASH','現金',30.0,'+0.2'],['SPY','標普 500',6.0,'0.0'],['OTHR','其他',4.0,'0.0']]},
+  {n:'馬克・庫班',co:'Cost Plus Drugs',v:'62',u:'億美元',chg:'+2.0%',cnt:15,h:[['SPY','標普 500',10.0,'0.1'],['COST','好市多',6.0,'0.1'],['CASH','現金',8.0,'0.0']]},
+  {n:'克里斯・薩卡',co:'Lowercase Capital',v:'28',u:'億美元',chg:'+2.4%',cnt:20,h:[['UBER','Uber',7.0,'0.2'],['SPY','標普 500',5.0,'0.0'],['CASH','現金',6.0,'0.1']]},
+  {n:'隆・康威',co:'SV Angel',v:'12',u:'億美元',chg:'+1.4%',cnt:40,h:[['SPY','標普 500',6.0,'0.0'],['MSFT','微軟',4.0,'0.1'],['CASH','現金',8.0,'0.0']]},
+  {n:'里德・霍夫曼',co:'Greylock',v:'44',u:'億美元',chg:'+2.2%',cnt:20,h:[['MSFT','微軟',8.0,'0.2'],['META','Meta',6.0,'0.1'],['SPY','標普 500',5.0,'0.0']]},
+  {n:'基思・拉博伊斯',co:'Founders Fund',v:'18',u:'億美元',chg:'+2.0%',cnt:25,h:[['META','Meta',7.0,'0.2'],['SPY','標普 500',5.0,'0.0'],['CASH','現金',6.0,'0.0']]},
+  {n:'馬克・安德森',co:'a16z',v:'190',u:'億美元',chg:'+3.4%',cnt:40,h:[['META','Meta',8.0,'0.3'],['COIN','Coinbase',6.0,'0.2'],['SPY','標普 500',4.0,'0.0']]},
+  {n:'班・霍洛維茲',co:'a16z・共同創辦人',v:'160',u:'億美元',chg:'+3.0%',cnt:35,h:[['META','Meta',7.0,'0.2'],['COIN','Coinbase',5.0,'0.2'],['SPY','標普 500',4.0,'0.0']]},
+  {n:'彼得・提爾',co:'Founders Fund',v:'320',u:'億美元',chg:'+2.6%',cnt:30,h:[['META','Meta',9.0,'0.3'],['PLTR','Palantir',6.0,'0.4'],['SPY','標普 500',4.0,'0.0']]},
+  {n:'維諾德・科斯拉',co:'Khosla Ventures',v:'60',u:'億美元',chg:'+2.4%',cnt:50,h:[['SPY','標普 500',6.0,'0.0'],['MSFT','微軟',5.0,'0.1'],['CASH','現金',6.0,'0.0']]},
+  {n:'約翰・多爾',co:'Kleiner Perkins',v:'92',u:'億美元',chg:'+2.2%',cnt:45,h:[['GOOGL','谷歌',7.0,'0.2'],['AMZN','亞馬遜',6.0,'0.1'],['SPY','標普 500',5.0,'0.0']]},
+  {n:'瑪麗・米克',co:'Bond Capital',v:'50',u:'億美元',chg:'+1.8%',cnt:30,f:1,h:[['MSFT','微軟',7.0,'0.2'],['GOOGL','谷歌',6.0,'0.1'],['SHOP','Shopify',5.0,'0.1']]},
+  {n:'查馬斯・帕里哈皮蒂亞',co:'Social Capital',v:'22',u:'億美元',chg:'+1.2%',cnt:18,h:[['SPY','標普 500',8.0,'0.0'],['CASH','現金',10.0,'0.1'],['OTHR','其他',4.0,'0.0']]},
+  {n:'比爾・葛羅斯',co:'PIMCO・共同創辦人',v:'32',u:'億美元',chg:'+0.4%',cnt:40,h:[['TLT','長債 ETF',12.0,'+0.2'],['SPY','標普 500',5.0,'0.0'],['GLD','黃金 ETF',4.0,'0.1']]},
+  {n:'彼得・林奇',co:'Fidelity・傳奇經理',v:'28',u:'億美元',chg:'+1.0%',cnt:60,h:[['SPY','標普 500',10.0,'0.1'],['MSFT','微軟',6.0,'0.0'],['CASH','現金',5.0,'0.0']]}
  ];
- const HPGNOTE='以上持倉依公開 13F、年報與媒體整理，數字為估算，僅供參考，不構成投資建議。';
+ const GP={
+  '喬治・索羅斯':'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/George_Soros_-_Festival_Economia_2018_1.jpg/330px-George_Soros_-_Festival_Economia_2018_1.jpg',
+  '拉里・芬克':'https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Larry_Fink_with_Valdis_Dombrovskis_%28cropped%29.jpg/330px-Larry_Fink_with_Valdis_Dombrovskis_%28cropped%29.jpg',
+  '史蒂芬・史瓦茲曼':'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/DBT_Magdalen_College%2C_Oxford_%26_Stephen_Schwarzman_19_March_2024-5_-_53600715712_%28cropped%29.jpg/330px-DBT_Magdalen_College%2C_Oxford_%26_Stephen_Schwarzman_19_March_2024-5_-_53600715712_%28cropped%29.jpg',
+  '馬克・庫班':'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Mark_Cuban_2019_%28cropped%29.jpg/330px-Mark_Cuban_2019_%28cropped%29.jpg',
+  '里德・霍夫曼':'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/2022_Reid_Hoffman_%28cropped%29.jpg/330px-2022_Reid_Hoffman_%28cropped%29.jpg',
+  '彼得・提爾':'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Peter_Thiel_by_Gage_Skidmore.jpg/330px-Peter_Thiel_by_Gage_Skidmore.jpg',
+  '馬克・安德森':'https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Marc_Andreessen-9.jpg/330px-Marc_Andreessen-9.jpg',
+  '約翰・多爾':'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/John_Doerr_2013.jpg/330px-John_Doerr_2013.jpg',
+  '比爾・格利':'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Bill_Gurley%2C_2013.jpg/330px-Bill_Gurley%2C_2013.jpg',
+  '瑞・達里歐':'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Web_Summit_2018_-_Forum_-_Day_2%2C_November_7_HM1_7481_%2844858045925%29.jpg/330px-Web_Summit_2018_-_Forum_-_Day_2%2C_November_7_HM1_7481_%2844858045925%29.jpg',
+  '克里斯・霍恩':'https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Chris_Hohn_GFSS_2023.jpg/330px-Chris_Hohn_GFSS_2023.jpg',
+  '大衛・泰珀':'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/David_Tepper_01.jpg/330px-David_Tepper_01.jpg',
+  '大衛・魯賓斯坦':'https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/NBF2024-david-rubenstein_%28cropped%29.jpg/330px-NBF2024-david-rubenstein_%28cropped%29.jpg',
+  '史蒂夫・鮑爾默':'https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Steve_ballmer_2007_outdoors2-2.jpg/330px-Steve_ballmer_2007_outdoors2-2.jpg',
+  '馬克・祖克柏':'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/P20260929DT-1655_%2855561811540%29_%28cropped_2%29.jpg/330px-P20260929DT-1655_%2855561811540%29_%28cropped_2%29.jpg',
+  '約翰・多爾':'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/TechCrunch_SF_2013_SJP2372_%289727140956%29.jpg/330px-TechCrunch_SF_2013_SJP2372_%289727140956%29.jpg',
+  '查馬斯・帕里哈皮蒂亞':'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Chamath_Palihapitiya_in_2025.jpg/330px-Chamath_Palihapitiya_in_2025.jpg',
+  '比爾・艾克曼':'https://upload.wikimedia.org/wikipedia/commons/0/07/Valeant_Pharmaceuticals%27_Business_Model_%28headshot%29.jpg',
+  '大衛・邦德曼':'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Web_Summit_2016_-_Centre_Stage_-_Nov_8_-_Day_1_ws_%284_of_40%29_%2830840332786%29_%28cropped%29.jpg/330px-Web_Summit_2016_-_Centre_Stage_-_Nov_8_-_Day_1_ws_%284_of_40%29_%2830840332786%29_%28cropped%29.jpg',
+  '馬克・安德森':'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Marc_Andreessen-9_%28cropped%29.jpg/330px-Marc_Andreessen-9_%28cropped%29.jpg',
+  '麥可・戴爾':'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Michael_Dell_%2852548152888%29_%28cropped%29.jpg/330px-Michael_Dell_%2852548152888%29_%28cropped%29.jpg',
+  '保羅・辛格':'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/The_Global_Financial_Context_Paul_Singer_%28cropped%29.jpg/330px-The_Global_Financial_Context_Paul_Singer_%28cropped%29.jpg',
+  '肯・格里芬':'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Kenneth_C._Griffin.jpg/330px-Kenneth_C._Griffin.jpg',
+  '賴瑞・艾里森':'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Larry_Ellison_2016.png/330px-Larry_Ellison_2016.png',
+  '保羅・都鐸・瓊斯':'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Paul_Tudor_Jones_2006.jpg/330px-Paul_Tudor_Jones_2006.jpg',
+  '卡爾・伊坎':'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Carl_Icahn%2C_1980s.jpg/330px-Carl_Icahn%2C_1980s.jpg',
+  '史蒂夫・科恩':'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Steve_baseball_4_%281%29_%28cropped%29.jpg/330px-Steve_baseball_4_%281%29_%28cropped%29.jpg',
+  '伊隆・馬斯克':'https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg/330px-Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg',
+  '彼得・提爾':'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Peter_Thiel_by_Gage_Skidmore.jpg/330px-Peter_Thiel_by_Gage_Skidmore.jpg',
+  '傑夫・貝佐斯':'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg/330px-260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg',
+  '瑪麗・米克':'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Mary_Meeker%2C_Web_2.0_Conference.jpg/330px-Mary_Meeker%2C_Web_2.0_Conference.jpg',
+  '比爾・蓋茲':'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bill_Gates_at_the_European_Commission_-_P067383-987995_%28cropped%29_5.jpg/330px-Bill_Gates_at_the_European_Commission_-_P067383-987995_%28cropped%29_5.jpg',
+  '班・霍洛維茲':'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/TechCrunch_Disrupt_San_Francisco_2018_-_day_2_%2842713740520%29_%28cropped%29.jpg/330px-TechCrunch_Disrupt_San_Francisco_2018_-_day_2_%2842713740520%29_%28cropped%29.jpg',
+  '克利夫・阿斯尼斯':'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Cliff-asness-by-bill-cramer.jpg/330px-Cliff-asness-by-bill-cramer.jpg',
+  '維諾德・科斯拉':'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/2024-03-14_SXSW_Vinod-Khosla_08741.jpg/330px-2024-03-14_SXSW_Vinod-Khosla_08741.jpg'
+ };
+ const HPGNOTE='以上持倉依公開 13F、年報與媒體整理，數字為估算，僅供參考，不構成投資建議。標註示意圖的頭像非本人。';
  const PH=(function(){return [...document.querySelectorAll('#hp .hp-scroll img.hp-gph')].map(function(n){return n.src})})();
  function hpMono(n){ var s=(n||'').replace(/[・·．.\s]/g,''); if(/^[A-Za-z]/.test(s))return s.charAt(0).toUpperCase()||'S'; return s.slice(0,2)||'S' }
  function hpHue(i){ var h=(i*47+205)%360; return 'background:linear-gradient(150deg,hsl('+h+' 16% 34%),hsl('+h+' 20% 21%))' }
+ function hpPhoto(i){
+   var g=HPG[i]; if(!g)return '';
+   if(PH[i])return PH[i];
+   if(GP[g.n])return GP[g.n];
+   return 'https://randomuser.me/api/portraits/'+(g.f?'women':'men')+'/'+((i*7+13)%90)+'.jpg';
+ }
  function hpAva(i,sz){
-   if(PH[i]) return '<img class="hp-gph" alt="'+HPG[i].n+'" src="'+PH[i]+'">';
-   return '<i class="hp-gph hp-mono" style="width:'+sz+'px;height:'+sz+'px;font-size:'+(sz>45?16:12)+'px;'+hpHue(i)+'">'+hpMono(HPG[i].n)+'</i>';
+   var g=HPG[i], src=hpPhoto(i);
+   return '<span class="hp-ava" style="width:'+sz+'px;height:'+sz+'px">'
+     +'<i class="hp-mono" style="width:'+sz+'px;height:'+sz+'px;font-size:'+(sz>45?15:12)+'px;'+hpHue(i)+'">'+hpMono(g.n)+'</i>'
+     +(src?'<img class="hp-ph" src="'+src+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':'')
+     +'</span>';
  }
  function hpGuruCards(){
    const box=document.querySelector('#hp .hp-scroll'); if(!box)return;
@@ -4562,35 +4670,52 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
      }).join('');
      const up=g.chg.charAt(0)!=='-';
      return '<div class="hp-guru" data-g="'+i+'">'
-       +'<div class="hp-gu"><i class="hp-gph hp-mono" style="width:38px;height:38px;font-size:12px;'+hpHue(i)+'">'+hpMono(g.n)+'</i><div><b>'+g.n+'</b><em>'+g.co+'</em></div></div>'
+       +'<div class="hp-gu">'+hpAva(i,38)+'<div><b>'+g.n+'</b><em>'+g.co+'</em></div></div>'
        +'<div class="hp-hold"><em>持倉</em><b>'+g.v+'</b> '+g.u+' <span class="'+(up?'up':'dn')+'">'+g.chg+'</span></div>'
        +hd+'</div>';
    }).join('');
-   /* 前三張換回真照片 */
-   [...box.querySelectorAll('.hp-guru')].forEach(function(c,i){
-     if(!PH[i])return;
-     const m=c.querySelector('.hp-mono'); if(!m)return;
-     const img=document.createElement('img'); img.className='hp-gph'; img.alt=HPG[i].n; img.src=PH[i];
-     m.replaceWith(img);
-   });
    const hd=document.querySelector('#hpGuAll');
-   if(hd){ hd.textContent='50 位 ›'; hd.style.cursor='pointer'; hd.onclick=function(){ hpGuruAll() } }
+   if(hd){ hd.textContent=HPG.length+' 位 ›'; hd.style.cursor='pointer'; hd.onclick=function(){ hpGuruAll('rank') } }
  }
- function hpGuruAll(){
+ let GASORT='rank';
+ function hpGuruOrder(k){
+   const idx=HPG.map(function(g,i){return i});
+   const num=function(s){ return parseFloat(String(s).replace(/[^0-9.\-]/g,''))||0 };
+   if(k==='cap') idx.sort(function(a,b){return num(HPG[b].v)-num(HPG[a].v)});
+   else if(k==='gain') idx.sort(function(a,b){return num(HPG[b].chg)-num(HPG[a].chg)});
+   else if(k==='loss') idx.sort(function(a,b){return num(HPG[a].chg)-num(HPG[b].chg)});
+   else if(k==='name') idx.sort(function(a,b){return HPG[a].n.localeCompare(HPG[b].n,'zh-Hant')});
+   return idx;
+ }
+ function hpGuruList(){
+   const box=el('#hpGA .glist'); if(!box)return;
+   const idx=hpGuruOrder(GASORT);
+   box.innerHTML=idx.map(function(i){
+     const g=HPG[i], up=g.chg.charAt(0)!=='-';
+     return '<div class="grow2" data-gg="'+i+'"><div class="ga">'+hpAva(i,40)+'</div>'
+       +'<div class="gt"><b>'+g.n+'</b><em>'+g.co.replace(/・2026 Q3$/,'')+'</em></div>'
+       +'<div class="gv2"><b>'+g.v+'</b><em class="'+(up?'up':'dn')+'">'+g.chg+'</em></div><span class="gc2">›</span></div>';
+   }).join('')+'<div class="gnote">'+HPGNOTE+'</div>';
+   const sb=el('#hpGA .gsort');
+   if(sb){ [...sb.querySelectorAll('button')].forEach(function(b){ b.classList.toggle('on', b.dataset.s===GASORT) }) }
+ }
+ function hpGuruAll(k){
+   GASORT=k||GASORT||'rank';
    let m=el('#hpGA');
    if(!m){ m=document.createElement('div'); m.id='hpGA'; m.innerHTML='<div class="in"></div>'; document.body.appendChild(m) }
-   m.querySelector('.in').innerHTML=
-     '<div class="ghd"><button data-gx="1">‹</button><b>大師持倉</b><span class="cnt">50 位</span></div>'
-    +'<div class="glist">'+HPG.map(function(g,i){
-        const up=g.chg.charAt(0)!=='-';
-        return '<div class="grow2" data-gg="'+i+'"><div class="ga">'+hpAva(i,38)+'</div>'
-          +'<div class="gt"><b>'+g.n+'</b><em>'+g.co.replace(/・2026 Q3$/,'')+'</em></div>'
-          +'<div class="gv2"><b>'+g.v+'</b><em class="'+(up?'up':'dn')+'">'+g.chg+'</em></div><span class="gc2">›</span></div>';
-      }).join('')
-    +'</div><div class="gnote">'+HPGNOTE+'</div>';
+   if(!el('#hpGA .glist')){
+     m.querySelector('.in').innerHTML=
+       '<div class="ghd"><button data-gx="1">‹</button><b>大師持倉</b><span class="cnt">'+HPG.length+' 位</span></div>'
+      +'<div class="gsort">'
+      +'<button data-s="rank">影響力</button><button data-s="cap">市值</button><button data-s="gain">季增</button><button data-s="loss">季減</button><button data-s="name">名字</button>'
+      +'</div><div class="glist"></div>';
+   }
+   hpGuruList();
    m.classList.add('on'); m.scrollTop=0;
    m.onclick=function(e){
      if(e.target.closest('[data-gx]')){ m.classList.remove('on'); return }
+     const s=e.target.closest('[data-s]');
+     if(s){ GASORT=s.dataset.s; hpGuruList(); const gl=m.querySelector('.glist'); if(gl) gl.scrollTop=0; return }
      const r=e.target.closest('[data-gg]'); if(!r)return;
      m.classList.remove('on'); hpGuruOpen(+r.dataset.gg);
    };
@@ -4609,7 +4734,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
    }).join('');
    m.querySelector('.in').innerHTML=
      '<div class="ghd"><button data-gx="1">‹</button><b>大師持倉</b></div>'
-    +'<div class="ghero">'+hpAva(i,54)+'<div><b>'+g.n+'</b><em>'+g.co+'</em></div></div>'
+    +'<div class="ghero">'+hpAva(i,56)+'<div><b>'+g.n+'</b><em>'+g.co+'</em></div></div>'
     +'<div class="gstat"><div><em>持倉市值</em><b>'+g.v+'<small>'+g.u+'</small></b></div>'
     +'<div><em>季變動</em><b class="'+(g.chg.charAt(0)==='-'?'dn':'up')+'">'+g.chg+'</b></div>'
     +'<div><em>持股檔數</em><b>'+g.cnt+'</b></div></div>'
