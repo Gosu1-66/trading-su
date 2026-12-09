@@ -4548,10 +4548,11 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
  ];
  const HPGNOTE='以上持倉依公開 13F、年報與媒體整理，數字為估算，僅供參考，不構成投資建議。';
  const PH=(function(){return [...document.querySelectorAll('#hp .hp-scroll img.hp-gph')].map(function(n){return n.src})})();
- function hpMono(n){ var s=(n||'').replace(/^[^0-9A-Za-z\u4e00-\u9fa5]+/,''); return s.charAt(0).toUpperCase()||'S' }
+ function hpMono(n){ var s=(n||'').replace(/[・·．.\s]/g,''); if(/^[A-Za-z]/.test(s))return s.charAt(0).toUpperCase()||'S'; return s.slice(0,2)||'S' }
+ function hpHue(i){ var h=(i*47+205)%360; return 'background:linear-gradient(150deg,hsl('+h+' 16% 34%),hsl('+h+' 20% 21%))' }
  function hpAva(i,sz){
    if(PH[i]) return '<img class="hp-gph" alt="'+HPG[i].n+'" src="'+PH[i]+'">';
-   return '<i class="hp-gph hp-mono" style="width:'+sz+'px;height:'+sz+'px">'+hpMono(HPG[i].n)+'</i>';
+   return '<i class="hp-gph hp-mono" style="width:'+sz+'px;height:'+sz+'px;font-size:'+(sz>45?16:12)+'px;'+hpHue(i)+'">'+hpMono(HPG[i].n)+'</i>';
  }
  function hpGuruCards(){
    const box=document.querySelector('#hp .hp-scroll'); if(!box)return;
@@ -4561,7 +4562,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
      }).join('');
      const up=g.chg.charAt(0)!=='-';
      return '<div class="hp-guru" data-g="'+i+'">'
-       +'<div class="hp-gu"><i class="hp-gph hp-mono" style="width:38px;height:38px">'+hpMono(g.n)+'</i><div><b>'+g.n+'</b><em>'+g.co+'</em></div></div>'
+       +'<div class="hp-gu"><i class="hp-gph hp-mono" style="width:38px;height:38px;font-size:12px;'+hpHue(i)+'">'+hpMono(g.n)+'</i><div><b>'+g.n+'</b><em>'+g.co+'</em></div></div>'
        +'<div class="hp-hold"><em>持倉</em><b>'+g.v+'</b> '+g.u+' <span class="'+(up?'up':'dn')+'">'+g.chg+'</span></div>'
        +hd+'</div>';
    }).join('');
