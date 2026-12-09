@@ -3901,7 +3901,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
   <div class="hp-sec" data-sheet="t123"><div class="hp-hd"><b>T1 / T2 / T3</b><span class="hp-lk">全部 ›</span></div>
     <div class="hp-card" style="padding:13px">
       <div class="hp-t3" id="hpT3"><span>T1・0</span><span class="on">T2・1</span><span>T3・0</span><span class="tg">● 做多 ↗</span></div>
-      <div class="hp-t3row"><i>Z</i><div><b>ZETA <span class="up">+66.60%</span></b><em>放量反轉・量 1.3 億</em></div><span>8/100</span></div>
+      <div class="hp-t3row" data-code="ZETA"><i>Z</i><div><b>ZETA <span data-ch class="mu">—</span></b><em>放量反轉・量 1.3 億</em></div><span>8/100</span></div>
     </div>
   </div>
 
@@ -4375,11 +4375,11 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
  function hpMQ(){
    const box=el('#hpMQ');
    const cards=[
-     {c:'加密',n:'BTC',s:'BTCUSDT',k:'BTCUSDT.P',p:'48,216.0',ch:1.92},
-     {c:'台股',n:'加權',p:'38,633.29',ch:-0.65},
-     {c:'美股',n:'那指100',p:'26,841.86',ch:0.56},
-     {c:'商品',n:'黃金',p:'3,820.70',ch:0.62},
-     {c:'加密',n:'ETH',s:'ETHUSDT',k:'ETHUSDT.P',p:'1,437.23',ch:0.59}
+     {c:'加密',n:'BTC',s:'BTCUSDT',k:'BTCUSDT.P',p:null,ch:null},
+     {c:'台股',n:'加權',y:'TWII',p:'38,633.29',ch:-0.65},
+     {c:'美股',n:'那指100',y:'NDX',p:'26,841.86',ch:0.56},
+     {c:'商品',n:'黃金',y:'GC',p:'3,820.70',ch:0.62},
+     {c:'加密',n:'ETH',s:'ETHUSDT',k:'ETHUSDT.P',p:null,ch:null}
    ];
    box.innerHTML=cards.map((c,i)=>{
      const t=c.k?hpGet(c.k):null;
@@ -4387,8 +4387,8 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
      const ch=(c.ch==null)?(t?t.c:null):c.ch;
      const cls=ch==null?'':(ch>=0?'up':'dn');
      const chs=ch==null?'—':(ch>=0?'+':'')+ch.toFixed(2)+'%';
-     return `<div class="hp-mqc"${c.k?` data-hk="${c.k}"`:''}><em>${c.c}・${c.n}</em>
-       <b>${px}</b><span class="${cls}">${chs}</span>
+     return `<div class="hp-mqc"${c.k?` data-hk="${c.k}"`:''}${c.y?` data-y="${c.y}"`:''}><em>${c.c}・${c.n}</em>
+       <b data-px>${px}</b><span data-ch class="${cls}">${chs}</span>
        <svg viewBox="0 0 100 32" preserveAspectRatio="none" data-sp="${i}"></svg></div>`;
    }).join('');
    box.onclick=e=>{const r=e.target.closest('[data-hk]');if(!r)return;hset(r.dataset.hk);hfClose()};
@@ -4401,6 +4401,12 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
        ce.textContent=(c2>=0?'+':'')+c2.toFixed(2)+'%'; ce.className=c2>=0?'up':'dn';
      }).catch(function(){});
    });
+   mqYh().then(function(map){
+     cards.forEach(function(c){
+       if(!c.y||!map[c.y])return;
+       const n=box.querySelector('[data-y="'+c.y+'"]'); if(n) mqPaint(n,map[c.y]);
+     });
+   }).catch(function(){});
    const seed=(s)=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%997;return()=>{h=(h*1103515245+12345)%2147483648;return h/2147483648}};
    cards.forEach((c,i)=>{
      const svg=box.querySelector(`[data-sp="${i}"]`); if(!svg)return;
@@ -4877,32 +4883,65 @@ function hpFearAll(){
          el('#hpFear').firstChild.querySelector('span').textContent=FEAR[0].t }catch(e){}
   }).catch(function(){ const box=m.querySelector('#hpFGChart'); if(box) box.innerHTML='<div class="fbchart-sk">抓不到歷史資料，請稍後重開</div>' });
 }
+/* ---- 真實行情來源 ---- */
+const MQSRC='https://raw.githubusercontent.com/Gosu1-66/trading-su/main/data/yh.json';
+let MQC=null, MQT=0;
+function mqFmt(p){ if(p>=1000) return p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); if(Math.abs(p)<1) return p.toFixed(4); return p.toFixed(2) }
+function mqYh(){
+  if(MQC && Date.now()-MQT<180000) return Promise.resolve(MQC);
+  return fetch(MQSRC+'?t='+Math.floor(Date.now()/3e5)).then(function(r){return r.json()}).then(function(d){
+    const m={};
+    (d.rows||[]).forEach(function(x){ if(x.p!=null && x.o24){ m[x.s]={p:x.p, c:(x.p-x.o24)/x.o24*100, t:x.t} } });
+    MQC=m; MQT=Date.now(); return m;
+  });
+}
+function mqJina(sym){
+  return fetch('https://r.jina.ai/https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(sym)+'?interval=1d&range=5d')
+   .then(function(r){return r.text()}).then(function(tx){
+     const i=tx.indexOf('{"chart"'); if(i<0) return null;
+     const j=JSON.parse(tx.slice(i)); const meta=j.chart.result[0].meta;
+     const p=meta.regularMarketPrice, pc=meta.chartPreviousClose||meta.previousClose;
+     if(!isFinite(p)||!isFinite(pc)||!pc) return null;
+     return {p:p, c:(p-pc)/pc*100};
+   });
+}
+function mqPaint(node,o){ if(!node||!o)return;
+  const b=node.querySelector('[data-px]'), s=node.querySelector('[data-ch]')||node.querySelector('span');
+  if(b) b.textContent=mqFmt(o.p);
+  if(s){ s.textContent=(o.c>=0?'+':'')+o.c.toFixed(2)+'%'; s.className=o.c>=0?'up':'dn' }
+}
 const HPTSIG=[
- {t:1,code:'PLTR',name:'Palantir',chg:12.4,why:'跳空過前高・量 2.1 億',score:92,dir:'做多'},
- {t:1,code:'COIN',name:'Coinbase',chg:9.8,why:'日線三角突破・量 1.6 億',score:88,dir:'做多'},
- {t:2,code:'ZETA',name:'Zeta Global',chg:66.6,why:'放量反轉・量 1.3 億',score:8,dir:'做多'},
- {t:2,code:'SOFI',name:'SoFi',chg:5.2,why:'站上月線・量 9,800 萬',score:6,dir:'做多'},
- {t:2,code:'RKLB',name:'Rocket Lab',chg:4.1,why:'旗形收斂末端・量 7,200 萬',score:5,dir:'做多'},
- {t:2,code:'HOOD',name:'Robinhood',chg:3.7,why:'缺口未補・量 6,400 萬',score:4,dir:'做多'},
- {t:2,code:'MARA',name:'Marathon',chg:3.1,why:'底背離・量 5,100 萬',score:3,dir:'做多'},
- {t:3,code:'TSLA',name:'特斯拉',chg:-2.4,why:'跌破 20 日線・量 1.1 億',score:2,dir:'做空'},
- {t:3,code:'SMCI',name:'美超微',chg:-3.9,why:'頭肩頂成形・量 8,900 萬',score:1,dir:'做空'}
+ {t:1,code:'PLTR',name:'Palantir',why:'跳空過前高・量 2.1 億',score:92,dir:'做多'},
+ {t:1,code:'COIN',name:'Coinbase',why:'日線三角突破・量 1.6 億',score:88,dir:'做多'},
+ {t:2,code:'ZETA',name:'Zeta Global',why:'放量反轉・量 1.3 億',score:8,dir:'做多'},
+ {t:2,code:'SOFI',name:'SoFi',why:'站上月線・量 9,800 萬',score:6,dir:'做多'},
+ {t:2,code:'RKLB',name:'Rocket Lab',why:'旗形收斂末端・量 7,200 萬',score:5,dir:'做多'},
+ {t:2,code:'HOOD',name:'Robinhood',why:'缺口未補・量 6,400 萬',score:4,dir:'做多'},
+ {t:2,code:'MARA',name:'Marathon',why:'底背離・量 5,100 萬',score:3,dir:'做多'},
+ {t:3,code:'TSLA',name:'特斯拉',why:'跌破 20 日線・量 1.1 億',score:2,dir:'做空'},
+ {t:3,code:'SMCI',name:'美超微',why:'頭肩頂成形・量 8,900 萬',score:1,dir:'做空'}
 ];
 function hpT123All(k){
   const cnt=[0,0,0,0];
   HPTSIG.forEach(function(s){ cnt[s.t]++ });
   const cur=k||2;
   const rows=HPTSIG.filter(function(s){return s.t===cur}).map(function(s){
-    const up=s.chg>=0, cls=up?'up':'dn';
-    return '<div class="t3r" data-hk="'+s.code+'"><i>'+s.t+'</i><div class="t3m"><b>'+s.code+' <span class="'+cls+'">'+(up?'+':'')+s.chg.toFixed(2)+'%</span></b>'
+    return '<div class="t3r" data-hk="'+s.code+'" data-code="'+s.code+'"><i>'+s.t+'</i><div class="t3m"><b>'+s.code+' <span class="mu" data-ch>—</span></b>'
       +'<em>'+s.why+'</em></div><div class="t3s"><b>'+s.score+'</b><em>分</em></div><span class="t3c">›</span></div>';
   }).join('') || '<div class="hsempty">這一級今天沒有訊號</div>';
   const tabs='<div class="t3tabs"><button data-t3="1"'+(cur===1?' class="on"':'')+'>T1・'+cnt[1]+'</button>'
     +'<button data-t3="2"'+(cur===2?' class="on"':'')+'>T2・'+cnt[2]+'</button>'
     +'<button data-t3="3"'+(cur===3?' class="on"':'')+'>T3・'+cnt[3]+'</button></div>';
   const body=tabs+rows
-    +'<div class="hsnote">T1＝日線級突破（訊號少、勝率較高）；T2＝盤中放量與形態（數量多、要盯）；T3＝轉弱或做空名單。評分 0–100，分數越高代表量價配合越完整。點任一列可切到圖表。</div>';
+    +'<div class="hsnote">T1＝日線級突破（訊號少、勝率較高）；T2＝盤中放量與形態（數量多、要盯）；T3＝轉弱或做空名單。評分 0–100，分數越高代表量價配合越完整。漲跌為即時報價，點任一列可切到圖表。</div>';
   const m=hpSheet('hpT123','T1 / T2 / T3',cnt[1]+cnt[2]+cnt[3]+' 個訊號',body);
+  const need=HPTSIG.map(function(s){return s.code});
+  (function step(i){
+    if(i>=need.length) return;
+    mqJina(need[i]).then(function(o){
+      if(o){ m.querySelectorAll('[data-code="'+need[i]+'"]').forEach(function(r){ mqPaint(r,o) }) }
+    }).catch(function(){}).then(function(){ setTimeout(function(){ step(i+1) },350) });
+  })(0);
   m.onclick=function(e){
     const tb=e.target.closest('[data-t3]');
     if(tb){ m.classList.remove('on'); hpT123All(+tb.dataset.t3); return }
@@ -4914,30 +4953,43 @@ function hpT123All(k){
 }
 function hpMQAll(){
   const rows=[
-    {g:'加密',n:'BTC 永續',k:'BTCUSDT.P',p:null,ch:1.92},
-    {g:'加密',n:'ETH 永續',k:'ETHUSDT.P',p:null,ch:0.59},
-    {g:'加密',n:'SOL 永續',k:'SOLUSDT.P',p:null,ch:-1.14},
-    {g:'台股',n:'加權指數',p:'38,633.29',ch:-0.65},
-    {g:'台股',n:'台積電 2330',p:'2,120.00',ch:-0.47},
-    {g:'美股',n:'那斯達克 100',p:'26,841.86',ch:0.56},
-    {g:'美股',n:'標普 500',p:'7,264.79',ch:0.11},
-    {g:'美股',n:'費城半導體',p:'9,149.26',ch:2.41},
-    {g:'商品',n:'黃金',p:'3,820.70',ch:0.62},
-    {g:'商品',n:'原油 WTI',p:'82.49',ch:0.24},
-    {g:'外匯',n:'美元指數',p:'104.61',ch:-0.13},
-    {g:'匯率',n:'USD / TWD',p:'33.02',ch:0.18}
+    {g:'加密',n:'BTC 永續',k:'BTCUSDT.P',p:null,ch:null},
+    {g:'加密',n:'ETH 永續',k:'ETHUSDT.P',p:null,ch:null},
+    {g:'加密',n:'SOL 永續',k:'SOLUSDT.P',p:null,ch:null},
+    {g:'台股',n:'加權指數',y:'TWII',p:'38,633.29',ch:-0.65},
+    {g:'台股',n:'台積電 2330',y:'2330',p:'2,120.00',ch:-0.47},
+    {g:'美股',n:'那斯達克 100',y:'NDX',p:'26,841.86',ch:0.56},
+    {g:'美股',n:'標普 500',y:'SPX',p:'7,264.79',ch:0.11},
+    {g:'美股',n:'費城半導體',yx:'^SOX',p:'9,149.26',ch:2.41},
+    {g:'商品',n:'黃金',y:'GC',p:'3,820.70',ch:0.62},
+    {g:'商品',n:'原油 WTI',y:'CL',p:'82.49',ch:0.24},
+    {g:'外匯',n:'美元指數',y:'DXY',p:'104.61',ch:-0.13},
+    {g:'匯率',n:'USD / TWD',yx:'TWD=X',p:'33.02',ch:0.18}
   ];
   const body=rows.map(function(r){
     const t=r.k?hpGet(r.k):null;
     const px=r.p||(t?hfmt(t.p):"—");
     const ch=(r.ch==null)?(t?t.c:null):r.ch;
     const cls=ch==null?"":(ch>=0?"up":"dn");
-    const mq=r.k?" data-mq=\""+r.k.replace(".P","")+"\" data-hk=\""+r.k+"\"":"";
+    const mq=(r.k?" data-mq=\""+r.k.replace(".P","")+"\" data-hk=\""+r.k+"\"":(r.y?" data-y=\""+r.y+"\"":(r.yx?" data-yx=\""+r.yx+"\"":"")));
     return "<div class=\"mqr\""+mq+"><div class=\"mqg\"><em>"+r.g+"</em><b>"+r.n+"</b></div>"
       +"<div class=\"mqv\"><b data-px>"+px+"</b><em data-ch class=\""+cls+"\">"+(ch==null?"—":(ch>=0?"+":"")+ch.toFixed(2)+"%")+"</em></div></div>";
   }).join("");
   const m=hpSheet("hpMQ2","行情","12 檔",body
-    +"<div class=\"hsnote\">加密為即時報價（Binance／Bitget）；指數、商品與匯率是快照值，點列可切圖的只有加密永續合約。</div>");
+    +"<div class=\"hsnote\">加密為即時報價（Binance）。指數與商品取自 yh.json，GitHub Action 每小時更新一次；費城半導體與 USD/TWD 為即時代理抓取。點加密列可切到圖表。</div>");
+  mqYh().then(function(map){
+    rows.forEach(function(r){
+      if(!r.y||!map[r.y])return;
+      const n=m.querySelector("[data-y=\""+r.y+"\"]"); if(n) mqPaint(n,map[r.y]);
+    });
+  }).catch(function(){});
+  (function step(i){
+    const list=rows.filter(function(r){return !!r.yx});
+    if(i>=list.length) return;
+    mqJina(list[i].yx).then(function(o){
+      if(o){ const n=m.querySelector("[data-yx=\""+list[i].yx+"\"]"); if(n) mqPaint(n,o) }
+    }).catch(function(){}).then(function(){ setTimeout(function(){ step(i+1) },400) });
+  })(0);
   ["BTCUSDT","ETHUSDT","SOLUSDT"].forEach(function(sym){
     fetch("https://api.binance.com/api/v3/ticker/24hr?symbol="+sym).then(function(r){return r.json()}).then(function(d){
       const p2=parseFloat(d.lastPrice), c2=parseFloat(d.priceChangePercent);
@@ -4949,6 +5001,10 @@ function hpMQAll(){
       ce.className=c2>=0?"up":"dn";
     }).catch(function(){});
   });
+}
+ function hpT3Live(){
+  const row=document.querySelector('.hp-t3row[data-code]'); if(!row)return;
+  mqJina(row.dataset.code).then(function(o){ if(o) mqPaint(row,o) }).catch(function(){});
 }
  function hpSheets(){
    const map={fear:hpFearAll,t123:function(){hpT123All(2)},mq:hpMQAll};
@@ -4975,7 +5031,7 @@ function hpMQAll(){
  }
 
  /* ---- 啟動 ---- */
- hpTools(); hpSheets(); hpPtInit(); hpCal(); hpFq();
+ hpTools(); hpSheets(); hpT3Live(); hpPtInit(); hpCal(); hpFq();
  /* 手機第一次開站直接進首頁（市場頁），桌機維持圖表；同一分頁只自動開一次 */
  try{
    const wantHome=/[?&]home=1/.test(location.search);
