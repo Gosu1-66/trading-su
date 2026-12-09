@@ -195,7 +195,21 @@ nav{display:none}
 #mSrch .xl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff}
 #mSrch .sa{flex:none;width:28px;height:28px;font-size:18px;color:#8c8c8c;opacity:0}#mSrch .sr:hover .sa,#mSrch .sa.on{opacity:1}#mSrch .sa.on{color:#3179f5}
 #mSrch .sfoot{border:0;font-size:12px;color:#6a6a6a;padding:8px}
-@media(max-width:900px){#mSrch .sbox{border-radius:0;width:100%;height:100%}#mSrch .sr{padding:0 14px;gap:12px}#mSrch .sh{padding:12px 14px 6px}#mSrch .sc{padding:6px 14px 0}#mSrch .sbg{display:none}#mSrch .sa{opacity:1}#mSrch .sd{display:block}}
+@media(max-width:900px){#mSrch .sbox{border-radius:0;width:100%;height:100%}#mSrch .sr{padding:0 14px;gap:12px;height:56px}#mSrch .sh{padding:12px 14px 6px}#mSrch .sc{padding:6px 14px 0}#mSrch .sbg{display:none}#mSrch .sa{opacity:1}#mSrch .sd{display:block}
+ /* 手機：分類與交易所各一行、可橫向滑，不折行（照 TV） */
+ #mSrch .sc{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:7px;margin-top:0;padding-bottom:8px}
+ #mSrch .sc::-webkit-scrollbar{display:none}
+ #mSrch .sc .chip{flex:0 0 auto}
+ #mSrch #sCat{padding-top:10px}
+ #mSrch .se .sen{display:none}
+ #mSrch .se{gap:8px}
+ #mSrch .xl{width:22px;height:22px}
+ #mSrch .sr .cn{width:34px;height:34px;font-size:14px}
+ #mSrch .sm b{font-size:14.5px;font-weight:600;color:#f0f0f0}
+ #mSrch .sl2{font-size:12.5px;color:#9a9a9a}
+ #mSrch .sa{width:30px;height:30px;font-size:20px;color:#9a9a9a}
+ #mSrch .sa.on{color:#3179f5}
+}
 
 /* TV 浮動畫線工具列 */
 #dtb{background:#131313;border:0;border-radius:6px;box-shadow:0 0 2px #000,0 3px 6px rgba(0,0,0,.4);padding:4px;gap:2px;height:38px;box-sizing:border-box;color:#dbdbdb;transform:none;left:auto}
@@ -1822,7 +1836,7 @@ function renderSrch(soft){
   if(q&&A.b===B.b)return(mk(a)>mk(b)?1:mk(a)<mk(b)?-1:0)||ei(a)-ei(b);return(T[b].v||0)-(T[a].v||0)});
  const total=ks.length;ks=ks.slice(0,150);
  const hl=s=>{s=String(s);if(!q)return s;const i=s.toUpperCase().indexOf(q);return i<0?s:s.slice(0,i)+'<em>'+s.slice(i,i+q.length)+'</em>'+s.slice(i+q.length)};
- $('#sList').innerHTML=ks.map(k=>{const w=S.watch.includes(k),m=meta(k),e=ex(k);return `<div class="sr" data-k="${k}">${coin(k)}<div class="sm"><b>${hl(m.d)}</b><div class="sl2"><span class="sd">${hl(m.desc)}</span><i class="sbg">${typ(k)}</i></div></div><span class="se">${EXN[e]}${exLogo(e)}</span><button class="xb sa${w?' on':''}" data-add="${k}" aria-label="加入自選">${w?'✓':'＋'}</button></div>`}).join('')||`<p class="pad mu">${polled?'找不到符合的商品':'行情載入中…'}</p>`;
+ $('#sList').innerHTML=ks.map(k=>{const w=S.watch.includes(k),m=meta(k),e=ex(k);return `<div class="sr" data-k="${k}">${coin(k)}<div class="sm"><b>${hl(m.d)}</b><div class="sl2"><span class="sd">${hl(m.desc)}</span><i class="sbg">${typ(k)}</i></div></div><span class="se"><span class="sen">${EXN[e]}</span>${exLogo(e)}</span><button class="xb sa${w?' on':''}" data-add="${k}" aria-label="加入自選">${w?'✓':'＋'}</button></div>`}).join('')||`<p class="pad mu">${polled?'找不到符合的商品':'行情載入中…'}</p>`;
  $('#sFoot').textContent=EXO.map(e=>EXN[e]).join(' · ')+' · '+Object.keys(T).length.toLocaleString()+' 個商品'+(total>150?`（顯示前 150 個，共 ${total.toLocaleString()} 個符合）`:'');
 }
 
