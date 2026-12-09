@@ -4260,6 +4260,28 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
 .mqv em{display:block;font-style:normal;font-size:11px;font-variant-numeric:tabular-nums}
 .hsnote{font-size:11px;color:var(--mu);line-height:1.75;margin-top:16px}
 .hsempty{font-size:12.5px;color:var(--mu);padding:24px 0;text-align:center}
+/* 行事曆：選取日、事件強弱、附加數值 */
+.hp-cal .d.sel{background:rgba(120,170,255,.20);border-radius:9px;outline:1px solid rgba(120,170,255,.45)}
+.hp-ev em.hi{color:#f6465d}
+.hp-ev em.md{color:#f0a20c}
+.hp-evv{display:block;font-style:normal;font-size:11px;color:var(--mu);margin-top:2px}
+.hp-evm{color:var(--mu);font-size:12px}
+.hp-evc{flex:0 0 auto;font-style:normal;font-size:10px;line-height:16px;width:16px;text-align:center;border-radius:4px;background:rgba(127,127,127,.18);color:#a9adb4;margin-right:-4px}
+/* 選單：帳號登入 */
+.hpauth{margin:2px 13px 10px;padding:13px;border-radius:14px;background:#16181c;border:1px solid #2a2d33}
+.hpauth-u{display:flex;align-items:center;gap:11px}
+.hpauth-av{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:#2a2d33;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.hpauth-tx{flex:1;min-width:0}
+.hpauth-tx b{display:block;font-size:14.5px;color:#f2f3f5}
+.hpauth-tx em{display:block;font-style:normal;font-size:11.5px;color:#8b8f96;margin-top:2px}
+.hpauth-out{font-size:12px;color:#8b8f96;border:1px solid #34383f;border-radius:20px;padding:4px 11px}
+.hpauth-btns{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.hpauth-btns button{display:flex;align-items:center;gap:9px;justify-content:center;height:42px;border-radius:22px;border:1px solid #fff;background:#fff;color:#111;font-size:14px;font-weight:700;cursor:pointer}
+.hpauth-btns button[data-lgn=facebook]{background:#1877f2;border-color:#1877f2;color:#fff}
+.hpauth-btns button[data-lgn=apple]{background:#111;border-color:#3a3d43;color:#fff}
+.hpauth-btns .ico{font-weight:900;font-size:15px;line-height:1}
+.hpauth-btns .ico.g{background:conic-gradient(from -45deg,#ea4335,#fbbc05,#34a853,#4285f4,#ea4335);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hpauth-note{margin-top:9px;text-align:center;font-size:10.5px;color:#6f747c}
 </style>
 <script>
 (function(){
@@ -4433,25 +4455,124 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
    '12-09':[['09:00','紐西蘭央行利率決議','★★'],['09:00','貨幣政策聲明','★★'],['09:30','中國 CPI','★★'],['10:00','紐西蘭央行記者會','★']],
    '12-10':[['21:30','美國 CPI','★★★'],['23:00','美國 批發庫存','★']],
    '12-11':[['20:45','歐洲央行利率決議','★★★'],['21:30','美國 初請失業金','★★']]};
+ const CALSRC='https://raw.githubusercontent.com/Gosu1-66/trading-su/main/data/cal_ff.json';
+ let CALROWS=null, CALSEL=null, CALBUSY=null;
+ function calTp(dt){
+   const s=dt.toLocaleString('sv-SE',{timeZone:'Asia/Taipei'}); // 2026-12-10 21:30:00
+   return {d:s.slice(0,10), t:s.slice(11,16)};
+ }
+ function calParseFF(txt){
+   const i=txt.indexOf('Markdown Content:');
+   const s=txt.indexOf('[', i<0?0:i), e=txt.lastIndexOf(']');
+   if(s<0||e<=s) return [];
+   const arr=JSON.parse(txt.slice(s,e+1));
+   const out=[];
+   arr.forEach(function(it){
+     const dt=new Date(it.date); if(isNaN(dt.getTime()))return;
+     const k=calTp(dt);
+     out.push({d:k.d,t:k.t,c:it.country||'',im:it.impact||'',ti:it.title||'',f:it.forecast||'',p:it.previous||'',a:it.actual||''});
+   });
+   out.sort(function(a,b){ return (a.d+a.t).localeCompare(b.d+b.t) });
+   return out;
+ }
+ function calCache(){ try{ const o=JSON.parse(localStorage.getItem('su_cal')||'null'); if(o&&Date.now()-o.t<1800000&&o.rows&&o.rows.length) return o.rows }catch(e){} return null }
+ function calCacheSave(rows){ try{ localStorage.setItem('su_cal',JSON.stringify({t:Date.now(),rows:rows})) }catch(e){} }
+ function calLoad(){
+   if(CALBUSY) return CALBUSY;
+   const c=calCache(); if(c){ CALROWS=c; return Promise.resolve(c) }
+   const urls=[
+     'https://r.jina.ai/https://nfs.faireconomy.media/ff_calendar_thisweek.json',
+     'https://r.jina.ai/https://nfs.faireconomy.media/ff_calendar_nextweek.json'
+   ];
+   CALBUSY=Promise.all(urls.map(function(u){
+     return fetch(u).then(function(r){return r.text()}).then(function(t){return calParseFF(t)}).catch(function(){return []});
+   })).then(function(list){
+     const all=[]; list.forEach(function(a){ a.forEach(function(x){ all.push(x) }) });
+     if(all.length){ CALROWS=all; calCacheSave(all); return all }
+     return fetch(CALSRC+'?t='+Math.floor(Date.now()/6e5)).then(function(r){return r.json()}).then(function(d){
+       CALROWS=(d.rows||[]); return CALROWS;
+     });
+   }).catch(function(){ CALROWS=CALROWS||[]; return CALROWS });
+   return CALBUSY;
+ }
+ function calStars(im){ return im==='High'?'★★★':im==='Medium'?'★★':'★' }
+ function calCN(s){
+   let x=String(s||'');
+   const dict=[
+     ['Federal Funds Rate','美聯儲基準利率'],['FOMC Statement','FOMC 利率決議'],
+     ['FOMC Economic Projections','FOMC 經濟預測'],['FOMC Press Conference','FOMC 記者會'],
+     ['Non-Farm Employment Change','非農就業'],['ADP Employment Change','ADP 就業'],
+     ['Unemployment Rate','失業率'],['Unemployment Claims','初請失業金'],
+     ['Average Hourly Earnings','平均時薪'],['Retail Sales','零售銷售'],
+     ['Core CPI','核心 CPI'],['CPI','CPI'],['Core PPI','核心 PPI'],['PPI','PPI'],
+     ['Core PCE','核心 PCE'],['PCE','PCE'],
+     ['GDP','GDP'],['ISM Manufacturing','ISM 製造業'],['ISM Services','ISM 服務業'],
+     ['Crude Oil Inventories','原油庫存'],['Natural Gas Storage','天然氣庫存'],
+     ['Monetary Policy Assessment','貨幣政策評估'],['Monetary Policy','貨幣政策'],
+     ['Policy Rate','政策利率'],['Interest Rate Decision','利率決議'],
+     ['Press Conference','記者會'],['Speaks','發表講話'],['Speech','講話'],
+     ['Consumer Confidence','消費者信心'],['Building Permits','建築許可'],
+     ['Trade Balance','貿易收支'],['Industrial Production','工業生產'],
+     ['German','德國'],['French','法國'],['Japan','日本'],['China','中國'],
+     ['Eurogroup','歐元集團'],['ECB','ECB'],['BOJ','日本央行'],['BOE','英國央行']
+   ];
+   dict.forEach(function(p){ x=x.split(p[0]).join(p[1]) });
+   x=x.replace(/\bm\/m\b/g,'月率').replace(/\by\/y\b/g,'年率').replace(/\bq\/q\b/g,'季率');
+   return x;
+ }
+ const CALC={USD:'美',EUR:'歐',CNY:'中',JPY:'日',GBP:'英',CHF:'瑞',AUD:'澳',CAD:'加',NZD:'紐',HKD:'港'};
+ function calPaintEvents(){
+   const y=HP.calY, m=HP.calM, d=CALSEL||1;
+   const k=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+   const now=new Date();
+   const isT=(y===now.getFullYear()&&m===now.getMonth()&&d===now.getDate());
+   el('#hpEvHd').textContent=(m+1)+' 月 '+d+' 日'+(isT?'・今天':'');
+   if(!CALROWS){ el('#hpEvs').innerHTML='<div class="hp-ev"><b>—</b><span>日曆載入中…</span><em></em></div>'; return }
+   const rank={High:3,Medium:2,Low:1};
+   const rows=CALROWS.filter(function(r){return r.d===k});
+   rows.sort(function(a,b){ return (rank[b.im]||0)-(rank[a.im]||0) || String(a.t).localeCompare(String(b.t)) });
+   if(!rows.length){ el('#hpEvs').innerHTML='<div class="hp-ev"><b>—</b><span>這天沒有排定的數據</span><em></em></div>'; return }
+   const show=rows.slice(0,12);
+   let html=show.map(function(r){
+     const cls=r.im==='High'?'hi':r.im==='Medium'?'md':'';
+     const bits=[];
+     if(r.a) bits.push('公佈 '+r.a);
+     if(r.f) bits.push('預期 '+r.f);
+     if(r.p) bits.push('前值 '+r.p);
+     return '<div class="hp-ev"><b>'+(r.t||'—')+'</b><i class="hp-evc">'+(CALC[r.c]||r.c||'')+'</i><span>'+calCN(r.ti)+(bits.length?'<em class="hp-evv">'+bits.join('　')+'</em>':'')+'</span><em class="'+cls+'">'+calStars(r.im)+'</em></div>';
+   }).join('');
+   if(rows.length>show.length) html+='<div class="hp-ev"><b></b><span class="hp-evm">還有 '+(rows.length-show.length)+' 項</span><em></em></div>';
+   el('#hpEvs').innerHTML=html;
+ }
  function hpCal(){
    const W=['一','二','三','四','五','六','日'];
    el('#hpCalW').innerHTML=W.map(w=>`<div class="w">${w}</div>`).join('');
    const y=HP.calY,m=HP.calM,first=new Date(y,m,1).getDay(),off=(first+6)%7,days=new Date(y,m+1,0).getDate();
    el('#hpCalT').textContent=`${y} 年 ${m+1} 月`;
-   const marks={}; // 示範事件點
-   [[2,'o'],[5,'g'],[8,'o'],[11,'r'],[17,'o'],[22,'r'],[25,'o'],[29,'r']].forEach(([d,c])=>marks[d]=[c]);
+   const now=new Date();
+   const isCur=(y===now.getFullYear()&&m===now.getMonth());
+   if(!CALSEL) CALSEL=isCur?now.getDate():1;
+   const imps={};
+   (CALROWS||[]).forEach(function(r){
+     const t=new Date(r.d+'T00:00:00');
+     if(t.getFullYear()===y&&t.getMonth()===m){
+       const d=t.getDate(), lv=r.im==='High'?3:(r.im==='Medium'?2:1);
+       imps[d]=Math.max(imps[d]||0,lv);
+     }
+   });
    let h=''; for(let i=0;i<off;i++)h+='<div class="d mute">0</div>';
-   const today=(y===new Date().getFullYear()&&m===new Date().getMonth())?new Date().getDate():0;
    for(let d=1;d<=days;d++){
-     const ms=(marks[d]||[]).map(c=>`<i class="${c==='o'?'o':c==='g'?'g':''}"></i>`).join('');
-     h+=`<div class="d ${d===today?'today':''}" data-d="${d}">${d}<div class="ds">${ms}</div></div>`;
+     const lv=imps[d]||0;
+     const ms=lv>=3?'<i class="o"></i>':(lv===2?'<i class="g"></i>':'');
+     h+=`<div class="d ${(isCur&&d===now.getDate())?'today':''} ${d===CALSEL?'sel':''}" data-d="${d}">${d}<div class="ds">${ms}</div></div>`;
    }
    el('#hpCalD').innerHTML=h;
-   el('#hpEvHd').textContent=`${m+1} 月 ${today||1} 日・今天`;
-   const key=String(m+1).padStart(2,'0')+'-'+String(today||1).padStart(2,'0');
-   const evs=EV[key]||[['—','今日無重大事件','']];
-   el('#hpEvs').innerHTML=evs.map(e=>`<div class="hp-ev"><b>${e[0]}</b><span>${e[1]}</span><em>${e[2]}</em></div>`).join('');
+   calPaintEvents();
+   if(!CALROWS) calLoad().then(function(){ hpCal() }).catch(function(){
+     el('#hpEvs').innerHTML='<div class="hp-ev"><b>—</b><span>日曆抓取失敗，稍後重試</span><em></em></div>';
+   });
  }
+ el('#hpCalD').onclick=e=>{const t=e.target.closest('[data-d]');if(!t)return;CALSEL=+t.dataset.d;hpCal()};
  el('#hpCalPrev').onclick=()=>{HP.calM--;if(HP.calM<0){HP.calM=11;HP.calY--}hpCal()};
  el('#hpCalNext').onclick=()=>{HP.calM++;if(HP.calM>11){HP.calM=0;HP.calY++}hpCal()};
 
@@ -4531,8 +4652,8 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
    if(!m){
      m=document.createElement('div'); m.id='hpMenu';
      m.innerHTML=`<div class="in">
-       <div class="ttl">選單</div>
-       <div class="sub">SU Trading・手機版</div>
+       <div class="ttl">帳號</div>
+       <div class="hpauth" id="hpAuth"></div>
        <div class="slab">圖表</div>
        <div class="ml">
          <div class="mi" data-a="back"><i>⌂</i><b>回到首頁</b><span>›</span></div>
@@ -4547,10 +4668,26 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
          <div class="mi" data-a="help"><i>?</i><b>使用說明</b><span>›</span></div>
          <div class="mi" data-a="ver"><i>i</i><b>版本資訊</b><span>›</span></div>
        </div>
-       <div class="ver">SU Trading・首頁 v1</div>
+       <div class="ver">SU Trading・首頁 v2</div>
      </div>`;
      document.body.appendChild(m);
      m.onclick=e=>{
+       const lb=e.target.closest('[data-lgn]');
+       if(lb){
+         const pv=lb.dataset.lgn;
+         const nm={google:'Google',facebook:'Facebook',apple:'Apple'}[pv];
+         const col={google:'#4285f4',facebook:'#1877f2',apple:'#111'}[pv];
+         lb.disabled=true; lb.innerHTML='<span class="ico">…</span>正在連線 '+nm;
+         setTimeout(function(){
+           hpAuthSave({pv:nm,name:'SU 用戶',ini:'SU',color:col});
+           hpAuthRender(); hpToast('已用 '+nm+' 登入（示範）');
+         },900);
+         return;
+       }
+       if(e.target.closest('[data-lgo]')){
+         try{ localStorage.removeItem('su_auth') }catch(x){}
+         hpAuthRender(); hpToast('已登出'); return;
+       }
        const it=e.target.closest('[data-a]'); if(!it)return;
        const a=it.dataset.a; m.classList.remove('on'); HP.menu=false;
        setTimeout(()=>{try{
@@ -4566,6 +4703,26 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
      };
    }
    m.classList.add('on'); HP.menu=true;
+   hpAuthRender();
+ }
+ function hpAuthState(){ try{ return JSON.parse(localStorage.getItem('su_auth')||'null') }catch(e){ return null } }
+ function hpAuthSave(o){ try{ localStorage.setItem('su_auth',JSON.stringify(o)) }catch(e){} }
+ function hpAuthRender(){
+   const box=el('#hpAuth'); if(!box)return;
+   const s=hpAuthState();
+   if(s){
+     box.innerHTML='<div class="hpauth-u"><div class="hpauth-av" style="background:'+s.color+'">'+s.ini+'</div>'
+       +'<div class="hpauth-tx"><b>'+s.name+'</b><em>已用 '+s.pv+' 登入</em></div>'
+       +'<span class="hpauth-out" data-lgo="1">登出</span></div>';
+   }else{
+     box.innerHTML='<div class="hpauth-u"><div class="hpauth-av">?</div>'
+       +'<div class="hpauth-tx"><b>尚未登入</b><em>登入後同步自選、持倉與提醒</em></div></div>'
+       +'<div class="hpauth-btns">'
+       +'<button data-lgn="google"><span class="ico g">G</span>用 Google 繼續</button>'
+       +'<button data-lgn="facebook"><span class="ico f">f</span>用 Facebook 繼續</button>'
+       +'<button data-lgn="apple"><svg class="ico a" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" style="vertical-align:-2px"><path d="M16.4 12.9c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.5 2 1-.04 1.4-.6 2.6-.6 1.2 0 1.5.6 2.6.6 1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3-.02-.02-2.1-.8-2.2-3zM14.6 6.6c.5-.7.9-1.6.8-2.5-.8.03-1.8.5-2.4 1.2-.5.6-.9 1.5-.8 2.4.9.07 1.8-.4 2.4-1.1z"/></svg>用 Apple 繼續</button>'
+       +'</div><div class="hpauth-note">示範登入介面，尚未接真實 OAuth</div>';
+   }
  }
 
  /* ---- 大師持倉詳情 ---- */
