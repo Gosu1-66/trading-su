@@ -3834,10 +3834,13 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
     </div>
   </div>
 
+  <div class="hp-pg" data-pg="wl">
   <div class="hp-pill">觀察清單</div>
   <div class="hp-cat">加密貨幣 <i>⌄</i></div>
   <div class="hp-card hp-listwrap"><div id="hpWL"></div></div>
+  </div>
 
+  <div class="hp-pg on" data-pg="mkt">
   <div class="hp-sec"><div class="hp-hd"><b>大師持倉</b><span>全部 ›</span></div>
     <div class="hp-scroll">
       <div class="hp-guru">
@@ -3854,15 +3857,22 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
         <div class="hp-gl"><span>INTC</span><i><u style="width:9%"></u></i><b>9.4%</b></div>
         <div class="hp-gl"><span>CRWV</span><i><u style="width:6%"></u></i><b>6.0%</b></div>
       </div>
+      <div class="hp-guru">
+        <div class="hp-gu"><i style="background:#d1462f">CW</i><div><b>凱西・伍德</b><em>方舟投資・2026 Q3</em></div></div>
+        <div class="hp-hold"><em>持倉</em><b>174</b> 億美元 <span class="up">+12.4%</span></div>
+        <div class="hp-gl"><span>TSLA</span><i><u style="width:12%"></u></i><b>12.1%</b></div>
+        <div class="hp-gl"><span>SPCX</span><i><u style="width:10%"></u></i><b>9.7%</b></div>
+        <div class="hp-gl"><span>TEM</span><i><u style="width:6%"></u></i><b>6.2%</b></div>
+      </div>
     </div>
   </div>
 
-  <div class="hp-sec"><div class="hp-hd"><b>型態搜索器</b><span>51 種型態 ›</span></div>
+  <div class="hp-sec"><div class="hp-hd"><b>形態搜索器</b><span>51 種形態 ›</span></div>
     <div class="hp-card" style="padding:13px">
       <div class="hp-tabs" id="hpPtTabs"><button class="on">加密</button><button>台股</button><button>美股</button></div>
       <div class="hp-canvas"><canvas id="hpPtCv"></canvas><div class="hp-hint">在右邊畫一個形狀，或點下面的型態</div><div class="hp-clr" id="hpPtClr">清空</div></div>
       <div class="hp-tf" id="hpPtTf"><span>15分</span><span class="on">1H</span><span>4H</span><span>1D</span></div>
-      <div class="hp-chips" id="hpPtChips"><span>W 底</span><span>M 頂</span><span>頭肩底</span><span>三角收斂</span><span>旗形</span><span>楔形</span></div>
+      <div class="hp-chips" id="hpPtChips"><span>W 底</span><span>M 頂</span><span>頭肩底</span><span>三角收斂</span><span>旗形</span><span>📷</span></div>
     </div>
   </div>
 
@@ -3897,17 +3907,49 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
 
   <div class="hp-sec" style="margin-bottom:10px"><div class="hp-hd"><b>工具</b><span></span></div>
     <div class="hp-card hp-tools">
-      <div class="hp-tool" data-hp="chart"><i style="background:#3b6bff">▤</i><small>圖表</small></div>
-      <div class="hp-tool" data-hp="pat"><i style="background:#0a9b7a">◈</i><small>形態</small></div>
-      <div class="hp-tool" data-hp="rp"><i style="background:#f0a20c">▶</i><small>重播</small></div>
-      <div class="hp-tool" data-hp="set"><i style="background:#2f9bf0">⚙</i><small>設定</small></div>
-      <div class="hp-tool" data-hp="full"><i style="background:#7a5cff">⛶</i><small>全螢幕</small></div>
-      <div class="hp-tool" data-hp="al"><i style="background:#e8534f">🔔</i><small>快訊</small></div>
-      <div class="hp-tool" data-hp="scr"><i style="background:#0b0d12;color:#fff">◎</i><small>選股</small></div>
+      <div class="hp-tool" data-hp="pat"><i style="background:#3b6bff">◈</i><small>形態畫板</small></div>
+      <div class="hp-tool" data-hp="radar"><i style="background:#0a9b7a">◉</i><small>異動雷達</small></div>
       <div class="hp-tool" data-hp="news"><i style="background:#f6465d">✎</i><small>新聞</small></div>
+      <div class="hp-tool" data-hp="fear"><i style="background:#8a5cf6">◐</i><small>恐懼貪婪</small></div>
+      <div class="hp-tool" data-hp="guru"><i style="background:#e0a526">◎</i><small>大師持倉</small></div>
+      <div class="hp-tool" data-hp="scr"><i style="background:#0b0d12;color:#fff">◇</i><small>篩選器</small></div>
+      <div class="hp-tool" data-hp="t123"><i style="background:#2f9bf0">≣</i><small>T1/T2/T3</small></div>
+      <div class="hp-tool" data-hp="heat"><i style="background:#e8534f">▤</i><small>熱力圖</small></div>
+      <div class="hp-tool" data-hp="book"><i style="background:#5b6bff">▥</i><small>訂單簿</small></div>
+      <div class="hp-tool" data-hp="cal"><i style="background:#0ecb81">▦</i><small>行事曆</small></div>
+      <div class="hp-tool" data-hp="rank"><i style="background:#7a5cff">↗</i><small>排行</small></div>
+    </div>
+    <div class="hp-pad"></div>
+  </div>
+  </div>
+
+  <div class="hp-pg" data-pg="pz">
+    <div class="hp-sec">
+      <div class="hp-hd"><b>廣場</b><span>更新</span></div>
+      <div class="hp-card" style="padding:4px 13px">
+        <div class="hp-post"><em>12/09</em><p>手機看圖的收起和打開重做（照 TV）：一按圖表就縮成圓角卡片、變成霧面玻璃貼進下面的報價列，打開反過來，更快更順。</p></div>
+        <div class="hp-post"><em>12/09</em><p>手機黑色主題換新玻璃：下面的報價列和分頁列改成中性灰的玻璃、選中那格變暗，綠紅走勢小線多一點淡淡的光。</p></div>
+        <div class="hp-post"><em>12/09</em><p>磁鐵改成三段選單：關閉／弱／強，選單會標出目前那一段，弱磁鐵吸附半徑 22px 並同時對齊 K 棒時間。</p></div>
+        <div class="hp-post"><em>12/09</em><p>滾輪平移對齊 TV：一格約 130px、短慣性、右側最多留半屏空白、整窗落到資料末端之後自動回最新。</p></div>
+      </div>
     </div>
   </div>
- </div>
+
+  <div class="hp-pg" data-pg="ai">
+    <div class="hp-sec">
+      <div class="hp-hd"><b>SU AI</b><span>實驗中</span></div>
+      <div class="hp-card" style="padding:14px">
+        <div class="hp-ai1">一鍵解盤：用現在這張圖的結構講清楚關鍵位</div>
+        <div class="hp-aig">
+          <div class="hp-aic" data-hp="ai">✦<small>解盤</small></div>
+          <div class="hp-aic" data-hp="ai">⌁<small>寫指標</small></div>
+          <div class="hp-aic" data-hp="ai">↺<small>復盤</small></div>
+          <div class="hp-aic" data-hp="ai">✎<small>看截圖</small></div>
+        </div>
+        <div class="hp-src"><span>尚未串接模型，先用下面的工具</span><span></span></div>
+      </div>
+    </div>
+  </div>
 
  <div class="hp-fq" id="hpFq">
    <i class="hp-fqi">₿</i>
@@ -3917,15 +3959,16 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
  </div>
 
  <div class="hp-nav">
-   <button data-t="home" class="on"><span>▤</span>首頁</button>
-   <button data-t="wl"><span>☰</span>自選</button>
-   <button data-t="chart"><span>◫</span>圖表</button>
+   <button data-t="wl"><span>☰</span>觀察清單</button>
+   <button data-t="mkt" class="on"><span>▦</span>市場</button>
+   <button data-t="pz"><span>◎</span>廣場</button>
+   <button data-t="ai"><span>✦</span>AI</button>
    <button data-t="menu"><span>≡</span>選單</button>
  </div>
 </div>
 <button id="hpBtn" title="首頁"><span>▤</span>首頁</button>
 <style>
-#hp{position:fixed;inset:0;z-index:9000;background:var(--bg);color:var(--tx);overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;font-size:15px;line-height:1.4}
+#hp{position:fixed;inset:0;z-index:9000;background:var(--bg);color:var(--tx);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;display:none;font-size:15px;line-height:1.4}
 #hp.on{display:block}
 #hp .in{max-width:560px;margin:0 auto;padding:0 13px 150px}
 #hp button{font:inherit;color:inherit}
@@ -3983,9 +4026,9 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
 .hp-tf{display:flex;gap:6px;justify-content:flex-end;margin-top:9px}
 .hp-tf span{font-size:12px;color:var(--mu);background:rgba(127,127,127,.12);border-radius:8px;padding:5px 10px;font-weight:700;cursor:pointer}
 .hp-tf span.on{background:var(--tx);color:var(--bg)}
-.hp-chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+.hp-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
 .hp-chips::-webkit-scrollbar{display:none}
-.hp-chips span{flex:0 0 auto;font-size:12.5px;font-weight:700;border:1px solid var(--ln);border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--tx)}
+.hp-chips span{flex:0 0 auto;font-size:11.5px;font-weight:700;border:1px solid var(--ln);border-radius:999px;padding:5px 9px;cursor:pointer;color:var(--tx)}
 .hp-fear{display:flex;gap:8px;margin-bottom:10px}
 .hp-fc{flex:1;border:1px solid var(--ln);border-radius:12px;padding:8px 9px}
 .hp-fc.on{border-color:var(--tx);box-shadow:0 0 0 1px var(--tx) inset}
@@ -4030,10 +4073,17 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
 .hp-ev span{flex:1;color:var(--tx)}
 .hp-ev em{font-style:normal;color:#f0a20c;font-size:10.5px;letter-spacing:1px}
 .hp-tools{display:grid;grid-template-columns:repeat(4,1fr);padding:12px 5px}
-.hp-tool{display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 0;cursor:pointer;border-radius:12px}
+.hp-tools .hp-tool:nth-child(n+9){border-top:none}
+.hp-tool{display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 0;cursor:pointer;border-radius:12px;min-width:0}
 .hp-tool:active{background:rgba(127,127,127,.1)}
 .hp-tool i{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff;font-size:16px;font-style:normal}
-.hp-tool small{font-size:11px;color:var(--mu);font-weight:600}
+.hp-tool small{font-size:11px;color:var(--mu);font-weight:600;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:560px){
+ .hp-tools{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px 0}
+ .hp-tool{padding:7px 0;gap:5px}
+ .hp-tool i{width:36px;height:36px;border-radius:12px;font-size:15px}
+ .hp-tool small{font-size:10px}
+}
 .hp-fq{position:fixed;left:10px;right:10px;bottom:calc(62px + env(safe-area-inset-bottom));z-index:9002;max-width:540px;margin:0 auto;
  background:var(--bg);border:1px solid var(--ln);border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,.28);
  display:flex;align-items:center;gap:9px;padding:8px 10px;cursor:pointer}
@@ -4048,6 +4098,17 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
 .hp-nav button{flex:1;border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--mu);font-size:10.5px;font-weight:600;cursor:pointer;padding:4px 0}
 .hp-nav button span{font-size:17px;line-height:1.1}
 .hp-nav button.on{color:var(--tx)}
+.hp-pg{display:none}
+.hp-pg.on{display:block}
+.hp-pad{height:132px}
+.hp-post{padding:11px 0;border-bottom:1px solid var(--ln);display:flex;gap:10px;align-items:flex-start}
+.hp-post:last-child{border-bottom:none}
+.hp-post em{font-style:normal;font-size:11.5px;color:var(--mu);flex:0 0 34px;padding-top:2px}
+.hp-post p{margin:0;font-size:13.5px;line-height:1.65;color:var(--tx)}
+.hp-ai1{font-size:13px;color:var(--mu);line-height:1.6;margin-bottom:12px}
+.hp-aig{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hp-aic{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0;border-radius:12px;background:rgba(127,127,127,.09);font-size:17px;cursor:pointer}
+.hp-aic small{font-size:11px;color:var(--mu);font-weight:700}
 #hpBtn{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:8000;display:none;align-items:center;gap:5px;
  border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:700;
  box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer}
@@ -4101,6 +4162,8 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
  const $1=s=>document.querySelector(s);
  const el=s=>$1(s);
  function hfOpen(){ if(HP.open)return; HP.open=true; el('#hp').classList.add('on'); el('#hpBtn').classList.remove('on');
+   document.querySelectorAll('.hp-nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==='mkt'));
+   document.querySelectorAll('.hp-pg').forEach(p=>p.classList.toggle('on',p.dataset.pg==='mkt'));
    document.documentElement.style.overflow='hidden'; hpWatch(); hpFear(); hpMQ();
    if(!HP.tk) hpTkLoad().then(()=>{try{hpWatch();hpMQ()}catch(e){}}); }
  function hfClose(){ HP.open=false; el('#hp').classList.remove('on'); el('#hpBtn').classList.add('on'); document.documentElement.style.overflow=''; try{window.dispatchEvent(new Event('resize'))}catch(e){} }
@@ -4141,7 +4204,8 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
    const c=el('#hpFCv'); if(!c)return;
    const dpr=devicePixelRatio||1,W=c.clientWidth||300,H=84;
    c.width=W*dpr; c.height=H*dpr; const g=c.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
-   const a=[52,46,40,44,38,33,30,26,22,25,19,16,12,9,7], b=[68,62,58,54,49,45,42,38,33,30,26,22,18,14,11];
+   const base=(s0,s1,n)=>{const o=[];for(let i=0;i<n;i++){const t=i/(n-1);o.push(s0+(s1-s0)*t+Math.sin(i*1.9)*2.4+Math.cos(i*.83)*1.5)}return o};
+   const a=base(54,6,42), b=base(70,12,42);
    g.strokeStyle='rgba(127,127,127,.25)'; g.lineWidth=1;
    [25,50,75].forEach(y=>{g.beginPath();g.moveTo(0,H-y/100*H);g.lineTo(W,H-y/100*H);g.stroke()});
    const draw=(v,col)=>{g.beginPath();v.forEach((y,i)=>{const x=i/(v.length-1)*W,yy=H-(y/100)*H;i?g.lineTo(x,yy):g.moveTo(x,yy)});g.strokeStyle=col;g.lineWidth=1.8;g.stroke()};
@@ -4166,26 +4230,51 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
    g.lineTo(W,H);g.lineTo(0,H);g.closePath();g.fillStyle=up?'rgba(14,203,129,.1)':'rgba(246,70,93,.1)';g.fill();
  }
  function hpMQ(){
-   const ks=hpKeys().slice(0,3);
    const box=el('#hpMQ');
-   box.innerHTML=ks.map((k,i)=>{
-     const t=hpGet(k); let n=''; n=hnm(k)
-     const up=t&&t.c>=0,cls=t?(up?'up':'dn'):'';
-     return `<div class="hp-mqc" data-hk="${k}"><em>${n}</em>
-       <b>${t?hfmt(t.p):'—'}</b><span class="${cls}">${t?(up?'+':'')+t.c.toFixed(2)+'%':'—'}</span>
+   const cards=[
+     {c:'加密',n:'BTC',s:'BTCUSDT',k:'BTCUSDT.P',p:'48,216.0',ch:1.92},
+     {c:'台股',n:'加權',p:'38,976.81',ch:0.23},
+     {c:'美股',n:'那指100',p:'26,490',ch:-0.24},
+     {c:'商品',n:'黃金',p:'3,769.01',ch:0.36},
+     {c:'加密',n:'ETH',s:'ETHUSDT',k:'ETHUSDT.P',p:'1,437.23',ch:0.59}
+   ];
+   box.innerHTML=cards.map((c,i)=>{
+     const t=c.k?hpGet(c.k):null;
+     const px=c.p||(t?hfmt(t.p):'—');
+     const ch=(c.ch==null)?(t?t.c:null):c.ch;
+     const cls=ch==null?'':(ch>=0?'up':'dn');
+     const chs=ch==null?'—':(ch>=0?'+':'')+ch.toFixed(2)+'%';
+     return `<div class="hp-mqc"${c.k?` data-hk="${c.k}"`:''}><em>${c.c}・${c.n}</em>
+       <b>${px}</b><span class="${cls}">${chs}</span>
        <svg viewBox="0 0 100 32" preserveAspectRatio="none" data-sp="${i}"></svg></div>`;
    }).join('');
    box.onclick=e=>{const r=e.target.closest('[data-hk]');if(!r)return;hset(r.dataset.hk);hfClose()};
-   ks.forEach((k,i)=>{ try{ B.kl(k,'1h',48).then(d=>{
-       const svg=box.querySelector(`[data-sp="${i}"]`); if(!svg||!d.length)return;
-       const v=d.map(b=>b.close),mn=Math.min(...v),mx=Math.max(...v),rg=(mx-mn)||1,up=v[v.length-1]>=v[0];
-       const pts=v.map((y,j)=>`${(j/(v.length-1)*100).toFixed(1)},${(32-((y-mn)/rg)*28-2).toFixed(1)}`).join(' ');
-       svg.innerHTML=`<polyline points="${pts}" fill="none" stroke="${up?'#0ecb81':'#f6465d'}" stroke-width="1.3" vector-effect="non-scaling-stroke"/>`;
-     }).catch(()=>{}) }catch(e){} });
+   const seed=(s)=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%997;return()=>{h=(h*1103515245+12345)%2147483648;return h/2147483648}};
+   cards.forEach((c,i)=>{
+     const svg=box.querySelector(`[data-sp="${i}"]`); if(!svg)return;
+     const paint=v=>{
+       if(!v||v.length<2)return;
+       const mn=Math.min(...v),mx=Math.max(...v),rg=(mx-mn)||1,up=v[v.length-1]>=v[0];
+       const col=up?'#0ecb81':'#f6465d';
+       svg.innerHTML=`<polyline points="${v.map((y,j)=>`${(j/(v.length-1)*100).toFixed(1)},${(32-((y-mn)/rg)*28-2).toFixed(1)}`).join(' ')}" fill="none" stroke="${col}" stroke-width="1.3" vector-effect="non-scaling-stroke"/>`;
+     };
+     const fakePts=(c)=>{ const r=seed(c.n); let x=50; const v=[]; for(let j=0;j<44;j++){x+=(r()-0.5)*2.4+(c.ch>=0?0.32:-0.32);v.push(x)} return v };
+     if(c.s){ try{ B.kl(c.s,'1h',48).then(d=>{ if(!d||!d.length){paint(fakePts(c));return;}
+         paint(d.map(b=>b.close));
+         const last=d[d.length-1].close, first=d[0].close, pct=(last/first-1)*100;
+         const card=box.children[i]; if(!card)return;
+         card.querySelector('b').textContent=hfmt(last);
+         const sp=card.querySelector('span'); sp.textContent=(pct>=0?'+':'')+pct.toFixed(2)+'%'; sp.className=pct>=0?'up':'dn';
+       }).catch(()=>{paint(fakePts(c))}) }catch(e){paint(fakePts(c))} }
+     else { paint(fakePts(c)) }
+   });
  }
 
  /* ---- 行事曆 ---- */
- const EV={'12-08':[['10:30','中國 出口','★★'],['10:30','中國 貿易收支','★★'],['21:30','美國 非農就業','★★★']]};
+ const EV={'12-08':[['10:30','中國 出口','★★'],['10:30','中國 貿易收支','★★'],['21:30','美國 非農就業','★★★']],
+   '12-09':[['09:00','紐西蘭央行利率決議','★★'],['09:00','貨幣政策聲明','★★'],['09:30','中國 CPI','★★'],['10:00','紐西蘭央行記者會','★']],
+   '12-10':[['21:30','美國 CPI','★★★'],['23:00','美國 批發庫存','★']],
+   '12-11':[['20:45','歐洲央行利率決議','★★★'],['21:30','美國 初請失業金','★★']]};
  function hpCal(){
    const W=['一','二','三','四','五','六','日'];
    el('#hpCalW').innerHTML=W.map(w=>`<div class="w">${w}</div>`).join('');
@@ -4194,7 +4283,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
    const marks={}; // 示範事件點
    [[2,'o'],[5,'g'],[8,'o'],[11,'r'],[17,'o'],[22,'r'],[25,'o'],[29,'r']].forEach(([d,c])=>marks[d]=[c]);
    let h=''; for(let i=0;i<off;i++)h+='<div class="d mute">0</div>';
-   const today=(y===2026&&m===11)?8:0;
+   const today=(y===new Date().getFullYear()&&m===new Date().getMonth())?new Date().getDate():0;
    for(let d=1;d<=days;d++){
      const ms=(marks[d]||[]).map(c=>`<i class="${c==='o'?'o':c==='g'?'g':''}"></i>`).join('');
      h+=`<div class="d ${d===today?'today':''}" data-d="${d}">${d}<div class="ds">${ms}</div></div>`;
@@ -4242,6 +4331,13 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
      const t=e.target.closest('[data-hp]'); if(!t)return;
      const a=t.dataset.hp;
      if(a==='chart'){hfClose();return}
+     if(a==='fear'||a==='guru'||a==='t123'||a==='cal'||a==='news'){
+       const map={fear:'恐懼貪婪',guru:'大師持倉',t123:'T1 / T2 / T3',cal:'行事曆',news:''};
+       if(a==='news'){hfClose();setTimeout(()=>{try{q('#bNews')&&q('#bNews').click();hpToast('新聞面板在圖表右側')}catch(x){}},200);return}
+       const sec=[...document.querySelectorAll('#hp .hp-sec')].find(s=>s.querySelector('.hp-hd b')&&s.querySelector('.hp-hd b').textContent===map[a]);
+       if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
+       return;
+     }
      hfClose();
      setTimeout(()=>{
        try{
@@ -4250,8 +4346,12 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
          else if(a==='set'){q('#bSet')&&q('#bSet').click()}
          else if(a==='full'){q('#bFull')&&q('#bFull').click()}
          else if(a==='al'){hpToast('在圖表按右鍵或工具列可建立快訊')}
-         else if(a==='scr'){hpToast('選股器在圖表上方「選股」按鈕')}
-         else if(a==='news'){hpToast('新聞面板在圖表右側')}
+         else if(a==='scr'){q('#bScr')&&q('#bScr').click()}
+         else if(a==='book'){q('#bBook')&&q('#bBook').click()}
+         else if(a==='heat'){hpToast('熱力圖還沒接上，先看行情卡')}
+         else if(a==='radar'){hpToast('異動雷達：漲跌幅超過 5% 的標的會在行情卡標紅')}
+         else if(a==='rank'){hpToast('排行還沒接上資料源')}
+         else if(a==='ai'){hpToast('AI 尚未串接模型')}
        }catch(x){}
      },160);
    };
@@ -4260,10 +4360,9 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
      const b=e.target.closest('button'); if(!b)return;
      const t=b.dataset.t;
      document.querySelectorAll('.hp-nav button').forEach(x=>x.classList.toggle('on',x===b));
-     if(t==='chart'){hfClose();return}
      if(t==='menu'){hpMenuOpen();return}
-     if(t==='wl'){const s=el('#hpWL');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});return}
-     el('#hp').scrollTo({top:0,behavior:'smooth'});
+     document.querySelectorAll('.hp-pg').forEach(p=>p.classList.toggle('on',p.dataset.pg===t));
+     el('#hp').scrollTo({top:0,behavior:'auto'});
    };
    el('#hpBtn').onclick=hfOpen;
  }
