@@ -1985,7 +1985,7 @@ const fly=(btn,html,onpick)=>{const m=$('#tFly');m.innerHTML=html;m.onclick=e=>{
 $$('#lt [data-g]').forEach(b=>b.onclick=e=>{e.stopPropagation();const g=b.dataset.g;let html='';for(const[k,v]of Object.entries(TL))if(v.g===g){if(v.sec)html+=`<div class="mh">${v.sec}</div>`;html+=`<button class="mi tvmi${(g==='cur'?(S.cur||'cross'):mode)===k?' on':''}" data-v="${k}">${tIco(k)}<span>${v.l}</span>${g==='cur'?'':`<i class="fs${(S.favT||[]).includes(k)?' on':''}" data-fv="${k}">★</i>`}</button>`}
  if(g==='note')html+=`<div class="pal" style="grid-template-columns:repeat(10,26px)">${EMO.map(s=>`<button data-v="emo:${s}" style="font-size:16px;border:0;background:none">${s}</button>`).join('')}</div>`;
  fly(b,html,v=>{if(v.startsWith('emo:')){S.emo=v.slice(4);setMode('emoji');return}setMode(v)})});
-$('#bMag').onclick=e=>{e.stopPropagation();fly($('#bMag'),[[0,'關閉磁鐵'],[1,'弱磁鐵（靠近 K 棒才吸附）'],[2,'強磁鐵（一定吸附開高低收）']].map(([v,n])=>`<button class="mi${(S.mag||0)===v?' on':''}" data-v="${v}">${n}</button>`).join(''),v=>{S.mag=+v;save();toolUI();0})};
+$('#bMag').onclick=e=>{e.stopPropagation();fly($('#bMag'),magHtml(),v=>{S.mag=+v;save();toolUI();0})};
 $('#bKeep').onclick=()=>{S.keep=!S.keep;save();toolUI();toast(S.keep?'連續畫線：開（畫完一條可以接著畫）':'連續畫線：關')};
 $('#bLock').onclick=()=>{S.lockD=!S.lockD;save();toolUI();toast(S.lockD?'已鎖定所有畫線（不能拖動）':'已解除鎖定')};
 $('#bEye').onclick=e=>{e.stopPropagation();fly($('#bEye'),[['hide','隱藏畫線'],['hideI','隱藏指標'],['hideP','隱藏持倉和委託'],['all','全部隱藏'],['none','全部顯示']].map(([v,n])=>`<button class="mi${v!=='all'&&v!=='none'&&S[v]?' on':''}" data-v="${v}">${n}</button>`).join(''),v=>{if(v==='all'){S.hide=S.hideI=S.hideP=true}else if(v==='none'){S.hide=S.hideI=S.hideP=false}else S[v]=!S[v];save();toolUI();refreshAll()})};
@@ -2262,6 +2262,10 @@ function ctxMenu(r,e){e.preventDefault();const b=r.cv.getBoundingClientRect(),x=
   if(v==='lv'){r.lockV=r.lockV?null:tOf(r,x);sched(r)}if(v==='tree'){mobile()?setView('tree'):setTab('tree')}
   if(v==='ri'){S.inds=[];save();refreshAll()}if(v==='rd'){snap(k);S.draws[k]=[];save();redrawSym(k)}if(v==='set')openSet()})}
 function fly2(e,html,cb){const m=$('#tFly');m.innerHTML=html;m.onclick=ev=>{const it=ev.target.closest('[data-v]');if(!it)return;ev.stopPropagation();m.style.display='none';cb(it.dataset.v)};$$('.menu').forEach(z=>z!==m&&(z.style.display='none'));m.style.display='block';m.style.left=Math.max(8,Math.min(e.clientX,innerWidth-m.offsetWidth-8))+'px';m.style.top=Math.max(8,Math.min(e.clientY,innerHeight-m.offsetHeight-8))+'px'}
+/* 磁鐵三段選單（桌機錨定按鈕、手機錨定手指位置，同一份選項） */
+const MAGOPT=[[0,'關閉磁鐵'],[1,'弱磁鐵（靠近 K 棒才吸附）'],[2,'強磁鐵（一定吸附開高低收）']];
+const magHtml=()=>MAGOPT.map(([v,n])=>`<button class="mi${(S.mag||0)===v?' on':''}" data-v="${v}">${n}</button>`).join('');
+const magPickAt=(e,anchor)=>{const cb=v=>{S.mag=+v;save();toolUI();try{toast(['磁鐵：關閉','磁鐵：弱','磁鐵：強'][S.mag]||'磁鐵')}catch(_){}};const bb=anchor&&anchor.getBoundingClientRect?anchor.getBoundingClientRect():null;if(bb&&bb.width>4){fly(anchor,magHtml(),cb)}else{const ev=(e&&(e.clientX||e.clientY))?e:{clientX:Math.max(12,Math.round(innerWidth/2-125)),clientY:Math.round(innerHeight*0.55)};fly2(ev,magHtml(),cb)}};
 
 /* ---------- 指標設定視窗（參數／樣式） ---------- */
 let isJ=0,isTab=0;
@@ -2943,14 +2947,14 @@ function drawSheet(){const all=dTab==='all';let html='';
  if(!all){const ks=S.favT.filter(k=>TL[k]);html=ks.map(k=>drow(k)).join('')||'<p class="mu lpad">在「全部工具」按右邊的星號加入收藏</p>'}
  else for(const[g,gn]of TGRP){const ks=Object.keys(TL).filter(k=>TL[k].g===g);html+=`<div class="lhd lg1">${gn}</div>`;for(const k of ks){if(TL[k].sec)html+=`<div class="lhd">${TL[k].sec}</div>`;html+=drow(k)}}
  mMenu(`<div class="lsh"><div class="lttl">繪圖<button id="dshX" aria-label="關閉">${SV('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div><div class="lseg"><button data-dt="fav" class="${!all?'on':''}">收藏</button><button data-dt="all" class="${all?'on':''}">全部工具</button></div><div class="lbody">${html}
- <div class="lhd">設定</div><button class="lrow" data-mm2="mag">${ico('magnet')}<span>磁鐵模式</span><em>${S.mag?'開':'關'}</em></button><button class="lrow" data-mm2="lock">${ico('lock')}<span>鎖定所有畫線</span></button><button class="lrow" data-mm2="hide">${ico('eye')}<span>隱藏所有畫線</span></button><button class="lrow" data-mm2="clr">${ico('trash')}<span>移除所有畫線</span></button></div></div>`)}
+ <div class="lhd">設定</div><button class="lrow" data-mm2="mag">${ico('magnet')}<span>磁鐵模式</span><em>${['關閉','弱','強'][S.mag||0]} ›</em></button><button class="lrow" data-mm2="lock">${ico('lock')}<span>鎖定所有畫線</span></button><button class="lrow" data-mm2="hide">${ico('eye')}<span>隱藏所有畫線</span></button><button class="lrow" data-mm2="clr">${ico('trash')}<span>移除所有畫線</span></button></div></div>`)}
 const drow=k=>`<button class="lrow" data-dk="${k}">${tIco(k)}<span>${TL[k].l}</span><i class="st${S.favT.includes(k)?' on':''}" data-fv="${k}">${SV(S.favT.includes(k)?'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1-4.5-4.3 6.1-.8z" fill="currentColor"/>':'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1-4.5-4.3 6.1-.8z"/>')}</i></button>`;
 $('#mfPen').onclick=drawSheet;
 $('#mMenu').addEventListener('click',e=>{if(e.target.id==='dshX'||e.target.id==='mshX'){mMenuX();return}
  const fv=e.target.closest('[data-fv]');if(fv){e.stopPropagation();const k=fv.dataset.fv;S.favT=S.favT.includes(k)?S.favT.filter(x=>x!==k):[...S.favT,k];save();drawSheet();return}
  const dt=e.target.closest('[data-dt]');if(dt){dTab=dt.dataset.dt;drawSheet();return}
  const dk=e.target.closest('[data-dk]');if(dk){mMenuX();setMode(dk.dataset.dk);return}
- const m2=e.target.closest('[data-mm2]');if(m2){mMenuX();({mag:()=>$('#bMag').click(),lock:()=>$('#bLock').click(),hide:()=>$('#bEye').click(),clr:()=>$('#bClr').click()}[m2.dataset.mm2])()}},true);
+ const m2=e.target.closest('[data-mm2]');if(m2){mMenuX();({mag:()=>magPickAt(e,m2),lock:()=>$('#bLock').click(),hide:()=>$('#bEye').click(),clr:()=>$('#bClr').click()}[m2.dataset.mm2])()}},true);
 /* 更多（清單式） */
 const CTL=[['candle','candle','K 線'],['hollow','hollow','空心 K 線'],['ha','ha','平均 K 線'],['bar','bar','美國線'],['col','bar','柱狀'],['line','line','折線'],['step','line','階梯線'],['hlc','line','收盤線 HLC'],['area','area','面積'],['base','base','基準線'],['hilo','hl','高-低線'],['renko','renko','磚形圖']];
 const lr=(v,i,n,x='')=>`<button class="lrow" data-mm="${v}">${ico(i)}<span>${n}</span>${x}</button>`;
@@ -3413,14 +3417,14 @@ function secOf(k){const t=TL[k];let s=null;for(const[kk,v]of Object.entries(TL))
 function drawSheet(){let html='';const grid=ks=>`<div class="ogrid">${ks.map(dtile).join('')}</div>`;
  if(dTab2==='fav'){const ks=(S.favT||[]).filter(k=>TL[k]&&TL[k].g!=='cur');if(!ks.length)html='<p class="mu lpad">按工具右上角的星號加入收藏</p>';
   for(const[g]of TGRP){if(g==='cur')continue;const gk=ks.filter(k=>TL[k].g===g);if(gk.length)html+=`<div class="ohd">${DTABS.find(d=>d[0]===g)?.[1]||''}</div>`+grid(gk)}}
- else if(dTab2==='tools'){const cur=Object.keys(TL).filter(k=>TL[k].g==='cur');html=`<div class="ogrid">${cur.map(dtile).join('')}${atile('meas','range','量測',mode==='meas')}${atile('mag','magnet','磁鐵模式',!!S.mag)}${atile('keep','pen','保持繪圖模式',!!S.keep)}${atile('lock','lock','鎖定所有繪圖',!!S.lockD)}${atile('hide','eye','隱藏所有繪圖',!!S.hide)}${atile('clr','trash','移除所有繪圖')}</div>`}
+ else if(dTab2==='tools'){const cur=Object.keys(TL).filter(k=>TL[k].g==='cur');html=`<div class="ogrid">${cur.map(dtile).join('')}${atile('meas','range','量測',mode==='meas')}${atile('mag','magnet','磁鐵：'+['關閉','弱','強'][S.mag||0],!!S.mag)}${atile('keep','pen','保持繪圖模式',!!S.keep)}${atile('lock','lock','鎖定所有繪圖',!!S.lockD)}${atile('hide','eye','隱藏所有繪圖',!!S.hide)}${atile('clr','trash','移除所有繪圖')}</div>`}
  else if(dTab2==='icon'){html=`<div class="ohd">表情符號</div>`+grid(ICONK.filter(k=>TL[k]))}
  else{const ks=Object.keys(TL).filter(k=>TL[k].g===dTab2&&!(dTab2==='note'&&ICONK.includes(k)));let cur=null,buf=[];const flush=()=>{if(buf.length)html+=(cur?`<div class="ohd">${cur}</div>`:'')+grid(buf);buf=[]};for(const k of ks){if(TL[k].sec){flush();cur=TL[k].sec}buf.push(k)}flush()}
  mMenu(`<div class="lsh osh"><div class="lttl">繪圖<button id="dshX" aria-label="關閉">${SV('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div><div class="otabs">${DTABS.map(([v,n])=>`<button data-dt2="${v}" class="${dTab2===v?'on':''}">${n}</button>`).join('')}</div><div class="odel"><button data-mm3="dsel">${ico('trash')}<span>刪除選取的繪圖</span></button><button data-mm3="dall">${ico('trash')}<span>刪除所有繪圖</span></button></div><div class="lbody obody">${html}</div><label class="ofoot">${SV('<path d="M5 19l4-1 10-10-3-3L6 15z"/><path d="M14 7l3 3"/>')}<span>在圖表上顯示收藏</span><input type="checkbox" id="oFavT" ${S.ui?.mFav?'checked':''}><i class="osw"></i></label></div>`);
  const on=document.querySelector('#mMenu .otabs .on');if(on)on.scrollIntoView({inline:'center',block:'nearest'})}
 $('#mfPen').onclick=drawSheet;
 $('#mMenu').addEventListener('click',e=>{const t=e.target.closest('[data-dt2]');if(t){e.stopPropagation();dTab2=t.dataset.dt2;drawSheet();return}
- const m2=e.target.closest("[data-mm3]");if(m2){e.stopPropagation();const v=m2.dataset.mm3;mMenuX();({meas:()=>setMode(mode==='meas'?null:'meas'),mag:()=>{S.mag=((S.mag||0)+1)%3;save();toolUI()},keep:()=>$('#bKeep').click(),lock:()=>$('#bLock').click(),hide:()=>{S.hide=!S.hide;save();R.forEach(sched);toolUI()},clr:()=>delAllD(),dall:()=>delAllD(),dsel:()=>{if(!delSel())toast('先點一下圖上的畫線選取它')}}[v])();return}},true);
+ const m2=e.target.closest("[data-mm3]");if(m2){e.stopPropagation();const v=m2.dataset.mm3;mMenuX();({meas:()=>setMode(mode==='meas'?null:'meas'),mag:()=>magPickAt(e,m2),keep:()=>$('#bKeep').click(),lock:()=>$('#bLock').click(),hide:()=>{S.hide=!S.hide;save();R.forEach(sched);toolUI()},clr:()=>delAllD(),dall:()=>delAllD(),dsel:()=>{if(!delSel())toast('先點一下圖上的畫線選取它')}}[v])();return}},true);
 $('#mMenu').addEventListener('change',e=>{if(e.target.id==='oFavT'){S.ui=S.ui||{};S.ui.mFav=e.target.checked?1:0;save();renderFav()}});
 /* 手機：在圖表上顯示收藏 */
 {const _r=renderFav;renderFav=function(){if(mobile()){const b=$('#favBar');const ks=(S.favT||[]).filter(k=>TL[k]);if(!S.ui?.mFav||!ks.length){b.classList.remove('mshow');b.style.display='none';return}$('#fbL').innerHTML=ks.map(k=>`<button data-fk="${k}" title="${TL[k].l}" class="${(TL[k].g==='cur'?!mode&&(S.cur||'cross')===k:mode===k)?'on':''}">${tIco(k)}</button>`).join('');b.classList.add('mshow');b.style.display='flex';return}_r()}}
