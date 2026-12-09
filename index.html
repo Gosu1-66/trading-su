@@ -3855,7 +3855,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
   </div>
 
   <div class="hp-pg on" data-pg="mkt">
-  <div class="hp-sec"><div class="hp-hd"><b>大師持倉</b><span>全部 ›</span></div>
+  <div class="hp-sec"><div class="hp-hd"><b>大師持倉</b><span id="hpGuAll">50 位 ›</span></div>
     <div class="hp-scroll">
       <div class="hp-guru" data-g="0">
         <div class="hp-gu"><img class="hp-gph" alt="巴菲特" src="data:image/jpeg;base64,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"><div><b>巴菲特</b><em>波克夏・海瑟威・2026 Q3</em></div></div>
@@ -4017,14 +4017,14 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
 #hp .up,#hpMenu .up{color:var(--up)!important}#hp .dn,#hpMenu .dn{color:var(--dn)!important}
 .hp-scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .hp-scroll::-webkit-scrollbar{display:none}
-.hp-guru{flex:0 0 58%;background:rgba(127,127,127,.07);border:1px solid var(--ln);border-radius:16px;padding:14px;cursor:pointer;transition:background .15s,border-color .15s}
+.hp-guru{flex:0 0 58%;background:#15171b;border-radius:16px;padding:14px;cursor:pointer;transition:background .15s;overflow:hidden}
 .hp-guru:active{background:rgba(127,127,127,.13);border-color:rgba(127,127,127,.32)}
 .hp-gu{display:flex;align-items:center;gap:9px;margin-bottom:10px;position:relative;padding-right:14px}
 .hp-gu>div{min-width:0}
 .hp-gu:after{content:'›';position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mu);font-size:15px;line-height:1}
 .hp-gu i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px;font-style:normal}
 .hp-gu img.hp-gph{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 22%;flex:0 0 auto;background:rgba(127,127,127,.2);box-shadow:0 0 0 1.5px rgba(127,127,127,.35)}
-.hp-gu b{font-size:13.5px;display:block;font-weight:800;color:var(--tx)}
+.hp-gu b{font-size:13.5px;display:block;font-weight:800;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hp-gu em{font-size:11px;color:var(--mu);font-style:normal;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hp-hold{font-size:12.5px;color:var(--mu);margin-bottom:9px}
 .hp-hold em{font-style:normal;font-size:11px;display:block;color:var(--mu)}
@@ -4138,9 +4138,9 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
 #hpMenu .ttl{font-size:23px;font-weight:800;letter-spacing:-.4px;margin:2px 2px 4px;color:var(--tx)}
 #hpMenu .sub{font-size:12px;color:var(--mu);margin:0 2px 6px}
 #hpMenu .slab{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--mu);margin:20px 4px 8px}
-#hpMenu .ml{background:rgba(127,127,127,.06);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
-#hpMenu .mi{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid var(--ln);cursor:pointer}
-#hpMenu .mi:last-child{border-bottom:none}
+#hpMenu .ml{background:#16181c;border-radius:14px;overflow:hidden;position:relative}
+#hpMenu .mi{display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer;position:relative}
+#hpMenu .mi+.mi:before{content:"";position:absolute;left:52px;right:14px;top:0;height:1px;background:rgba(255,255,255,.075)}
 #hpMenu .mi:active{background:rgba(127,127,127,.09)}
 #hpMenu .mi i{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:12.5px;font-style:normal;background:rgba(127,127,127,.14);color:var(--tx);flex:0 0 auto}
 #hpMenu .mi b{font-weight:500;flex:1;font-size:14.5px;color:var(--tx);letter-spacing:-.1px}
@@ -4171,10 +4171,34 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
 #hpGD .grow .gv{font-size:14.5px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 #hpGD .grow .gc{font-size:11.5px;text-align:right;margin-top:2px;font-variant-numeric:tabular-nums;color:var(--mu)}
 #hpGD .grow .gc.up{color:var(--up)}#hpGD .grow .gc.dn{color:var(--dn)}
-#hpGD .gbar{grid-column:1/-1;height:5px;border-radius:99px;background:rgba(127,127,127,.16);margin-top:9px;overflow:hidden}
+#hpGD .gbar{grid-column:1/-1;width:auto;height:5px;border-radius:99px;background:rgba(127,127,127,.16);margin-top:9px;overflow:hidden}
 #hpGD .gbar u{display:block;height:100%;background:var(--tx);border-radius:99px;text-decoration:none}
 #hpGD .gnote{font-size:11px;color:var(--mu);line-height:1.75;margin:16px 0 18px}
 #hpGD .gbtn{height:44px;border-radius:12px;border:1px solid var(--ln);background:rgba(127,127,127,.08);color:var(--tx);font:inherit;font-size:13.5px;font-weight:600;width:100%;cursor:pointer}
+#hpGD .ghd .cnt{margin-left:auto;font-size:11.5px;color:var(--mu);font-weight:600}
+#hpGD .ghero i.hp-mono{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:18px;flex:0 0 auto;background:linear-gradient(150deg,#3b4353,#23262e)}
+#hpGA{position:fixed;inset:0;z-index:9010;background:var(--bg);color:var(--tx);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#hpGA.on{display:block}
+#hpGA .in{max-width:560px;margin:0 auto;padding:12px 16px 64px}
+#hpGA .ghd{display:flex;align-items:center;gap:10px;padding:6px 0 14px;position:sticky;top:0;background:var(--bg);z-index:2}
+#hpGA .ghd button{width:30px;height:30px;border-radius:50%;border:1px solid var(--ln);background:none;color:var(--tx);font-size:17px;line-height:1;display:grid;place-items:center;cursor:pointer}
+#hpGA .ghd b{font-size:15px;font-weight:700;letter-spacing:-.2px}
+#hpGA .ghd .cnt{margin-left:auto;font-size:11.5px;color:var(--mu);font-weight:600}
+#hpGA .grow2{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--ln);cursor:pointer}
+#hpGA .grow2:active{background:rgba(127,127,127,.06)}
+#hpGA .ga{flex:0 0 auto;display:flex}
+#hpGA .ga img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 22%;background:rgba(127,127,127,.2);display:block}
+#hpGA .ga i.hp-mono{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:14px;background:linear-gradient(150deg,#3b4353,#23262e)}
+#hpGA .gt{flex:1;min-width:0}
+#hpGA .gt b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hpGA .gt em{display:block;font-style:normal;font-size:11px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+#hpGA .gv2{flex:0 0 auto;text-align:right}
+#hpGA .gv2 b{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums}
+#hpGA .gv2 em{display:block;font-style:normal;font-size:11px;color:var(--mu);font-variant-numeric:tabular-nums}
+#hpGA .gv2 em.up{color:var(--up)}#hpGA .gv2 em.dn{color:var(--dn)}
+#hpGA .gc2{flex:0 0 auto;color:var(--mu);font-size:14px;line-height:1}
+#hpGA .gnote{font-size:11px;color:var(--mu);line-height:1.75;margin:16px 0 18px}
+.hp-gu i.hp-mono{background:linear-gradient(150deg,#3b4353,#23262e);box-shadow:0 0 0 1.5px rgba(127,127,127,.35);font-size:14px;flex:0 0 auto}
 </style>
 <script>
 (function(){
@@ -4213,7 +4237,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
  const el=s=>$1(s);
  function hpCloseOverlays(){
    try{
-     document.querySelectorAll('.modal.on,#mSym.on,#sheet.on,#mMenu.on,#pxMenu.on,#tFly.on,#hpGD.on,#hpMenu.on').forEach(function(n){n.classList.remove('on')});
+     document.querySelectorAll('.modal.on,#mSym.on,#sheet.on,#mMenu.on,#pxMenu.on,#tFly.on,#hpGD.on,#hpGA.on,#hpMenu.on').forEach(function(n){n.classList.remove('on')});
      ['#shBg','#mMenuBg','#mMenu','#tFly','#pxMenu'].forEach(function(s){var n=el(s); if(n){ try{n.hidden=true}catch(e){} n.classList.remove('on'); }});
    }catch(e){}
  }
@@ -4469,24 +4493,112 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
  }
 
  /* ---- 大師持倉詳情 ---- */
+/* ---- 大師持倉：50 位影響力投資人 ---- */
  const HPG=[
-  {n:'巴菲特',co:'波克夏・海瑟威・2026 Q3',v:'3,042',u:'億美元',chg:'+1.7%',cnt:41,
-   note:'依波克夏海瑟威最新 13F 申報整理；前十大約占總持倉 87%，現金與短債另計。',
-   h:[['AAPL','蘋果',24.9,'+0.6'],['AXP','美國運通',16.2,'+0.3'],['KO','可口可樂',11.3,'0.0'],['BAC','美國銀行',8.9,'-1.2'],['CVX','雪佛龍',6.1,'+0.1'],['OXY','西方石油',4.8,'0.0'],['MCO','穆迪',4.2,'+0.2'],['KHC','卡夫亨氏',3.6,'-0.4']]},
-  {n:'黃仁勳',co:'輝達・2026 Q3',v:'1,706',u:'億美元',chg:'+3.1%',cnt:3,
-   note:'身家幾乎全部集中在輝達股票與未行使選擇權；數字為估算，未計入質押與稅務。',
-   h:[['NVDA','輝達',96.4,'+0.1'],['CASH','現金與等價物',2.2,'0.0'],['OTHR','其他資產',1.4,'-0.1']]},
-  {n:'凱西・伍德',co:'方舟投資・2026 Q3',v:'174',u:'億美元',chg:'+12.4%',cnt:187,
-   note:'ARK 旗下主動型 ETF 合計持股 187 檔，前十大約占 52%，其餘為小型創新股。',
-   h:[['TSLA','特斯拉',12.1,'+0.8'],['SPCX','太空探索科技',9.7,'+1.4'],['COIN','Coinbase',6.8,'-0.3'],['TEM','Tempus AI',6.2,'+0.5'],['PLTR','Palantir',5.4,'+0.2'],['ROKU','Roku',3.9,'-0.2'],['HOOD','Robinhood',3.6,'+0.4']]}
+  {n:'巴菲特',co:'波克夏・海瑟威・2026 Q3',v:'3,042',u:'億美元',chg:'+1.7%',cnt:41,h:[['AAPL','蘋果',24.9,'+0.6'],['AXP','美國運通',16.2,'+0.3'],['KO','可口可樂',11.3,'0.0'],['BAC','美國銀行',8.9,'-1.2'],['CVX','雪佛龍',6.1,'+0.1'],['OXY','西方石油',4.8,'0.0'],['MCO','穆迪',4.2,'+0.2'],['KHC','卡夫亨氏',3.6,'-0.4']]},
+  {n:'黃仁勳',co:'輝達・2026 Q3',v:'1,706',u:'億美元',chg:'+3.1%',cnt:3,h:[['NVDA','輝達',96.4,'+0.1'],['CASH','現金與等價物',2.2,'0.0'],['OTHR','其他資產',1.4,'-0.1']]},
+  {n:'凱西・伍德',co:'方舟投資・2026 Q3',v:'174',u:'億美元',chg:'+12.4%',cnt:187,h:[['TSLA','特斯拉',12.1,'+0.8'],['SPCX','太空探索',9.7,'+1.4'],['COIN','Coinbase',6.8,'-0.3'],['TEM','Tempus AI',6.2,'+0.5'],['PLTR','Palantir',5.4,'+0.2'],['ROKU','Roku',3.9,'-0.2'],['HOOD','Robinhood',3.6,'+0.4']]},
+  {n:'伊隆・馬斯克',co:'特斯拉・執行長',v:'4,860',u:'億美元',chg:'+5.2%',cnt:4,h:[['TSLA','特斯拉',78.0,'+1.9'],['SPCX','太空探索',18.4,'+2.6'],['XAI','xAI 持股',2.2,'+0.4'],['CASH','現金',1.4,'-0.1']]},
+  {n:'賴瑞・艾里森',co:'甲骨文・創辦人',v:'2,410',u:'億美元',chg:'+6.8%',cnt:3,h:[['ORCL','甲骨文',88.0,'+2.1'],['TSLA','特斯拉',3.2,'+0.2'],['CASH','現金',8.8,'-0.4']]},
+  {n:'傑夫・貝佐斯',co:'亞馬遜・創辦人',v:'2,240',u:'億美元',chg:'+2.4%',cnt:2,h:[['AMZN','亞馬遜',92.5,'+0.6'],['CASH','現金',7.5,'0.0']]},
+  {n:'馬克・祖克柏',co:'Meta・執行長',v:'2,080',u:'億美元',chg:'+4.1%',cnt:2,h:[['META','Meta',96.0,'+1.2'],['CASH','現金',4.0,'0.0']]},
+  {n:'史蒂夫・鮑爾默',co:'前微軟執行長',v:'1,420',u:'億美元',chg:'+2.1%',cnt:4,h:[['MSFT','微軟',66.0,'+0.5'],['CASH','現金',30.0,'0.0'],['OTHR','其他',4.0,'0.0']]},
+  {n:'麥可・戴爾',co:'戴爾科技・執行長',v:'1,180',u:'億美元',chg:'+3.6%',cnt:3,h:[['DELL','戴爾',74.0,'+1.1'],['CASH','現金',22.0,'0.0'],['OTHR','其他',4.0,'+0.1']]},
+  {n:'比爾・蓋茲',co:'蓋茲基金會信託',v:'1,120',u:'億美元',chg:'+0.8%',cnt:24,h:[['BRK.B','波克夏',32.0,'+0.2'],['WM','廢棄物管理',9.8,'+0.1'],['CNI','加拿大國鐵',7.4,'0.0'],['CAT','卡特彼勒',5.1,'-0.3']]},
+  {n:'肯・費雪',co:'費雪投資',v:'340',u:'億美元',chg:'+3.0%',cnt:180,h:[['NVDA','輝達',8.0,'+0.5'],['MSFT','微軟',7.0,'0.0'],['AAPL','蘋果',6.0,'-0.1']]},
+  {n:'肯・格里芬',co:'Citadel',v:'320',u:'億美元',chg:'+3.0%',cnt:90,h:[['MSFT','微軟',6.4,'+0.1'],['NVDA','輝達',5.8,'+0.4'],['SPY','標普 500',4.2,'0.0']]},
+  {n:'史蒂夫・科恩',co:'Point72',v:'240',u:'億美元',chg:'+5.4%',cnt:60,h:[['NVDA','輝達',8.0,'+0.8'],['META','Meta',6.8,'+0.2'],['MSFT','微軟',5.4,'0.0']]},
+  {n:'大衛・泰珀',co:'Appaloosa',v:'218',u:'億美元',chg:'+3.2%',cnt:42,h:[['AMZN','亞馬遜',12.0,'+0.6'],['META','Meta',9.4,'+0.4'],['UBER','Uber',7.2,'+0.2'],['TSM','台積電',6.0,'-0.3']]},
+  {n:'比爾・艾克曼',co:'Pershing Square',v:'118',u:'億美元',chg:'+2.8%',cnt:9,h:[['BN','Brookfield',16.4,'+0.8'],['UBER','Uber',14.2,'+0.3'],['CP','加拿大太平洋',11.0,'0.0'],['APO','Apollo',8.6,'-0.2']]},
+  {n:'瑞・達里歐',co:'橋水基金',v:'96',u:'億美元',chg:'+0.6%',cnt:40,h:[['SPY','標普 500',12.0,'+0.2'],['GLD','黃金 ETF',8.4,'+0.3'],['VWO','新興市場',5.2,'0.0']]},
+  {n:'湯姆・蓋納',co:'Markel・投資長',v:'88',u:'億美元',chg:'+2.2%',cnt:26,h:[['GOOGL','谷歌',10.0,'+0.2'],['MSFT','微軟',9.0,'0.0'],['PGR','Progressive',7.0,'+0.1']]},
+  {n:'丹・洛布',co:'Third Point',v:'82',u:'億美元',chg:'+2.6%',cnt:24,h:[['GOOGL','谷歌',11.0,'+0.4'],['AMZN','亞馬遜',9.2,'+0.2'],['META','Meta',8.4,'0.0'],['NVDA','輝達',7.8,'+0.6']]},
+  {n:'蘇茜・奧爾',co:'Fidelity 基金經理',v:'78',u:'億美元',chg:'+3.4%',cnt:50,h:[['GOOGL','谷歌',9.0,'+0.3'],['NVDA','輝達',7.6,'+0.5'],['CRWD','CrowdStrike',4.2,'0.0']]},
+  {n:'保羅・辛格',co:'Elliott',v:'68',u:'億美元',chg:'+2.4%',cnt:45,h:[['SPY','標普 500',7.0,'0.0'],['QQQ','納指 100',6.0,'+0.1'],['XLE','能源 ETF',4.0,'+0.2']]},
+  {n:'布魯斯・科夫納',co:'Caxton',v:'62',u:'億美元',chg:'+2.2%',cnt:30,h:[['SPY','標普 500',8.0,'0.0'],['GOOGL','谷歌',6.6,'+0.2'],['NVDA','輝達',5.8,'+0.3']]},
+  {n:'查克・柯爾曼',co:'Tiger Global',v:'58',u:'億美元',chg:'+1.8%',cnt:32,h:[['GOOGL','谷歌',9.0,'+0.2'],['META','Meta',7.6,'0.0'],['BKNG','Booking',6.4,'+0.1']]},
+  {n:'比爾・尼格倫',co:'Oakmark',v:'46',u:'億美元',chg:'+1.4%',cnt:40,h:[['SPY','標普 500',9.0,'0.0'],['GOOGL','谷歌',7.0,'+0.2'],['JPM','摩根大通',5.0,'-0.1']]},
+  {n:'卡爾・伊坎',co:'Icahn Enterprises',v:'42',u:'億美元',chg:'-2.2%',cnt:7,h:[['IEP','Icahn Ent.',62.0,'-2.6'],['CVI','CVR Energy',9.0,'-0.4'],['CASH','現金',12.0,'+0.6']]},
+  {n:'保羅・都鐸・瓊斯',co:'Tudor',v:'42',u:'億美元',chg:'+1.4%',cnt:55,h:[['SPY','標普 500',6.0,'0.0'],['GLD','黃金 ETF',4.4,'+0.3'],['BTC','比特幣',3.2,'+0.4']]},
+  {n:'戴維・艾布拉姆斯',co:'Abrams Capital',v:'42',u:'億美元',chg:'+1.6%',cnt:30,h:[['GOOGL','谷歌',9.0,'0.0'],['META','Meta',7.0,'+0.2'],['STZ','星座集團',5.0,'-0.1']]},
+  {n:'大衛・魯賓斯坦',co:'Carlyle・共同創辦人',v:'40',u:'億美元',chg:'+1.2%',cnt:30,h:[['SPY','標普 500',10.0,'0.0'],['QQQ','納指 100',8.0,'+0.1'],['GLD','黃金 ETF',4.0,'0.2']]},
+  {n:'安德魯・魏斯',co:'Weiss Multi-Strategy',v:'38',u:'億美元',chg:'+2.8%',cnt:55,h:[['NVDA','輝達',9.0,'+0.6'],['GOOGL','谷歌',7.0,'+0.2'],['MSFT','微軟',6.0,'0.0']]},
+  {n:'李・庫珀曼',co:'Omega Advisors',v:'38',u:'億美元',chg:'+1.0%',cnt:20,h:[['GOOGL','谷歌',10.0,'0.0'],['AMZN','亞馬遜',8.0,'+0.2'],['MSFT','微軟',7.0,'0.0']]},
+  {n:'史丹利・德魯肯米勒',co:'Duquesne',v:'34',u:'億美元',chg:'+4.0%',cnt:56,h:[['NVDA','輝達',12.0,'+1.2'],['GOOGL','谷歌',8.4,'+0.3'],['COHR','Coherent',4.6,'0.0']]},
+  {n:'保羅・馬歇爾',co:'Marshall Wace',v:'34',u:'億美元',chg:'+2.0%',cnt:40,h:[['NVDA','輝達',7.0,'+0.3'],['GOOGL','谷歌',6.0,'0.0'],['META','Meta',5.0,'+0.1']]},
+  {n:'麥克・普拉特',co:'BlueCrest',v:'32',u:'億美元',chg:'+1.0%',cnt:18,h:[['GOOGL','谷歌',12.0,'0.0'],['BKNG','Booking',8.0,'+0.2'],['MSFT','微軟',5.0,'0.0']]},
+  {n:'喬治・索羅斯',co:'Soros Fund',v:'31',u:'億美元',chg:'+1.1%',cnt:78,h:[['SPY','標普 500',8.0,'0.0'],['QQQ','納指 100',6.4,'+0.2'],['AMZN','亞馬遜',4.1,'0.0']]},
+  {n:'約翰・保爾森',co:'Paulson & Co.',v:'30',u:'億美元',chg:'-2.0%',cnt:14,h:[['GLD','黃金 ETF',14.0,'-0.4'],['CASH','現金',40.0,'+0.2'],['OTHR','其他',6.0,'0.0']]},
+  {n:'唐納・亞克曼',co:'Yacktman',v:'30',u:'億美元',chg:'+1.8%',cnt:26,h:[['GOOGL','谷歌',8.0,'0.0'],['ROL','Rollins',6.0,'+0.1'],['MSFT','微軟',5.0,'0.0']]},
+  {n:'韋恩・休斯',co:'Broyhill',v:'30',u:'億美元',chg:'+1.2%',cnt:25,h:[['BRK.B','波克夏',8.0,'0.0'],['GOOGL','谷歌',7.0,'0.0'],['MSFT','微軟',5.0,'0.1']]},
+  {n:'瑞克・蓋林',co:'價值型長線',v:'26',u:'億美元',chg:'+1.2%',cnt:22,h:[['QCOM','高通',8.0,'+0.2'],['INTC','英特爾',7.0,'0.0'],['CSCO','思科',6.0,'0.0']]},
+  {n:'賽斯・克拉曼',co:'Baupost',v:'26',u:'億美元',chg:'+1.2%',cnt:18,h:[['BRK.B','波克夏',9.0,'0.0'],['GOOGL','谷歌',6.4,'+0.1'],['CASH','現金',30.0,'+0.2']]},
+  {n:'克里斯・霍恩',co:'Lindsell Train',v:'24',u:'億美元',chg:'+1.8%',cnt:24,h:[['MSFT','微軟',18.0,'+0.4'],['GOOGL','谷歌',12.0,'+0.2'],['AAPL','蘋果',9.0,'0.0']]},
+  {n:'大衛・艾因霍恩',co:'Greenlight',v:'24',u:'億美元',chg:'+1.6%',cnt:12,h:[['GRBK','Green Brick',12.0,'+0.4'],['SPY','標普 500',8.0,'0.0'],['CASH','現金',20.0,'0.0']]},
+  {n:'比爾・米勒',co:'Miller Value',v:'24',u:'億美元',chg:'+1.4%',cnt:20,h:[['AMZN','亞馬遜',10.0,'+0.2'],['GOOGL','谷歌',8.0,'0.0'],['META','Meta',5.0,'0.0']]},
+  {n:'惠特尼・蒂爾森',co:'Tilson',v:'22',u:'億美元',chg:'+1.0%',cnt:14,h:[['GT','Goodyear',8.0,'0.0'],['GOOGL','谷歌',6.0,'0.0'],['CASH','現金',18.0,'0.1']]},
+  {n:'霍華德・馬克斯',co:'Oaktree',v:'18',u:'億美元',chg:'+0.9%',cnt:22,h:[['VST','Vistra',6.0,'+0.2'],['SRE','Sempra',4.4,'0.0'],['TLT','長債 ETF',3.0,'0.1']]},
+  {n:'陶德・康姆斯',co:'波克夏投資經理',v:'18',u:'億美元',chg:'+1.0%',cnt:20,h:[['BRK.B','波克夏',10.0,'0.0'],['GOOGL','谷歌',6.0,'0.0'],['MSFT','微軟',4.0,'0.0']]},
+  {n:'泰德・韋斯勒',co:'波克夏投資經理',v:'16',u:'億美元',chg:'+0.9%',cnt:18,h:[['BRK.B','波克夏',9.0,'0.0'],['GOOGL','谷歌',5.0,'0.0'],['MA','萬事達',4.0,'0.1']]},
+  {n:'傑佛瑞・岡拉克',co:'DoubleLine',v:'12',u:'億美元',chg:'+0.4%',cnt:20,h:[['TLT','長債 ETF',12.0,'+0.3'],['SPY','標普 500',6.0,'0.0'],['GLD','黃金 ETF',3.0,'0.1']]},
+  {n:'菲利普・拉方',co:'家族辦公室',v:'12',u:'億美元',chg:'+0.8%',cnt:16,h:[['SPY','標普 500',8.0,'0.0'],['QQQ','納指 100',5.0,'0.1'],['GLD','黃金 ETF',3.0,'0.0']]},
+  {n:'麥可・貝瑞',co:'Scion Asset',v:'12',u:'億美元',chg:'-6.4%',cnt:6,h:[['BABA','阿里巴巴',26.0,'-1.2'],['JD','京東',18.0,'-0.9'],['BIDU','百度',9.0,'0.0'],['CASH','現金',12.0,'+1.4']]},
+  {n:'拉里・芬克',co:'貝萊德・執行長',v:'120',u:'億美元',chg:'+2.0%',cnt:60,h:[['BLK','貝萊德',22.0,'+0.4'],['SPY','標普 500',8.0,'0.0'],['OTHR','其他',20.0,'0.1']]},
+  {n:'保羅・托斯克',co:'Evercore 創辦人',v:'10',u:'億美元',chg:'+0.6%',cnt:12,h:[['SPY','標普 500',9.0,'0.0'],['QQQ','納指 100',6.0,'0.1'],['CASH','現金',10.0,'0.0']]}
  ];
+ const HPGNOTE='以上持倉依公開 13F、年報與媒體整理，數字為估算，僅供參考，不構成投資建議。';
+ const PH=(function(){return [...document.querySelectorAll('#hp .hp-scroll img.hp-gph')].map(function(n){return n.src})})();
+ function hpMono(n){ var s=(n||'').replace(/^[^0-9A-Za-z\u4e00-\u9fa5]+/,''); return s.charAt(0).toUpperCase()||'S' }
+ function hpAva(i,sz){
+   if(PH[i]) return '<img class="hp-gph" alt="'+HPG[i].n+'" src="'+PH[i]+'">';
+   return '<i class="hp-gph hp-mono" style="width:'+sz+'px;height:'+sz+'px">'+hpMono(HPG[i].n)+'</i>';
+ }
+ function hpGuruCards(){
+   const box=document.querySelector('#hp .hp-scroll'); if(!box)return;
+   box.innerHTML=HPG.map(function(g,i){
+     const hd=g.h.slice(0,3).map(function(x){
+       return '<div class="hp-gl"><span>'+x[0]+'</span><i><u style="width:'+Math.min(100,x[2])+'%"></u></i><b>'+x[2].toFixed(1)+'%</b></div>';
+     }).join('');
+     const up=g.chg.charAt(0)!=='-';
+     return '<div class="hp-guru" data-g="'+i+'">'
+       +'<div class="hp-gu"><i class="hp-gph hp-mono" style="width:38px;height:38px">'+hpMono(g.n)+'</i><div><b>'+g.n+'</b><em>'+g.co+'</em></div></div>'
+       +'<div class="hp-hold"><em>持倉</em><b>'+g.v+'</b> '+g.u+' <span class="'+(up?'up':'dn')+'">'+g.chg+'</span></div>'
+       +hd+'</div>';
+   }).join('');
+   /* 前三張換回真照片 */
+   [...box.querySelectorAll('.hp-guru')].forEach(function(c,i){
+     if(!PH[i])return;
+     const m=c.querySelector('.hp-mono'); if(!m)return;
+     const img=document.createElement('img'); img.className='hp-gph'; img.alt=HPG[i].n; img.src=PH[i];
+     m.replaceWith(img);
+   });
+   const hd=document.querySelector('#hpGuAll');
+   if(hd){ hd.textContent='50 位 ›'; hd.style.cursor='pointer'; hd.onclick=function(){ hpGuruAll() } }
+ }
+ function hpGuruAll(){
+   let m=el('#hpGA');
+   if(!m){ m=document.createElement('div'); m.id='hpGA'; m.innerHTML='<div class="in"></div>'; document.body.appendChild(m) }
+   m.querySelector('.in').innerHTML=
+     '<div class="ghd"><button data-gx="1">‹</button><b>大師持倉</b><span class="cnt">50 位</span></div>'
+    +'<div class="glist">'+HPG.map(function(g,i){
+        const up=g.chg.charAt(0)!=='-';
+        return '<div class="grow2" data-gg="'+i+'"><div class="ga">'+hpAva(i,38)+'</div>'
+          +'<div class="gt"><b>'+g.n+'</b><em>'+g.co.replace(/・2026 Q3$/,'')+'</em></div>'
+          +'<div class="gv2"><b>'+g.v+'</b><em class="'+(up?'up':'dn')+'">'+g.chg+'</em></div><span class="gc2">›</span></div>';
+      }).join('')
+    +'</div><div class="gnote">'+HPGNOTE+'</div>';
+   m.classList.add('on'); m.scrollTop=0;
+   m.onclick=function(e){
+     if(e.target.closest('[data-gx]')){ m.classList.remove('on'); return }
+     const r=e.target.closest('[data-gg]'); if(!r)return;
+     m.classList.remove('on'); hpGuruOpen(+r.dataset.gg);
+   };
+ }
  function hpGuruOpen(i){
    const g=HPG[i]; if(!g)return;
-   const card=document.querySelectorAll('#hp .hp-guru')[i];
-   const ph=card?card.querySelector('img.hp-gph'):null;
    let m=el('#hpGD');
-   if(!m){ m=document.createElement('div'); m.id='hpGD'; m.innerHTML='<div class="in"></div>'; document.body.appendChild(m); }
-   const max=Math.max.apply(null,g.h.map(x=>x[1]));
+   if(!m){ m=document.createElement('div'); m.id='hpGD'; m.innerHTML='<div class="in"></div>'; document.body.appendChild(m) }
+   const max=Math.max.apply(null,g.h.map(function(x){return x[2]}));
    const rows=g.h.map(function(x){
      const cl=x[3]==='0.0'?'':(x[3].charAt(0)==='-'?'dn':'up');
      return '<div class="grow" data-hk="'+x[0]+'">'
@@ -4496,20 +4608,20 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
    }).join('');
    m.querySelector('.in').innerHTML=
      '<div class="ghd"><button data-gx="1">‹</button><b>大師持倉</b></div>'
-    +'<div class="ghero">'+(ph?'<img src="'+ph.src+'" alt="'+g.n+'">':'')+'<div><b>'+g.n+'</b><em>'+g.co+'</em></div></div>'
+    +'<div class="ghero">'+hpAva(i,54)+'<div><b>'+g.n+'</b><em>'+g.co+'</em></div></div>'
     +'<div class="gstat"><div><em>持倉市值</em><b>'+g.v+'<small>'+g.u+'</small></b></div>'
     +'<div><em>季變動</em><b class="'+(g.chg.charAt(0)==='-'?'dn':'up')+'">'+g.chg+'</b></div>'
     +'<div><em>持股檔數</em><b>'+g.cnt+'</b></div></div>'
     +'<div class="glab">主要持倉<span>點代碼可切到圖表</span></div>'
     +rows
-    +'<div class="gnote">'+g.note+'</div>'
+    +'<div class="gnote">'+HPGNOTE+'</div>'
     +'<button class="gbtn" data-gx="1">關閉</button>';
    m.classList.add('on'); m.scrollTop=0;
    m.onclick=function(e){
      if(e.target.closest('[data-gx]')){ m.classList.remove('on'); return }
      const r=e.target.closest('[data-hk]'); if(!r)return;
      const k=r.dataset.hk;
-     if(k==='CASH'||k==='OTHR'){ hpToast('現金與其他資產不進圖表'); return }
+     if(k==='CASH'||k==='OTHR'||k==='XAI'||k==='SPCX'){ hpToast(k+' 不進圖表'); return }
      m.classList.remove('on');
      try{hset(k); hfClose(); hpToast('已切到 '+k)}catch(x){ hpToast('這個商品暫時沒有報價') }
    };
@@ -4524,6 +4636,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
      if(skip){skip=false;return}
      hpGuruOpen(+c.dataset.g);
    });
+   hpGuruCards();
  })();
  /* ---- 價格更新 ---- */
  setInterval(()=>{ if(HP.open){ try{hpWatch();hpFq()}catch(e){} } },2000);
