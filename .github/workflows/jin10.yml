@@ -1,0 +1,60 @@
+name: 更新金十財經日曆
+on:
+  schedule:
+    - cron: '13 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/jin10.yml']
+permissions:
+  contents: write
+concurrency:
+  group: jin10
+  cancel-in-progress: true
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 抓金十日曆
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, datetime, os, time
+          out = []
+          today = datetime.date.today()
+          for d in range(-2, 10):
+              day = today + datetime.timedelta(days=d)
+              url = "https://cdn-rili.jin10.com/web_data/%s/economic.json" % day.strftime("%Y/%m/%d")
+              arr = []
+              for attempt in range(3):
+                  try:
+                      req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                      arr = json.loads(urllib.request.urlopen(req, timeout=25).read().decode("utf-8"))
+                      break
+                  except Exception as e:
+                      print("fail", url, e)
+                      time.sleep(2)
+              if isinstance(arr, dict):
+                  arr = arr.get("data") or arr.get("list") or []
+              for it in arr:
+                  if not isinstance(it, dict):
+                      continue
+                  it["date"] = day.isoformat()
+                  out.append(it)
+          os.makedirs("data", exist_ok=True)
+          json.dump({"t": int(time.time()), "rows": out},
+                    open("data/jin10.json", "w", encoding="utf-8"), ensure_ascii=False)
+          print("rows", len(out))
+          PY
+      - name: 存回倉庫
+        run: |
+          git config user.name "trading-su-bot"
+          git config user.email "trading-su-bot@users.noreply.github.com"
+          git add data/jin10.json
+          if git diff --cached --quiet; then echo "沒有變更"; exit 0; fi
+          git commit -m "更新金十日曆 $(date -u +'%Y-%m-%d %H:%M')"
+          git pull --rebase -X theirs || { git rebase --abort; git reset --soft origin/main; git add data/jin10.json; git commit -m "更新金十日曆"; }
+          git push
