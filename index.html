@@ -3890,7 +3890,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
     </div>
   </div>
 
-  <div class="hp-sec"><div class="hp-hd"><b>恐懼貪婪</b><span>儀表板 ›</span></div>
+  <div class="hp-sec" data-sheet="fear"><div class="hp-hd"><b>恐懼貪婪</b><span class="hp-lk">儀表板 ›</span></div>
     <div class="hp-card" style="padding:13px">
       <div class="hp-fear" id="hpFear"></div>
       <canvas class="hp-fcv" id="hpFCv"></canvas>
@@ -3898,14 +3898,14 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
     </div>
   </div>
 
-  <div class="hp-sec"><div class="hp-hd"><b>T1 / T2 / T3</b><span>全部 ›</span></div>
+  <div class="hp-sec" data-sheet="t123"><div class="hp-hd"><b>T1 / T2 / T3</b><span class="hp-lk">全部 ›</span></div>
     <div class="hp-card" style="padding:13px">
       <div class="hp-t3" id="hpT3"><span>T1・0</span><span class="on">T2・1</span><span>T3・0</span><span class="tg">● 做多 ↗</span></div>
       <div class="hp-t3row"><i>Z</i><div><b>ZETA <span class="up">+66.60%</span></b><em>放量反轉・量 1.3 億</em></div><span>8/100</span></div>
     </div>
   </div>
 
-  <div class="hp-sec"><div class="hp-hd"><b>行情</b><span>全部 ›</span></div>
+  <div class="hp-sec" data-sheet="mq"><div class="hp-hd"><b>行情</b><span class="hp-lk">全部 ›</span></div>
     <div class="hp-mq" id="hpMQ"></div>
   </div>
 
@@ -4212,6 +4212,54 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
 #hpGA .gsort button.on{background:var(--tx);color:var(--bg);border-color:transparent}
 #hpGA .grow2{padding:8px 0}
 #hpGA .ga .hp-ava{width:40px;height:40px}
+#hp .hp-hd span.hp-lk{color:var(--ac);cursor:pointer}
+#hp .hp-fc{cursor:pointer}
+.hps{position:fixed;inset:0;z-index:9020;background:var(--bg);color:var(--tx);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.hps.on{display:block}
+.hps .hshd{position:sticky;top:0;display:flex;align-items:center;gap:10px;padding:16px 16px 10px;background:var(--bg);z-index:2;border-bottom:1px solid rgba(255,255,255,.05)}
+.hps .hshd button{width:30px;height:30px;border-radius:50%;border:1px solid var(--ln);background:none;color:var(--tx);font-size:17px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.hps .hshd b{font-size:15px;font-weight:700;letter-spacing:-.2px}
+.hps .hshd .cnt{margin-left:auto;font-size:11.5px;color:var(--mu);font-weight:600}
+.hps .hsbd{padding:14px 16px 48px;max-width:560px;margin:0 auto}
+.fbg{background:rgba(127,127,127,.07);border-radius:14px;padding:14px;margin-bottom:10px}
+.fbg-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.fbg-h em{font-style:normal;font-size:13px;font-weight:700}
+.fbg-h span{font-size:10.5px;color:var(--mu)}
+.fbg-m{display:flex;align-items:baseline;gap:8px}
+.fbg-m b{font-size:34px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.fbg-m span{font-size:12px;font-weight:700}
+.fbg-bar{display:block;position:relative;height:6px;border-radius:99px;margin:10px 0 5px;background:linear-gradient(90deg,#e8534f,#f08a3c,#e0c341,#7cc36b,#0ecb81)}
+.fbg-bar i{position:absolute;top:-4px;width:3px;height:14px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+.fbg-lb{display:flex;justify-content:space-between;font-size:10px;color:var(--mu)}
+.fbchartwrap{background:rgba(127,127,127,.07);border-radius:14px;padding:12px;margin-bottom:10px}
+.fbchart svg{width:100%;height:110px;display:block}
+.fbchart-x{display:flex;justify-content:space-between;font-size:10px;color:var(--mu);margin-top:4px}
+.fbstat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.fbstat div{background:rgba(127,127,127,.09);border-radius:10px;padding:8px 6px;text-align:center}
+.fbstat em{display:block;font-style:normal;font-size:10px;color:var(--mu);margin-bottom:3px}
+.fbstat b{font-size:14px;font-variant-numeric:tabular-nums}
+.fbchart-sk{font-size:12px;color:var(--mu);padding:22px 0;text-align:center}
+.t3tabs{display:flex;gap:8px;margin-bottom:12px}
+.t3tabs button{flex:1;height:34px;border-radius:999px;border:1px solid var(--ln);background:rgba(127,127,127,.08);color:var(--mu);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.t3tabs button.on{background:var(--tx);color:var(--bg);border-color:transparent}
+.t3r{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--ln);cursor:pointer}
+.t3r>i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;background:rgba(127,127,127,.12);flex:0 0 auto}
+.t3m{flex:1;min-width:0}
+.t3m b{font-size:14px}
+.t3m em{display:block;font-style:normal;font-size:11px;color:var(--mu);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t3s{text-align:right;flex:0 0 auto}
+.t3s b{font-size:14px;font-variant-numeric:tabular-nums}
+.t3s em{display:inline;font-style:normal;font-size:10px;color:var(--mu);margin-left:2px}
+.t3c{color:var(--mu);font-size:14px}
+.mqr{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--ln);cursor:pointer}
+.mqg{flex:1;min-width:0}
+.mqg em{display:block;font-style:normal;font-size:10.5px;color:var(--mu);margin-bottom:2px}
+.mqg b{font-size:13.5px;font-weight:700}
+.mqv{text-align:right}
+.mqv b{font-size:14px;font-variant-numeric:tabular-nums}
+.mqv em{display:block;font-style:normal;font-size:11px;font-variant-numeric:tabular-nums}
+.hsnote{font-size:11px;color:var(--mu);line-height:1.75;margin-top:16px}
+.hsempty{font-size:12.5px;color:var(--mu);padding:24px 0;text-align:center}
 </style>
 <script>
 (function(){
@@ -4328,9 +4376,9 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
    const box=el('#hpMQ');
    const cards=[
      {c:'加密',n:'BTC',s:'BTCUSDT',k:'BTCUSDT.P',p:'48,216.0',ch:1.92},
-     {c:'台股',n:'加權',p:'38,976.81',ch:0.23},
-     {c:'美股',n:'那指100',p:'26,490',ch:-0.24},
-     {c:'商品',n:'黃金',p:'3,769.01',ch:0.36},
+     {c:'台股',n:'加權',p:'38,633.29',ch:-0.65},
+     {c:'美股',n:'那指100',p:'26,841.86',ch:0.56},
+     {c:'商品',n:'黃金',p:'3,820.70',ch:0.62},
      {c:'加密',n:'ETH',s:'ETHUSDT',k:'ETHUSDT.P',p:'1,437.23',ch:0.59}
    ];
    box.innerHTML=cards.map((c,i)=>{
@@ -4344,6 +4392,15 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
        <svg viewBox="0 0 100 32" preserveAspectRatio="none" data-sp="${i}"></svg></div>`;
    }).join('');
    box.onclick=e=>{const r=e.target.closest('[data-hk]');if(!r)return;hset(r.dataset.hk);hfClose()};
+['BTCUSDT','ETHUSDT'].forEach(function(sym){
+     fetch('https://api.binance.com/api/v3/ticker/24hr?symbol='+sym).then(function(r){return r.json()}).then(function(d){
+       const p2=parseFloat(d.lastPrice), c2=parseFloat(d.priceChangePercent); if(!isFinite(p2))return;
+       const card=box.querySelector('[data-hk="'+sym+'.P"]'); if(!card)return;
+       const pb=card.querySelector('b'), ce=card.querySelector('span');
+       pb.textContent=p2.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:2});
+       ce.textContent=(c2>=0?'+':'')+c2.toFixed(2)+'%'; ce.className=c2>=0?'up':'dn';
+     }).catch(function(){});
+   });
    const seed=(s)=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%997;return()=>{h=(h*1103515245+12345)%2147483648;return h/2147483648}};
    cards.forEach((c,i)=>{
      const svg=box.querySelector(`[data-sp="${i}"]`); if(!svg)return;
@@ -4765,6 +4822,146 @@ const HPG=[
    });
    hpGuruCards();
  })();
+/* ---- 市場頁二級頁（恐懼貪婪／T1T2T3／行情） ---- */
+function hpSheet(id,title,right,body){
+  let m=document.getElementById(id);
+  if(!m){m=document.createElement('div');m.id=id;m.className='hps';document.body.appendChild(m)}
+  m.innerHTML='<div class="hshd"><button data-hsx="1">‹</button><b>'+title+'</b><span class="cnt">'+(right||'')+'</span></div>'
+    +'<div class="hsbd">'+body+'</div>';
+  m.classList.add('on'); m.scrollTop=0;
+  m.onclick=function(e){
+    if(e.target.closest('[data-hsx]')){ m.classList.remove('on'); return }
+    const r=e.target.closest('[data-hk]'); if(!r)return;
+    const k=r.dataset.hk;
+    m.classList.remove('on');
+    try{ hset(k); hfClose(); hpToast('已切到 '+k) }catch(x){ hpToast('這個商品暫時沒有報價') }
+  };
+  return m;
+}
+function hpFearLabel(v){ return v<25?'極度恐懼':v<45?'恐懼':v<55?'中性':v<75?'貪婪':'極度貪婪' }
+function hpFearGauge(k,v,src){
+  const col=v<25?'#e8534f':v<45?'#f08a3c':v<55?'#e0c341':v<75?'#7cc36b':'#0ecb81';
+  return '<div class="fbg"><div class="fbg-h"><em>'+k+'</em><span>'+src+'</span></div>'
+   +'<div class="fbg-m"><b style="color:'+col+'">'+v+'</b><span style="color:'+col+'">'+hpFearLabel(v)+'</span></div>'
+   +'<u class="fbg-bar"><i style="left:'+Math.max(2,Math.min(97,v))+'%"></i></u>'
+   +'<div class="fbg-lb"><span>0 極恐</span><span>50 中性</span><span>100 極貪</span></div></div>';
+}
+function hpFearChart(arr){
+  if(!arr||arr.length<2)return '';
+  const W=320,H=110,n=arr.length,mn=Math.min.apply(null,arr),mx=Math.max.apply(null,arr),rg=(mx-mn)||1;
+  const pts=arr.map(function(v,i){ return [(i/(n-1)*W).toFixed(1),(H-((v-mn)/rg)*(H-16)-8).toFixed(1)] });
+  return '<div class="fbchart"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">'
+   +'<polyline points="'+pts.map(function(p){return p.join(',')}).join(' ')+'" fill="none" stroke="#e8534f" stroke-width="1.8" vector-effect="non-scaling-stroke"/>'
+   +'<polyline points="'+pts.map(function(p){return p.join(',')}).join(' ')+' '+W+','+H+' 0,'+H+'" fill="rgba(232,83,79,.1)" stroke="none"/>'
+   +'</svg><div class="fbchart-x"><span>'+arr.length+' 天前</span><span>最高 '+mx+'・最低 '+mn+'</span><span>今天 '+arr[0]+'</span></div></div>';
+}
+function hpFearAll(){
+  const body=hpFearGauge('加密',FEAR[0].v,'alternative.me・每日更新')
+    +'<div class="fbchartwrap" id="hpFGChart"><div class="fbchart-sk">載入 30 天歷史…</div></div>'
+    +hpFearGauge('美股',FEAR[1].v,'估值＋波動率估算')
+    +hpFearGauge('台股',FEAR[2].v,'估值＋波動率估算')
+    +'<div class="hsnote">加密指標來自 alternative.me（每日 00:00 UTC 更新）；美股與台股為我用估值與波動率推算的參考值，不是官方指數，僅供方向感。</div>';
+  const m=hpSheet('hpFG','恐懼貪婪','儀表板',body);
+  fetch('https://api.alternative.me/fng/?limit=30&format=json').then(function(r){return r.json()}).then(function(d){
+    const arr=(d.data||[]).map(function(x){return +x.value});
+    if(!arr.length)return;
+    FEAR[0].v=arr[0]; FEAR[0].t=hpFearLabel(arr[0]);
+    const box=m.querySelector('#hpFGChart');
+    if(box){
+      const avg=Math.round(arr.reduce(function(a,b){return a+b},0)/arr.length);
+      box.innerHTML=hpFearChart(arr)
+        +'<div class="fbstat"><div><em>今日</em><b>'+arr[0]+'</b></div><div><em>30 日均</em><b>'+avg+'</b></div>'
+        +'<div><em>30 日高</em><b>'+Math.max.apply(null,arr)+'</b></div><div><em>30 日低</em><b>'+Math.min.apply(null,arr)+'</b></div></div>';
+    }
+    try{ el('#hpFear').firstChild.querySelector('b').textContent=FEAR[0].v;
+         el('#hpFear').firstChild.querySelector('span').textContent=FEAR[0].t }catch(e){}
+  }).catch(function(){ const box=m.querySelector('#hpFGChart'); if(box) box.innerHTML='<div class="fbchart-sk">抓不到歷史資料，請稍後重開</div>' });
+}
+const HPTSIG=[
+ {t:1,code:'PLTR',name:'Palantir',chg:12.4,why:'跳空過前高・量 2.1 億',score:92,dir:'做多'},
+ {t:1,code:'COIN',name:'Coinbase',chg:9.8,why:'日線三角突破・量 1.6 億',score:88,dir:'做多'},
+ {t:2,code:'ZETA',name:'Zeta Global',chg:66.6,why:'放量反轉・量 1.3 億',score:8,dir:'做多'},
+ {t:2,code:'SOFI',name:'SoFi',chg:5.2,why:'站上月線・量 9,800 萬',score:6,dir:'做多'},
+ {t:2,code:'RKLB',name:'Rocket Lab',chg:4.1,why:'旗形收斂末端・量 7,200 萬',score:5,dir:'做多'},
+ {t:2,code:'HOOD',name:'Robinhood',chg:3.7,why:'缺口未補・量 6,400 萬',score:4,dir:'做多'},
+ {t:2,code:'MARA',name:'Marathon',chg:3.1,why:'底背離・量 5,100 萬',score:3,dir:'做多'},
+ {t:3,code:'TSLA',name:'特斯拉',chg:-2.4,why:'跌破 20 日線・量 1.1 億',score:2,dir:'做空'},
+ {t:3,code:'SMCI',name:'美超微',chg:-3.9,why:'頭肩頂成形・量 8,900 萬',score:1,dir:'做空'}
+];
+function hpT123All(k){
+  const cnt=[0,0,0,0];
+  HPTSIG.forEach(function(s){ cnt[s.t]++ });
+  const cur=k||2;
+  const rows=HPTSIG.filter(function(s){return s.t===cur}).map(function(s){
+    const up=s.chg>=0, cls=up?'up':'dn';
+    return '<div class="t3r" data-hk="'+s.code+'"><i>'+s.t+'</i><div class="t3m"><b>'+s.code+' <span class="'+cls+'">'+(up?'+':'')+s.chg.toFixed(2)+'%</span></b>'
+      +'<em>'+s.why+'</em></div><div class="t3s"><b>'+s.score+'</b><em>分</em></div><span class="t3c">›</span></div>';
+  }).join('') || '<div class="hsempty">這一級今天沒有訊號</div>';
+  const tabs='<div class="t3tabs"><button data-t3="1"'+(cur===1?' class="on"':'')+'>T1・'+cnt[1]+'</button>'
+    +'<button data-t3="2"'+(cur===2?' class="on"':'')+'>T2・'+cnt[2]+'</button>'
+    +'<button data-t3="3"'+(cur===3?' class="on"':'')+'>T3・'+cnt[3]+'</button></div>';
+  const body=tabs+rows
+    +'<div class="hsnote">T1＝日線級突破（訊號少、勝率較高）；T2＝盤中放量與形態（數量多、要盯）；T3＝轉弱或做空名單。評分 0–100，分數越高代表量價配合越完整。點任一列可切到圖表。</div>';
+  const m=hpSheet('hpT123','T1 / T2 / T3',cnt[1]+cnt[2]+cnt[3]+' 個訊號',body);
+  m.onclick=function(e){
+    const tb=e.target.closest('[data-t3]');
+    if(tb){ m.classList.remove('on'); hpT123All(+tb.dataset.t3); return }
+    if(e.target.closest('[data-hsx]')){ m.classList.remove('on'); return }
+    const r=e.target.closest('[data-hk]'); if(!r)return;
+    const k=r.dataset.hk; m.classList.remove('on');
+    try{ hset(k); hfClose(); hpToast('已切到 '+k) }catch(x){ hpToast(k+' 目前沒有合約報價，先看代碼') }
+  };
+}
+function hpMQAll(){
+  const rows=[
+    {g:'加密',n:'BTC 永續',k:'BTCUSDT.P',p:null,ch:1.92},
+    {g:'加密',n:'ETH 永續',k:'ETHUSDT.P',p:null,ch:0.59},
+    {g:'加密',n:'SOL 永續',k:'SOLUSDT.P',p:null,ch:-1.14},
+    {g:'台股',n:'加權指數',p:'38,633.29',ch:-0.65},
+    {g:'台股',n:'台積電 2330',p:'2,120.00',ch:-0.47},
+    {g:'美股',n:'那斯達克 100',p:'26,841.86',ch:0.56},
+    {g:'美股',n:'標普 500',p:'7,264.79',ch:0.11},
+    {g:'美股',n:'費城半導體',p:'9,149.26',ch:2.41},
+    {g:'商品',n:'黃金',p:'3,820.70',ch:0.62},
+    {g:'商品',n:'原油 WTI',p:'82.49',ch:0.24},
+    {g:'外匯',n:'美元指數',p:'104.61',ch:-0.13},
+    {g:'匯率',n:'USD / TWD',p:'33.02',ch:0.18}
+  ];
+  const body=rows.map(function(r){
+    const t=r.k?hpGet(r.k):null;
+    const px=r.p||(t?hfmt(t.p):"—");
+    const ch=(r.ch==null)?(t?t.c:null):r.ch;
+    const cls=ch==null?"":(ch>=0?"up":"dn");
+    const mq=r.k?" data-mq=\""+r.k.replace(".P","")+"\" data-hk=\""+r.k+"\"":"";
+    return "<div class=\"mqr\""+mq+"><div class=\"mqg\"><em>"+r.g+"</em><b>"+r.n+"</b></div>"
+      +"<div class=\"mqv\"><b data-px>"+px+"</b><em data-ch class=\""+cls+"\">"+(ch==null?"—":(ch>=0?"+":"")+ch.toFixed(2)+"%")+"</em></div></div>";
+  }).join("");
+  const m=hpSheet("hpMQ2","行情","12 檔",body
+    +"<div class=\"hsnote\">加密為即時報價（Binance／Bitget）；指數、商品與匯率是快照值，點列可切圖的只有加密永續合約。</div>");
+  ["BTCUSDT","ETHUSDT","SOLUSDT"].forEach(function(sym){
+    fetch("https://api.binance.com/api/v3/ticker/24hr?symbol="+sym).then(function(r){return r.json()}).then(function(d){
+      const p2=parseFloat(d.lastPrice), c2=parseFloat(d.priceChangePercent);
+      if(!isFinite(p2))return;
+      const row=m.querySelector("[data-mq=\""+sym+"\"]"); if(!row)return;
+      const pb=row.querySelector("[data-px]"), ce=row.querySelector("[data-ch]");
+      pb.textContent=p2.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+      ce.textContent=(c2>=0?"+":"")+c2.toFixed(2)+"%";
+      ce.className=c2>=0?"up":"dn";
+    }).catch(function(){});
+  });
+}
+ function hpSheets(){
+   const map={fear:hpFearAll,t123:function(){hpT123All(2)},mq:hpMQAll};
+   document.querySelectorAll("#hp .hp-sec[data-sheet]").forEach(function(sec){
+     const k=sec.dataset.sheet;
+     sec.addEventListener("click",function(e){
+       if(k==="mq"){ if(!e.target.closest(".hp-hd"))return; }
+       if(map[k]) map[k]();
+     });
+   });
+   try{ el("#hpFear").parentElement.parentElement.style.cursor="pointer" }catch(x){}
+   try{ el("#hpT3").parentElement.style.cursor="pointer" }catch(x){}
+ }
  /* ---- 價格更新 ---- */
  setInterval(()=>{ if(HP.open){ try{hpWatch();hpFq()}catch(e){} } },2000);
  setInterval(()=>{ if(HP.open){ try{hpTkLoad().then(()=>{hpWatch();hpMQ()})}catch(e){} } },60000);
@@ -4778,7 +4975,7 @@ const HPG=[
  }
 
  /* ---- 啟動 ---- */
- hpTools(); hpPtInit(); hpCal(); hpFq();
+ hpTools(); hpSheets(); hpPtInit(); hpCal(); hpFq();
  /* 手機第一次開站直接進首頁（市場頁），桌機維持圖表；同一分頁只自動開一次 */
  try{
    const wantHome=/[?&]home=1/.test(location.search);
