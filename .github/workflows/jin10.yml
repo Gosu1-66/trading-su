@@ -1,60 +1,71 @@
-name: 更新金十財經日曆
+name: 更新財經日曆
 on:
   schedule:
-    - cron: '13 * * * *'
+    - cron: '7 * * * *'
   workflow_dispatch:
   push:
     paths: ['.github/workflows/jin10.yml']
 permissions:
   contents: write
 concurrency:
-  group: jin10
+  group: calff
   cancel-in-progress: true
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: 抓金十日曆
+      - name: 抓財經日曆
         run: |
           python3 - <<'PY'
           import json, urllib.request, datetime, os, time
-          out = []
-          today = datetime.date.today()
-          for d in range(-2, 10):
-              day = today + datetime.timedelta(days=d)
-              url = "https://cdn-rili.jin10.com/web_data/%s/economic.json" % day.strftime("%Y/%m/%d")
-              arr = []
-              for attempt in range(3):
-                  try:
-                      req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-                      arr = json.loads(urllib.request.urlopen(req, timeout=25).read().decode("utf-8"))
-                      break
-                  except Exception as e:
-                      print("fail", url, e)
-                      time.sleep(2)
-              if isinstance(arr, dict):
-                  arr = arr.get("data") or arr.get("list") or []
+          urls = [
+            "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
+            "https://nfs.faireconomy.media/ff_calendar_nextweek.json",
+          ]
+          rows, seen = [], set()
+          for u in urls:
+              try:
+                  req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+                  arr = json.loads(urllib.request.urlopen(req, timeout=25).read().decode("utf-8"))
+              except Exception as e:
+                  print("fail", u, e); continue
               for it in arr:
-                  if not isinstance(it, dict):
+                  raw = (it.get("date") or "").strip()
+                  try:
+                      dt = datetime.datetime.strptime(raw[:19], "%m/%d/%Y %H:%M:%S")
+                  except Exception:
                       continue
-                  it["date"] = day.isoformat()
-                  out.append(it)
+                  key = (dt.isoformat(), it.get("country"), it.get("title"))
+                  if key in seen:
+                      continue
+                  seen.add(key)
+                  rows.append({
+                      "d": dt.strftime("%Y-%m-%d"),
+                      "t": dt.strftime("%H:%M"),
+                      "c": it.get("country") or "",
+                      "im": it.get("impact") or "",
+                      "ti": it.get("title") or "",
+                      "f": it.get("forecast") or "",
+                      "p": it.get("previous") or "",
+                      "a": it.get("actual") or "",
+                  })
+          rows.sort(key=lambda r: (r["d"], r["t"]))
           os.makedirs("data", exist_ok=True)
-          json.dump({"t": int(time.time()), "rows": out},
-                    open("data/jin10.json", "w", encoding="utf-8"), ensure_ascii=False)
-          print("rows", len(out))
+          json.dump({"t": int(time.time()), "rows": rows},
+                    open("data/cal_ff.json", "w", encoding="utf-8"), ensure_ascii=False)
+          print("rows", len(rows))
           PY
       - name: 存回倉庫
         run: |
           git config user.name "trading-su-bot"
           git config user.email "trading-su-bot@users.noreply.github.com"
-          git add data/jin10.json
+          git add data/cal_ff.json
           if git diff --cached --quiet; then echo "沒有變更"; exit 0; fi
-          git commit -m "更新金十日曆 $(date -u +'%Y-%m-%d %H:%M')"
-          git pull --rebase -X theirs || { git rebase --abort; git reset --soft origin/main; git add data/jin10.json; git commit -m "更新金十日曆"; }
+          git commit -m "更新財經日曆 $(date -u +'%Y-%m-%d %H:%M')"
+          git pull --rebase -X theirs || { git rebase --abort; git reset --soft origin/main; git add data/cal_ff.json; git commit -m "更新財經日曆"; }
           git push
