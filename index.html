@@ -1464,7 +1464,7 @@ const isCoarse=()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){r
 function tOf(r,x){const ts=r.chart.timeScale(),lg=ts.coordinateToLogical(x);const d=r.data,n=d.length,B=TFS[S.panes[r.i].tf];if(lg==null||!n)return null;
  const i=Math.floor(lg),f=lg-i;if(i>=n-1)return d[n-1].time+(lg-(n-1))*B;if(i<0)return d[0].time+lg*B;return d[i].time+f*(d[i+1].time-d[i].time)}
 function ptAt(r,x,y){let t=tOf(r,x),p=r.cs.coordinateToPrice(y);if(t==null||p==null)return null;
- if(S.mag){const i=Math.round(r.chart.timeScale().coordinateToLogical(x)),b=r.data[i];if(b){let best=p,bd=1e9;for(const v of[b.open,b.high,b.low,b.close]){const yy=r.cs.priceToCoordinate(v);if(yy!=null&&Math.abs(yy-y)<bd){bd=Math.abs(yy-y);best=v}}const yh=r.cs.priceToCoordinate(b.high),yl=r.cs.priceToCoordinate(b.low),inBar=yh!=null&&yl!=null&&y>=Math.min(yh,yl)-3&&y<=Math.max(yh,yl)+3;const CX=isCoarse(),RAD=CX?10:22;if(S.mag===2){p=best;t=b.time}else if(bd<RAD||(inBar&&!CX)){p=best}}}
+ if(S.mag){const i=Math.round(r.chart.timeScale().coordinateToLogical(x)),b=r.data[i];if(b){let best=p,bd=1e9;for(const v of[b.open,b.high,b.low,b.close]){const yy=r.cs.priceToCoordinate(v);if(yy!=null&&Math.abs(yy-y)<bd){bd=Math.abs(yy-y);best=v}}const yh=r.cs.priceToCoordinate(b.high),yl=r.cs.priceToCoordinate(b.low),barH=(yh!=null&&yl!=null)?Math.abs(yh-yl):0,inBar=yh!=null&&yl!=null&&y>=Math.min(yh,yl)-3&&y<=Math.max(yh,yl)+3;const CX=isCoarse(),RAD=CX?16:22;if(S.mag===2){p=best;t=b.time}else if(bd<RAD||(inBar&&(!CX||barH<=24))){p=best}}}
  return{t,p}}
 const dseg=(px,py,a,b,c,d)=>{const dx=c-a,dy=d-b,L=dx*dx+dy*dy;let t=L?((px-a)*dx+(py-b)*dy)/L:0;t=Math.max(0,Math.min(1,t));return Math.hypot(px-a-t*dx,py-b-t*dy)};
 function extTo(a,b,pw,ph,both,left){const dx=b.x-a.x,dy=b.y-a.y;if(!dx&&!dy)return[a,b];const far=Math.max(pw,ph)*4/Math.hypot(dx,dy);return[both||left?{x:a.x-dx*far,y:a.y-dy*far}:a,both||!left?{x:b.x+dx*far,y:b.y+dy*far}:b]}
@@ -3215,13 +3215,13 @@ if(!S.tvImp8){S.mag=0;S.tvImp8=1;save();try{toolUI()}catch(e){}}
 
 /* ---------- 磁鐵：選了畫圖工具才吸附，十字線跟著顯示吸附位置（同 TV） ---------- */
 if(!S.tvImp9){S.mag=1;S.tvImp9=1;save()}
-if(!S.tvImpMag){if(isCoarse()&&S.mag===1)S.mag=0;S.tvImpMag=1;save();try{toolUI()}catch(e){}}
+if(!S.tvImpMag2){if(isCoarse()&&!S.mag)S.mag=1;S.tvImpMag2=1;save();try{toolUI()}catch(e){}}
 const drawing=()=>!!(mode&&TL[mode]&&TL[mode].n!==0&&mode!=='erase');
 function magNear(r,x,y,strong){const i=Math.round(r.chart.timeScale().coordinateToLogical(x)),b=r.data[i];if(!b)return null;let best=null,bd=1e9;
  for(const v of[b.open,b.high,b.low,b.close]){const yy=r.cs.priceToCoordinate(v);if(yy!=null&&Math.abs(yy-y)<bd){bd=Math.abs(yy-y);best=v}}
- const yh=r.cs.priceToCoordinate(b.high),yl=r.cs.priceToCoordinate(b.low),inBar=yh!=null&&yl!=null&&y>=Math.min(yh,yl)-3&&y<=Math.max(yh,yl)+3;
- const CX=isCoarse(),RAD=CX?10:22;
- return (strong||(!CX&&inBar)||bd<RAD)?{p:best,t:strong?b.time:null}:null}
+ const yh=r.cs.priceToCoordinate(b.high),yl=r.cs.priceToCoordinate(b.low),barH=(yh!=null&&yl!=null)?Math.abs(yh-yl):0,inBar=yh!=null&&yl!=null&&y>=Math.min(yh,yl)-3&&y<=Math.max(yh,yl)+3;
+ const CX=isCoarse(),RAD=CX?16:22;
+ return (strong||(inBar&&(!CX||barH<=24))||bd<RAD)?{p:best,t:strong?b.time:null}:null}
 function magApply(){R.forEach(r=>{try{r.chart.applyOptions({crosshair:{mode:drawing()&&S.mag===2?3:0}})}catch(e){}})}
 {const _m=setMode;setMode=function(...a){const x=_m.apply(this,a);magApply();return x}}
 {const _t=toolUI;toolUI=function(){_t();magApply()}}
