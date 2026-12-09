@@ -4438,7 +4438,8 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
  hpTools(); hpPtInit(); hpCal(); hpFq();
  /* 手機第一次開站直接進首頁（市場頁），桌機維持圖表；同一分頁只自動開一次 */
  try{
-   const autoHome=isCoarse()&&innerWidth<=900&&!sessionStorage.getItem('hpAuto');
+   const wantHome=/[?&]home=1/.test(location.search);
+   const autoHome=wantHome||(isCoarse()&&innerWidth<=900&&!sessionStorage.getItem('hpAuto'));
    if(autoHome){ sessionStorage.setItem('hpAuto','1'); hfOpen(); }
  }catch(e){}
  }catch(e){ console.warn('home init',e) }
