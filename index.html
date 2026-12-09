@@ -1814,7 +1814,7 @@ function renderLists(){
  if($('#mSrch').classList.contains('on'))renderSrch(true);
 }
 function setTab(t){tab=t;$$('#rail .tb').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));$('#det').style.display=['alert','trade','tree','news','cal','guru','book','jr'].includes(t)?'none':'';if(t==='book')bkStart();if(t==='jr')renderJr();if(t==='news')renderNews();if(t==='cal')renderCal();if(t==='guru')renderGuru();if(t==='alert')renderAlerts();if(t==='trade')renderTrade();if(t==='tree')renderTree()}
-function setView(v){if(v==='market'){openSrch();return}document.body.classList.toggle('side',v!=='chart');$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v!=='chart')setTab(v)}
+function setView(v){if(v==='market'){try{if(window.hfOpen){hfOpen();return}}catch(e){}openSrch();return}document.body.classList.toggle('side',v!=='chart');$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v!=='chart')setTab(v)}
 
 
 /* ---------- 商品搜尋 ---------- */
@@ -4176,13 +4176,21 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
  }
  const $1=s=>document.querySelector(s);
  const el=s=>$1(s);
- function hfOpen(){ if(HP.open)return; HP.open=true; el('#hp').classList.add('on'); el('#hpBtn').classList.remove('on');
+ function hpCloseOverlays(){
+   try{
+     document.querySelectorAll('.modal.on,#mSym.on,#sheet.on,#mMenu.on,#pxMenu.on,#tFly.on').forEach(function(n){n.classList.remove('on')});
+     ['#shBg','#mMenuBg','#mMenu','#tFly','#pxMenu'].forEach(function(s){var n=el(s); if(n){ try{n.hidden=true}catch(e){} n.classList.remove('on'); }});
+   }catch(e){}
+ }
+ function hfOpen(){ hpCloseOverlays();
+   if(HP.open){ try{hpWatch();hpMQ()}catch(e){} return }
+   HP.open=true; el('#hp').classList.add('on'); el('#hpBtn').classList.remove('on');
    document.querySelectorAll('.hp-nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==='mkt'));
    document.querySelectorAll('.hp-pg').forEach(p=>p.classList.toggle('on',p.dataset.pg==='mkt'));
    document.documentElement.style.overflow='hidden'; hpWatch(); hpFear(); hpMQ();
    if(!HP.tk) hpTkLoad().then(()=>{try{hpWatch();hpMQ()}catch(e){}}); }
  function hfClose(){ HP.open=false; el('#hp').classList.remove('on'); el('#hpBtn').classList.add('on'); document.documentElement.style.overflow=''; try{window.dispatchEvent(new Event('resize'))}catch(e){} }
- window.hfOpen=hfOpen; window.hfClose=hfClose;
+ window.hfOpen=hfOpen; window.hfClose=hfClose; window.hpCloseOverlays=hpCloseOverlays;
 
  /* ---- 觀察清單 ---- */
  window.hpWatch=function(){
