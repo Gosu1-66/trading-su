@@ -3222,7 +3222,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796912516';
+const BUILD='1796913019';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4683,18 +4683,15 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
        const lb=e.target.closest('[data-lgn]');
        if(lb){
          const pv=lb.dataset.lgn;
-         const nm={google:'Google',facebook:'Facebook',apple:'Apple'}[pv];
-         const col={google:'#4285f4',facebook:'#1877f2',apple:'#111'}[pv];
-         lb.disabled=true; lb.innerHTML='<span class="ico">…</span>正在連線 '+nm;
-         setTimeout(function(){
-           hpAuthSave({pv:nm,name:'SU 用戶',ini:'SU',color:col});
-           hpAuthRender(); hpToast('已用 '+nm+' 登入（示範）');
-         },900);
+         if(!window.SUAUTH){hpToast('登入元件載入中，請稍後再試');return}
+         if(pv!=='google'){hpToast('Facebook / Apple 登入尚未開通，請先用 Google');return}
+         lb.disabled=true; lb.innerHTML='<span class="ico">…</span>正在連線 Google';
+         SUAUTH.signIn().then(()=>{hpToast('已用 Google 登入，自選與設定會自動同步')}).catch(err=>{hpToast('登入失敗：'+(err&&err.code||err))}).finally(()=>hpAuthRender());
          return;
        }
        if(e.target.closest('[data-lgo]')){
-         try{ localStorage.removeItem('su_auth') }catch(x){}
-         hpAuthRender(); hpToast('已登出'); return;
+         if(window.SUAUTH)SUAUTH.signOut().then(()=>{hpAuthRender();hpToast('已登出')});
+         return;
        }
        const it=e.target.closest('[data-a]'); if(!it)return;
        const a=it.dataset.a; m.classList.remove('on'); HP.menu=false;
@@ -4717,21 +4714,22 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
  function hpAuthSave(o){ try{ localStorage.setItem('su_auth',JSON.stringify(o)) }catch(e){} }
  function hpAuthRender(){
    const box=el('#hpAuth'); if(!box)return;
-   const s=hpAuthState();
-   if(s){
-     box.innerHTML='<div class="hpauth-u"><div class="hpauth-av" style="background:'+s.color+'">'+s.ini+'</div>'
-       +'<div class="hpauth-tx"><b>'+s.name+'</b><em>已用 '+s.pv+' 登入</em></div>'
+   const u=window.SUAUTH&&SUAUTH.user;
+   const esc=s=>String(s||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+   if(u){
+     const av=u.photoURL?'<img src="'+esc(u.photoURL)+'" referrerpolicy="no-referrer" style="width:100%;height:100%;border-radius:50%;object-fit:cover">':esc((u.displayName||u.email||'?').slice(0,1));
+     box.innerHTML='<div class="hpauth-u"><div class="hpauth-av" style="background:#4285f4;overflow:hidden">'+av+'</div>'
+       +'<div class="hpauth-tx"><b>'+esc(u.displayName||'Google 使用者')+'</b><em>'+esc(u.email||'')+'・'+esc(SUAUTH.status||'已同步')+'</em></div>'
        +'<span class="hpauth-out" data-lgo="1">登出</span></div>';
    }else{
      box.innerHTML='<div class="hpauth-u"><div class="hpauth-av">?</div>'
-       +'<div class="hpauth-tx"><b>尚未登入</b><em>登入後同步自選、持倉與提醒</em></div></div>'
+       +'<div class="hpauth-tx"><b>尚未登入</b><em>登入後自選、畫線、指標設定會跨裝置同步</em></div></div>'
        +'<div class="hpauth-btns">'
        +'<button data-lgn="google"><span class="ico g">G</span>用 Google 繼續</button>'
-       +'<button data-lgn="facebook"><span class="ico f">f</span>用 Facebook 繼續</button>'
-       +'<button data-lgn="apple"><svg class="ico a" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" style="vertical-align:-2px"><path d="M16.4 12.9c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.5 2 1-.04 1.4-.6 2.6-.6 1.2 0 1.5.6 2.6.6 1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3-.02-.02-2.1-.8-2.2-3zM14.6 6.6c.5-.7.9-1.6.8-2.5-.8.03-1.8.5-2.4 1.2-.5.6-.9 1.5-.8 2.4.9.07 1.8-.4 2.4-1.1z"/></svg>用 Apple 繼續</button>'
-       +'</div><div class="hpauth-note">示範登入介面，尚未接真實 OAuth</div>';
+       +'</div>';
    }
  }
+ window.hpAuthRender=hpAuthRender;
 
  /* ---- 大師持倉詳情 ---- */
 const HPG=[
@@ -6057,6 +6055,34 @@ function hpMQAll(){
    }catch(e){}
   })
  },1500);
+})();
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+/* 真實登入（Google）＋ 雲端同步：把 localStorage 的 tradingsu 存到 Firestore users/{uid} */
+(function(){
+ if(!window.firebase)return;
+ firebase.initializeApp({apiKey:"AIzaSyA74jETxl9EWg2mqBzA7gQ19TIYguaaTok",authDomain:"trading-su-sync.firebaseapp.com",projectId:"trading-su-sync",storageBucket:"trading-su-sync.firebasestorage.app",messagingSenderId:"193388306243",appId:"1:193388306243:web:e337f598558458cb1319f6"});
+ const auth=firebase.auth(),db=firebase.firestore(),KEY='tradingsu',SY='tradingsu_synced';
+ const A=window.SUAUTH={user:null,status:'',ready:false};
+ const rer=()=>{try{window.hpAuthRender&&hpAuthRender()}catch(e){}};
+ A.signIn=()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return auth.signInWithPopup(p).catch(e=>{if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'))return auth.signInWithRedirect(p);throw e})};
+ A.signOut=()=>auth.signOut();
+ const orig=Storage.prototype.setItem;let tm=0;
+ const push=()=>{const u=A.user;if(!u||!A.ready)return;const s=localStorage.getItem(KEY);if(!s)return;if(s.length>900000){A.status='資料太大，未同步';rer();return}
+  const t=Date.now();db.collection('users').doc(u.uid).set({s,t,v:1}).then(()=>{orig.call(localStorage,SY,String(t));A.status='已同步';rer()}).catch(e=>{A.status='同步失敗';rer()})};
+ Storage.prototype.setItem=function(k,v){orig.call(this,k,v);if(this===localStorage&&k===KEY&&A.user&&A.ready){clearTimeout(tm);tm=setTimeout(push,1500)}};
+ auth.onAuthStateChanged(async u=>{A.user=u;A.ready=false;rer();if(!u)return;A.status='同步中…';rer();
+  try{const d=await db.collection('users').doc(u.uid).get();const last=+localStorage.getItem(SY)||0,mine=localStorage.getItem('tradingsu_uid');
+   if(d.exists&&d.data().s&&(mine!==u.uid||d.data().t>last)){
+    orig.call(localStorage,KEY,d.data().s);orig.call(localStorage,SY,String(d.data().t));orig.call(localStorage,'tradingsu_uid',u.uid);
+    if(!sessionStorage.getItem('su_pulled')){sessionStorage.setItem('su_pulled','1');location.reload();return}
+   }
+   orig.call(localStorage,'tradingsu_uid',u.uid);A.ready=true;if(!d.exists||!(d.data().t>last))push();else{A.status='已同步';rer()}
+  }catch(e){A.status='同步失敗';A.ready=false;rer()}});
+ auth.getRedirectResult().catch(()=>{});
 })();
 </script>
 </body>
