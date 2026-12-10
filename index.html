@@ -1506,7 +1506,7 @@ const TL={
  pf:{n:3,g:'trend',l:'叉形線',sec:'叉形線'},pfs:{n:3,g:'trend',l:'Schiff 叉形線'},pfm:{n:3,g:'trend',l:'修正 Schiff 叉形線'},pfi:{n:3,g:'trend',l:'內部叉形線'},
  fib:{n:2,g:'fib',l:'費波那契回撤',sec:'費波那契'},fibx:{n:3,g:'fib',l:'趨勢費波那契延伸'},fibch:{n:3,g:'fib',l:'費波那契通道'},fibtz:{n:2,g:'fib',l:'費波那契時間區間'},
  fibfan:{n:2,g:'fib',l:'費波那契速度阻力扇'},fibtt:{n:3,g:'fib',l:'趨勢費波那契時間'},fibc:{n:2,g:'fib',l:'費波那契圓'},fibsp:{n:2,g:'fib',l:'費波那契螺旋'},fibarc:{n:2,g:'fib',l:'費波那契速度阻力弧'},
- fibw:{n:3,g:'fib',l:'費波那契楔形'},pfan:{n:3,g:'fib',l:'叉形扇'},gbox:{n:2,g:'fib',l:'江恩箱',sec:'江恩'},gsqf:{n:2,g:'fib',l:'江恩方格（固定）'},gsq:{n:2,g:'fib',l:'江恩方格'},gfan:{n:2,g:'fib',l:'江恩扇'},
+ fibw:{n:3,g:'fib',l:'費波那契楔形'},pfan:{n:3,g:'fib',l:'叉形扇'},gbox:{n:2,g:'fib',l:'江恩箱',sec:'江恩'},gsqf:{n:2,g:'fib',l:'固定江恩正方'},gsq:{n:2,g:'fib',l:'江恩正方'},gfan:{n:2,g:'fib',l:'江恩扇'},
  xabcd:{n:5,g:'pat',l:'XABCD 型態',sec:'圖表型態'},cypher:{n:5,g:'pat',l:'Cypher 型態'},hs:{n:7,g:'pat',l:'頭肩'},abcd:{n:4,g:'pat',l:'ABCD 型態'},tri:{n:4,g:'pat',l:'三角型態'},td:{n:7,g:'pat',l:'三驅動型態'},
  ew5:{n:6,g:'pat',l:'艾略特推動波 (1·2·3·4·5)',sec:'艾略特波浪'},ewc:{n:4,g:'pat',l:'艾略特修正波 (A·B·C)'},ewt:{n:6,g:'pat',l:'艾略特三角波 (A·B·C·D·E)'},eww:{n:4,g:'pat',l:'艾略特雙重組合 (W·X·Y)'},ewz:{n:6,g:'pat',l:'艾略特三重組合 (W·X·Y·X·Z)'},
  cyc:{n:2,g:'pat',l:'週期線',sec:'週期'},tcyc:{n:2,g:'pat',l:'時間週期'},sine:{n:2,g:'pat',l:'正弦線'},
@@ -3157,8 +3157,8 @@ fibarc:'<path d="M2 20h20"/><path d="M3 20a9 9 0 0 1 18 0M7 20a5 5 0 0 1 10 0"/>
 fibw:'<path d="M3 12L21 4M3 12l18 8M10 9v6M15 7v10M20 5v14"/>',
 pfan:'<path d="M3 20L21 6M3 20l18-3M3 20l9-17"/><path d="M12 3l9 3v11" stroke-dasharray="1.5 1.8"/>',
 gbox:'<g transform="translate(-.5 -.5) scale(.857)" fill="currentColor" stroke="none"><path d="M3.5 11h21v-1h-21z"/><path d="M3.5 18h21v-1h-21z"/><path d="M10 3.5v21h1v-21z"/><path d="M17 3.5v21h1v-21z"/><path d="M22.5 4v-1h-19.5v19.5h1v-18.5z"/><path d="M24 24h-18.507v1h19.507v-19.5h-1z"/><path d="M3.5 26c.828 0 1.5-.672 1.5-1.5s-.672-1.5-1.5-1.5-1.5.672-1.5 1.5.672 1.5 1.5 1.5zm0 1c-1.381 0-2.5-1.119-2.5-2.5s1.119-2.5 2.5-2.5 2.5 1.119 2.5 2.5-1.119 2.5-2.5 2.5zM24.5 5c.828 0 1.5-.672 1.5-1.5s-.672-1.5-1.5-1.5-1.5.672-1.5 1.5.672 1.5 1.5 1.5zm0 1c-1.381 0-2.5-1.119-2.5-2.5s1.119-2.5 2.5-2.5 2.5 1.119 2.5 2.5-1.119 2.5-2.5 2.5z"/></g>',
-gsqf:'<rect x="3" y="3" width="18" height="18"/><path d="M3 21L21 3M3 3l18 18M12 3v18M3 12h18"/>',
-gsq:'<rect x="3" y="3" width="18" height="18"/><path d="M3 21L21 3M3 3l18 18"/>',
+gsqf:'<g transform="translate(-.5 -.5) scale(.857)"><g fill="none" stroke="currentColor" transform="translate(1 3)"><path d="M4.5 21.5h19V.5h-21v19m0-5h5m4 0h12M3 7.5h20M16.5 1v20"/><path d="M9.5.5v12m0 4v5m-5.6-1.4l4.2-4.2M11 13L23 1M4.4 21l19.1-6M3.1 19.6L9 .5m14.5 21a21 21 0 0 0-21-21"/><circle cx="2.5" cy="21.5" r="2"/><circle cx="9.5" cy="14.5" r="2"/></g></g>',
+gsq:'<g transform="translate(-.5 -.5) scale(.857)" fill="currentColor" stroke="none"><path d="M22.5 4v-1h-19.5v19.5h1v-18.5z"/><path d="M5.493 24v1h19.507v-19.5h-1v18.5z"/><path d="M5.275 23.432l18.213-18.213-.707-.707-18.213 18.213z"/><path d="M5.568 24.383l19.079-5.906-.296-.955-19.079 5.906z"/><path d="M4.587 22.68l5.891-19.032-.955-.296-5.891 19.032z"/><path d="M3.5 11h21v-1h-21z"/><path d="M3.5 18h21v-1h-21z"/><path d="M10 3.5v21h1v-21z"/><path d="M17 3.5v21h1v-21z"/><path d="M23.975 23.475l1.025 1.025c0-11.874-9.626-21.5-21.5-21.5l1.025 1.025c10.506.517 18.932 8.944 19.45 19.45z"/><path d="M3.5 26c.828 0 1.5-.672 1.5-1.5s-.672-1.5-1.5-1.5-1.5.672-1.5 1.5.672 1.5 1.5 1.5zm0 1c-1.381 0-2.5-1.119-2.5-2.5s1.119-2.5 2.5-2.5 2.5 1.119 2.5 2.5-1.119 2.5-2.5 2.5zM24.5 5c.828 0 1.5-.672 1.5-1.5s-.672-1.5-1.5-1.5-1.5.672-1.5 1.5.672 1.5 1.5 1.5zm0 1c-1.381 0-2.5-1.119-2.5-2.5s1.119-2.5 2.5-2.5 2.5 1.119 2.5 2.5-1.119 2.5-2.5 2.5z"/></g>',
 gfan:'<path d="M3 21L21 3M3 21l18-9M3 21l9-18M3 21h18M3 21V3"/>',
 xabcd:'<path d="M3 18L8 6l5 9 4-11 4 14"/><path d="M3 18l10-3M8 6l9-2" stroke-dasharray="1.5 1.8"/>',
 cypher:'<path d="M3 16L8 5l4 12 4-9 5 11"/><path d="M3 16l9 1" stroke-dasharray="1.5 1.8"/>',
@@ -3235,7 +3235,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796915227';
+const BUILD='1796915347';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -6220,7 +6220,7 @@ function hpMQAll(){
 @media(max-width:900px){#bDm,#bCard{display:none}}
 </style>
 <style>
-@media(min-width:901px){#lt .tb{width:48px!important;height:44px!important}#lt .tb .i{width:24px!important;height:24px!important;stroke-width:1.2!important}#lt .tb{color:#b2b5be}#lt .tb:hover{color:#fff}#lt .tri{opacity:0;transition:opacity .12s}#lt .tg:hover .tri{opacity:1}#lt hr{width:28px!important;margin:6px auto!important;border-top-color:#2a2e39!important}#lt .tb.on{background:#2a2e39!important;border-radius:6px;width:40px!important;margin:0 4px}}
+@media(min-width:901px){#lt .tb{width:48px!important;height:44px!important}#lt .tb .i{width:24px!important;height:24px!important;stroke-width:1.2!important}[data-th=dark] #lt .tb{color:#d1d4dc}[data-th=dark] #lt .tb:hover{color:#fff}#lt .tri{opacity:0;transition:opacity .12s}#lt .tg:hover .tri{opacity:1}#lt hr{width:28px!important;margin:6px auto!important;border-top-color:#2a2e39!important}[data-th=dark] #lt .tb.on{background:#2a2e39!important}#lt .tb.on{border-radius:6px;width:40px!important;margin:0 4px}}
 #favBar{background:#1e222d!important;height:44px!important;border:1px solid #363a45;box-shadow:0 4px 14px rgba(0,0,0,.55)!important}#favBar button{width:42px!important;height:42px!important;color:#e0e3eb!important}#favBar svg{width:26px!important;height:26px!important}#favBar svg *{stroke-width:1.35}#favBar button:hover{background:#2a2e39!important;color:#fff!important}#favBar button.on{color:#2962ff!important}
 </style>
 </body>
