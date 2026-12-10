@@ -3222,7 +3222,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796913019';
+const BUILD='1796913501';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -6068,7 +6068,7 @@ function hpMQAll(){
  const auth=firebase.auth(),db=firebase.firestore(),KEY='tradingsu',SY='tradingsu_synced';
  const A=window.SUAUTH={user:null,status:'',ready:false};
  const rer=()=>{try{window.hpAuthRender&&hpAuthRender()}catch(e){}};
- A.signIn=()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return auth.signInWithPopup(p).catch(e=>{if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'))return auth.signInWithRedirect(p);throw e})};
+ A.signIn=()=>{const p=new firebase.auth.GoogleAuthProvider();return auth.signInWithPopup(p).catch(e=>{if(e&&e.code==='auth/popup-blocked')throw {code:'跳出視窗被瀏覽器擋住，請允許此網站的彈出視窗後再試'};if(e&&e.code==='auth/popup-closed-by-user')throw {code:'登入視窗被關掉了'};throw e})};
  A.signOut=()=>auth.signOut();
  const orig=Storage.prototype.setItem;let tm=0;
  const push=()=>{const u=A.user;if(!u||!A.ready)return;const s=localStorage.getItem(KEY);if(!s)return;if(s.length>900000){A.status='資料太大，未同步';rer();return}
