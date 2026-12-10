@@ -3247,7 +3247,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796945298';
+const BUILD='1796945376';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3966,6 +3966,9 @@ dlg.addEventListener('click',e=>{const b=e.target.closest('[data-gbc]');if(!b||!
 {const _s=selUI;selUI=function(){_s();const d=curD();if(!d||d.k!=='gbox')return;const one=gbOne(gbN(d));$('#dtbCb').style.background=one||'linear-gradient(90deg,#f23645,#ff9800,#ffeb3b,#4caf50,#00bcd4,#2962ff,#9c27b0)'}}
 {const _c=$('#dtbC').onclick;$('#dtbC').onclick=e=>{const d=curD();if(!d||d.k!=='gbox')return _c(e);e.stopPropagation();if(tvPalEl.style.display==='block'&&!tvPalEl._f){tvPalHide();return}const one=gbOne(gbN(d))||'#2962ff';
  tvPal($('#dtbC'),{c:one,op:1,onC:h=>editD(z=>{Object.assign(z,gbN(z));z.c=a2c(h,c2a(z.c).a);for(const L of [z.hl,z.vl])for(const l of L)l[1]=a2c(h,c2a(l[1]).a)}),onO:null});tvPalEl._f=0}}
+/* TV 最愛的「江恩箱」先前被誤對成「江恩正方」：最愛改回江恩箱，用它畫的線也轉成江恩箱 */
+if(!S.gbFix1){S.gbFix1=1;if(Array.isArray(S.favT))S.favT=S.favT.map(k=>k==='gsq'?'gbox':k);let n=0;for(const k in S.draws||{})for(const x of S.draws[k]||[])if(x.k==='gsq'){x.k='gbox';n++}save();setTimeout(()=>{try{renderFav();refreshAll()}catch(e){}},800)}
+window.TSU_TPL=(k)=>tplList(k);
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(pollAll,15000)}
 
