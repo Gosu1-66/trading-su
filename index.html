@@ -3222,7 +3222,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796701978';
+const BUILD='1796912516';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3949,22 +3949,6 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
     </div>
   </div>
 
-  <div class="hp-pg" data-pg="ai">
-    <div class="hp-sec">
-      <div class="hp-hd"><b>SU AI</b><span>實驗中</span></div>
-      <div class="hp-card" style="padding:14px">
-        <div class="hp-ai1">一鍵解盤：用現在這張圖的結構講清楚關鍵位</div>
-        <div class="hp-aig">
-          <div class="hp-aic" data-hp="ai">✦<small>解盤</small></div>
-          <div class="hp-aic" data-hp="ai">⌁<small>寫指標</small></div>
-          <div class="hp-aic" data-hp="ai">↺<small>復盤</small></div>
-          <div class="hp-aic" data-hp="ai">✎<small>看截圖</small></div>
-        </div>
-        <div class="hp-src"><span>尚未串接模型，先用下面的工具</span><span></span></div>
-      </div>
-    </div>
-  </div>
-
  <div class="hp-fq" id="hpFq">
    <i class="hp-fqi">₿</i>
    <div class="hp-fqt"><b id="hpFqN">—</b><span id="hpFqC">—</span></div>
@@ -3976,7 +3960,6 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
    <button data-t="wl"><span>☰</span>觀察清單</button>
    <button data-t="mkt" class="on"><span>▦</span>市場</button>
    <button data-t="pz"><span>◎</span>廣場</button>
-   <button data-t="ai"><span>✦</span>AI</button>
    <button data-t="menu"><span>≡</span>選單</button>
  </div>
 </div>
