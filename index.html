@@ -636,6 +636,8 @@ body.bp #bpw{display:block}
  <button class="tb" id="bDraw" title="畫圖工具"><svg class="i"><use href="#i-pen"/></svg></button>
  <button class="tb" id="bSet" title="設定"><svg class="i"><use href="#i-gear"/></svg></button>
  <button class="tb" id="bFull" title="全螢幕"><svg class="i"><use href="#i-full"/></svg></button>
+ <button class="tb" id="bDm" title="彈幕：廣場訊息從圖表飛過">彈幕</button>
+ <button class="tb" id="bCard" title="生成圖卡（可下載分享）">圖卡</button>
  <button class="tb" id="bCam" title="下載截圖"><svg class="i"><use href="#i-cam"/></svg></button>
  <button class="tvTrade" id="bTrade">交易</button>
  <button class="tb" id="bAcct" title="帳號登入"><span class="acav">?</span></button>
@@ -738,6 +740,10 @@ body.bp #bpw{display:block}
    <div class="view" id="v-cal"><div class="ph"><b>經濟日曆</b><span class="sp"></span><select class="sec" id="calI" style="height:28px"><option value="1">全部</option><option value="2">中以上</option><option value="3" selected>只看高影響</option></select><select class="sec" id="calCt" style="height:28px"><option value="">全部國家</option><option value="USD">美國</option><option value="EUR">歐元區</option><option value="JPY">日本</option><option value="GBP">英國</option><option value="CNY">中國</option></select></div><div id="calL"></div></div>
    <div class="view" id="v-book"><div class="ph"><b>訂單簿</b><span class="sp"></span><span class="mu" id="bkSym"></span></div><div id="bkL" class="num"></div><h4 class="sh4" style="margin:10px 12px 4px">即時爆倉（Binance 合約）<label style="float:right;font-weight:400"><input type="checkbox" id="lqAll"> 全部幣種</label></h4><div id="lqL" class="num"></div></div>
    <div class="view" id="v-jr"><div class="ph"><b>交易日誌</b><span class="sp"></span><button class="sec" id="jrCsv" style="height:26px">匯出 CSV</button></div><div id="jrB" class="pad" style="padding-top:0"></div></div>
+   <div class="view" id="v-hot"><div class="ph"><b>熱門清單</b></div><div class="oxseg" id="hotS"><button data-s="up" class="on">漲幅最大</button><button data-s="dn">跌幅最大</button><button data-s="vol">成交額最大</button></div><div class="oxseg sm" id="hotM"><button data-m="P" class="on">永續合約</button><button data-m="S">現貨</button></div><div class="thd"><span>商品</span><span>最新價</span><span>成交額</span><span>漲跌%</span></div><div id="hotL"><p class="mu pad">讀取中…</p></div><p class="mu oxsrc">資料：Bitget 即時行情，每 10 秒更新</p></div>
+   <div class="view" id="v-fund"><div class="ph"><b>資金費率和未平倉量</b></div><div id="fundCur" class="oxcur"></div><div class="oxseg" id="fundS"><button data-s="fd" class="on">資金費率 ↓</button><button data-s="fu">資金費率 ↑</button><button data-s="oi">未平倉量</button></div><div class="thd"><span>商品</span><span>最新價</span><span>資金費率</span><span>未平倉量</span></div><div id="fundL"><p class="mu pad">讀取中…</p></div><p class="mu oxsrc">資料：Bitget 永續合約，每 10 秒更新；未平倉量以 USDT 計</p></div>
+   <div class="view" id="v-fng"><div class="ph"><b>恐懼貪婪指數</b></div><div id="fngB"><p class="mu pad">讀取中…</p></div></div>
+   <div class="view" id="v-sq"><div class="ph"><b>廣場</b><span class="mu" id="sqN" style="margin-left:8px;font-size:12px"></span></div><div id="sqL"></div><div id="sqIn"></div></div>
    <div class="view" id="v-guru"><div class="ph"><b>大師持倉</b></div><div id="guruL"></div></div>
    <div id="det"></div>
   </div>
@@ -751,6 +757,10 @@ body.bp #bpw{display:block}
    <button class="tb" data-t="guru" title="大師持倉"><svg class="i"><use href="#i-guru"/></svg></button>
    <button class="tb" data-t="book" title="訂單簿和爆倉"><svg class="i"><use href="#i-book"/></svg></button>
    <button class="tb" data-t="jr" title="交易日誌"><svg class="i"><use href="#i-jr"/></svg></button>
+   <button class="tb" data-t="hot" title="熱門清單"><svg class="i" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M14 4c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-6 1-10z"/></svg></button>
+   <button class="tb" data-t="fund" title="資金費率和未平倉量"><svg class="i" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 20L20 8"/><circle cx="9" cy="9" r="2.2"/><circle cx="19" cy="19" r="2.2"/></svg></button>
+   <button class="tb" data-t="fng" title="恐懼貪婪指數"><svg class="i" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 19a9 9 0 0 1 18 0"/><path d="M14 19l4-6"/></svg></button>
+   <button class="tb" data-t="sq" title="廣場（即時聊天）"><svg class="i" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 7h16v11H12l-5 4v-4H6z"/><path d="M10 11h8M10 14h5"/></svg></button>
    <button class="tb" data-t="tree" title="物件樹和資料視窗"><svg class="i"><use href="#i-layers"/></svg></button>
   </div>
  </aside>
@@ -3224,7 +3234,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796914362';
+const BUILD='1796914763';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3847,6 +3857,70 @@ $('#wl').addEventListener('contextmenu',e=>{const rw=e.target.closest('.row[data
 $('#aList').addEventListener('click',e=>{const ro=e.target.closest('[data-reon]');if(ro){e.stopPropagation();const a=S.alerts.find(z=>z.id==ro.dataset.reon);if(a){a.on=true;delete a.lb;delete a.lp;if(a.exp&&a.exp<Date.now())delete a.exp;save();renderAlerts();toast('快訊已重新啟動')}return}
  if(e.target.closest('[data-del]'))return;const it=e.target.closest('[data-aid]');if(!it)return;const a=S.alerts.find(z=>z.id==it.dataset.aid);if(!a)return;window._alEdit=a.id;openAlert(a.k,a.p);try{if(a.nm&&$('#alNm'))$('#alNm').value=a.nm;if(a.msg&&$('#alMsg'))$('#alMsg').value=a.msg}catch(x){}},true);
 $('#alGo').addEventListener('click',()=>{const id=window._alEdit;if(id==null)return;window._alEdit=null;setTimeout(()=>{const i=S.alerts.findIndex(z=>z.id==id);if(i>=0&&S.alerts.length>1){S.alerts.splice(i,1);save();renderAlerts();R.forEach(r=>redrawSym(S.panes[r.i].sym))}},0)});
+
+/* ===== OX 補齊：熱門清單、資金費率、恐懼貪婪、廣場、彈幕、生成圖卡（全部真實即時資料） ===== */
+const abv=v=>{v=+v||0;const a=Math.abs(v);return a>=1e9?(v/1e9).toFixed(2)+'B':a>=1e6?(v/1e6).toFixed(2)+'M':a>=1e3?(v/1e3).toFixed(2)+'K':v.toFixed(0)};
+let BGT={P:[],S:[],t:0},bgP=null;
+function bgFetch(){if(Date.now()-BGT.t<8000)return Promise.resolve(BGT);if(bgP)return bgP;bgP=Promise.all([fetch('https://api.bitget.com/api/v2/mix/market/tickers?productType=USDT-FUTURES').then(r=>r.json()),fetch('https://api.bitget.com/api/v2/spot/market/tickers').then(r=>r.json())]).then(([p,s])=>{BGT={P:p.data||[],S:(s.data||[]).filter(x=>/USDT$/.test(x.symbol)),t:Date.now()};bgP=null;return BGT}).catch(e=>{bgP=null;throw e});return bgP}
+const OXV={hs:'up',hm:'P',fs:'fd'};
+const segs=(id,key)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));OXV[key]=b.dataset.s||b.dataset.m;key[0]==='h'?renderHot():renderFund()});
+segs('#hotS','hs');segs('#hotM','hm');segs('#fundS','fs');
+function oxRow(k,p,c3,c4,cl){return `<div class="row" data-k="${k}"><span class="s">${coin(k)}<em>${nm(k)}</em></span><span class="p">${fmt(p)}</span><span class="ch ${cl}">${c3}</span><span class="ch ${cl}">${c4}</span></div>`}
+function renderHot(){bgFetch().then(B=>{const L=(OXV.hm==='P'?B.P:B.S).filter(x=>+x.usdtVolume>20000&&+x.lastPr>0),s=OXV.hs;L.sort((a,b)=>s==='up'?b.change24h-a.change24h:s==='dn'?a.change24h-b.change24h:b.usdtVolume-a.usdtVolume);
+ $('#hotL').innerHTML=L.slice(0,100).map(x=>{const c=+x.change24h*100;return oxRow('BITGET|'+OXV.hm+'|'+x.symbol,+x.lastPr,abv(x.usdtVolume),(c>=0?'+':'')+c.toFixed(2)+'%',c>=0?'up':'dn')}).join('')}).catch(()=>{$('#hotL').innerHTML='<p class="mu pad">讀取失敗，10 秒後自動重試</p>'})}
+function renderFund(){bgFetch().then(B=>{const L=B.P.filter(x=>+x.lastPr>0).map(x=>({x,f:+x.fundingRate,oi:(+x.holdingAmount)*(+x.lastPr)})),s=OXV.fs;L.sort((a,b)=>s==='fd'?b.f-a.f:s==='fu'?a.f-b.f:b.oi-a.oi);
+ const ck=S.panes[S.active].sym,cs=sy(ck),cur=ex(ck)==='BITGET'&&mk(ck)==='P'?B.P.find(x=>x.symbol===cs):null;
+ $('#fundCur').innerHTML=cur?`${nm(ck)}　資金費率 <b class="${+cur.fundingRate>=0?'up':'dn'}">${(cur.fundingRate*100).toFixed(4)}%</b>　未平倉量 <b>${abv(cur.holdingAmount*cur.lastPr)}</b>`:'';
+ $('#fundL').innerHTML=L.slice(0,120).map(o=>oxRow('BITGET|P|'+o.x.symbol,+o.x.lastPr,(o.f>=0?'':'')+(o.f*100).toFixed(4)+'%',abv(o.oi),o.f>=0?'up':'dn')).join('')}).catch(()=>{$('#fundL').innerHTML='<p class="mu pad">讀取失敗，10 秒後自動重試</p>'})}
+['#hotL','#fundL'].forEach(id=>$(id).addEventListener('click',e=>{const r=e.target.closest('.row[data-k]');if(r)setSym(r.dataset.k)}));
+setInterval(()=>{if(document.hidden)return;if(tab==='hot')renderHot();if(tab==='fund')renderFund()},10000);
+/* 恐懼貪婪：alternative.me 每日指數 + Binance BTC 日線 */
+const FGZ=[[0,24,'極度恐懼','#f23645'],[25,44,'恐懼','#ff9800'],[45,55,'中性','#9e9e9e'],[56,75,'貪婪','#4caf50'],[76,100,'極度貪婪','#089981']];const fgz=v=>FGZ.find(z=>v>=z[0]&&v<=z[1])||FGZ[2];
+let FG=null,FGR=365;
+async function loadFng(){if(FG&&Date.now()-FG.t<30*60e3)return FG;const f=await fetch('https://api.alternative.me/fng/?limit=0').then(r=>r.json());const fd=(f.data||[]).map(x=>({t:+x.timestamp*1000,v:+x.value})).reverse();
+ const st=fd.length?fd[0].t:Date.now()-365*864e5;let bt=[],s=st;for(let i=0;i<6;i++){const k=await fetch('https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=1000&startTime='+s).then(r=>r.json()).catch(()=>[]);if(!k.length)break;bt=bt.concat(k.map(x=>({t:x[0],c:+x[4]})));s=k[k.length-1][0]+864e5;if(k.length<1000)break}
+ return FG={fd,bt,t:Date.now(),nx:+(f.data&&f.data[0]&&f.data[0].time_until_update||0)}}
+function renderFng(){const box=$('#fngB');loadFng().then(G=>{const fd=G.fd,L=fd[fd.length-1];if(!L){box.innerHTML='<p class="mu pad">沒有資料</p>';return}const z=fgz(L.v),day=864e5,ago=d=>{let x=null;for(const p of fd)if(p.t<=L.t-d*day)x=p;return x};
+ let streak=0;for(let i=fd.length-1;i>=0&&fgz(fd[i].v)[2]===z[2];i--)streak++;const yr=fd.filter(p=>p.t>L.t-365*day),hi=yr.reduce((a,b)=>b.v>a.v?b:a,yr[0]),lo=yr.reduce((a,b)=>b.v<a.v?b:a,yr[0]);
+ const ang=Math.PI*(1-L.v/100),nx=80+58*Math.cos(ang),ny=78-58*Math.sin(ang),arc=(a0,a1,c)=>{const p=a=>[80+62*Math.cos(Math.PI*(1-a/100)),78-62*Math.sin(Math.PI*(1-a/100))];const [x0,y0]=p(a0),[x1,y1]=p(a1);return `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}A62 62 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="${c}" stroke-width="12" fill="none" opacity=".85"/>`};
+ const cell=(n,p)=>p?`<div><span>${n}</span><b style="color:${fgz(p.v)[3]}">${p.v}</b><i>${fgz(p.v)[2]}</i></div>`:'';const md=d=>{const x=new Date(d);return (x.getMonth()+1)+'/'+x.getDate()};
+ const bmap=new Map(G.bt.map(b=>[Math.floor(b.t/day),b.c]));const zs=FGZ.map(zz=>{let n=0,sum=0,w=0;for(const p of fd){const zp=fgz(p.v);if(zp!==zz)continue;const c0=bmap.get(Math.floor(p.t/day)),c1=bmap.get(Math.floor(p.t/day)+30);if(c0&&c1){n++;const r=c1/c0-1;sum+=r;if(r>0)w++}}return {zz,n,avg:n?sum/n:0,wr:n?w/n:0}});
+ box.innerHTML=`<div class="fg"><svg viewBox="0 0 160 90" width="220">${FGZ.map(q=>arc(q[0]+.5,q[1]+.5,q[3])).join('')}<line x1="80" y1="78" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="var(--tx)" stroke-width="2.5" stroke-linecap="round"/><circle cx="80" cy="78" r="4" fill="var(--tx)"/></svg><div class="fgv" style="color:${z[3]}">${L.v}</div><div class="fgc" style="color:${z[3]}">${z[2]}</div><div class="fgu">${new Date(L.t).toLocaleDateString('zh-TW')} 更新・已連續 ${streak} 天「${z[2]}」<br>資料：alternative.me</div></div>
+  <div class="fgg">${cell('昨天',ago(1))}${cell('上週',ago(7))}${cell('上個月',ago(30))}${cell('去年今天',ago(365))}</div>
+  <div class="fgr">一年內　最高 <b style="color:${fgz(hi.v)[3]}">${hi.v}</b> ${md(hi.t)}　最低 <b style="color:${fgz(lo.v)[3]}">${lo.v}</b> ${md(lo.t)}</div>
+  <div class="oxseg sm" id="fgR">${[[30,'30 天'],[90,'90 天'],[365,'1 年'],[0,'全部']].map(([d,n])=>`<button data-d="${d}" class="${d===FGR?'on':''}">${n}</button>`).join('')}</div><canvas id="fgC"></canvas><div class="fgr">彩色＝指數　灰線＝BTC 價格</div>
+  <div class="fgr" style="color:var(--tx);font-weight:600;margin-top:6px">歷史上：落在每一區之後 30 天，BTC 怎麼走</div><table><tr><th>區間</th><th>天數</th><th>30 天後平均</th><th>上漲機率</th></tr>${zs.map(o=>`<tr><td style="color:${o.zz[3]}">${o.zz[2]}</td><td>${o.n}</td><td class="${o.avg>=0?'up':'dn'}">${o.n?(o.avg>=0?'+':'')+(o.avg*100).toFixed(1)+'%':'—'}</td><td>${o.n?(o.wr*100).toFixed(0)+'%':'—'}</td></tr>`).join('')}</table>`;
+ $('#fgR').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;FGR=+b.dataset.d;renderFng()};
+ const cv=$('#fgC'),W=cv.clientWidth||300,H=190,k=devicePixelRatio||1;cv.width=W*k;cv.height=H*k;const c=cv.getContext('2d');c.scale(k,k);const t0=FGR?L.t-FGR*day:fd[0].t,P=fd.filter(p=>p.t>=t0),Bt=G.bt.filter(b=>b.t>=t0);const X=t=>8+(t-t0)/(L.t-t0||1)*(W-16),Y=v=>H-14-v/100*(H-28);
+ c.strokeStyle='rgba(127,127,127,.25)';c.lineWidth=1;[25,50,75].forEach(v=>{c.beginPath();c.moveTo(8,Y(v));c.lineTo(W-8,Y(v));c.stroke()});
+ if(Bt.length>1){const mn=Math.min(...Bt.map(b=>b.c)),mx=Math.max(...Bt.map(b=>b.c));c.strokeStyle='#8c8c8c';c.lineWidth=1.2;c.beginPath();Bt.forEach((b,i)=>{const y=H-14-(b.c-mn)/((mx-mn)||1)*(H-28);i?c.lineTo(X(b.t),y):c.moveTo(X(b.t),y)});c.stroke();c.fillStyle='#8c8c8c';c.font='10px sans-serif';c.textAlign='right';c.fillText(mx.toFixed(0),W-8,12);c.fillText(mn.toFixed(0),W-8,H-2)}
+ c.lineWidth=1.8;for(let i=1;i<P.length;i++){c.strokeStyle=fgz(P[i].v)[3];c.beginPath();c.moveTo(X(P[i-1].t),Y(P[i-1].v));c.lineTo(X(P[i].t),Y(P[i].v));c.stroke()}
+ c.fillStyle='#8c8c8c';c.textAlign='left';c.fillText(md(t0),8,H-2);c.textAlign='center';c.fillText(md(L.t),W/2,H-2)}).catch(()=>{box.innerHTML='<p class="mu pad">讀取失敗，請稍後再試</p>'})}
+/* 廣場：Firestore 即時聊天（登入才能發言） */
+let SQ={unsub:null,msgs:[],dm:!!(S.ui&&S.ui.dm),seen:new Set()};
+const sqEsc=s=>String(s||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+function sqRenderIn(){const u=window.SUAUTH&&SUAUTH.user;$('#sqIn').innerHTML=u?'<textarea id="sqT" maxlength="300" placeholder="說點什麼…（Enter 送出，Shift+Enter 換行）"></textarea><button id="sqGo">送出</button>':'<div style="flex:1;font-size:13px;color:var(--mu);padding:6px">登入後才能發言（右上角帳號按鈕）</div><button id="sqLg">登入</button>';
+ const go=$('#sqGo');if(go){const send=()=>{const t=$('#sqT').value.trim();if(!t)return;const k=S.panes[S.active].sym;firebase.firestore().collection('square').add({uid:u.uid,n:u.displayName||'使用者',ph:u.photoURL||'',t,k,ts:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>{$('#sqT').value=''}).catch(e=>toast('送出失敗：'+(e.code||e.message)))};go.onclick=send;$('#sqT').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}}}
+ const lg=$('#sqLg');if(lg)lg.onclick=()=>SUAUTH&&SUAUTH.signIn().then(sqRenderIn).catch(e=>toast('登入失敗：'+(e.code||e)))}
+function sqStart(){if(SQ.unsub||!window.firebase||!firebase.apps.length)return;SQ.unsub=firebase.firestore().collection('square').orderBy('ts','desc').limit(80).onSnapshot(sn=>{const first=!SQ.msgs.length;SQ.msgs=sn.docs.map(d=>({id:d.id,...d.data()})).reverse();
+  for(const m of SQ.msgs){if(!SQ.seen.has(m.id)){SQ.seen.add(m.id);if(!first&&SQ.dm)dmFly(m.t)}}if(tab==='sq')sqRender()},e=>{$('#sqL').innerHTML='<p class="mu pad">廣場連線失敗：'+sqEsc(e.code||e.message)+'</p>'})}
+function sqRender(){const el=$('#sqL'),atB=el.scrollHeight-el.scrollTop-el.clientHeight<40;$('#sqN').textContent=SQ.msgs.length?SQ.msgs.length+' 則':'';
+ el.innerHTML=SQ.msgs.map(m=>{const d=m.ts&&m.ts.toDate?m.ts.toDate():new Date();return `<div class="sqm"><div class="av">${m.ph?`<img src="${sqEsc(m.ph)}" referrerpolicy="no-referrer">`:sqEsc((m.n||'?').slice(0,1))}</div><div class="bd"><div class="nm">${sqEsc(m.n)}・${d.toLocaleString('zh-TW',{hour12:false,month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}${m.k?`<a data-k="${sqEsc(m.k)}">${sqEsc(nm(m.k))}</a>`:''}</div><div class="tx">${sqEsc(m.t)}</div></div></div>`}).join('')||'<p class="mu pad">還沒有訊息，來說第一句吧</p>';
+ if(atB)el.scrollTop=el.scrollHeight}
+$('#sqL').addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(a)setSym(a.dataset.k)});
+function dmFly(t){const r=R[S.active];if(!r)return;const d=document.createElement('div');d.className='dmk';d.textContent=String(t).slice(0,60);const H=r.el.clientHeight,W=r.el.clientWidth;d.style.top=(40+Math.random()*Math.max(40,H*.5))+'px';d.style.left=W+'px';r.el.appendChild(d);const dist=W+d.offsetWidth+20;d.animate([{transform:'translateX(0)'},{transform:`translateX(${-dist}px)`}],{duration:Math.max(6000,dist*12),easing:'linear'}).onfinish=()=>d.remove()}
+const bDm=$('#bDm');bDm.classList.toggle('on',SQ.dm);bDm.onclick=()=>{SQ.dm=!SQ.dm;S.ui=S.ui||{};S.ui.dm=SQ.dm;save();bDm.classList.toggle('on',SQ.dm);sqStart();toast(SQ.dm?'彈幕已開啟：廣場新訊息會從圖表飛過':'彈幕已關閉');if(SQ.dm)SQ.msgs.slice(-5).forEach((m,i)=>setTimeout(()=>dmFly(m.t),i*900))};
+{const _st2=setTab;setTab=function(t){_st2(t);const det=$('#det');if(['hot','fund','fng','sq'].includes(t)&&det)det.style.display='none';if(t==='hot')renderHot();if(t==='fund')renderFund();if(t==='fng')renderFng();if(t==='sq'){sqStart();sqRender();sqRenderIn()}}}
+setTimeout(()=>{if(SQ.dm)sqStart()},4000);setInterval(()=>{if(tab==='sq')sqRenderIn()},5000);
+/* 生成圖卡 */
+$('#bCard').onclick=()=>{const r=R[S.active];if(!r||!r.chart){toast('圖表尚未載入');return}let sc;try{sc=r.chart.takeScreenshot()}catch(e){toast('無法擷取圖表');return}const k=S.panes[r.i].sym,t=T[k]||{},L=r.data[r.data.length-1]||{},p=t.p??L.close,c=t.c??0,up=c>=0,col=up?'#089981':'#f23645';
+ const W=1200,H=675,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#101318');bg.addColorStop(1,'#1b2030');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ g.fillStyle='#fff';g.font='700 40px -apple-system,"PingFang TC",sans-serif';g.fillText(nm(k),48,72);g.fillStyle='#8c8c8c';g.font='22px -apple-system,"PingFang TC",sans-serif';g.fillText((meta(k).desc||'')+'・'+tfLab(S.panes[r.i].tf)+'・'+(EXN[ex(k)]||ex(k)),48,106);
+ g.textAlign='right';g.fillStyle='#fff';g.font='700 44px -apple-system,sans-serif';g.fillText(fmt(p),W-48,72);g.fillStyle=col;g.font='600 26px -apple-system,sans-serif';g.fillText((up?'+':'')+(+c).toFixed(2)+'%',W-48,108);g.textAlign='left';
+ const ih=H-190,iw=W-96,s=Math.min(iw/sc.width,ih/sc.height),dw=sc.width*s,dh=sc.height*s;g.save();g.beginPath();g.roundRect?g.roundRect(48,130,iw,ih,12):g.rect(48,130,iw,ih);g.clip();g.fillStyle='#0c0e12';g.fillRect(48,130,iw,ih);g.drawImage(sc,48+(iw-dw)/2,130+(ih-dh)/2,dw,dh);g.restore();
+ g.fillStyle='#8c8c8c';g.font='20px -apple-system,"PingFang TC",sans-serif';g.fillText(new Date().toLocaleString('zh-TW',{hour12:false}),48,H-24);g.textAlign='right';g.fillStyle='#fff';g.font='700 22px -apple-system,sans-serif';g.fillText('Trading SU・gosu1-66.github.io/trading-su',W-48,H-24);
+ let m=$('#cardM');if(!m){m=document.createElement('div');m.id='cardM';m.innerHTML='<div class="bx"><img><div class="bt"><button data-c="x">關閉</button><button data-c="cp">複製圖片</button><button class="p" data-c="dl">下載</button></div></div>';document.body.appendChild(m);m.onclick=e=>{const b=e.target.closest('[data-c]');if(e.target===m||b&&b.dataset.c==='x'){m.classList.remove('on');return}if(!b)return;const u=m.querySelector('img').src;if(b.dataset.c==='dl'){const a=document.createElement('a');a.href=u;a.download='TradingSU-'+nm(S.panes[S.active].sym)+'.png';a.click()}else fetch(u).then(x=>x.blob()).then(bl=>navigator.clipboard.write([new ClipboardItem({'image/png':bl})])).then(()=>toast('已複製圖片')).catch(()=>toast('瀏覽器不支援複製圖片，請用下載'))}}
+ m.querySelector('img').src=cv.toDataURL('image/png');m.classList.add('on')};
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(pollAll,15000)}
 
@@ -6126,5 +6200,17 @@ function hpMQAll(){
  const t=setInterval(()=>{if(window.SUAUTH){render();clearInterval(t)}},500);
 })();
 </script>
+<style>
+.oxseg{display:flex;gap:6px;padding:6px 12px;flex-wrap:wrap}.oxseg button{height:28px;padding:0 12px;border-radius:14px;border:1px solid var(--ln);background:none;color:var(--mu);font-size:13px;cursor:pointer}.oxseg button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}.oxseg.sm button{height:24px;font-size:12px}
+.oxsrc{font-size:11px;padding:8px 12px}.oxcur{padding:4px 12px 2px;font-size:13px;color:var(--mu)}.oxcur b{color:var(--tx)}
+#fngB .fg{display:flex;flex-direction:column;align-items:center;padding:8px 12px 4px}#fngB .fgv{font-size:40px;font-weight:700;line-height:1}#fngB .fgc{font-size:15px;font-weight:600;margin-top:2px}#fngB .fgu{font-size:11px;color:var(--mu);margin-top:4px;text-align:center}
+#fngB .fgg{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px}#fngB .fgg div{border:1px solid var(--ln);border-radius:8px;padding:8px 10px}#fngB .fgg span{display:block;font-size:11px;color:var(--mu)}#fngB .fgg b{font-size:20px}#fngB .fgg i{font-style:normal;font-size:12px;margin-left:6px}
+#fngB .fgr{padding:4px 12px;font-size:12px;color:var(--mu)}#fngB canvas{display:block;width:100%;height:190px}#fngB table{width:calc(100% - 24px);margin:6px 12px 14px;border-collapse:collapse;font-size:12px}#fngB td,#fngB th{padding:5px 4px;border-bottom:1px solid var(--ln);text-align:right}#fngB td:first-child,#fngB th:first-child{text-align:left}#fngB th{color:var(--mu);font-weight:500}
+#v-sq{display:none;flex-direction:column}#v-sq.on{display:flex;height:100%}#sqL{flex:1;overflow:auto;padding:6px 10px;display:flex;flex-direction:column;gap:10px}.sqm{display:flex;gap:8px}.sqm .av{width:30px;height:30px;border-radius:50%;flex:none;background:#2a2a2a;overflow:hidden;display:grid;place-items:center;font-size:13px}.sqm .av img{width:100%;height:100%;object-fit:cover}.sqm .bd{min-width:0}.sqm .nm{font-size:12px;color:var(--mu)}.sqm .nm a{color:#2962ff;cursor:pointer;margin-left:6px}.sqm .tx{font-size:14px;white-space:pre-wrap;word-break:break-word;background:rgba(127,127,127,.12);border-radius:10px;padding:6px 10px;margin-top:2px}
+#sqIn{border-top:1px solid var(--ln);padding:8px;display:flex;gap:6px}#sqIn textarea{flex:1;resize:none;height:38px;background:transparent;border:1px solid var(--ln);border-radius:8px;color:var(--tx);padding:8px;font-size:14px}#sqIn button{border:0;border-radius:8px;background:#2962ff;color:#fff;padding:0 14px;cursor:pointer;font-size:14px}
+#bDm.on{color:#2962ff}.dmk{position:absolute;white-space:nowrap;font-size:16px;font-weight:600;color:#fff;text-shadow:0 1px 3px #000,0 0 2px #000;pointer-events:none;z-index:6;will-change:transform}
+#cardM{position:fixed;inset:0;z-index:9700;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center}#cardM.on{display:flex}#cardM .bx{background:#1e1e1e;border-radius:10px;padding:14px;max-width:min(92vw,900px)}#cardM img{max-width:100%;border-radius:6px;display:block}#cardM .bt{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}#cardM button{height:34px;padding:0 16px;border-radius:6px;border:1px solid #3a3a3a;background:#2a2a2a;color:#dbdbdb;cursor:pointer}#cardM button.p{background:#2962ff;border-color:#2962ff;color:#fff}
+@media(max-width:900px){#bDm,#bCard{display:none}}
+</style>
 </body>
 </html>
