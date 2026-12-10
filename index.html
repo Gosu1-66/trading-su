@@ -638,6 +638,7 @@ body.bp #bpw{display:block}
  <button class="tb" id="bFull" title="全螢幕"><svg class="i"><use href="#i-full"/></svg></button>
  <button class="tb" id="bCam" title="下載截圖"><svg class="i"><use href="#i-cam"/></svg></button>
  <button class="tvTrade" id="bTrade">交易</button>
+ <button class="tb" id="bAcct" title="帳號登入"><span class="acav">?</span></button>
 </header>
 <div id="mid">
  <div id="lt">
@@ -3222,7 +3223,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796913501';
+const BUILD='1796913706';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -5198,7 +5199,7 @@ function hpMQAll(){
  /* 手機第一次開站直接進首頁（市場頁），桌機維持圖表；同一分頁只自動開一次 */
  try{
    const wantHome=/[?&]home=1/.test(location.search);
-   const autoHome=wantHome||(isCoarse()&&innerWidth<=900&&!sessionStorage.getItem('hpAuto'));
+   const autoHome=(wantHome&&innerWidth<=900)||(isCoarse()&&innerWidth<=900&&!sessionStorage.getItem('hpAuto'));
    if(autoHome){ sessionStorage.setItem('hpAuto','1'); hfOpen(); }
  }catch(e){}
  }catch(e){ console.warn('home init',e) }
@@ -6083,6 +6084,33 @@ function hpMQAll(){
    orig.call(localStorage,'tradingsu_uid',u.uid);A.ready=true;if(!d.exists||!(d.data().t>last))push();else{A.status='已同步';rer()}
   }catch(e){A.status='同步失敗';A.ready=false;rer()}});
  auth.getRedirectResult().catch(()=>{});
+})();
+</script>
+<style>
+#bAcct{padding:0 6px}#bAcct .acav{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#2a2a2a;color:#dbdbdb;font-size:13px;font-weight:600;overflow:hidden}#bAcct .acav img{width:100%;height:100%;object-fit:cover}
+#acMenu{position:fixed;z-index:9500;display:none;width:280px;background:#1e1e1e;border:1px solid #2e2e2e;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.5);padding:14px;color:#dbdbdb;font-size:14px}
+#acMenu .acu{display:flex;gap:10px;align-items:center;margin-bottom:12px}#acMenu .acu .acav{width:40px;height:40px;border-radius:50%;background:#2a2a2a;display:grid;place-items:center;overflow:hidden;font-size:18px}#acMenu .acu img{width:100%;height:100%;object-fit:cover}
+#acMenu .acu b{display:block;font-size:15px}#acMenu .acu em{font-style:normal;color:#8c8c8c;font-size:12px}
+#acMenu button{width:100%;height:38px;border-radius:6px;border:1px solid #3a3a3a;background:#fff;color:#131313;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}#acMenu button.out{background:none;color:#dbdbdb}#acMenu button:hover{filter:brightness(.92)}
+#acMenu .acn{color:#8c8c8c;font-size:12px;margin-top:10px;line-height:1.5}
+@media(max-width:900px){#bAcct{display:none}}
+</style>
+<script>
+/* 電腦版：右上角帳號按鈕（TV 風格下拉） */
+(function(){const bt=document.getElementById('bAcct');if(!bt)return;const m=document.createElement('div');m.id='acMenu';document.body.appendChild(m);
+ const esc=s=>String(s||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+ const av=u=>u&&u.photoURL?'<img src="'+esc(u.photoURL)+'" referrerpolicy="no-referrer">':esc(u?(u.displayName||u.email||'?').slice(0,1):'?');
+ const G='<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+ const render=()=>{const A=window.SUAUTH,u=A&&A.user;bt.querySelector('.acav').innerHTML=av(u);bt.title=u?(u.displayName||u.email):'帳號登入';
+  m.innerHTML=u?'<div class="acu"><span class="acav">'+av(u)+'</span><div><b>'+esc(u.displayName||'Google 使用者')+'</b><em>'+esc(u.email||'')+'</em></div></div><div class="acn">雲端同步：'+esc(A.status||'已同步')+'</div><button class="out" data-ac="out" style="margin-top:12px">登出</button>'
+   :'<div class="acu"><span class="acav">?</span><div><b>尚未登入</b><em>登入後自選、畫線、指標設定跨裝置同步</em></div></div><button data-ac="in">'+G+'用 Google 登入</button>'};
+ window.acRender=render;const old=window.hpAuthRender;window.hpAuthRender=function(){try{old&&old()}catch(e){}render()};
+ bt.onclick=e=>{e.stopPropagation();if(m.style.display==='block'){m.style.display='none';return}render();m.style.display='block';const r=bt.getBoundingClientRect();m.style.top=(r.bottom+6)+'px';m.style.left=Math.max(8,r.right-280)+'px'};
+ m.onclick=e=>{e.stopPropagation();const b=e.target.closest('[data-ac]');if(!b||!window.SUAUTH)return;
+  if(b.dataset.ac==='in'){b.disabled=true;b.textContent='請在跳出的視窗選擇帳號…';SUAUTH.signIn().catch(err=>{alert('登入失敗：'+(err&&err.code||err))}).finally(render)}
+  else SUAUTH.signOut().then(render)};
+ document.addEventListener('mousedown',e=>{if(!e.target.closest('#acMenu,#bAcct'))m.style.display='none'});
+ const t=setInterval(()=>{if(window.SUAUTH){render();clearInterval(t)}},500);
 })();
 </script>
 </body>
