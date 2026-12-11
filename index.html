@@ -576,6 +576,7 @@ body.bp #bpw{display:block}
 @media(max-width:900px){#dtb{width:auto!important;gap:0!important;padding:0 4px!important;height:40px!important}#dtb .dtb-b,#dtb button{min-width:32px!important;height:36px!important;padding:0 2px!important}#dtb .dtb-g{width:22px!important;touch-action:none}#dtb svg{width:22px!important;height:22px!important}#dtbWt{font-size:12px}}
 @media(max-width:900px){#dtbSet,#dtbA,#dtbL{display:none!important}#dtb{top:calc(150px + env(safe-area-inset-top))!important;bottom:auto!important}}
 /* 不做模擬交易：拿掉買賣按鈕、交易面板、交易日誌、設定裡的交易頁、重播下單 */#bTrade,#shTr,[data-t="trade"],[data-t="jr"],[data-v="trade"],#mSet .sn[data-st="4"],#rpBuy,#rpSell,#rpFlat,.bsb{display:none!important}
+/* 捲軸照 TV：平常看不到，滑鼠移上去才出現細細的灰色捲軸 */:where(*){scrollbar-width:thin;scrollbar-color:transparent transparent}:where(*:hover){scrollbar-color:rgba(120,123,134,.45) transparent}[data-th=light] :where(*:hover){scrollbar-color:rgba(106,109,120,.35) transparent}
 </style>
 </head>
 <body>
@@ -3273,7 +3274,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796993477';
+const BUILD='1796994616';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
