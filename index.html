@@ -2184,7 +2184,7 @@ let cfTab=0,cfBak=null;
 const gp=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
 const sp=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();const t=ks.reduce((a,k)=>a[k]=a[k]||{},o);if(v===''||v==null)delete t[l];else t[l]=v};
 function renderSet(){
- $('#setNav').innerHTML=SETT.map(([n,ic],i)=>`<button class="sn${i===cfTab?' on':''}" data-st="${i}"><svg class="i"><use href="#${ic}"/></svg>${n}</button>`).join('')+`<button class="sn${cfTab===9?' on':''}" data-st="9"><svg class="i"><use href="#i-grid"/></svg>範本</button>`;
+ $('#setNav').innerHTML=SETT.map(([n,ic],i)=>`<button class="sn${i===cfTab?' on':''}" data-st="${i}"><svg class="i"><use href="#${ic}"/></svg>${n}</button>`).join('');
  if(cfTab===9){const T2=S.tpl||{};$('#setBody').innerHTML=`<p class="mu">把目前所有設定存成範本，之後一鍵切換。</p><div style="display:flex;gap:6px"><input class="in" id="tplN" placeholder="範本名稱"><button class="pri" id="tplS">儲存</button></div>`+Object.keys(T2).map(n=>`<div class="al"><span class="grow">${n.replace(/[<>&]/g,'')}</span><button class="sec" data-tl="${n.replace(/"/g,'')}">套用</button><button class="xb" data-td="${n.replace(/"/g,'')}">✕</button></div>`).join('');return}
  const cf=CF();
  $('#setBody').innerHTML=SETT[cfTab][2].map(([ty,p,l,opts])=>{
@@ -3253,7 +3253,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796983123';
+const BUILD='1796983502';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3997,6 +3997,17 @@ IC.check=IC.check||'<path d="M5 12.5l4.5 4.5L19 7.5"/>';
   else if(v==='lock')editD(z=>z.lk=!z.lk);else if(v==='hide')$('#dtbH').click();else if(v==='del')delSel();else if(v==='set')openDSet(0);else if(v==='s0')setSync(0);else if(v==='s1')setSync(1);else if(v==='s2')setSync(2);
   else if(v==='top'){snap(k);S.draws[k]=[...S.draws[k].filter(z=>z.id!==d.id),d];save();redrawSym(k)}else if(v==='bot'){snap(k);S.draws[k]=[d,...S.draws[k].filter(z=>z.id!==d.id)];save();redrawSym(k)}};
  menu.addEventListener('click',h,true);$('#mMenuBg').addEventListener('click',()=>menu.removeEventListener('click',h,true),{once:true})}}
+/* 圖表設定範本（照 TV：設定視窗左下「範本」→ 套用預設值／另存為…／範本清單），含你 TV 帳號的 4 個範本；跟畫線模板分開存 */
+const TVCT=[{"n": "AiM", "th": "dark", "cf": {"cv": {"bg": "#1a1b1d", "bgMode": "solid", "bg2": "#131722", "gridV": 0, "gridCV": "#2a2e390f", "gridH": 0, "gridCH": "#2a2e390f", "chC": "#b2b5be", "chS": 0, "chW": 1, "sepC": "#E0E3EB", "fs": 10, "txC": "#ffffff83", "lnC": "#ffffff00"}, "kc": {"u": "#d1d4dc", "d": "#434651", "ub": "#d1d4dc", "db": "#434651", "wu": "#ffffff", "wd": "#5d606b", "bOff": 0, "bdOff": 0, "wkOff": 0}, "sc": {"cd": 1, "lastLine": 1}}}, {"n": "白多紅跌", "th": "dark", "cf": {"cv": {"bg": "#131722", "bgMode": "grad", "bg2": "#000000", "gridV": 0, "gridCV": "#00000022", "gridH": 0, "gridCH": "#00000013", "chC": "#ffeb3b", "chS": 2, "chW": 1, "sepC": "#2A2E39", "fs": 12, "txC": "#B2B5BE", "lnC": "#f0f3fa00"}, "kc": {"u": "#ffffff", "d": "#F23645", "ub": "#ffffff", "db": "#f23645", "wu": "#ffffff", "wd": "#F23645", "bOff": 0, "bdOff": 0, "wkOff": 0}, "sc": {"cd": 1, "lastLine": 1}}}, {"n": "白多黑跌", "th": "light", "cf": {"cv": {"bg": "#9598a1", "bgMode": "grad", "bg2": "#9598a1", "gridV": 0, "gridH": 0, "chC": "#000000", "chS": 0, "chW": 1, "sepC": "#E0E3EB", "fs": 14, "txC": "#131722", "lnC": "#00000000"}, "kc": {"u": "#ffffff", "d": "#131722", "ub": "#000000", "db": "#000000", "wu": "#000000", "wd": "#000000", "bOff": 0, "bdOff": 0, "wkOff": 0}, "sc": {"cd": 1, "lastLine": 1}}}, {"n": "黃漲黑跌", "th": "light", "cf": {"cv": {"bg": "#9598a1", "bgMode": "grad", "bg2": "#9598a1", "gridV": 0, "gridH": 0, "chC": "#000000", "chS": 0, "chW": 1, "sepC": "#E0E3EB", "fs": 12, "txC": "#131722", "lnC": "#13172200"}, "kc": {"u": "#ffee58", "d": "#131722", "ub": "#131722", "db": "#131722", "wu": "#131722", "wd": "#131722", "bOff": 0, "bdOff": 0, "wkOff": 0}, "sc": {"cd": 1, "lastLine": 1}}}];
+S.ctpl=S.ctpl||{};if(S.tpl)for(const n of Object.keys(S.tpl)){const x=S.tpl[n];if(x&&!Array.isArray(x)&&x.cf){S.ctpl[n]=x;delete S.tpl[n]}}save();
+function ctApply(x){S.cf=mergeD(mergeD(CFD,S.cf),JSON.parse(JSON.stringify(x.cf)));if(x.th)S.th=x.th;if(x.cc)S.cc=x.cc;applyCf();try{renderSet()}catch(e){}}
+{const f=document.querySelector('#mSet .setf');const b=document.createElement('button');b.className='sec';b.id='setTpl';b.innerHTML='範本 <span style="font-size:10px">▾</span>';f.prepend(b);$('#setReset').style.display='none';
+ b.onclick=e=>{e.stopPropagation();const U=S.ctpl||{},names=[...TVCT.map(t=>t.n),...Object.keys(U).filter(n=>!TVCT.some(t=>t.n===n))];
+  const items=[{t:'套用預設值',f:()=>$('#setReset').click()},{t:'另存為…',f:()=>{let n='';try{n=prompt('範本名稱','')}catch(x){}n=(n||'').trim();if(!n)return;S.ctpl[n]={cf:JSON.parse(JSON.stringify(S.cf)),th:S.th,cc:S.cc};save();toast('已儲存範本：'+n)}},'-',
+   ...names.map(n=>({t:n.replace(/[<>&]/g,''),f:()=>{ctApply(U[n]||TVCT.find(t=>t.n===n));toast('已套用範本：'+n)}}))];
+  const mine=Object.keys(U);if(mine.length)items.push('-',...mine.map(n=>({t:'刪除「'+n.replace(/[<>&]/g,'')+'」',f:()=>{delete S.ctpl[n];save();toast('已刪除範本：'+n)}})));
+  tvMenu(b,items,'l');tvMenuEl.style.zIndex=300;try{const r=b.getBoundingClientRect();tvMenuEl.style.top=Math.max(8,r.top-tvMenuEl.offsetHeight-6)+'px';tvMenuEl.style.left=r.left+'px'}catch(x){}}}
+
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(pollAll,15000)}
 
