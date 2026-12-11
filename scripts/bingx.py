@@ -7,7 +7,9 @@ API = 'https://open-api.bingx.com'
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36'}
 TFS = {'1m': 1000, '5m': 600, '15m': 600, '1h': 600, '4h': 500, '1d': 500}
 MY_P = 'BTC ETH SOL DOGE BNB WIF AAVE AVAX SUI DOT WLD ARB APT SUSHI SEI PYTH ADA OP LUNA GMT GALA TAC ORDI LTC XRP LINK NEAR ZEC ONDO TON'.split()
-MY_S = 'ONDO ZEC NEAR LINK SIGN XRP RATS BTC ETH SOL'.split()
+MY_S = 'ONDO ZEC NEAR LINK SIGN XRP RATS BTC ETH SOL YGG'.split()
+# 觀察清單裡的美股、指數、商品、外匯永續合約（完整代號）
+MY_PX = 'NCCO1OILWTI2USD-USDT NCCOGOLD2USD-USDT NCCOXAG2USD-USDT NCFXAUD2JPY-USDT NCFXAUD2USD-USDT NCFXEUR2USD-USDT NCFXGBP2AUD-USDT NCFXGBP2CAD-USDT NCFXGBP2JPY-USDT NCFXGBP2NZD-USDT NCFXGBP2USD-USDT NCFXNZD2USD-USDT NCFXUSD2CAD-USDT NCFXUSD2CHF-USDT NCFXUSD2JPY-USDT NCSIDXY2USD-USDT NCSINASDAQ1002USD-USDT NCSIRUSSELL20002USD-USDT NCSISP5002USD-USDT NCSKAAPL2USD-USDT NCSKAMD2USD-USDT NCSKAMZN2USD-USDT NCSKAMZU2USD-USDT NCSKGOOGL2USD-USDT NCSKMSFT2USD-USDT NCSKMSFU2USD-USDT NCSKMSTR2USD-USDT NCSKMU2USD-USDT NCSKNVDA2USD-USDT NCSKNVDL2USD-USDT NCSKQQQ2USD-USDT NCSKRKLB2USD-USDT NCSKSPCH2USD-USDT NCSKSPCX2USD-USDT NCSKTSLA2USD-USDT NCSKTSLL2USD-USDT'.split()
 
 
 def get(path, tries=5):
@@ -62,7 +64,7 @@ def main():
     print('tickers', len(P), len(S))
     ps = {x['s'] for x in P}
     ss = {x['s'] for x in S}
-    wantP = [b + '-USDT' for b in MY_P if b + '-USDT' in ps] + [x['s'] for x in sorted(P, key=lambda x: -x['v'])[:40]]
+    wantP = [b + '-USDT' for b in MY_P if b + '-USDT' in ps] + [x for x in MY_PX if x in ps] + [x['s'] for x in sorted(P, key=lambda x: -x['v'])[:40]]
     wantS = [b + '-USDT' for b in MY_S if b + '-USDT' in ss] + [x['s'] for x in sorted(S, key=lambda x: -x['v'])[:12]]
     jobs = [('P', s, tf) for s in dict.fromkeys(wantP) for tf in TFS] + [('S', s, tf) for s in dict.fromkeys(wantS) for tf in TFS]
 

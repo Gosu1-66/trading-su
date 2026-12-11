@@ -858,6 +858,10 @@ const YHN={'2330':['台積電','tw'],'2317':['鴻海','tw'],'2303':['聯電','tw
 function meta(k){let m=META[k];if(m)return m;
  const e=ex(k),M=mk(k),s=sy(k);let b,q;
  if(e==='YAHOO'){const y=YHN[s]||[s,'stk'];const fx=y[1]==='fx';return META[k]={b:fx?s.slice(0,3):s,q:fx?s.slice(3):'',cat:y[1],d:y[1]==='tw'?s+' '+y[0]:s,desc:y[0]+'（延遲報價）',zh:y[0]}}
+ if(e==='BINGX'&&/^NC(SK|SI|CO|FX)/.test(s)){const t=s.slice(2,4),r=s.slice(4).split('-')[0];
+  if(t==='FX'){const[a,c]=r.split('2');return META[k]={b:a,q:c,cat:'fx',d:a+c+'.P',desc:`${a} / ${c} 永續合約`}}
+  const x=r.replace(/2USD$/,'').replace(/^\d+/,''),NM={NASDAQ100:'NAS100',SP500:'SPX500',DOWJONES:'US30',RUSSELL2000:'US2000',NIKKEI225:'JP225',GOLD:'XAUUSD',XAG:'XAGUSD',OILWTI:'USOIL',OILBRENT:'UKOIL',NATGAS:'NATGAS',COPPER:'COPPER',XPT:'XPTUSD',PALLADIUM:'XPDUSD',NETFLIX:'NFLX',CISCO:'CSCO',DXY:'DXY'},bb=NM[x]||x;
+  return META[k]={b:bb.replace(/USD$/,'')||bb,q:'USD',cat:t==='SK'?'stk':t==='SI'?'idx':'cmdty',d:bb+(/USD$/.test(bb)?'':'USD')+'.P',desc:`${bb} 永續合約（BingX）`}}
  if(e==='OKX'||e==='BINGX'){const p=s.split('-');b=p[0];q=p[1]}else if(e==='GATE'){[b,q]=s.split('_')}else if(e==='HL'){b=s.replace(/^xyz:/,'');q='USD'}else if(e==='KRAKEN'){b=s.slice(0,3);q=s.slice(3)}
  else{q=s.endsWith('USDT')?'USDT':s.endsWith('USDC')?'USDC':'USD';b=s.slice(0,-q.length)}
  let cat='crypto';
@@ -3269,7 +3273,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796993077';
+const BUILD='1796993425';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4165,6 +4169,15 @@ el.addEventListener('keydown',e=>{if(e.target.id==='suhQ'&&e.key==='Enter'){cons
 addEventListener('keydown',e=>{if(e.key==='Escape'&&el.classList.contains('on'))closeHome()});
 window.suHomeOpen=openHome;
 }
+
+/* 觀察清單商品盡量換成 BingX（照使用者要求），清單順序：加密 → 美股 → 外匯 */
+if(!S.bxMig1){const MP={"YAHOO|D|MNQ": "BINGX|P|NCSINASDAQ1002USD-USDT", "YAHOO|D|MES": "BINGX|P|NCSISP5002USD-USDT", "YAHOO|D|MGC": "BINGX|P|NCCOGOLD2USD-USDT", "BITGET|P|XAUUSDT": "BINGX|P|NCCOGOLD2USD-USDT", "BINANCE|S|YGGUSDT": "BINGX|S|YGG-USDT", "YAHOO|D|QQQ": "BINGX|P|NCSKQQQ2USD-USDT", "HL|P|xyz:SPCX": "BINGX|P|NCSKSPCX2USD-USDT", "HL|P|xyz:GOOGL": "BINGX|P|NCSKGOOGL2USD-USDT", "HL|P|xyz:AMD": "BINGX|P|NCSKAMD2USD-USDT", "HL|P|xyz:TSLA": "BINGX|P|NCSKTSLA2USD-USDT", "HL|P|xyz:RKLB": "BINGX|P|NCSKRKLB2USD-USDT", "HL|P|xyz:NVDA": "BINGX|P|NCSKNVDA2USD-USDT", "HL|P|xyz:MSFT": "BINGX|P|NCSKMSFT2USD-USDT", "YAHOO|D|M2K": "BINGX|P|NCSIRUSSELL20002USD-USDT", "HL|P|xyz:AMZN": "BINGX|P|NCSKAMZN2USD-USDT", "HL|P|xyz:AAPL": "BINGX|P|NCSKAAPL2USD-USDT", "HL|P|xyz:MU": "BINGX|P|NCSKMU2USD-USDT", "YAHOO|D|DXY": "BINGX|P|NCSIDXY2USD-USDT", "BINANCE|S|BTCUSDT": "BINGX|S|BTC-USDT", "HL|P|xyz:MSTR": "BINGX|P|NCSKMSTR2USD-USDT", "YAHOO|D|SPCH": "BINGX|P|NCSKSPCH2USD-USDT", "YAHOO|D|TSLL": "BINGX|P|NCSKTSLL2USD-USDT", "YAHOO|D|NVDL": "BINGX|P|NCSKNVDL2USD-USDT", "YAHOO|D|MSFU": "BINGX|P|NCSKMSFU2USD-USDT", "YAHOO|D|AMZU": "BINGX|P|NCSKAMZU2USD-USDT", "YAHOO|D|USOIL": "BINGX|P|NCCO1OILWTI2USD-USDT", "KRAKEN|F|AUDUSD": "BINGX|P|NCFXAUD2USD-USDT", "YAHOO|D|XAGUSD": "BINGX|P|NCCOXAG2USD-USDT", "KRAKEN|F|USDCAD": "BINGX|P|NCFXUSD2CAD-USDT", "YAHOO|D|GBPJPY": "BINGX|P|NCFXGBP2JPY-USDT", "KRAKEN|F|GBPUSD": "BINGX|P|NCFXGBP2USD-USDT", "YAHOO|D|GBPCAD": "BINGX|P|NCFXGBP2CAD-USDT", "YAHOO|D|GBPNZD": "BINGX|P|NCFXGBP2NZD-USDT", "KRAKEN|F|USDCHF": "BINGX|P|NCFXUSD2CHF-USDT", "YAHOO|D|NZDUSD": "BINGX|P|NCFXNZD2USD-USDT", "KRAKEN|F|USDJPY": "BINGX|P|NCFXUSD2JPY-USDT", "KRAKEN|F|EURUSD": "BINGX|P|NCFXEUR2USD-USDT", "YAHOO|D|AUDJPY": "BINGX|P|NCFXAUD2JPY-USDT", "YAHOO|D|GBPAUD": "BINGX|P|NCFXGBP2AUD-USDT", "BITGET|P|BTCUSDT": "BINGX|P|BTC-USDT", "OKX|P|BTC-USDT-SWAP": "BINGX|P|BTC-USDT", "BITGET|P|ETHUSDT": "BINGX|P|ETH-USDT", "BITGET|P|SOLUSDT": "BINGX|P|SOL-USDT", "BITGET|P|NDX100USDT": "BINGX|P|NCSINASDAQ1002USD-USDT"},mv=k=>MP[k]||k;
+ for(const n of Object.keys(S.wls||{})){const seen=new Set();S.wls[n]=S.wls[n].map(mv).filter(k=>{if(k.startsWith('#'))return true;if(seen.has(k))return false;seen.add(k);return true})}
+ const ord=['💵Crypto虛擬幣','📊 Stock','🇬🇧Forex外匯'],o={};for(const n of ord)if(S.wls[n])o[n]=S.wls[n];for(const n of Object.keys(S.wls))if(!o[n])o[n]=S.wls[n];S.wls=o;if(S.wls[S.wl])S.watch=S.wls[S.wl];
+ for(const p of S.panes||[])if(MP[p.sym])p.sym=MP[p.sym];
+ for(const k of Object.keys(MP)){const d=S.draws&&S.draws[k];if(d&&d.length){S.draws[MP[k]]=(S.draws[MP[k]]||[]).concat(d);delete S.draws[k]}}
+ for(const a of S.alerts||[])if(a&&MP[a.k])a.k=MP[a.k];
+ S.bxMig1=1;save();setTimeout(()=>{try{renderLists();refreshAll()}catch(e){}},500)}
 
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(pollAll,15000)}
