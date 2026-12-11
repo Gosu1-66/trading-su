@@ -577,6 +577,7 @@ body.bp #bpw{display:block}
 @media(max-width:900px){#dtbSet,#dtbA,#dtbL{display:none!important}#dtb{top:calc(150px + env(safe-area-inset-top))!important;bottom:auto!important}}
 /* 不做模擬交易：拿掉買賣按鈕、交易面板、交易日誌、設定裡的交易頁、重播下單 */#bTrade,#shTr,[data-t="trade"],[data-t="jr"],[data-v="trade"],#mSet .sn[data-st="4"],#rpBuy,#rpSell,#rpFlat,.bsb{display:none!important}
 /* 捲軸照 TV：平常看不到，滑鼠移上去才出現細細的灰色捲軸 */:where(*){scrollbar-width:thin;scrollbar-color:transparent transparent}:where(*:hover){scrollbar-color:rgba(120,123,134,.45) transparent}[data-th=light] :where(*:hover){scrollbar-color:rgba(106,109,120,.35) transparent}
+/* 拿掉廣場（使用者要求）與依賴它的彈幕 */[data-t="sq"],[data-v="sq"],#bDm{display:none!important}
 </style>
 </head>
 <body>
@@ -3276,7 +3277,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796998956';
+const BUILD='1796999728';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3942,7 +3943,7 @@ function renderFng(){const box=$('#fngB');loadFng().then(G=>{const fd=G.fd,L=fd[
  c.lineWidth=1.8;for(let i=1;i<P.length;i++){c.strokeStyle=fgz(P[i].v)[3];c.beginPath();c.moveTo(X(P[i-1].t),Y(P[i-1].v));c.lineTo(X(P[i].t),Y(P[i].v));c.stroke()}
  c.fillStyle='#8c8c8c';c.textAlign='left';c.fillText(md(t0),8,H-2);c.textAlign='center';c.fillText(md(L.t),W/2,H-2)}).catch(()=>{box.innerHTML='<p class="mu pad">讀取失敗，請稍後再試</p>'})}
 /* 廣場：Firestore 即時聊天（登入才能發言） */
-let SQ={unsub:null,msgs:[],dm:!!(S.ui&&S.ui.dm),seen:new Set()};
+let SQ={unsub:null,msgs:[],dm:false,seen:new Set()};
 const sqEsc=s=>String(s||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 function sqRenderIn(){const u=window.SUAUTH&&SUAUTH.user;const st=u?u.uid:'-';if($('#sqIn')._st===st&&$('#sqIn').children.length)return;$('#sqIn')._st=st;$('#sqIn').innerHTML=u?'<textarea id="sqT" maxlength="300" placeholder="說點什麼…（Enter 送出，Shift+Enter 換行）"></textarea><button id="sqGo">送出</button>':'<div style="flex:1;font-size:13px;color:var(--mu);padding:6px">登入後才能發言（右上角帳號按鈕）</div><button id="sqLg">登入</button>';
  const go=$('#sqGo');if(go){const send=()=>{const t=$('#sqT').value.trim();if(!t)return;const k=S.panes[S.active].sym;firebase.firestore().collection('square').add({uid:u.uid,n:u.displayName||'使用者',ph:u.photoURL||'',t,k,ts:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>{$('#sqT').value=''}).catch(e=>toast('送出失敗：'+(e.code||e.message)))};go.onclick=send;$('#sqT').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}}}
