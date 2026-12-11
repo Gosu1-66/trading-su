@@ -3269,7 +3269,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796992042';
+const BUILD='1796993077';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4090,7 +4090,7 @@ const st=document.createElement('style');st.textContent=`
 #suHome .h-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 #suHome .h-tab{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 8px;border-radius:20px;border:1px solid var(--ln,#2a2e39);background:transparent;color:inherit;cursor:pointer;font-size:14px}
 #suHome .h-tab.on{background:var(--tx,#d1d4dc);color:var(--bg,#0f0f0f);border-color:transparent}
-#suHome .h-ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:8px;font-weight:700;color:#fff;flex:none;letter-spacing:-.3px}
+#suHome .h-ic2{display:inline-flex;flex:none}#suHome .h-ic2 .cn{width:24px!important;height:24px!important;font-size:11px!important;margin:0!important}#suHome .h-ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:8px;font-weight:700;color:#fff;flex:none;letter-spacing:-.3px}
 #suHome .h-big{display:flex;align-items:baseline;gap:10px;margin:6px 0 2px}#suHome .h-big b{font-size:32px;font-weight:700}#suHome .h-big span{font-size:16px}
 #suHome .h-rgs{display:flex;gap:4px;margin:10px 0}#suHome .h-rgs button{border:0;background:transparent;color:var(--mu,#787b86);padding:6px 10px;border-radius:6px;cursor:pointer;font-size:13px}#suHome .h-rgs button.on{background:var(--pn2,#2a2e39);color:var(--tx,#d1d4dc)}
 #suHome .h-hc{height:340px}
@@ -4113,13 +4113,13 @@ const st=document.createElement('style');st.textContent=`
 #suHome .h-bar{height:8px;border-radius:4px;background:var(--pn2,#2a2e39);overflow:hidden;display:flex;margin-top:10px}#suHome .h-bar i{display:block;height:100%}
 #suHome .h-src{color:var(--mu,#787b86);font-size:12px;margin-top:40px}
 `;document.head.appendChild(st);
-const ic=(t,c)=>`<span class="h-ic" style="background:${c}">${t.slice(0,4)}</span>`;
+const ic2=s=>{try{return `<span class="h-ic2">${coin('BITGET|P|'+s)}</span>`}catch(e){return ''}};const ic=(t,c)=>`<span class="h-ic" style="background:${c}">${t.slice(0,4)}</span>`;
 const fp=v=>{if(!isFinite(v))return'—';const a=Math.abs(v),d=a>=1000?2:a>=1?2:a>=.01?4:6;return v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
 const fb=v=>!isFinite(v)?'—':v>=1e12?(v/1e12).toFixed(2)+' 兆':v>=1e8?(v/1e8).toFixed(2)+' 億':v>=1e4?(v/1e4).toFixed(1)+' 萬':v.toFixed(0);
 const pc=v=>isFinite(v)?(v>=0?'+':'')+v.toFixed(2)+'%':'—';
 const q=s=>TK[s]||{};
-const row=a=>{const t=q(a[0]),c=+t.change24h*100;return `<div class="h-r" data-go="${a[0]}">${ic(a[2],a[3])}<span class="h-n"><b>${a[1]}</b><i>${a[2]}</i></span><span class="h-p">${fp(+t.lastPr)}</span><span class="h-pill ${c>=0?'h-up':'h-dn'}">${pc(c)}</span></div>`};
-const card=a=>{const t=q(a[0]),c=+t.change24h*100;return `<div class="h-cd" data-go="${a[0]}"><div class="h-t">${ic(a[2],a[3])}${a[1]}<i>${a[2]}</i></div><div class="h-v">${fp(+t.lastPr)}</div><div class="h-c ${c>=0?'h-up':'h-dn'}">${pc(c)}</div><canvas data-sp="${a[0]}"></canvas></div>`};
+const row=a=>{const t=q(a[0]),c=+t.change24h*100;return `<div class="h-r" data-go="${a[0]}">${ic2(a[0])}<span class="h-n"><b>${a[1]}</b><i>${a[2]}</i></span><span class="h-p">${fp(+t.lastPr)}</span><span class="h-pill ${c>=0?'h-up':'h-dn'}">${pc(c)}</span></div>`};
+const card=a=>{const t=q(a[0]),c=+t.change24h*100;return `<div class="h-cd" data-go="${a[0]}"><div class="h-t">${ic2(a[0])}${a[1]}<i>${a[2]}</i></div><div class="h-v">${fp(+t.lastPr)}</div><div class="h-c ${c>=0?'h-up':'h-dn'}">${pc(c)}</div><canvas data-sp="${a[0]}"></canvas></div>`};
 async function tickers(){try{const j=await (await fetch(BG+'tickers?productType=USDT-FUTURES')).json();TK={};for(const d of j.data||[])TK[d.symbol]=d}catch(e){}}
 async function glob(){try{GL=(await (await fetch('https://api.coingecko.com/api/v3/global')).json()).data}catch(e){}}
 async function candles(s,g,n){const j=await (await fetch(`${BG}candles?symbol=${s}&productType=USDT-FUTURES&granularity=${g}&limit=${Math.min(n,1000)}`)).json();return (j.data||[]).map(r=>({time:Math.floor(+r[0]/1000)+(-new Date().getTimezoneOffset()*60),value:+r[4]}))}
@@ -4129,12 +4129,12 @@ function sparks(){el.querySelectorAll('canvas[data-sp]').forEach(async cv=>{cons
 function layout(){
  const all=[...HI.idx,...HI.stk,...HI.cmd,...HI.fx,...HI.cry],nm=s=>all.find(a=>a[0]===s)||[s,s,s,'#555'];
  const movers=Object.values(TK).filter(t=>/USDT$/.test(t.symbol)&&+t.usdtVolume>2e7&&!all.some(a=>a[0]===t.symbol)).sort((a,b)=>b.change24h-a.change24h);
- const mrow=t=>{const c=+t.change24h*100,b=t.symbol.replace('USDT','');return `<div class="h-r" data-go="${t.symbol}">${ic(b,'#363a45')}<span class="h-n"><b>${b}</b><i>成交 ${fb(+t.usdtVolume)} USDT</i></span><span class="h-p">${fp(+t.lastPr)}</span><span class="h-pill ${c>=0?'h-up':'h-dn'}">${pc(c)}</span></div>`};
+ const mrow=t=>{const c=+t.change24h*100,b=t.symbol.replace('USDT','');return `<div class="h-r" data-go="${t.symbol}">${ic2(t.symbol)}<span class="h-n"><b>${b}</b><i>成交 ${fb(+t.usdtVolume)} USDT</i></span><span class="h-p">${fp(+t.lastPr)}</span><span class="h-pill ${c>=0?'h-up':'h-dn'}">${pc(c)}</span></div>`};
  const g=GL||{},mc=g.total_market_cap?.usd,vol=g.total_volume?.usd,mcc=g.market_cap_change_percentage_24h_usd,bd=g.market_cap_percentage?.btc,ed=g.market_cap_percentage?.eth;
  const a=nm(cur),t=q(cur),c=+t.change24h*100;
  el.innerHTML=`<div class="h-hw"><div class="h-hbar"><b>Trading SU</b><span class="h-live"><i></i><span id="suhT">即時</span></span><span class="h-sp"></span><input id="suhQ" placeholder="搜尋商品，例如 BTC、NVDA、黃金"><button class="h-hbtn" id="suhX">回到圖表</button></div>
  <h2>市場摘要</h2>
- <div class="h-sum"><div><div class="h-tabs">${HI.idx.map(x=>`<button class="h-tab${x[0]===cur?' on':''}" data-cur="${x[0]}">${ic(x[2],x[3])}${x[1]}</button>`).join('')}</div>
+ <div class="h-sum"><div><div class="h-tabs">${HI.idx.map(x=>`<button class="h-tab${x[0]===cur?' on':''}" data-cur="${x[0]}">${ic2(x[0])}${x[1]}</button>`).join('')}</div>
   <div class="h-big"><b>${fp(+t.lastPr)}</b><span class="${c>=0?'h-up':'h-dn'}">${pc(c)}</span></div><div style="color:var(--mu,#787b86);font-size:12px">${a[1]} · ${a[2]} · 永續合約即時價</div>
   <div class="h-rgs">${RG.map((x,i)=>`<button data-rg="${i}" class="${i===rg?'on':''}">${x[0]}</button>`).join('')}</div><div class="h-hc" id="suhC"></div></div>
   <div><h3 style="margin:6px 0 8px;font-size:16px">主要指標</h3><div class="h-lst">${[...HI.idx,['XAUUSDT','黃金','XAU','#d4a017'],['CLUSDT','原油','CL','#64748b'],['EURUSDUSDT','歐元／美元','EURUSD','#003399']].map(row).join('')}</div></div></div>
@@ -4144,8 +4144,7 @@ function layout(){
  <div class="h-cards">${HI.cry.map(card).join('')}</div>
  <div class="h-two" style="margin-top:28px"><div><h3>漲幅最大</h3><div class="h-lst">${movers.slice(0,6).map(mrow).join('')}</div></div><div><h3>跌幅最大</h3><div class="h-lst">${movers.slice(-6).reverse().map(mrow).join('')}</div></div></div>
  <h2>期貨和商品</h2><div class="h-cards">${HI.cmd.map(card).join('')}</div>
- <h2>外匯</h2><div class="h-cards">${HI.fx.map(card).join('')}</div>
- <div class="h-src">報價：Bitget 永續合約即時行情（每 10 秒更新）· 加密貨幣總市值：CoinGecko · 點任何一列或卡片直接在圖表開啟</div></div>`;
+ <h2>外匯</h2><div class="h-cards">${HI.fx.map(card).join('')}</div></div>`;
  hero();sparks();
 }
 async function hero(){const box=$('#suhC');if(!box)return;if(ch){try{ch.remove()}catch(e){}ch=null}
