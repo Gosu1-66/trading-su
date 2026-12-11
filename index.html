@@ -8,6 +8,10 @@
 <meta name="apple-mobile-web-app-title" content="Trading SU"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#ffffff">
 <title>Trading SU</title>
+<meta name="application-name" content="Trading SU">
+<meta name="description" content="Trading SU：免費即時看盤網站，K 線圖、畫線工具、指標、快訊。">
+<meta property="og:site_name" content="Trading SU">
+<meta property="og:title" content="Trading SU">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 30'%3E%3Crect width='34' height='30' rx='8' fill='%23131722'/%3E%3Ctext x='17' y='18.2' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='600' font-size='13' letter-spacing='-.2' fill='%23fff'%3ESU%3C/text%3E%3Cpath d='M7.5 24.3l5-2.5 4 1.4 5.5-3.5 4.5 1.2' fill='none' stroke='%2322c55e' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
@@ -682,6 +686,7 @@ body.bp #bpw{display:block}
    <span class="sp"></span>
    <button class="tb" id="bGo" title="跳到日期 Alt+G"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></button><button class="tb" id="bCsv" title="下載這張圖的 K 線資料 CSV"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>
    <span id="clock" class="num" title="點一下切換時區" style="cursor:pointer"></span>
+   <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--mu);font-size:11px;text-decoration:none;margin-left:10px;white-space:nowrap">Trading SU · 隱私權政策</a>
    <span class="scb" style="display:none"><button class="tb" data-sc="2">%</button><button class="tb" data-sc="1">log</button><button class="tb" data-sc="0">自動</button></span>
   </footer>
  </section>
@@ -3264,7 +3269,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796991934';
+const BUILD='1796992042';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
