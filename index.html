@@ -3274,7 +3274,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796997927';
+const BUILD='1796998259';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -6384,7 +6384,8 @@ function hpMQAll(){
   const k=dynOf(e);
   const dx=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*k;
   const ts=r.chart.timeScale();
-  if(e.ctrlKey||e.metaKey){stopPan(r);zoomAt(r,ts,e,dx);return}
+  /* 照 TV：滾輪上下＝以游標為中心縮放（往前滾放大、往後滾縮小並自動載入更早的 K 線）；Shift＋滾輪或觸控板左右滑＝平移 */
+  if(e.ctrlKey||e.metaKey||(!e.shiftKey&&Math.abs(e.deltaY)>=Math.abs(e.deltaX))){stopPan(r);zoomAt(r,ts,e,e.deltaY*k||dx);return}
   pan(r,ts,dx);
  },{passive:false,capture:true});
  function dynOf(e){return e.deltaMode===1?16:(e.deltaMode===2?Math.max(1,(e.target.clientHeight||400)/3):1)}
