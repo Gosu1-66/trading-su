@@ -569,6 +569,7 @@ body.bp #bpw{display:block}
 @container (max-width:460px){body.one .lg .ir2{display:flex}body.one .lg{font-size:11px}body.one .lg .ts{font-size:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 [data-th=light] #dtb,[data-th=light] #dtb button,[data-th=light] #dtb .dtb-g{color:#131722!important}[data-th=light] #dtb button:hover{background:#f0f3fa!important}[data-th=light] #favBar{background:#fff!important;border-color:#e0e3eb!important;box-shadow:0 2px 10px rgba(0,0,0,.15)!important}[data-th=light] #favBar button,[data-th=light] #favBar .dtb-g{color:#131722!important}[data-th=light] #favBar button:hover{background:#f0f3fa!important}[data-th=light] #favBar button.on{color:#2962ff!important}
+@media(max-width:900px){#dtbG,#dtbTp,#dtbS,#dtbA,#dtbT,#dtbF{display:none!important}#dtb{width:auto!important;gap:2px!important;padding:0 6px!important;height:40px!important}#dtb .dtb-b,#dtb button{min-width:36px!important;height:36px!important;padding:0 4px!important}#dtb svg{width:22px!important;height:22px!important}}
 </style>
 </head>
 <body>
@@ -1543,7 +1544,7 @@ function finishD(r){if(!pend)return;const k=S.panes[r.i].sym,m=pend.k,T2=TL[m];i
  if(m==='img'){const pk=document.createElement('input');pk.type='file';pk.accept='image/*';const xx=x;pk.onchange=()=>{const f=pk.files[0];if(!f)return;const im=new Image();im.onload=()=>{const s=Math.min(1,480/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*s;cv.height=im.height*s;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);xx.src=cv.toDataURL('image/jpeg',.82);save();redrawSym(k)};im.src=URL.createObjectURL(f)};pk.click()}
  if((m==='long'||m==='short')&&x.pts.length===2){const[a,b]=x.pts;x.pts=[a,b,{t:b.t,p:2*a.p-b.p}]}
  if((m==='long'||m==='short')&&x.pts.length===1){const a=x.pts[0],sec=tfSec(S.panes[r.i].tf),vr=r.data.slice(-80);let vt=null,vb=null;try{const ph0=r.chart.panes()[0].getHeight();vt=r.cs.coordinateToPrice(0);vb=r.cs.coordinateToPrice(ph0)}catch(e){}const hi=vt??Math.max(...vr.map(z=>z.high)),lo=vb??Math.min(...vr.map(z=>z.low)),d=Math.max(Math.abs(hi-lo)*.22,a.p*.002),s=m==='long'?1:-1;x.pts=[a,{t:a.t+25*sec,p:a.p+s*d},{t:a.t+25*sec,p:a.p-s*d}]}
- snap(k);dl(k).push(x);sel={k,id:x.id};save();const keep=S.keep?m:null;pend=null;setMode(keep);redrawSym(k);selUI()}
+ snap(k);dl(k).push(x);sel=mobile()?null:{k,id:x.id};save();const keep=S.keep?m:null;pend=null;setMode(keep);redrawSym(k);selUI()}
 function setMode(m){if(m&&TL[m]&&TL[m].g==='cur'){curC=m;S.cur=m;applyCursor();m=m==='erase'?'erase':null}
  mode=m;pend=null;if(m&&TL[m])S.tg[TL[m].g]=m;toolUI();
  hint(m==='rp'?'點圖表選擇重播的起點':m==='erase'?'橡皮擦：點一下要刪掉的畫線':m==='a'?'點圖表設定快訊價格':m?`${TL[m].l}：${TL[m].n===0?'按住拖曳來畫':'點第 1 個點'}`:'');rpUI();R.forEach(sched)}
@@ -3248,7 +3249,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796980344';
+const BUILD='1796980575';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
