@@ -226,7 +226,7 @@ def main():
         out.append({
             'k': key, 'n': zhn, 'firm': firm, 'sec': name, 'cik': cik, 'cat': cat, 'ctry': ctry,
             'period': fs[0]['period'], 'filed': fs[0]['filed'], 'prev': fs[1]['period'] if len(fs) > 1 else '',
-            'acc': fs[0]['acc'], 'total': round(tot), 'ptot': round(ptot), 'eq': round(eqv), 'opt': round(opt), 'cnt': len(eq),
+            'acc': fs[0]['acc'], 'total': round(tot), 'ptot': round(ptot), 'peq': round(sum(p['v'] for p in prev_eq.values())), 'eq': round(eqv), 'opt': round(opt), 'cnt': len(eq),
             'h': [{'t': cache.get(e['cusip'], ''), 'nm': e['name'], 'z': zh(e['name']), 'v': round(e['v']), 'sh': round(e['sh']),
                    'w': round(e['v'] / eqv * 100, 2), 'c': e['c'], 'd': e['d']} for e in top],
             'x': [{'t': cache.get(p['cusip'], ''), 'nm': p['name'], 'z': zh(p['name']), 'v': round(p['v'])} for p in exits[:15]],

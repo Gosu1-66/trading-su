@@ -3285,7 +3285,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797001390';
+const BUILD='1797001749';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -5108,7 +5108,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
  function guFrom(j){
    HPG.length=0;
    if(j&&j.g&&j.g.length){ j.g.forEach(function(g){
-     const v=GUV(g.total), pc=g.ptot?((g.total/g.ptot-1)*100):null;
+     const v=GUV(g.eq||g.total), pc=g.peq?((g.eq/g.peq-1)*100):g.ptot?((g.total/g.ptot-1)*100):null;
      HPG.push({k:g.k,n:g.n,co:g.firm+'・'+GUQ(g.period),firm:g.firm,v:v[0],u:v[1],
        chg:pc==null?'—':(pc>=0?'+':'')+pc.toFixed(1)+'%',cnt:g.cnt,period:g.period,filed:g.filed,cat:g.cat,ctry:g.ctry,cik:g.cik,acc:g.acc,
        nNew:g.nNew,nAdd:g.nAdd,nCut:g.nCut,nExit:g.nExit,
