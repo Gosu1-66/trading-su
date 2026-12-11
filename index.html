@@ -1490,7 +1490,7 @@ const isCoarse=()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){r
 function tOf(r,x){const ts=r.chart.timeScale(),lg=ts.coordinateToLogical(x);const d=r.data,n=d.length,B=TFS[S.panes[r.i].tf];if(lg==null||!n)return null;
  const i=Math.floor(lg),f=lg-i;if(i>=n-1)return d[n-1].time+(lg-(n-1))*B;if(i<0)return d[0].time+lg*B;return d[i].time+f*(d[i+1].time-d[i].time)}
 function ptAt(r,x,y){let t=tOf(r,x),p=r.cs.coordinateToPrice(y);if(t==null||p==null)return null;
- if(S.mag){const i=Math.round(r.chart.timeScale().coordinateToLogical(x)),b=r.data[i];if(b){let best=p,bd=1e9;for(const v of[b.open,b.high,b.low,b.close]){const yy=r.cs.priceToCoordinate(v);if(yy!=null&&Math.abs(yy-y)<bd){bd=Math.abs(yy-y);best=v}}const yh=r.cs.priceToCoordinate(b.high),yl=r.cs.priceToCoordinate(b.low),barH=(yh!=null&&yl!=null)?Math.abs(yh-yl):0,inBar=yh!=null&&yl!=null&&y>=Math.min(yh,yl)-3&&y<=Math.max(yh,yl)+3;const CX=isCoarse(),RAD=22;if(S.mag===2){p=best;t=b.time}else if(bd<RAD||(inBar&&(!CX||barH<=48))){p=best;t=b.time}}}
+ if(S.mag){const i=Math.round(r.chart.timeScale().coordinateToLogical(x)),b=r.data[i];if(b){let best=p,bd=1e9;for(const v of[b.open,b.high,b.low,b.close]){const yy=r.cs.priceToCoordinate(v);if(yy!=null&&Math.abs(yy-y)<bd){bd=Math.abs(yy-y);best=v}}const yh=r.cs.priceToCoordinate(b.high),yl=r.cs.priceToCoordinate(b.low),barH=(yh!=null&&yl!=null)?Math.abs(yh-yl):0,inBar=yh!=null&&yl!=null&&y>=Math.min(yh,yl)-3&&y<=Math.max(yh,yl)+3;const CX=isCoarse(),RAD=CX?60:22;if(S.mag===2){p=best;t=b.time}else if(bd<RAD||inBar){p=best;t=b.time}}}
  return{t,p}}
 const dseg=(px,py,a,b,c,d)=>{const dx=c-a,dy=d-b,L=dx*dx+dy*dy;let t=L?((px-a)*dx+(py-b)*dy)/L:0;t=Math.max(0,Math.min(1,t));return Math.hypot(px-a-t*dx,py-b-t*dy)};
 function extTo(a,b,pw,ph,both,left){const dx=b.x-a.x,dy=b.y-a.y;if(!dx&&!dy)return[a,b];const far=Math.max(pw,ph)*4/Math.hypot(dx,dy);return[both||left?{x:a.x-dx*far,y:a.y-dy*far}:a,both||!left?{x:b.x+dx*far,y:b.y+dy*far}:b]}
@@ -3056,9 +3056,9 @@ function tdPane(){return R[S.active]}
 function tdShow(){const r=tdPane();if(!r||!r.data.length)return;let pw=300,ph=300;try{pw=r.chart.timeScale().width();ph=r.chart.panes()[0].getHeight()}catch(e){}
  if(!r.mc||TD.r!==r)r.mc={x:pw/2,y:ph/2};TD.on=true;TD.r=r;document.body.classList.add('tdraw');tdMove(r);tdHint()}
 function tdHide(){TD.on=false;document.body.classList.remove('tdraw');$('#dhint').hidden=true;const r=TD.r;if(r){r.mc=null;try{r.chart.clearCrosshairPosition()}catch(e){}sched(r)}TD.r=null}
-function tdHint(){const n=pend&&pend.r===TD.r?.i?pend.pts.length:0,L='ABCDEFGHIJ'[n]||'下一個',N=TL[mode]?.n;$('#dhT').textContent=`${TL[mode].l}：拖動十字到 ${L} 點，點一下定點${N===-1&&n>=2?'（點「完成」結束）':''}`;
+function tdHint(){const n=pend&&pend.r===TD.r?.i?pend.pts.length:0,L='ABCDEFGHIJ'[n]||'下一個',N=TL[mode]?.n;if(!(N===-1&&n>=2)){$('#dhint').hidden=true;return}$('#dhT').style.display='none';$('#dhT').textContent=`${TL[mode].l}：拖動十字到 ${L} 點，點一下定點${N===-1&&n>=2?'（點「完成」結束）':''}`;
  $('#dhX').textContent=N===-1&&n>=2?'完成':'取消';$('#dhint').hidden=false}
-function tdMove(r){const c=r.mc;r.mouse={x:c.x,y:c.y};try{const p=r.cs.coordinateToPrice(c.y),t=r.chart.timeScale().coordinateToTime(c.x);if(p!=null&&t!=null)r.chart.setCrosshairPosition(p,t,r.cs)}catch(e){}sched(r)}
+function tdMove(r){const c=r.mc;r.mouse={x:c.x,y:c.y};try{let p=r.cs.coordinateToPrice(c.y),t=r.chart.timeScale().coordinateToTime(c.x);if(S.mag&&typeof magNear==='function'){const m=magNear(r,c.x,c.y,S.mag===2);if(m){p=m.p;if(m.t!=null)t=m.t}}if(p!=null&&t!=null)r.chart.setCrosshairPosition(p,t,r.cs)}catch(e){}sched(r)}
 $('#dhX').onclick=()=>{if(TL[mode]?.n===-1&&pend&&pend.pts.length>=2){finishD(TD.r)}else setMode(null)};
 {const _sm=setMode;setMode=function(m){_sm(m);if(tdNeed())tdShow();else if(TD.on)tdHide()}}
 const inPane=(r,e)=>r&&r.el.contains(e.target)&&!e.target.closest('.lg,.pxp,button');
@@ -3071,7 +3071,7 @@ const tdUp=e=>{const s=TD.st,r=TD.r;if(!s||e.pointerId!==s.id)return;TD.st=null;
 addEventListener('pointerup',tdUp,true);addEventListener('pointercancel',tdUp,true);
 ['touchstart','touchmove'].forEach(t=>addEventListener(t,e=>{if(TD.on&&TD.r&&inPane(TD.r,e)){e.preventDefault()}},{capture:true,passive:false}));
 /* 十字中心的小圓圈 */
-{const _od=ovDraw;ovDraw=function(r){_od(r);if(!TD.on||TD.r!==r||!r.mc)return;try{const o=r._ovk||{x:1,y:1},c=r.ov.getContext('2d');c.setTransform(o.x,0,0,o.y,0,0);c.strokeStyle='#2962ff';c.lineWidth=1.5;c.fillStyle=cssv('--bg');c.beginPath();c.arc(r.mc.x,r.mc.y,7,0,7);c.fill();c.stroke();c.fillStyle='#2962ff';c.beginPath();c.arc(r.mc.x,r.mc.y,2.2,0,7);c.fill()}catch(e){}}}
+{const _od=ovDraw;ovDraw=function(r){_od(r);if(1||!TD.on||TD.r!==r||!r.mc)return;try{const o=r._ovk||{x:1,y:1},c=r.ov.getContext('2d');c.setTransform(o.x,0,0,o.y,0,0);c.strokeStyle='#2962ff';c.lineWidth=1.5;c.fillStyle=cssv('--bg');c.beginPath();c.arc(r.mc.x,r.mc.y,7,0,7);c.fill();c.stroke();c.fillStyle='#2962ff';c.beginPath();c.arc(r.mc.x,r.mc.y,2.2,0,7);c.fill()}catch(e){}}}
 
 /* ---------- 可拖拉調整（像 TV）：右側面板寬度、清單／商品資訊高度、底部面板高度、清單排序 ---------- */
 S.ui=S.ui||{};
@@ -3247,7 +3247,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796979498';
+const BUILD='1796980168';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3263,8 +3263,8 @@ const drawing=()=>!!(mode&&TL[mode]&&TL[mode].n!==0&&mode!=='erase');
 function magNear(r,x,y,strong){const i=Math.round(r.chart.timeScale().coordinateToLogical(x)),b=r.data[i];if(!b)return null;let best=null,bd=1e9;
  for(const v of[b.open,b.high,b.low,b.close]){const yy=r.cs.priceToCoordinate(v);if(yy!=null&&Math.abs(yy-y)<bd){bd=Math.abs(yy-y);best=v}}
  const yh=r.cs.priceToCoordinate(b.high),yl=r.cs.priceToCoordinate(b.low),barH=(yh!=null&&yl!=null)?Math.abs(yh-yl):0,inBar=yh!=null&&yl!=null&&y>=Math.min(yh,yl)-3&&y<=Math.max(yh,yl)+3;
- const CX=isCoarse(),RAD=22;
- return (strong||(inBar&&(!CX||barH<=48))||bd<RAD)?{p:best,t:b.time}:null}
+ const CX=isCoarse(),RAD=CX?60:22;
+ return (strong||inBar||bd<RAD)?{p:best,t:b.time}:null}
 function magApply(){R.forEach(r=>{try{r.chart.applyOptions({crosshair:{mode:drawing()&&S.mag===2?3:0}})}catch(e){}})}
 {const _m=setMode;setMode=function(...a){const x=_m.apply(this,a);magApply();return x}}
 {const _t=toolUI;toolUI=function(){_t();magApply()}}
