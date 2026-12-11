@@ -3285,7 +3285,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797000496';
+const BUILD='1797001390';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4488,8 +4488,10 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
 #guruL .guV{text-align:right;display:flex;flex-direction:column}
 #guruL .guV b{font-size:13px}#guruL .up{color:#089981;opacity:1!important}#guruL .dn{color:#f23645;opacity:1!important}
 .hp-guload{padding:22px 10px;opacity:.6;font-size:13px}
-#hpGD .gph{position:relative;cursor:pointer;flex:0 0 auto;border-radius:50%}
-#hpGD .gph i{position:absolute;left:0;right:0;bottom:-16px;font-style:normal;font-size:10px;text-align:center;opacity:.55;white-space:nowrap}
+#hpGD .gph{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;flex:0 0 auto;line-height:0}
+#hpGD .gph .hp-ava{display:block;width:64px;height:64px}
+#hpGD .gph .hp-ava i.hp-mono{position:absolute;inset:0;width:100%!important;height:100%!important}
+#hpGD .gph>i{font-style:normal;font-size:10px;line-height:1.2;opacity:.55;white-space:nowrap}
 #hpGD .ghero em{display:block}
 #hpGD .gchs{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 14px}
 #hpGD .gchs span{font-size:12px;padding:3px 9px;border-radius:12px;background:rgba(127,127,127,.14)}
@@ -5232,7 +5234,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
    const url='https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK='+g.cik+'&type=13F-HR';
    m.querySelector('.in').innerHTML=
      '<div class="ghd"><button data-gx="1">‹</button><b>大師持倉</b></div>'
-    +'<div class="ghero"><span class="gph" data-gph="1" title="點一下換成你自己的照片">'+hpAva(i,64)+'<i>換照片</i></span><div><b>'+g.n+'</b><em>'+g.firm+'</em><em>'+GUQ(g.period)+' 持倉・'+g.filed+' 申報</em></div></div>'
+    +'<div class="ghero"><div class="gph" data-gph="1" title="點一下換成你自己的照片">'+hpAva(i,64)+'<i>換照片</i></div><div><b>'+g.n+'</b><em>'+g.firm+'</em><em>'+GUQ(g.period)+' 持倉・'+g.filed+' 申報</em></div></div>'
     +'<div class="gstat"><div><em>持倉市值</em><b>'+g.v+'<small>'+g.u+'</small></b></div>'
     +'<div><em>比上一季</em><b class="'+(g.chg==='—'?'':g.chg.charAt(0)==='-'?'dn':'up')+'">'+g.chg+'</b></div>'
     +'<div><em>持股檔數</em><b>'+g.cnt+'</b></div></div>'
