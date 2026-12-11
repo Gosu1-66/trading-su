@@ -1,0 +1,189 @@
+# Trading SU 交接文件（給接手的 AI）
+
+最後更新：2026-12-11 21:15（台北時間）
+
+> 使用者看不懂英文：回覆一律用**繁體中文**，簡短、直接講結果。
+> 使用者不想自己檢查：改完要**自己打開網站實際點過**再回報，不能只說「應該可以」。
+
+---
+
+## 1. 專案是什麼
+
+- **網站**：https://gosu1-66.github.io/trading-su/
+- **原始碼**：https://github.com/Gosu1-66/trading-su （分支 `main`，GitHub Pages 自動部署，推上去約 1 分鐘生效）
+- **定位**：仿 **TradingView（TV）** 和 **OX Trading** 的看盤網站。
+- **使用者的最高要求**：
+  1. 功能、畫線工具、介面、圖示、大小都要跟 TV / OX 一樣（電腦版、手機版都要）。
+  2. 每個按鈕都要**真的能用**，不能只是裝飾；做不到真的就**拿掉**，不要放假的。
+  3. **不能有假資料**，行情要**即時**。延遲的資料（例如 Yahoo）使用者不要。
+  4. 電腦版和手機版是**不同大小、不同排版**，電腦上絕對不能出現窄的手機頁。
+  5. 使用者已給的權限：「之後要用到權限不用問我一律允許」。
+  6. **不要模擬交易**（已全部拿掉，不要加回來）。
+
+---
+
+## 2. 檔案結構
+
+```
+index.html        主程式（單一檔案，約 6,500 行；HTML + CSS + 15 段 <script>）
+privacy.html      隱私權政策（Google 品牌驗證需要）
+manifest.json     PWA 設定（名稱 Trading SU）
+sw.js             Service Worker（PWA）
+icon-192/512.png  圖示
+data/yk/          Yahoo 延遲資料（GitHub Actions 產生，給台股等用）
+scripts/bingx.py  BingX 行情快照（BingX REST 不能從瀏覽器直接打，CORS）
+scripts/fetch.py  Yahoo 等資料抓取
+.github/workflows/bingx.yml  每 5 分鐘跑 bingx.py → 推到 bingx-data 分支
+.github/workflows/data.yml   Yahoo 資料
+.github/workflows/jin10.yml  金十快訊
+```
+
+另一個倉庫 **Gosu1-66/Gosu1-66.github.io**：只放 Google Search Console 驗證檔 `google2e606869ca9d16f1.html` 和一個轉址到 /trading-su/ 的 index.html。**不要刪**，Google 品牌驗證靠它。
+
+---
+
+## 3. 開發流程（一定要照做）
+
+1. **直接編輯 `index.html`**。檔案是 **CRLF 換行**：用程式改時先把 `\r\n` 轉 `\n`，改完再轉回 `\r\n` 寫回。
+2. 新程式碼通常插在主 script 裡 `window.TSU={get R()...` 這一行**之前**。那裡可以直接用這些內部函式／變數：
+   `$ $$ S R T save setSym setTab row coin nm meta ex mk sy fmt toast tvMenu tvMenuEl tvMenuHide openSet renderSet applyCf CF CFD mergeD selUI curD editD openDSet dsApply dsRender tvPal c2a a2c refreshAll redrawSym toolUI setMode TL TI LW mobile uiApply askP`
+3. 想包一層既有的全域函式：`{const _x=fn;fn=function(){_x.apply(this,arguments);...}}`。
+4. **語法檢查**：把每段 inline `<script>` 抽出來跑 `node --check`，全部通過才推。
+   （`scripts/check.sh`：`bash scripts/check.sh`，會：把 `const BUILD='時間戳'` 換成新的 → 抽出所有 script → `node --check`，印出 SYNTAX OK / FAIL。）
+5. 改 `const BUILD='...'`：網站偵測到新版本會**自動重新整理**。
+6. commit → `git pull --rebase` → `git push`。
+7. 確認部署：`fetch('/trading-su/?r='+Date.now(),{cache:'no-store'})` 內容含新的 BUILD 字串。
+8. **實際在瀏覽器點過**再回報。手機版用 390×780 的 iframe 或瀏覽器手機模式測。
+
+### 很容易踩的坑
+- **`#hp`（手機首頁容器）在電腦版是 `display:none`**。放在它裡面的視窗電腦上永遠打不開。已把 `mSym`（商品搜尋）、`mKey`（快捷鍵）、`mScr`（選股器）、`hps` 搬到 body。新做的視窗**不要放進 #hp**。
+- **class／id 撞名**：全站很多短名字（`.cd`、`.r`、`#shC`…）已經被用掉。新元件請加前綴（例如首頁用 `h-`、`#suHome`）。
+- **`prompt()` 在 App 內瀏覽器（Claude 桌面版等）不能用** → 一律用 `await askP(標題, 預設值)`（網頁內輸入框，已做好），呼叫它的函式要改成 `async`。
+- 資料都存在 `localStorage['tradingsu']`（物件 `S`），登入後同步到 Firebase。
+- 商品代號格式：`交易所|類型|代號`，例如 `BINGX|P|BTC-USDT`（P=永續、S=現貨、F=外匯、D=延遲）。
+
+---
+
+## 4. 主要資料結構（S）
+
+| 欄位 | 說明 |
+|---|---|
+| `S.panes[]` | 各分割圖：`sym`、`tf` |
+| `S.draws[商品]` | 畫線陣列。每條 `{id,k(工具),pts:[{t,p}],c,w,st,...}` |
+| `S.wls` | 觀察清單 `{清單名: [代號或 '#分組']}`，順序：💵Crypto虛擬幣 → 📊 Stock → 🇬🇧Forex外匯 → 觀察清單 |
+| `S.tpl[工具]` | 使用者存的**畫線模板** |
+| `S.ctpl[名稱]` | 使用者存的**圖表設定範本**（跟畫線模板分開，以前混在一起是 bug） |
+| `S.tdef[工具]` | 每個工具最後一次用的樣式（新畫的線沿用） |
+| `S.cf` | 圖表設定（背景、網格、K 棒顏色…），預設值 `CFD` |
+| `S.th` | 主題 `dark` / `light` |
+| `S.favT` | 最愛工具列（順序同 TV） |
+| `S.mag` | 磁鐵：0 關、1 弱、2 強 |
+| `S.hide` | 隱藏畫線 |
+| `S.ui` | 介面狀態（`ltOff` 繪圖面板關閉、`mdX/mdY` 手機畫線工具列位置…） |
+| `S.alerts` | 快訊 |
+
+一次性搬移旗標（**不要重複執行**）：`gbFix1`、`favOrd1`、`bxMig1` 等。
+
+---
+
+## 5. 行情來源（全部即時）
+
+| 來源 | 用途 |
+|---|---|
+| **BingX**（使用者首選） | 加密幣、美股永續（`NCSK...2USD-USDT`）、指數（`NCSI...`）、商品（`NCCO...`）、外匯（`NCFX...`）。即時走 WebSocket；歷史 K 線來自 `bingx-data` 分支（GitHub Actions 每 5 分鐘抓）。**新加 BingX 商品要把代號加進 `scripts/bingx.py` 的 `MY_PX` / `MY_P` / `MY_S`**，不然沒有歷史 K 線。 |
+| Bitget | 首頁報價（`/api/v2/mix/market/tickers`）、資金費率、熱門清單 |
+| Binance / OKX / Bybit / Gate / Hyperliquid / Kraken | 各自商品的 K 線與即時 |
+| CoinGecko `/api/v3/global` | 加密貨幣總市值、BTC/ETH 市佔 |
+| alternative.me | 恐懼貪婪指數 |
+| Yahoo（data/yk） | **延遲**，只剩台股等 BingX 沒有的商品在用 |
+
+BingX 代號顯示：`meta()` 已把 `NCSKNVDA2USD-USDT` 顯示成 `NVDAUSD.P`、`NCSINASDAQ1002USD` → `NAS100`、`NCCOGOLD2USD` → `XAUUSD` 等。
+
+---
+
+## 6. 帳號登入（Firebase）
+
+- 專案：`trading-su-sync`（使用者 Google 帳號 wayne891020@gmail.com 底下）
+- 只開 Google 登入，**只用 popup**（redirect 在新瀏覽器會失敗）。
+- Firestore（asia-east1）規則：
+  - `users/{uid}`：只有本人可讀寫（存整份 S）。
+  - `square/{id}`：廣場聊天，公開可讀；登入者可發 1–300 字；只有本人可刪。
+- 換帳號保護：新帳號沒有雲端資料、而這台裝置的資料屬於另一個帳號時，會先問要不要帶進來。
+- **Google 登入畫面顯示「trading-su-sync.firebaseapp.com」的問題（進行中）**：
+  - 已做：Search Console 驗證 gosu1-66.github.io、品牌頁填好首頁／隱私權網址／已授權網域（gosu1-66.github.io、trading-su-sync.firebaseapp.com）、網站底部加「Trading SU · 隱私權政策」。
+  - 第一次送審被退：網域擁有權要等 24 小時生效。
+  - **待辦：2026-12-12 20:28 以後**到 Google Cloud 主控台 → trading-su-sync → Google Auth Platform → 品牌 → 右上「驗證狀態」→ 查看問題 → 選「我已解決問題」→ 繼續，重新送審。
+
+---
+
+## 7. 已完成（重點）
+
+### 畫線工具
+- 江恩箱照 TV 重做：價格／時間水平各 7 組、標籤、背景透明度、使用一個顏色、角度、反轉；TV 帳號的 2 個模板（折價溢價區間、神奇小箱子）完整匯入。
+- 使用者 TV 帳號的**畫線模板全部匯入**（19 種工具、117 個），包含固定範圍成交量分布「6」、圖示「8」。
+- 選畫圖工具時若畫線是隱藏狀態，自動恢復顯示。
+- 最後用過的樣式會記住（`S.tdef`）。
+- 畫線同步：沒有同步／同步到所有圖表／全局同步（`x.sync` 0/1/2，預設全局）。
+- 實測過：趨勢線、水平線、費波那契、矩形、平行通道、多頭部位、日期價格範圍、江恩箱、垂直線、價格標籤、選取、拖端點、雙擊設定、Delete、Ctrl+Z。
+
+### 工具列
+- **最愛工具列**：用 TV 原本的 17 個圖示（28px、#b8b8b8、38px 高、#131313 底），順序同 TV。
+- **左側工具列**：OX 風格群組圖示。
+- **浮動畫線工具列**：淺色主題已修成深色圖示（原本白底淡灰看不到）。
+- **手機畫線工具列**（照 TV 手機）：把手、範本、顏色、文字顏色、粗細、線型、刪除、更多；預設在上方、可拖動並記住位置；「更多」是底部清單（快訊、範本、視覺順序、時間週期的可見性、物件樹、克隆、同步三選一、鎖定、隱藏、移除、設定）。手機畫完線**不自動選取**（同 TV，點線才出工具列）。
+
+### 手機畫線
+- 弱磁鐵加強（60px，在 K 棒範圍內直接吸高低開收），拖動十字時就顯示吸附後位置。
+- 拿掉藍色圈圈和底部說明文字（多點工具只留「完成」按鈕）。
+
+### 介面
+- **左上角 SU 主選單**（照 TV）：帳號、首頁、暗色主題、繪圖面板開關、語言、鍵盤快捷鍵（Ctrl+/）、獲取電腦版（PWA 安裝）、登入／登出。
+- **首頁**（`#suHome`，照 TV 首頁版型，全即時、每 10 秒更新）：市場摘要大圖（那斯達克 100／日經 225／美元指數／比特幣，1 天～1 年）＋主要指標、美股 10 檔、加密貨幣（總市值、成交量、BTC/ETH 市佔、主流幣、漲跌幅榜）、期貨和商品、外匯；每個都有圖標；點了直接開圖；有搜尋。
+- 點商品名稱跳出搜尋（Ctrl+K）。
+- **圖表設定範本**：設定視窗左下「範本」（套用預設值、另存為…、清單），含 TV 帳號 4 個範本：AiM、白多紅跌、白多黑跌、黃漲黑跌。
+- 捲軸照 TV：平常隱藏，滑鼠移上去才出現細灰捲軸。
+- 全站 19 處 `prompt()` 改成網頁內輸入框。
+- 觀察清單盡量換成 BingX，順序：加密 → 美股 → 外匯（同 TV）。
+
+### 拿掉的（使用者要求，不要加回）
+- 模擬交易全部：圖上買入／賣出、交易面板、交易日誌、設定的交易頁、重播下單、模擬持倉線。
+- AI 面板。
+- SU 選單的「幫助」「最新消息」。
+- 首頁底部資料來源提示。
+
+### 其他已修
+- 廣場聊天打字被每 5 秒清空。
+- 快訊方向提示與實際不一致。
+- 繪圖面板關閉時版面錯位。
+
+---
+
+## 8. 還沒做 / 待辦（建議順序）
+
+1. **Google 品牌驗證重新送審**（見第 6 節，2026-12-12 20:28 之後）。
+2. **TV 圖表設定視窗逐頁比對**（商品、狀態列、比例和線條、版面、快訊、事件），每個選項都要有作用。
+3. TV 電腦版還有、我們沒有的功能，逐一補（要真的能用、資料即時）。
+4. OX 功能：T1/T2/T3 結構引擎、右側欄分上下兩區。
+5. 舊審查留下的小問題：
+   - SB 指標部分輸入沒畫出來（swl、tgMode/tgH/tgL、keep、mss、trend、obj1/obj2）
+   - 指標設定 `prec`／`sval`／`sin` 沒作用
+   - 浮水印 cw/ch、#mIS 直方圖顏色
+   - 重播在特殊 K 線類型（XFORM、成交量 K 線、柱狀）會卡住；重播中切週期會結束重播
+   - 快訊「收盤價」觸發、指標快訊的索引不穩
+   - 成交量欄位沒即時更新
+   - 兩套商品搜尋並存（#mSrch 與 #mSym）、首頁舊搜尋 #hpd 會錯配到 BITGET
+   - 右鍵「表格視圖」開成策略測試
+6. 大師持倉資料是寫死的假資料（之前別人做的）→ 要換真資料或拿掉。
+7. 多分割畫面（4／8／16 張）效能測試。
+8. Facebook / Apple 登入（Facebook 需要 Meta 開發者 App；Apple 一年 99 美元）— 使用者還沒決定。
+9. BingX 沒有、目前保留原來源的商品：台股（2330、2317、2303、2327、0050、00878、00631L、加權指數）、VOO、QLD、GGLL、CME BTC1、TON、AUDNZD、AUDCHF、AUDCAD。
+
+---
+
+## 9. 使用者偏好（很重要）
+
+- 回答用繁體中文，短，直接說結果；不要一大堆解釋。
+- 使用者常傳 TV / OX 的截圖或錄影：**照著做到一模一樣**（圖示、大小、顏色、順序、位置）。
+- 「跟 TV 一樣」是最高標準；不確定 TV 怎麼做時，**自己打開 TV 看**（使用者 TV 帳號：Gosu-66）。
+- 做不到真的就拿掉，不要放裝飾品。
+- 改完自己測，拍照確認，再回報。
