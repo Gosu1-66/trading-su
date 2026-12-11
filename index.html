@@ -1560,9 +1560,12 @@ let LWB=2;
 const GBDEF={"c": "rgba(21, 56, 153, 0.8)", "w": 1, "st": 0, "hl": [[0, "#787B86", 1], [0.25, "#FF9800", 1], [0.382, "#00bcd4", 1], [0.5, "#4caf50", 1], [0.618, "#089981", 1], [0.75, "#2962FF", 1], [1, "#787B86", 1]], "vl": [[0, "#787B86", 1], [0.25, "#FF9800", 1], [0.382, "#00bcd4", 1], [0.5, "#4caf50", 1], [0.618, "#089981", 1], [0.75, "#2962FF", 1], [1, "#787B86", 1]], "lL": 1, "rL": 1, "tL": 1, "bL": 1, "fh": 1, "ht": 80, "fv": 1, "vt": 80, "rev": 0, "fan": ["#9598A1", 0]};
 function gbN(x){const o={};for(const q in GBDEF)o[q]=x[q]!=null?x[q]:JSON.parse(JSON.stringify(GBDEF[q]));return o}
 function tvGb(p){const lv=(k)=>[1,2,3,4,5,6,7].map(i=>{const l=p[k+i]||{};return Array.isArray(l)?[l[0],l[1],l[2]?1:0]:[l.coeff,l.color,l.visible?1:0]});return{c:p.color,w:p.linewidth,st:p.linestyle,hl:lv('hlevel'),vl:lv('vlevel'),lL:p.showLeftLabels?1:0,rL:p.showRightLabels?1:0,tL:p.showTopLabels?1:0,bL:p.showBottomLabels?1:0,fh:p.fillHorzBackground?1:0,ht:p.horzTransparency,fv:p.fillVertBackground?1:0,vt:p.vertTransparency,rev:p.reverse?1:0,fan:[p.fans?.color||'#9598A1',p.fans?.visible?1:0]}}
+/* 畫線同步（同 TV）：sync 0=沒有同步（只在畫的那張圖）、1=同步到此版面所有圖表、未設定/2=全局同步 */
+function syncOK(x,r){if(x.sync===0)return x.pi===r.i&&(x.lay||'')===(S.lname||'');if(x.sync===1)return(x.lay||'')===(S.lname||'');return true}
+function setSync(v){editD(z=>{z.sync=v;z.pi=S.active;z.lay=S.lname||''});toast(['沒有同步：只顯示在這張圖','已同步到此版面所有圖表','已全局同步'][v])}
 function drawD(r,c,pw,ph){
  r.gm={};const k=S.panes[r.i].sym;if(S.hide)return;
- const list=(S.draws[k]||[]).map(mig).filter(x=>!x.hid&&(typeof dVis!=='function'||dVis(x,S.panes[r.i].tf))).slice();
+ const list=(S.draws[k]||[]).map(mig).filter(x=>!x.hid&&(typeof dVis!=='function'||dVis(x,S.panes[r.i].tf))&&syncOK(x,r)).slice();
  if(pend&&pend.r===r.i&&r.mouse&&TL[pend.k]?.n!==0){const pt=ptAt(r,r.mouse.x,r.mouse.y);if(pt){let pts=pend.pts.concat([pt]);if((pend.k==='long'||pend.k==='short')&&pts.length===2)pts=[pts[0],pts[1],{t:pts[1].t,p:2*pts[0].p-pts[1].p}];list.push({id:'_p',k:pend.k,pts,c:'#2962ff',w:2,txt:TL[pend.k]?.tx?'…':'',...toolDef(pend.k)})}}
  if(pend&&pend.fh)list.push({id:'_p',k:pend.k,pts:pend.pts,c:pend.k==='hl'?'#f7a600':'#2962ff',w:pend.k==='hl'?14:2});
  const B=TFS[S.panes[r.i].tf],X=t=>xOf(r,t),DK=devicePixelRatio||1,Y=p=>{const v=r.cs.priceToCoordinate(p);if(v==null)return v;return(Math.round(v*DK)+(Math.round(LWB*DK)%2?.5:0))/DK},PR=y=>r.cs.coordinateToPrice(y),txc=cssv('--tx');
@@ -3250,7 +3253,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796980948';
+const BUILD='1796981216';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3351,6 +3354,7 @@ $('#dtbC').onclick=e=>{e.stopPropagation();const d=curD();if(!d)return;if(tvPalE
   tvMenu(more,[{t:'移到最上層',f:()=>{const k=sel.k;snap(k);S.draws[k]=[...S.draws[k].filter(z=>z.id!==d.id),d];save();redrawSym(k)}},{t:'移到最下層',f:()=>{const k=sel.k;snap(k);S.draws[k]=[d,...S.draws[k].filter(z=>z.id!==d.id)];save();redrawSym(k)}},'-',
    ...(L.ln||d.k==='fib'||d.k==='rect'?[{t:['延伸：無','延伸：向右','延伸：向左','延伸：兩邊'][(d.ext||0)%4]+'　→ 切換',f:()=>$('#dtbE').click()}]:[]),
    {t:'克隆',k:'Ctrl + Drag',f:()=>$('#dtbCl').click()},{t:'複製',k:'Ctrl + C',f:()=>{try{window._clipD=JSON.parse(JSON.stringify(d));toast('已複製畫線，Ctrl+V 貼上')}catch(x){}}},'-',
+   {t:(d.sync===0?'✓ ':'　 ')+'沒有同步',f:()=>setSync(0)},{t:(d.sync===1?'✓ ':'　 ')+'同步到所有圖表',f:()=>setSync(1)},{t:(d.sync==null||d.sync===2?'✓ ':'　 ')+'全局同步',f:()=>setSync(2)},'-',
    {t:'隱藏',f:()=>$('#dtbH').click()},{t:'刪除',k:'Delete',f:()=>delSel()}],'l')}}
 document.addEventListener('keydown',e=>{if(e.target.matches?.('input,textarea'))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='c'&&curD()){window._clipD=JSON.parse(JSON.stringify(curD()))}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='v'&&window._clipD){const k=S.panes[S.active].sym;snap(k);const n={...JSON.parse(JSON.stringify(window._clipD)),id:rid()};(S.draws[k]=S.draws[k]||[]).push(n);sel={k,id:n.id};save();redrawSym(k);selUI()}});
@@ -3980,16 +3984,17 @@ window.TSU_TPL=(k)=>tplList(k);
   hd.addEventListener('pointermove',mv);hd.addEventListener('pointerup',up);hd.addEventListener('pointercancel',up)},true);
  const _s=selUI;selUI=function(){_s();if(!mobile())return;const u=S.ui||{};if(u.mdX!=null){const b=el.getBoundingClientRect();put(Math.max(0,Math.min(u.mdX,innerWidth-(b.width||300))),Math.max(0,Math.min(u.mdY,innerHeight-44)))}}}
 IC.clone='<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/>';
+IC.check=IC.check||'<path d="M5 12.5l4.5 4.5L19 7.5"/>';
 /* 手機「更多」照 TV：底部清單（快訊、範本、視覺順序、時間週期的可見性、物件樹、克隆、鎖定、隱藏、移除、設定） */
 {const m=$('#dtbM');const o=m.onclick;m.onclick=e=>{if(!mobile())return o&&o(e);e.stopPropagation();const d=curD();if(!d)return;
  const row=(v,ic,t,arr)=>`<button class="lrow" data-dm="${v}"><span style="width:26px;display:grid;place-items:center">${ic?ico(ic):''}</span><span style="flex:1;text-align:left">${t}</span>${arr?'<em>›</em>':''}</button>`;
  const sh=h=>mMenu(`<div class="lsh"><div class="lbody">${h}</div></div>`);
- const main=()=>sh(row('al','alarm',`為${TL[d.k]?.l||'畫線'}新增快訊…`)+'<hr>'+row('tpl','','範本',1)+row('ord','','視覺順序',1)+row('vis','','時間週期的可見性',1)+row('tree','tree','物件樹…')+'<hr>'+row('clone','clone','克隆')+'<hr>'+row('lock','lock',d.lk?'解除鎖定':'鎖定')+row('hide','eye','隱藏')+row('del','trash','移除')+'<hr>'+row('set','gear','設定…'));
+ const main=()=>sh(row('al','alarm',`為${TL[d.k]?.l||'畫線'}新增快訊…`)+'<hr>'+row('tpl','','範本',1)+row('ord','','視覺順序',1)+row('vis','','時間週期的可見性',1)+row('tree','tree','物件樹…')+'<hr>'+row('clone','clone','克隆')+'<hr>'+row('s0',(d.sync===0)?'check':'','沒有同步')+row('s1',(d.sync===1)?'check':'','同步到所有圖表')+row('s2',(d.sync==null||d.sync===2)?'check':'','全局同步')+'<hr>'+row('lock','lock',d.lk?'解除鎖定':'鎖定')+row('hide','eye','隱藏')+row('del','trash','移除')+'<hr>'+row('set','gear','設定…'));
  main();const menu=$('#mMenu');const h=ev=>{const b=ev.target.closest('[data-dm]');if(!b)return;ev.stopImmediatePropagation();const v=b.dataset.dm;
   if(v==='ord'){sh(row('top','','移到最上層')+row('bot','','移到最下層'));return}
   menu.removeEventListener('click',h,true);mMenuX();const k=sel.k;
   if(v==='al')$('#dtbA').click();else if(v==='tpl')$('#dtbTp').click();else if(v==='vis')openDSet(3);else if(v==='tree')setView('tree');else if(v==='clone')$('#dtbCl').click();
-  else if(v==='lock')editD(z=>z.lk=!z.lk);else if(v==='hide')$('#dtbH').click();else if(v==='del')delSel();else if(v==='set')openDSet(0);
+  else if(v==='lock')editD(z=>z.lk=!z.lk);else if(v==='hide')$('#dtbH').click();else if(v==='del')delSel();else if(v==='set')openDSet(0);else if(v==='s0')setSync(0);else if(v==='s1')setSync(1);else if(v==='s2')setSync(2);
   else if(v==='top'){snap(k);S.draws[k]=[...S.draws[k].filter(z=>z.id!==d.id),d];save();redrawSym(k)}else if(v==='bot'){snap(k);S.draws[k]=[d,...S.draws[k].filter(z=>z.id!==d.id)];save();redrawSym(k)}};
  menu.addEventListener('click',h,true);$('#mMenuBg').addEventListener('click',()=>menu.removeEventListener('click',h,true),{once:true})}}
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
