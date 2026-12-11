@@ -570,6 +570,7 @@ body.bp #bpw{display:block}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 [data-th=light] #dtb,[data-th=light] #dtb button,[data-th=light] #dtb .dtb-g{color:#131722!important}[data-th=light] #dtb button:hover{background:#f0f3fa!important}[data-th=light] #favBar{background:#fff!important;border-color:#e0e3eb!important;box-shadow:0 2px 10px rgba(0,0,0,.15)!important}[data-th=light] #favBar button,[data-th=light] #favBar .dtb-g{color:#131722!important}[data-th=light] #favBar button:hover{background:#f0f3fa!important}[data-th=light] #favBar button.on{color:#2962ff!important}
 @media(max-width:900px){#dtb{width:auto!important;gap:0!important;padding:0 4px!important;height:40px!important}#dtb .dtb-b,#dtb button{min-width:32px!important;height:36px!important;padding:0 2px!important}#dtb .dtb-g{width:22px!important;touch-action:none}#dtb svg{width:22px!important;height:22px!important}#dtbWt{font-size:12px}}
+@media(max-width:900px){#dtbSet,#dtbA,#dtbL{display:none!important}#dtb{top:calc(150px + env(safe-area-inset-top))!important;bottom:auto!important}}
 </style>
 </head>
 <body>
@@ -3249,7 +3250,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796980774';
+const BUILD='1796980864';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3978,6 +3979,18 @@ window.TSU_TPL=(k)=>tplList(k);
   const up=()=>{hd.removeEventListener('pointermove',mv);hd.removeEventListener('pointerup',up);hd.removeEventListener('pointercancel',up);save()};
   hd.addEventListener('pointermove',mv);hd.addEventListener('pointerup',up);hd.addEventListener('pointercancel',up)},true);
  const _s=selUI;selUI=function(){_s();if(!mobile())return;const u=S.ui||{};if(u.mdX!=null){const b=el.getBoundingClientRect();put(Math.max(0,Math.min(u.mdX,innerWidth-(b.width||300))),Math.max(0,Math.min(u.mdY,innerHeight-44)))}}}
+/* 手機「更多」照 TV：底部清單（快訊、範本、視覺順序、時間週期的可見性、物件樹、克隆、鎖定、隱藏、移除、設定） */
+{const m=$('#dtbM');const o=m.onclick;m.onclick=e=>{if(!mobile())return o&&o(e);e.stopPropagation();const d=curD();if(!d)return;
+ const row=(v,ic,t,arr)=>`<button class="lrow" data-dm="${v}"><span style="width:26px;display:grid;place-items:center">${ic?ico(ic):''}</span><span style="flex:1">${t}</span>${arr?'<em>›</em>':''}</button>`;
+ const sh=h=>mMenu(`<div class="lsh"><div class="lbody">${h}</div></div>`);
+ const main=()=>sh(row('al','alarm',`為${TL[d.k]?.l||'畫線'}新增快訊…`)+'<hr>'+row('tpl','','範本',1)+row('ord','','視覺順序',1)+row('vis','','時間週期的可見性',1)+row('tree','tree','物件樹…')+'<hr>'+row('clone','copy','克隆')+'<hr>'+row('lock','lock',d.lk?'解除鎖定':'鎖定')+row('hide','eye','隱藏')+row('del','trash','移除')+'<hr>'+row('set','gear','設定…'));
+ main();const menu=$('#mMenu');const h=ev=>{const b=ev.target.closest('[data-dm]');if(!b)return;ev.stopImmediatePropagation();const v=b.dataset.dm;
+  if(v==='ord'){sh(row('top','','移到最上層')+row('bot','','移到最下層'));return}
+  menu.removeEventListener('click',h,true);mMenuX();const k=sel.k;
+  if(v==='al')$('#dtbA').click();else if(v==='tpl')$('#dtbTp').click();else if(v==='vis')openDSet(3);else if(v==='tree')setView('tree');else if(v==='clone')$('#dtbCl').click();
+  else if(v==='lock')editD(z=>z.lk=!z.lk);else if(v==='hide')$('#dtbH').click();else if(v==='del')delSel();else if(v==='set')openDSet(0);
+  else if(v==='top'){snap(k);S.draws[k]=[...S.draws[k].filter(z=>z.id!==d.id),d];save();redrawSym(k)}else if(v==='bot'){snap(k);S.draws[k]=[d,...S.draws[k].filter(z=>z.id!==d.id)];save();redrawSym(k)}};
+ menu.addEventListener('click',h,true);$('#mMenuBg').addEventListener('click',()=>menu.removeEventListener('click',h,true),{once:true})}}
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(pollAll,15000)}
 
