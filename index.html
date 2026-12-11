@@ -3263,7 +3263,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796984203';
+const BUILD='1796990691';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4018,6 +4018,43 @@ function ctApply(x){S.cf=mergeD(mergeD(CFD,S.cf),JSON.parse(JSON.stringify(x.cf)
    ...names.map(n=>({t:n.replace(/[<>&]/g,''),f:()=>{ctApply(U[n]||TVCT.find(t=>t.n===n));toast('已套用範本：'+n)}}))];
   const mine=Object.keys(U);if(mine.length)items.push('-',...mine.map(n=>({t:'刪除「'+n.replace(/[<>&]/g,'')+'」',f:()=>{delete S.ctpl[n];save();toast('已刪除範本：'+n)}})));
   tvMenu(b,items,'l');tvMenuEl.style.zIndex=300;try{const r=b.getBoundingClientRect();tvMenuEl.style.top=Math.max(8,r.top-tvMenuEl.offsetHeight-6)+'px';tvMenuEl.style.left=r.left+'px'}catch(x){}}}
+
+/* 左上角 SU：主選單（照 TV 點左上角 logo 的選單） */
+let suPWA=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();suPWA=e});
+function ltApply(){const off=!!(S.ui&&S.ui.ltOff)&&!mobile();$('#lt').style.display=off?'none':'';const m=$('#mid');if(off)m.style.gridTemplateColumns=`0px minmax(0,1fr) ${S.ui.rpW||350}px`;else if(typeof uiApply==='function'){}try{refreshAll()}catch(e){}}
+{const _u=uiApply;uiApply=function(){_u.apply(this,arguments);if(S.ui&&S.ui.ltOff&&!mobile()){$('#lt').style.display='none';$('#mid').style.gridTemplateColumns=`0px minmax(0,1fr) ${S.ui.rpW||350}px`}}}
+setTimeout(()=>{if(S.ui&&S.ui.ltOff)uiApply()},300);
+const SUMI={home:'<path d="M5 13l9-7 9 7M8 11v10h12V11"/>',help:'<circle cx="14" cy="14" r="9"/><path d="M11.5 11.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.6v.6M14 19v.5"/>',news:'<path d="M15 4l-7 11h6l-1 9 7-11h-6z"/>',moon:'<path d="M19 17.5A8 8 0 0 1 10.5 9a8 8 0 1 0 8.5 8.5z"/>',pen:'<rect x="5" y="5" width="18" height="18" rx="2"/><path d="M10 5v18"/>',lang:'<circle cx="14" cy="14" r="9"/><path d="M5 14h18M14 5c3 3 3 15 0 18M14 5c-3 3-3 15 0 18"/>',kb:'<rect x="4" y="8" width="20" height="12" rx="2"/><path d="M8 12h1M12 12h1M16 12h1M20 12h0M9 16h10"/>',pc:'<path d="M5 19l6-6 4 4 8-8"/><path d="M18 9h5v5"/>',in:'<path d="M12 9l4 5-4 5M16 14H5M14 5h8v18h-8"/>',out:'<path d="M17 9l4 5-4 5M21 14H10M12 5H5v18h7"/>'};
+function suMainMenu(anchor){let m=$('#suMM');if(!m){m=document.createElement('div');m.id='suMM';document.body.appendChild(m);
+  const st=document.createElement('style');st.textContent='#suMM{position:fixed;z-index:80;min-width:250px;background:var(--pn);color:var(--tx);border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.2),0 8px 24px rgba(0,0,0,.25);padding:6px 0;display:none;font-size:14px}#suMM .su-i{display:flex;align-items:center;gap:10px;width:100%;height:36px;padding:0 14px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:left}#suMM .su-i:hover{background:var(--hv,rgba(128,128,128,.15))}#suMM .su-i svg{width:22px;height:22px;flex:none}#suMM .su-i span{flex:1}#suMM .su-i em{font-style:normal;color:var(--mu);font-size:12px}#suMM .su-s{height:1px;background:var(--ln);margin:6px 0}#suMM .su-u{display:flex;align-items:center;gap:10px;padding:8px 14px 10px}#suMM .su-u img,#suMM .su-u b{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;background:#2962ff;color:#fff;font-weight:600}#suMM .su-u div{min-width:0}#suMM .su-u small{display:block;color:var(--mu);font-size:12px;overflow:hidden;text-overflow:ellipsis}#suMM .tg{width:34px;height:18px;border-radius:9px;background:#787b86;position:relative;flex:none}#suMM .tg:after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}#suMM .tg.on{background:#2962ff}#suMM .tg.on:after{left:18px}';document.head.appendChild(st);
+  document.addEventListener('pointerdown',e=>{if(m.style.display==='block'&&!m.contains(e.target)&&!anchor.contains(e.target))m.style.display='none'});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')m.style.display='none'})}
+ if(m.style.display==='block'){m.style.display='none';return}
+ const ic=k=>`<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.2">${SUMI[k]}</svg>`,u=window.SUAUTH&&SUAUTH.user,esc=t=>String(t||'').replace(/[<>&"]/g,'');
+ const row=(v,k,t,r='')=>`<button class="su-i" data-su="${v}">${ic(k)}<span>${t}</span>${r}</button>`,tg=on=>`<i class="tg${on?' on':''}"></i>`;
+ m.innerHTML=(u?`<div class="su-u">${u.photoURL?`<img src="${esc(u.photoURL)}" referrerpolicy="no-referrer">`:`<b>${esc((u.displayName||u.email||'?')[0])}</b>`}<div><div>${esc(u.displayName||'')}</div><small>${esc(u.email||'')}</small></div></div><div class="su-s"></div>`:'')+
+  row('home','home','首頁')+row('help','help','幫助')+row('news','news','最新消息')+'<div class="su-s"></div>'+
+  row('dark','moon','暗色主題',tg(S.th==='dark'))+row('lt','pen','繪圖面板',tg(!(S.ui&&S.ui.ltOff)))+row('lang','lang','語言','<em>繁體中文</em>')+row('kb','kb','鍵盤快捷鍵','<em>Ctrl + /</em>')+row('pc','pc','獲取電腦版')+'<div class="su-s"></div>'+
+  (u?row('out','out','登出'):row('in','in','登入'));
+ const r=anchor.getBoundingClientRect();m.style.left=Math.max(4,r.left)+'px';m.style.top=(r.bottom+4)+'px';m.style.display='block';
+ m.onclick=async e=>{const b=e.target.closest('[data-su]');if(!b)return;const v=b.dataset.su;
+  if(v==='dark'){S.th=S.th==='dark'?'light':'dark';save();applyCf();b.querySelector('.tg').classList.toggle('on',S.th==='dark');return}
+  if(v==='lt'){S.ui=S.ui||{};S.ui.ltOff=!S.ui.ltOff;save();uiApply();if(!S.ui.ltOff){$('#lt').style.display=''}try{refreshAll()}catch(_){}b.querySelector('.tg').classList.toggle('on',!S.ui.ltOff);return}
+  m.style.display='none';
+  if(v==='home'){if(window.suHomeOpen)suHomeOpen()}
+  else if(v==='help'){window.open('https://tw.tradingview.com/support/','_blank','noopener')}
+  else if(v==='news')suNews();
+  else if(v==='lang')toast('目前介面只有繁體中文');
+  else if(v==='kb')$('#mKey').classList.add('on');
+  else if(v==='pc'){if(suPWA){suPWA.prompt();try{await suPWA.userChoice}catch(_){}suPWA=null}else if(matchMedia('(display-mode: standalone)').matches)toast('你已經在用電腦版 App 了');else toast('用 Chrome 或 Edge 開啟本站，網址列右邊的「安裝」圖示即可安裝成電腦版 App')}
+  else if(v==='in'){try{await SUAUTH.signIn()}catch(_){}}
+  else if(v==='out'){try{await SUAUTH.signOut()}catch(_){}toast('已登出')}}}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')){e.preventDefault();$('#mKey').classList.toggle('on')}});
+/* 最新消息：網站真實更新紀錄（GitHub） */
+async function suNews(){let w=$('#suNews');if(!w){w=document.createElement('div');w.id='suNews';w.className='askW';document.body.appendChild(w);w.onclick=e=>{if(e.target===w)w.remove()}}
+ w.innerHTML='<div class="askB" style="width:min(560px,94vw);max-height:80vh;overflow:auto"><div class="askT">最新消息</div><div id="suNL" style="font-size:13px;color:var(--mu)">載入中…</div></div>';
+ try{const j=await (await fetch('https://api.github.com/repos/Gosu1-66/trading-su/commits?per_page=30')).json();
+  $('#suNL').innerHTML=j.map(c=>{const t=new Date(c.commit.author.date),msg=c.commit.message.split('\n')[0].replace(/[<>&]/g,'');return `<div style="padding:8px 0;border-bottom:1px solid var(--ln)"><div style="color:var(--tx)">${msg}</div><small>${t.getFullYear()}/${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}</small></div>`}).join('')}catch(e){$('#suNL').textContent='載入失敗，請稍後再試'}}
 
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(pollAll,15000)}
@@ -5641,7 +5678,7 @@ function hpMQAll(){
    try{if(B.setSym)B.setSym(k)}catch(x){}
    qi.value='';close();
  });} var br=document.querySelector('#top .brand');
- if(br){br.addEventListener('click',function(ev){ev.preventDefault();if(MOB()){if(window.hfOpen)window.hfOpen()}else{open()}});} var ob=$('hpBtn');
+ if(br){br.addEventListener('click',function(ev){ev.preventDefault();if(MOB()){if(window.hfOpen)window.hfOpen()}else if(window.suMainMenu){suMainMenu(br)}else{open()}});}window.suHomeOpen=open; var ob=$('hpBtn');
  if(ob){var nb=ob.cloneNode(true);ob.parentNode.replaceChild(nb,ob);
   nb.addEventListener('click',function(){ if(MOB()){ if(window.hfOpen)window.hfOpen() } else { open() } });}
  var t0=0;
