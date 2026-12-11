@@ -191,7 +191,7 @@ def main():
     except Exception:
         cache = {}
     out = []
-    for key, zh, firm, cik, must, cat, ctry in FILERS:
+    for key, zhn, firm, cik, must, cat, ctry in FILERS:
         name, fs = latest_13f(cik)
         if not fs or must not in name.upper():
             print('skip', key, cik, name)
@@ -224,7 +224,7 @@ def main():
         figi([e['cusip'] for e in top] + [p['cusip'] for p in exits[:15]], cache)
         json.dump(cache, open(cp, 'w'))
         out.append({
-            'k': key, 'n': zh, 'firm': firm, 'sec': name, 'cik': cik, 'cat': cat, 'ctry': ctry,
+            'k': key, 'n': zhn, 'firm': firm, 'sec': name, 'cik': cik, 'cat': cat, 'ctry': ctry,
             'period': fs[0]['period'], 'filed': fs[0]['filed'], 'prev': fs[1]['period'] if len(fs) > 1 else '',
             'acc': fs[0]['acc'], 'total': round(tot), 'ptot': round(ptot), 'eq': round(eqv), 'opt': round(opt), 'cnt': len(eq),
             'h': [{'t': cache.get(e['cusip'], ''), 'nm': e['name'], 'z': zh(e['name']), 'v': round(e['v']), 'sh': round(e['sh']),
