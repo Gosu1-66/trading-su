@@ -569,7 +569,7 @@ body.bp #bpw{display:block}
 @container (max-width:460px){body.one .lg .ir2{display:flex}body.one .lg{font-size:11px}body.one .lg .ts{font-size:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 [data-th=light] #dtb,[data-th=light] #dtb button,[data-th=light] #dtb .dtb-g{color:#131722!important}[data-th=light] #dtb button:hover{background:#f0f3fa!important}[data-th=light] #favBar{background:#fff!important;border-color:#e0e3eb!important;box-shadow:0 2px 10px rgba(0,0,0,.15)!important}[data-th=light] #favBar button,[data-th=light] #favBar .dtb-g{color:#131722!important}[data-th=light] #favBar button:hover{background:#f0f3fa!important}[data-th=light] #favBar button.on{color:#2962ff!important}
-@media(max-width:900px){#dtbG,#dtbTp,#dtbS,#dtbA,#dtbT,#dtbF{display:none!important}#dtb{width:auto!important;gap:2px!important;padding:0 6px!important;height:40px!important}#dtb .dtb-b,#dtb button{min-width:36px!important;height:36px!important;padding:0 4px!important}#dtb svg{width:22px!important;height:22px!important}}
+@media(max-width:900px){#dtb{width:auto!important;gap:0!important;padding:0 4px!important;height:40px!important}#dtb .dtb-b,#dtb button{min-width:32px!important;height:36px!important;padding:0 2px!important}#dtb .dtb-g{width:22px!important;touch-action:none}#dtb svg{width:22px!important;height:22px!important}#dtbWt{font-size:12px}}
 </style>
 </head>
 <body>
@@ -3249,7 +3249,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796980575';
+const BUILD='1796980774';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3971,6 +3971,13 @@ dlg.addEventListener('click',e=>{const b=e.target.closest('[data-gbc]');if(!b||!
 /* TV 最愛的「江恩箱」先前被誤對成「江恩正方」：最愛改回江恩箱，用它畫的線也轉成江恩箱 */
 if(!S.gbFix1){S.gbFix1=1;if(Array.isArray(S.favT))S.favT=S.favT.map(k=>k==='gsq'?'gbox':k);let n=0;for(const k in S.draws||{})for(const x of S.draws[k]||[])if(x.k==='gsq'){x.k='gbox';n++}save();setTimeout(()=>{try{renderFav();refreshAll()}catch(e){}},800)}
 window.TSU_TPL=(k)=>tplList(k);
+/* 手機：畫線工具列可以按住左邊把手拖到任何位置（位置會記住） */
+{const el=$('#dtb'),hd=$('#dtbG');{const o=hd.onpointerdown;hd.onpointerdown=e=>{if(mobile())return;o&&o(e)}}const put=(x,y)=>{el.style.setProperty('left',x+'px','important');el.style.setProperty('top',y+'px','important');el.style.setProperty('bottom','auto','important');el.style.setProperty('transform','none','important')};
+ hd.addEventListener('pointerdown',e=>{if(!mobile())return;e.preventDefault();e.stopImmediatePropagation();const b=el.getBoundingClientRect(),ox=e.clientX-b.left,oy=e.clientY-b.top;try{hd.setPointerCapture(e.pointerId)}catch(_){}
+  const mv=m=>{const x=Math.max(0,Math.min(innerWidth-b.width,m.clientX-ox)),y=Math.max(0,Math.min(innerHeight-b.height,m.clientY-oy));put(x,y);S.ui=S.ui||{};S.ui.mdX=x;S.ui.mdY=y};
+  const up=()=>{hd.removeEventListener('pointermove',mv);hd.removeEventListener('pointerup',up);hd.removeEventListener('pointercancel',up);save()};
+  hd.addEventListener('pointermove',mv);hd.addEventListener('pointerup',up);hd.addEventListener('pointercancel',up)},true);
+ const _s=selUI;selUI=function(){_s();if(!mobile())return;const u=S.ui||{};if(u.mdX!=null){const b=el.getBoundingClientRect();put(Math.max(0,Math.min(u.mdX,innerWidth-(b.width||300))),Math.max(0,Math.min(u.mdY,innerHeight-44)))}}}
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(pollAll,15000)}
 
