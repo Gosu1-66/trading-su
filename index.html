@@ -3264,7 +3264,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796991101';
+const BUILD='1796991602';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4036,7 +4036,7 @@ function suMainMenu(anchor){let m=$('#suMM');if(!m){m=document.createElement('di
  const row=(v,k,t,r='')=>`<button class="su-i" data-su="${v}">${ic(k)}<span>${t}</span>${r}</button>`,tg=on=>`<i class="tg${on?' on':''}"></i>`;
  m.innerHTML=(u?`<div class="su-u">${u.photoURL?`<img src="${esc(u.photoURL)}" referrerpolicy="no-referrer">`:`<b>${esc((u.displayName||u.email||'?')[0])}</b>`}<div><div>${esc(u.displayName||'')}</div><small>${esc(u.email||'')}</small></div></div><div class="su-s"></div>`:'')+
   
-  row('dark','moon','暗色主題',tg(S.th==='dark'))+row('lt','pen','繪圖面板',tg(!(S.ui&&S.ui.ltOff)))+row('lang','lang','語言','<em>繁體中文</em>')+row('kb','kb','鍵盤快捷鍵','<em>Ctrl + /</em>')+row('pc','pc','獲取電腦版')+'<div class="su-s"></div>'+
+  row('home','home','首頁')+'<div class="su-s"></div>'+row('dark','moon','暗色主題',tg(S.th==='dark'))+row('lt','pen','繪圖面板',tg(!(S.ui&&S.ui.ltOff)))+row('lang','lang','語言','<em>繁體中文</em>')+row('kb','kb','鍵盤快捷鍵','<em>Ctrl + /</em>')+row('pc','pc','獲取電腦版')+'<div class="su-s"></div>'+
   (u?row('out','out','登出'):row('in','in','登入'));
  const r=anchor.getBoundingClientRect();m.style.left=Math.max(4,r.left)+'px';m.style.top=(r.bottom+4)+'px';m.style.display='block';
  m.onclick=async e=>{const b=e.target.closest('[data-su]');if(!b)return;const v=b.dataset.su;
