@@ -1808,8 +1808,8 @@ function stopRing(){clearTimeout(ringTm);ringTm=null;const r=document.getElement
 $('#ringX').onclick=stopRing;$('#sndOn').onclick=()=>{acInit();sndOnce('chime')};
 function beep(k,dur,msg){if(k||dur){ring(k||'beep',dur||0,msg);return}
  if(1){sndOnce('beep');return}if(!AC)return;try{[0,.2,.4].forEach(d=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+d;o.frequency.value=880;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.2*Math.max(0,Math.min(100,+(S.cf?.al?.vol??60)))/60,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.start(t);o.stop(t+.17)})}catch(e){}}
-function addAlert(k,p){
- const cur=T[k]?.p??p,dir=p>=cur?'up':'dn';
+function addAlert(k,p,d0){
+ const cur=T[k]?.p??p,dir=d0||(p>=cur?'up':'dn');
  S.alerts.push({id:Date.now()+''+Math.random(),k,p,dir,on:true});save();renderAlerts();redrawSym(k);
  toast(`已設快訊：${nm(k)} ${dir==='up'?'漲到':'跌到'} ${fmt(p)}`);
 }
@@ -2105,7 +2105,7 @@ function snapBlob(cb){const r=R[S.active];try{const cv=r.chart.takeScreenshot(),
  o.toBlob(b=>cb(b,`TradingSU-${m.d}-${new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')}.png`))}catch(e){toast('截圖失敗')}}
 function snapDl(){snapBlob((b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();toast('已下載圖片')})}
 $('#aList').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(!d)return;const a=S.alerts.find(x=>x.id===d.dataset.del);S.alerts=S.alerts.filter(x=>x!==a);save();renderAlerts();a&&redrawSym(a.k)});
-$('#aAdd').onclick=()=>{const p=+$('#aP').value;if(!(p>0)){toast('請輸入價格');return}const k=S.panes[S.active].sym;addAlert(k,p);const a=S.alerts[S.alerts.length-1];a.dir=$('#aDir').value;save();renderAlerts();$('#aP').value=''};
+$('#aAdd').onclick=()=>{const p=+$('#aP').value;if(!(p>0)){toast('請輸入價格');return}const k=S.panes[S.active].sym;addAlert(k,p,$('#aDir').value);$('#aP').value=''};
 $('#aNoti').onclick=async()=>{try{const p=await Notification.requestPermission();toast(p==='granted'?'通知已開啟':'通知沒有被允許')}catch(e){toast('這個瀏覽器不支援通知；iPhone 要先「加入主畫面」再打開')}};
 const scBtn=()=>$$('[data-sc]').forEach(b=>b.classList.toggle('on',+b.dataset.sc===+(S.cf?.sc?.mode||0)));
 $('#bot').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;S.cf.sc.mode=+b.dataset.sc;save();scBtn();R.forEach(r=>{try{r.chart.priceScale(PS(),0).applyOptions({mode:(r.cmps||[]).length?2:S.cf.sc.mode,autoScale:true})}catch(x){}})});
@@ -3253,7 +3253,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796981216';
+const BUILD='1796983123';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3920,7 +3920,7 @@ function renderFng(){const box=$('#fngB');loadFng().then(G=>{const fd=G.fd,L=fd[
 /* 廣場：Firestore 即時聊天（登入才能發言） */
 let SQ={unsub:null,msgs:[],dm:!!(S.ui&&S.ui.dm),seen:new Set()};
 const sqEsc=s=>String(s||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
-function sqRenderIn(){const u=window.SUAUTH&&SUAUTH.user;$('#sqIn').innerHTML=u?'<textarea id="sqT" maxlength="300" placeholder="說點什麼…（Enter 送出，Shift+Enter 換行）"></textarea><button id="sqGo">送出</button>':'<div style="flex:1;font-size:13px;color:var(--mu);padding:6px">登入後才能發言（右上角帳號按鈕）</div><button id="sqLg">登入</button>';
+function sqRenderIn(){const u=window.SUAUTH&&SUAUTH.user;const st=u?u.uid:'-';if($('#sqIn')._st===st&&$('#sqIn').children.length)return;$('#sqIn')._st=st;$('#sqIn').innerHTML=u?'<textarea id="sqT" maxlength="300" placeholder="說點什麼…（Enter 送出，Shift+Enter 換行）"></textarea><button id="sqGo">送出</button>':'<div style="flex:1;font-size:13px;color:var(--mu);padding:6px">登入後才能發言（右上角帳號按鈕）</div><button id="sqLg">登入</button>';
  const go=$('#sqGo');if(go){const send=()=>{const t=$('#sqT').value.trim();if(!t)return;const k=S.panes[S.active].sym;firebase.firestore().collection('square').add({uid:u.uid,n:u.displayName||'使用者',ph:u.photoURL||'',t,k,ts:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>{$('#sqT').value=''}).catch(e=>toast('送出失敗：'+(e.code||e.message)))};go.onclick=send;$('#sqT').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}}}
  const lg=$('#sqLg');if(lg)lg.onclick=()=>SUAUTH&&SUAUTH.signIn().then(sqRenderIn).catch(e=>toast('登入失敗：'+(e.code||e)))}
 function sqStart(){if(SQ.unsub||!window.firebase||!firebase.apps.length)return;SQ.unsub=firebase.firestore().collection('square').orderBy('ts','desc').limit(80).onSnapshot(sn=>{const first=!SQ.msgs.length;SQ.msgs=sn.docs.map(d=>({id:d.id,...d.data()})).reverse();
@@ -6243,6 +6243,8 @@ function hpMQAll(){
     orig.call(localStorage,KEY,d.data().s);orig.call(localStorage,SY,String(d.data().t));orig.call(localStorage,'tradingsu_uid',u.uid);
     if(!sessionStorage.getItem('su_pulled')){sessionStorage.setItem('su_pulled','1');location.reload();return}
    }
+   if(!(d.exists&&d.data().s)&&mine&&mine!==u.uid){let keep=false;try{keep=confirm('這個 Google 帳號還沒有雲端資料。\n這台裝置目前的畫線和設定屬於另一個帳號。\n\n按「確定」：把目前的資料帶進這個新帳號\n按「取消」：這個帳號從空白開始')}catch(_){}
+    if(!keep){localStorage.removeItem(KEY);orig.call(localStorage,'tradingsu_uid',u.uid);orig.call(localStorage,SY,'0');location.reload();return}}
    orig.call(localStorage,'tradingsu_uid',u.uid);A.ready=true;if(!d.exists||!(d.data().t>last))push();else{A.status='已同步';rer()}
   }catch(e){A.status='同步失敗';A.ready=false;rer()}});
  auth.getRedirectResult().catch(()=>{});
