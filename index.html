@@ -3273,7 +3273,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796993425';
+const BUILD='1796993477';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -6476,5 +6476,6 @@ function hpMQAll(){
 @media(min-width:901px){#lt .tb{width:48px!important;height:44px!important}#lt .tb .i{width:24px!important;height:24px!important;stroke-width:1.2!important}[data-th=dark] #lt .tb{color:#d1d4dc}[data-th=dark] #lt .tb:hover{color:#fff}#lt .tri{opacity:0;transition:opacity .12s}#lt .tg:hover .tri{opacity:1}#lt hr{width:28px!important;margin:6px auto!important;border-top-color:#2a2e39!important}[data-th=dark] #lt .tb.on{background:#2a2e39!important}#lt .tb.on{border-radius:6px;width:40px!important;margin:0 4px}}
 #favBar{background:#131313!important;height:38px!important;border:0!important;border-radius:6px!important;box-shadow:0 0 2px #000,0 3px 9px #000!important}#favBar button{width:38px!important;height:38px!important;color:#b8b8b8!important;border-radius:0!important}#favBar svg{width:28px!important;height:28px!important}#favBar button:hover{background:#2e2e2e!important;color:#dbdbdb!important}#favBar button.on{color:#2962ff!important}
 </style>
+<script>/* 商品搜尋、快捷鍵、選股器等視窗原本被包在手機首頁容器裡，電腦版打不開：搬到最外層 */(function(){['mSym','mKey','mScr','hps'].forEach(function(id){var e=document.getElementById(id);if(e&&e.parentElement&&e.parentElement.id==='hp')document.body.appendChild(e)})})();</script>
 </body>
 </html>
