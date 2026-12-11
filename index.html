@@ -3264,7 +3264,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796991741';
+const BUILD='1796991843';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4072,49 +4072,49 @@ const el=document.createElement('div');el.id='suHome';document.body.appendChild(
 const st=document.createElement('style');st.textContent=`
 #suHome{position:fixed;inset:0;z-index:9500;background:var(--bg,#0f0f0f);color:var(--tx,#d1d4dc);overflow-y:auto;display:none;font-size:14px}
 #suHome.on{display:block}
-#suHome .hw{max-width:1320px;margin:0 auto;padding:0 32px 64px}
-#suHome .hbar{position:sticky;top:0;z-index:2;background:var(--bg,#0f0f0f);display:flex;align-items:center;gap:14px;height:60px;border-bottom:1px solid var(--ln,#2a2e39);margin:0 -32px 28px;padding:0 32px}
-#suHome .hbar b{font-size:18px;font-weight:700}#suHome .hbar .sp{flex:1}
-#suHome .hbar input{width:300px;height:36px;border-radius:18px;border:1px solid var(--ln,#2a2e39);background:transparent;color:inherit;padding:0 16px;font-size:14px;outline:none}
-#suHome .hbar input:focus{border-color:#2962ff}
-#suHome .hbtn{height:36px;border-radius:18px;border:0;background:#2962ff;color:#fff;padding:0 18px;font-size:14px;cursor:pointer}
-#suHome .live{display:flex;align-items:center;gap:6px;color:var(--mu,#787b86);font-size:12px}#suHome .live i{width:7px;height:7px;border-radius:50%;background:#089981;box-shadow:0 0 0 3px rgba(8,153,129,.2)}
+#suHome .h-hw{max-width:1320px;margin:0 auto;padding:0 32px 64px}
+#suHome .h-hbar{position:sticky;top:0;z-index:2;background:var(--bg,#0f0f0f);display:flex;align-items:center;gap:14px;height:60px;border-bottom:1px solid var(--ln,#2a2e39);margin:0 -32px 28px;padding:0 32px}
+#suHome .h-hbar b{font-size:18px;font-weight:700}#suHome .h-hbar .h-sp{flex:1}
+#suHome .h-hbar input{width:300px;height:36px;border-radius:18px;border:1px solid var(--ln,#2a2e39);background:transparent;color:inherit;padding:0 16px;font-size:14px;outline:none}
+#suHome .h-hbar input:focus{border-color:#2962ff}
+#suHome .h-hbtn{height:36px;border-radius:18px;border:0;background:#2962ff;color:#fff;padding:0 18px;font-size:14px;cursor:pointer}
+#suHome .h-live{display:flex;align-items:center;gap:6px;color:var(--mu,#787b86);font-size:12px}#suHome .h-live i{width:7px;height:7px;border-radius:50%;background:#089981;box-shadow:0 0 0 3px rgba(8,153,129,.2)}
 #suHome h2{font-size:26px;font-weight:700;margin:40px 0 18px;display:flex;align-items:center;gap:8px;cursor:default}
 #suHome h2 small{font-size:13px;font-weight:400;color:var(--mu,#787b86)}
-#suHome .sum{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px}
-#suHome .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-#suHome .tab{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 8px;border-radius:20px;border:1px solid var(--ln,#2a2e39);background:transparent;color:inherit;cursor:pointer;font-size:14px}
-#suHome .tab.on{background:var(--tx,#d1d4dc);color:var(--bg,#0f0f0f);border-color:transparent}
-#suHome .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:8px;font-weight:700;color:#fff;flex:none;letter-spacing:-.3px}
-#suHome .big{display:flex;align-items:baseline;gap:10px;margin:6px 0 2px}#suHome .big b{font-size:32px;font-weight:700}#suHome .big span{font-size:16px}
-#suHome .rgs{display:flex;gap:4px;margin:10px 0}#suHome .rgs button{border:0;background:transparent;color:var(--mu,#787b86);padding:6px 10px;border-radius:6px;cursor:pointer;font-size:13px}#suHome .rgs button.on{background:var(--pn2,#2a2e39);color:var(--tx,#d1d4dc)}
-#suHome .hc{height:340px}
-#suHome .lst .r{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:10px;align-items:center;height:52px;padding:0 10px;border-radius:8px;cursor:pointer}
-#suHome .lst .r:hover{background:var(--pn2,rgba(128,128,128,.12))}
-#suHome .lst .n b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#suHome .lst .n i{font-style:normal;color:var(--mu,#787b86);font-size:12px}
-#suHome .lst .p{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
-#suHome .pill{min-width:70px;text-align:center;border-radius:6px;padding:4px 6px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
-#suHome .up{color:#089981}#suHome .dn{color:#f23645}#suHome .pill.up{background:rgba(8,153,129,.15)}#suHome .pill.dn{background:rgba(242,54,69,.15)}
-#suHome .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
-#suHome .cd{border:1px solid var(--ln,#2a2e39);border-radius:12px;padding:14px 16px 10px;cursor:pointer;transition:border-color .15s}
-#suHome .cd:hover{border-color:#2962ff}
-#suHome .cd .t{display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap;overflow:hidden}#suHome .cd .t i{font-style:normal;color:var(--mu,#787b86);font-weight:400;font-size:12px}
-#suHome .cd .v{font-size:20px;font-weight:700;margin-top:10px;font-variant-numeric:tabular-nums}#suHome .cd .c{font-size:13px;font-weight:600;margin-top:2px}
-#suHome .cd canvas{width:100%;height:46px;margin-top:8px;display:block}
-#suHome .stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
-#suHome .stat div{border:1px solid var(--ln,#2a2e39);border-radius:12px;padding:16px}#suHome .stat small{color:var(--mu,#787b86);font-size:12px}#suHome .stat b{display:block;font-size:22px;margin-top:6px;font-variant-numeric:tabular-nums}
-#suHome .two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-#suHome .two h3{font-size:16px;margin:0 0 8px}
-#suHome .bar{height:8px;border-radius:4px;background:var(--pn2,#2a2e39);overflow:hidden;display:flex;margin-top:10px}#suHome .bar i{display:block;height:100%}
-#suHome .src{color:var(--mu,#787b86);font-size:12px;margin-top:40px}
+#suHome .h-sum{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px}
+#suHome .h-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+#suHome .h-tab{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 8px;border-radius:20px;border:1px solid var(--ln,#2a2e39);background:transparent;color:inherit;cursor:pointer;font-size:14px}
+#suHome .h-tab.on{background:var(--tx,#d1d4dc);color:var(--bg,#0f0f0f);border-color:transparent}
+#suHome .h-ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:8px;font-weight:700;color:#fff;flex:none;letter-spacing:-.3px}
+#suHome .h-big{display:flex;align-items:baseline;gap:10px;margin:6px 0 2px}#suHome .h-big b{font-size:32px;font-weight:700}#suHome .h-big span{font-size:16px}
+#suHome .h-rgs{display:flex;gap:4px;margin:10px 0}#suHome .h-rgs button{border:0;background:transparent;color:var(--mu,#787b86);padding:6px 10px;border-radius:6px;cursor:pointer;font-size:13px}#suHome .h-rgs button.on{background:var(--pn2,#2a2e39);color:var(--tx,#d1d4dc)}
+#suHome .h-hc{height:340px}
+#suHome .h-lst .h-r{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:10px;align-items:center;height:52px;padding:0 10px;border-radius:8px;cursor:pointer}
+#suHome .h-lst .h-r:hover{background:var(--pn2,rgba(128,128,128,.12))}
+#suHome .h-lst .h-n b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#suHome .h-lst .h-n i{font-style:normal;color:var(--mu,#787b86);font-size:12px}
+#suHome .h-lst .h-p{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+#suHome .h-pill{min-width:70px;text-align:center;border-radius:6px;padding:4px 6px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+#suHome .h-up{color:#089981}#suHome .h-dn{color:#f23645}#suHome .h-pill.up{background:rgba(8,153,129,.15)}#suHome .h-pill.dn{background:rgba(242,54,69,.15)}
+#suHome .h-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+#suHome .h-cd{border:1px solid var(--ln,#2a2e39);border-radius:12px;padding:14px 16px 10px;cursor:pointer;transition:border-color .15s}
+#suHome .h-cd:hover{border-color:#2962ff}
+#suHome .h-cd .h-t{display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap;overflow:hidden}#suHome .h-cd .h-t i{font-style:normal;color:var(--mu,#787b86);font-weight:400;font-size:12px}
+#suHome .h-cd .h-v{font-size:20px;font-weight:700;margin-top:10px;font-variant-numeric:tabular-nums}#suHome .h-cd .h-c{font-size:13px;font-weight:600;margin-top:2px}
+#suHome .h-cd canvas{width:100%;height:46px;margin-top:8px;display:block}
+#suHome .h-stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
+#suHome .h-stat div{border:1px solid var(--ln,#2a2e39);border-radius:12px;padding:16px}#suHome .h-stat small{color:var(--mu,#787b86);font-size:12px}#suHome .h-stat b{display:block;font-size:22px;margin-top:6px;font-variant-numeric:tabular-nums}
+#suHome .h-two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+#suHome .h-two h3{font-size:16px;margin:0 0 8px}
+#suHome .h-bar{height:8px;border-radius:4px;background:var(--pn2,#2a2e39);overflow:hidden;display:flex;margin-top:10px}#suHome .h-bar i{display:block;height:100%}
+#suHome .h-src{color:var(--mu,#787b86);font-size:12px;margin-top:40px}
 `;document.head.appendChild(st);
-const ic=(t,c)=>`<span class="ic" style="background:${c}">${t.slice(0,4)}</span>`;
+const ic=(t,c)=>`<span class="h-ic" style="background:${c}">${t.slice(0,4)}</span>`;
 const fp=v=>{if(!isFinite(v))return'—';const a=Math.abs(v),d=a>=1000?2:a>=1?2:a>=.01?4:6;return v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
 const fb=v=>!isFinite(v)?'—':v>=1e12?(v/1e12).toFixed(2)+' 兆':v>=1e8?(v/1e8).toFixed(2)+' 億':v>=1e4?(v/1e4).toFixed(1)+' 萬':v.toFixed(0);
 const pc=v=>isFinite(v)?(v>=0?'+':'')+v.toFixed(2)+'%':'—';
 const q=s=>TK[s]||{};
-const row=a=>{const t=q(a[0]),c=+t.change24h*100;return `<div class="r" data-go="${a[0]}">${ic(a[2],a[3])}<span class="n"><b>${a[1]}</b><i>${a[2]}</i></span><span class="p">${fp(+t.lastPr)}</span><span class="pill ${c>=0?'up':'dn'}">${pc(c)}</span></div>`};
-const card=a=>{const t=q(a[0]),c=+t.change24h*100;return `<div class="cd" data-go="${a[0]}"><div class="t">${ic(a[2],a[3])}${a[1]}<i>${a[2]}</i></div><div class="v">${fp(+t.lastPr)}</div><div class="c ${c>=0?'up':'dn'}">${pc(c)}</div><canvas data-sp="${a[0]}"></canvas></div>`};
+const row=a=>{const t=q(a[0]),c=+t.change24h*100;return `<div class="h-r" data-go="${a[0]}">${ic(a[2],a[3])}<span class="h-n"><b>${a[1]}</b><i>${a[2]}</i></span><span class="h-p">${fp(+t.lastPr)}</span><span class="h-pill ${c>=0?'h-up':'h-dn'}">${pc(c)}</span></div>`};
+const card=a=>{const t=q(a[0]),c=+t.change24h*100;return `<div class="h-cd" data-go="${a[0]}"><div class="h-t">${ic(a[2],a[3])}${a[1]}<i>${a[2]}</i></div><div class="h-v">${fp(+t.lastPr)}</div><div class="h-c ${c>=0?'h-up':'h-dn'}">${pc(c)}</div><canvas data-sp="${a[0]}"></canvas></div>`};
 async function tickers(){try{const j=await (await fetch(BG+'tickers?productType=USDT-FUTURES')).json();TK={};for(const d of j.data||[])TK[d.symbol]=d}catch(e){}}
 async function glob(){try{GL=(await (await fetch('https://api.coingecko.com/api/v3/global')).json()).data}catch(e){}}
 async function candles(s,g,n){const j=await (await fetch(`${BG}candles?symbol=${s}&productType=USDT-FUTURES&granularity=${g}&limit=${Math.min(n,1000)}`)).json();return (j.data||[]).map(r=>({time:Math.floor(+r[0]/1000)+(-new Date().getTimezoneOffset()*60),value:+r[4]}))}
@@ -4124,40 +4124,40 @@ function sparks(){el.querySelectorAll('canvas[data-sp]').forEach(async cv=>{cons
 function layout(){
  const all=[...HI.idx,...HI.stk,...HI.cmd,...HI.fx,...HI.cry],nm=s=>all.find(a=>a[0]===s)||[s,s,s,'#555'];
  const movers=Object.values(TK).filter(t=>/USDT$/.test(t.symbol)&&+t.usdtVolume>2e7&&!all.some(a=>a[0]===t.symbol)).sort((a,b)=>b.change24h-a.change24h);
- const mrow=t=>{const c=+t.change24h*100,b=t.symbol.replace('USDT','');return `<div class="r" data-go="${t.symbol}">${ic(b,'#363a45')}<span class="n"><b>${b}</b><i>成交 ${fb(+t.usdtVolume)} USDT</i></span><span class="p">${fp(+t.lastPr)}</span><span class="pill ${c>=0?'up':'dn'}">${pc(c)}</span></div>`};
+ const mrow=t=>{const c=+t.change24h*100,b=t.symbol.replace('USDT','');return `<div class="h-r" data-go="${t.symbol}">${ic(b,'#363a45')}<span class="h-n"><b>${b}</b><i>成交 ${fb(+t.usdtVolume)} USDT</i></span><span class="h-p">${fp(+t.lastPr)}</span><span class="h-pill ${c>=0?'h-up':'h-dn'}">${pc(c)}</span></div>`};
  const g=GL||{},mc=g.total_market_cap?.usd,vol=g.total_volume?.usd,mcc=g.market_cap_change_percentage_24h_usd,bd=g.market_cap_percentage?.btc,ed=g.market_cap_percentage?.eth;
  const a=nm(cur),t=q(cur),c=+t.change24h*100;
- el.innerHTML=`<div class="hw"><div class="hbar"><b>Trading SU</b><span class="live"><i></i><span id="shT">即時</span></span><span class="sp"></span><input id="shQ" placeholder="搜尋商品，例如 BTC、NVDA、黃金"><button class="hbtn" id="shX">回到圖表</button></div>
+ el.innerHTML=`<div class="h-hw"><div class="h-hbar"><b>Trading SU</b><span class="h-live"><i></i><span id="suhT">即時</span></span><span class="h-sp"></span><input id="suhQ" placeholder="搜尋商品，例如 BTC、NVDA、黃金"><button class="h-hbtn" id="suhX">回到圖表</button></div>
  <h2>市場摘要</h2>
- <div class="sum"><div><div class="tabs">${HI.idx.map(x=>`<button class="tab${x[0]===cur?' on':''}" data-cur="${x[0]}">${ic(x[2],x[3])}${x[1]}</button>`).join('')}</div>
-  <div class="big"><b>${fp(+t.lastPr)}</b><span class="${c>=0?'up':'dn'}">${pc(c)}</span></div><div style="color:var(--mu,#787b86);font-size:12px">${a[1]} · ${a[2]} · 永續合約即時價</div>
-  <div class="rgs">${RG.map((x,i)=>`<button data-rg="${i}" class="${i===rg?'on':''}">${x[0]}</button>`).join('')}</div><div class="hc" id="shC"></div></div>
-  <div><h3 style="margin:6px 0 8px;font-size:16px">主要指標</h3><div class="lst">${[...HI.idx,['XAUUSDT','黃金','XAU','#d4a017'],['CLUSDT','原油','CL','#64748b'],['EURUSDUSDT','歐元／美元','EURUSD','#003399']].map(row).join('')}</div></div></div>
- <h2>美股 <small>美股永續合約，24 小時即時報價</small></h2><div class="cards">${HI.stk.map(card).join('')}</div>
+ <div class="h-sum"><div><div class="h-tabs">${HI.idx.map(x=>`<button class="h-tab${x[0]===cur?' on':''}" data-cur="${x[0]}">${ic(x[2],x[3])}${x[1]}</button>`).join('')}</div>
+  <div class="h-big"><b>${fp(+t.lastPr)}</b><span class="${c>=0?'h-up':'h-dn'}">${pc(c)}</span></div><div style="color:var(--mu,#787b86);font-size:12px">${a[1]} · ${a[2]} · 永續合約即時價</div>
+  <div class="h-rgs">${RG.map((x,i)=>`<button data-rg="${i}" class="${i===rg?'on':''}">${x[0]}</button>`).join('')}</div><div class="h-hc" id="suhC"></div></div>
+  <div><h3 style="margin:6px 0 8px;font-size:16px">主要指標</h3><div class="h-lst">${[...HI.idx,['XAUUSDT','黃金','XAU','#d4a017'],['CLUSDT','原油','CL','#64748b'],['EURUSDUSDT','歐元／美元','EURUSD','#003399']].map(row).join('')}</div></div></div>
+ <h2>美股 <small>美股永續合約，24 小時即時報價</small></h2><div class="h-cards">${HI.stk.map(card).join('')}</div>
  <h2>加密貨幣</h2>
- <div class="stat"><div><small>加密貨幣總市值</small><b>${mc?'$'+fb(mc):'—'}</b><span class="${mcc>=0?'up':'dn'}" style="font-size:13px;font-weight:600">${pc(mcc)}</span></div><div><small>24 小時成交量</small><b>${vol?'$'+fb(vol):'—'}</b></div><div><small>比特幣市佔率</small><b>${isFinite(bd)?bd.toFixed(1)+'%':'—'}</b><div class="bar"><i style="width:${bd||0}%;background:#f7931a"></i><i style="width:${ed||0}%;background:#627eea"></i></div></div><div><small>以太幣市佔率</small><b>${isFinite(ed)?ed.toFixed(1)+'%':'—'}</b></div></div>
- <div class="cards">${HI.cry.map(card).join('')}</div>
- <div class="two" style="margin-top:28px"><div><h3>漲幅最大</h3><div class="lst">${movers.slice(0,6).map(mrow).join('')}</div></div><div><h3>跌幅最大</h3><div class="lst">${movers.slice(-6).reverse().map(mrow).join('')}</div></div></div>
- <h2>期貨和商品</h2><div class="cards">${HI.cmd.map(card).join('')}</div>
- <h2>外匯</h2><div class="cards">${HI.fx.map(card).join('')}</div>
- <div class="src">報價：Bitget 永續合約即時行情（每 10 秒更新）· 加密貨幣總市值：CoinGecko · 點任何一列或卡片直接在圖表開啟</div></div>`;
+ <div class="h-stat"><div><small>加密貨幣總市值</small><b>${mc?'$'+fb(mc):'—'}</b><span class="${mcc>=0?'h-up':'h-dn'}" style="font-size:13px;font-weight:600">${pc(mcc)}</span></div><div><small>24 小時成交量</small><b>${vol?'$'+fb(vol):'—'}</b></div><div><small>比特幣市佔率</small><b>${isFinite(bd)?bd.toFixed(1)+'%':'—'}</b><div class="h-bar"><i style="width:${bd||0}%;background:#f7931a"></i><i style="width:${ed||0}%;background:#627eea"></i></div></div><div><small>以太幣市佔率</small><b>${isFinite(ed)?ed.toFixed(1)+'%':'—'}</b></div></div>
+ <div class="h-cards">${HI.cry.map(card).join('')}</div>
+ <div class="h-two" style="margin-top:28px"><div><h3>漲幅最大</h3><div class="h-lst">${movers.slice(0,6).map(mrow).join('')}</div></div><div><h3>跌幅最大</h3><div class="h-lst">${movers.slice(-6).reverse().map(mrow).join('')}</div></div></div>
+ <h2>期貨和商品</h2><div class="h-cards">${HI.cmd.map(card).join('')}</div>
+ <h2>外匯</h2><div class="h-cards">${HI.fx.map(card).join('')}</div>
+ <div class="h-src">報價：Bitget 永續合約即時行情（每 10 秒更新）· 加密貨幣總市值：CoinGecko · 點任何一列或卡片直接在圖表開啟</div></div>`;
  hero();sparks();
 }
-async function hero(){const box=$('#shC');if(!box)return;if(ch){try{ch.remove()}catch(e){}ch=null}
+async function hero(){const box=$('#suhC');if(!box)return;if(ch){try{ch.remove()}catch(e){}ch=null}
  const dk=(S.th||'dark')==='dark';ch=LW.createChart(box,{autoSize:true,layout:{background:{color:'transparent'},textColor:dk?'#787b86':'#6a6d78',attributionLogo:false},grid:{vertLines:{visible:false},horzLines:{color:dk?'rgba(255,255,255,.05)':'rgba(0,0,0,.05)'}},rightPriceScale:{borderVisible:false},timeScale:{borderVisible:false,timeVisible:rg<2},crosshair:{mode:0},handleScroll:false,handleScale:false});
  try{const d=await candles(cur,RG[rg][1],RG[rg][2]);const up=d.length>1&&d[d.length-1].value>=d[0].value,col=up?'#089981':'#f23645';
   ser=ch.addSeries(LW.AreaSeries,{lineColor:col,topColor:up?'rgba(8,153,129,.28)':'rgba(242,54,69,.28)',bottomColor:'rgba(0,0,0,0)',lineWidth:2,priceLineVisible:false});ser.setData(d);ch.timeScale().fitContent()}catch(e){}}
 async function refreshQ(){await tickers();if(!el.classList.contains('on'))return;
- el.querySelectorAll('[data-go]').forEach(r=>{const t=TK[r.dataset.go];if(!t)return;const p=r.querySelector('.p,.v'),c=r.querySelector('.pill,.c'),v=+t.change24h*100;if(p)p.textContent=fp(+t.lastPr);if(c){c.textContent=pc(v);c.classList.toggle('up',v>=0);c.classList.toggle('dn',v<0)}});
- const t=TK[cur];if(t){const b=el.querySelector('.big b'),s=el.querySelector('.big span'),v=+t.change24h*100;if(b)b.textContent=fp(+t.lastPr);if(s){s.textContent=pc(v);s.className=v>=0?'up':'dn'}
+ el.querySelectorAll('[data-go]').forEach(r=>{const t=TK[r.dataset.go];if(!t)return;const p=r.querySelector('.h-p,.h-v'),c=r.querySelector('.h-pill,.h-c'),v=+t.change24h*100;if(p)p.textContent=fp(+t.lastPr);if(c){c.textContent=pc(v);c.classList.toggle('h-up',v>=0);c.classList.toggle('h-dn',v<0)}});
+ const t=TK[cur];if(t){const b=el.querySelector('.h-big b'),s=el.querySelector('.h-big span'),v=+t.change24h*100;if(b)b.textContent=fp(+t.lastPr);if(s){s.textContent=pc(v);s.className=v>=0?'h-up':'h-dn'}
   if(ser&&rg===0){try{const d=ser.data();if(d.length){const last=d[d.length-1];ser.update({time:last.time,value:+t.lastPr})}}catch(e){}}}
- const tt=$('#shT');if(tt){const d=new Date();tt.textContent='即時 · '+d.toLocaleTimeString('zh-TW',{hour12:false})}}
+ const tt=$('#suhT');if(tt){const d=new Date();tt.textContent='即時 · '+d.toLocaleTimeString('zh-TW',{hour12:false})}}
 async function openHome(){el.classList.add('on');document.documentElement.style.overflow='hidden';await Promise.all([tickers(),glob()]);layout();clearInterval(tmr);tmr=setInterval(refreshQ,10000)}
 function closeHome(){el.classList.remove('on');document.documentElement.style.overflow='';clearInterval(tmr);if(ch){try{ch.remove()}catch(e){}ch=null}try{refreshAll()}catch(e){}}
-el.addEventListener('click',e=>{const x=e.target.closest('#shX');if(x)return closeHome();const tb=e.target.closest('[data-cur]');if(tb){cur=tb.dataset.cur;layout();return}
+el.addEventListener('click',e=>{const x=e.target.closest('#suhX');if(x)return closeHome();const tb=e.target.closest('[data-cur]');if(tb){cur=tb.dataset.cur;layout();return}
  const r=e.target.closest('[data-rg]');if(r){rg=+r.dataset.rg;el.querySelectorAll('[data-rg]').forEach(b=>b.classList.toggle('on',b===r));hero();return}
  const go=e.target.closest('[data-go]');if(go){closeHome();setSym('BITGET|P|'+go.dataset.go)}});
-el.addEventListener('keydown',e=>{if(e.target.id==='shQ'&&e.key==='Enter'){const v=e.target.value.trim().toUpperCase().replace(/[\s\/]/g,'');if(!v)return;const all=[...HI.idx,...HI.stk,...HI.cmd,...HI.fx,...HI.cry];const hit=all.find(a=>a[1].toUpperCase()===v||a[2]===v)||(TK[v+'USDT']?[v+'USDT']:TK[v]?[v]:null);if(hit){closeHome();setSym('BITGET|P|'+hit[0])}else toast('找不到「'+v+'」')}});
+el.addEventListener('keydown',e=>{if(e.target.id==='suhQ'&&e.key==='Enter'){const v=e.target.value.trim().toUpperCase().replace(/[\s\/]/g,'');if(!v)return;const all=[...HI.idx,...HI.stk,...HI.cmd,...HI.fx,...HI.cry];const hit=all.find(a=>a[1].toUpperCase()===v||a[2]===v)||(TK[v+'USDT']?[v+'USDT']:TK[v]?[v]:null);if(hit){closeHome();setSym('BITGET|P|'+hit[0])}else toast('找不到「'+v+'」')}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&el.classList.contains('on'))closeHome()});
 window.suHomeOpen=openHome;
 }
