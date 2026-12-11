@@ -1687,10 +1687,10 @@ function drawD(r,c,pw,ph){
     if(M.length){c.fillStyle='rgba(76,175,80,0.05)';c.beginPath();U.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));for(let i=D.length-1;i>=0;i--)c.lineTo(D[i].x,D[i].y);c.closePath();c.fill();c.lineWidth=1;c.strokeStyle='#4caf50';PL(U);PL(D);c.strokeStyle=x.c&&x.c!=='#2962ff'?x.c:'#2196F3';PL(M);for(let i=1;i<M.length;i++)g.segs.push([M[i-1].x,M[i-1].y,M[i].x,M[i].y])}CI(a.x,a.y,3,3,'#2196F3');break}
    case 'fvp':case 'avp':{const t1=x.k==='avp'?pa.t:Math.min(pa.t,pb.t),t2=x.k==='avp'?Infinity:Math.max(pa.t,pb.t),dd=r.data.filter(z=>z.time>=t1&&z.time<=t2);if(dd.length<2)break;const hi=Math.max(...dd.map(z=>z.high)),lo=Math.min(...dd.map(z=>z.low)),N=x.rows||24,up=new Array(N).fill(0),dn=new Array(N).fill(0),st=(hi-lo)/N||1;
     for(const z of dd){const i0=Math.min(N-1,Math.floor((z.low-lo)/st)),i1=Math.min(N-1,Math.floor((z.high-lo)/st)),v=(z.volume||1)/(i1-i0+1),isU=z.close>=z.open;for(let i=i0;i<=i1;i++)(isU?up:dn)[i]+=v}const tot=up.map((u,i)=>u+dn[i]),mx=Math.max(...tot),poc=tot.indexOf(mx);
-    let va=new Set([poc]),acc=tot[poc],lo2=poc,hi2=poc;const S0=tot.reduce((s,v)=>s+v,0);while(acc<S0*.7&&(lo2>0||hi2<N-1)){const nu=hi2<N-1?tot[hi2+1]:-1,nd=lo2>0?tot[lo2-1]:-1;if(nu>=nd){hi2++;acc+=nu;va.add(hi2)}else{lo2--;acc+=nd;va.add(lo2)}}
-    const xl=X(dd[0].time),xr=x.k==='avp'?pw:X(dd[dd.length-1].time),yt=Y(hi),yb=Y(lo);if(xl==null||yt==null||yb==null)break;c.fillStyle='rgba(0,150,136,0.08)';c.fillRect(xl,yt,xr-xl,yb-yt);const wd=(xr-xl)*.3;
-    for(let i=0;i<N;i++){const y1=Y(lo+i*st),y2=Y(lo+(i+1)*st);if(y1==null||y2==null)continue;const h2=Math.max(1,y1-y2-1),wu=wd*up[i]/mx,wn=wd*dn[i]/mx,inV=va.has(i);c.fillStyle=inV?'rgba(34,160,170,0.85)':'rgba(150,150,150,0.75)';c.fillRect(xl,y2,wu,h2);c.fillStyle=inV?'rgba(194,54,103,0.85)':'rgba(130,40,55,0.85)';c.fillRect(xl+wu,y2,wn,h2)}
-    const yp=Y(lo+(poc+.5)*st);c.strokeStyle='#b5aa2a';c.lineWidth=1;L({x:xl,y:yp},{x:xr,y:yp});g.boxes.push([xl,yt,xr,yb]);break}
+    let va=new Set([poc]),acc=tot[poc],lo2=poc,hi2=poc;const S0=tot.reduce((s,v)=>s+v,0);while(acc<S0*((x.va||70)/100)&&(lo2>0||hi2<N-1)){const nu=hi2<N-1?tot[hi2+1]:-1,nd=lo2>0?tot[lo2-1]:-1;if(nu>=nd){hi2++;acc+=nu;va.add(hi2)}else{lo2--;acc+=nd;va.add(lo2)}}
+    const xl=X(dd[0].time),xr=x.k==='avp'?pw:X(dd[dd.length-1].time),yt=Y(hi),yb=Y(lo);if(xl==null||yt==null||yb==null)break;c.fillStyle=x.vbg||'rgba(0,150,136,0.08)';c.fillRect(xl,yt,xr-xl,yb-yt);const wd=(xr-xl)*((x.pw||30)/100);
+    for(let i=0;i<N;i++){const y1=Y(lo+i*st),y2=Y(lo+(i+1)*st);if(y1==null||y2==null)continue;const h2=Math.max(1,y1-y2-1),wu=wd*up[i]/mx,wn=wd*dn[i]/mx,inV=va.has(i);c.fillStyle=inV?(x.uva||'rgba(34,160,170,0.85)'):(x.uc||'rgba(150,150,150,0.75)');c.fillRect(xl,y2,wu,h2);c.fillStyle=inV?(x.dva||'rgba(194,54,103,0.85)'):(x.dc||'rgba(130,40,55,0.85)');c.fillRect(xl+wu,y2,wn,h2)}
+    const yp=Y(lo+(poc+.5)*st);if(x.pocOn!==0){c.strokeStyle=x.pocC||'#b5aa2a';c.lineWidth=x.pocW||1;L({x:xl,y:yp},{x:xr,y:yp})}g.boxes.push([xl,yt,xr,yb]);break}
    case 'meas':case 'drange':case 'dprange':{const dp=pb.p-pa.p,up=dp>=0,bars=Math.round((pb.t-pa.t)/B),sec=Math.abs(pb.t-pa.t),span=`${sec>=86400?Math.floor(sec/86400)+'天 ':''}${Math.floor(sec%86400/3600)}小時${sec<86400?' '+Math.floor(sec%3600/60)+'分':''}`;
     const LC=x.k==='meas'&&!up?'#f23645':col,FC=x.f||al(LC,.15);const xL=Math.min(a.x,b.x),xR=Math.max(a.x,b.x),yT=Math.min(a.y,b.y),yB=Math.max(a.y,b.y),xm=(a.x+b.x)/2,ym=(a.y+b.y)/2;
     BX(xL,yT,xR,yB,FC);c.strokeStyle=LC;c.lineWidth=x.w||1;c.setLineDash([]);
@@ -3253,7 +3253,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796983502';
+const BUILD='1796983555';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3362,10 +3362,11 @@ function lum(col){try{const a=c2a(col);const n=parseInt(a.h.slice(1),16);return(
 
 /* ---------- 繪圖模板（同 TV：儲存繪圖模板為…／套用預設繪圖範本／使用者模板清單） ---------- */
 const TVTPL=window.TVTPL_DATA||{};
+Object.assign(TVTPL,{"fvp": [{"n": "6", "s": {"rows": 24, "va": 70, "pw": 30, "uc": "rgba(0, 96, 100, 0.25)", "dc": "rgba(178, 40, 51, 0.25)", "uva": "rgba(0, 96, 100, 0.7)", "dva": "rgba(178, 40, 51, 0.7)", "pocOn": 1, "pocC": "rgba(255, 235, 59, 1)", "pocW": 2}}], "icon": [{"n": "8", "s": {"c": "rgba(178, 181, 190, 1)", "fs": 40}}]});
 function tplList(k){return [...(TVTPL[k]||[]),...((S.tpl||{})[k]||[])]}
 {const b=document.createElement('button');b.className='dtb-b';b.id='dtbTp';b.title='模板';b.innerHTML='<svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)"><rect x="6.5" y="6.5" width="6" height="6" rx="1"/><rect x="15.5" y="6.5" width="6" height="6" rx="1"/><rect x="6.5" y="15.5" width="6" height="6" rx="1"/><path d="M18.5 15v7M15 18.5h7"/></g></svg>';$('#dtbG').after(b);
  b.onclick=e=>{e.stopPropagation();const d=curD();if(!d)return;if(tvMenuEl.style.display==='block'&&tvMenuEl._a===b){tvMenuHide();return}
-  const KEYS=['c','f','w','st','txt','tc','fs','b','i','ext','pf','sf','lv','op','ta','va','ml','pct','rev','fill','hl','vl','lL','rL','tL','bL','fh','ht','fv','vt','fan'];
+  const KEYS=['rows','va','pw','uc','dc','uva','dva','pocOn','pocC','pocW','vbg','c','f','w','st','txt','tc','fs','b','i','ext','pf','sf','lv','op','ta','va','ml','pct','rev','fill','hl','vl','lL','rL','tL','bL','fh','ht','fv','vt','fan'];
   const items=[{t:'儲存繪圖模板為…',f:()=>{let n='';try{n=prompt('模板名稱','')}catch(x){}if(!n)return;const s={};for(const q of KEYS)if(d[q]!=null)s[q]=d[q];S.tpl=S.tpl||{};S.tpl[d.k]=[...(S.tpl[d.k]||[]).filter(z=>z.n!==n),{n,s}];save();toast('已儲存模板「'+n+'」')}},
    {t:'套用預設繪圖範本',f:()=>editD(z=>{for(const q of KEYS)delete z[q];Object.assign(z,{c:'#2962ff',w:2},toolDef(z.k))})}];
   const L=tplList(d.k);if(L.length)items.push('-',...L.map(tp=>({t:tp.n,f:()=>editD(z=>{for(const q of KEYS)delete z[q];Object.assign(z,toolDef(z.k),JSON.parse(JSON.stringify(tp.s)))})})));
