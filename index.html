@@ -2697,14 +2697,22 @@ async function renderCal(){if(!CAL)CAL=await loadJSON('calendar.json');const b=$
   return hd+`<div class="cal"><span class="num mu">${d.toLocaleTimeString('zh-TW',{hour12:false,hour:'2-digit',minute:'2-digit'})}</span><span class="imp i${x.imp}"></span><span class="grow"><b>${x.cz}</b> ${String(x.zh||x.en).replace(/[<>&]/g,'')}</span><span class="num cv">${x.a?`<b>${x.a}</b>`:''}<span class="mu">預 ${x.f||'—'}</span><span class="mu">前 ${x.p||'—'}</span></span></div>`}).join('')+`<p class="mu pad">來源：ForexFactory，時間為你的時區</p>`}
 $('#calI').onchange=renderCal;$('#calCt').onchange=renderCal;
 let gSel=null;
-async function renderGuru(){if(!G13)G13=await loadJSON('13f.json');const b=$('#guruL');if(!G13||!G13.rows){b.innerHTML='<p class="mu pad">大師持倉資料還沒準備好（第一次排程要幾分鐘）</p>';return}
- if(gSel!=null){const g=G13.rows.find(x=>x.cik===gSel);if(!g){gSel=null;return renderGuru()}b.innerHTML=`<button class="sec" id="gBack" style="margin:8px 12px">← 所有大師</button><div class="pad" style="padding-top:0"><b style="font-size:15px">${g.zh}</b><div class="mu">${g.fund} · 申報期 ${g.date} · ${g.count} 檔 · 總市值 ${ab(g.total)} 美元</div>
-  ${g.h.map(h=>`<div class="gh"><span class="grow">${String(h.z||h.n).replace(/[<>&]/g,'')}${h.chg?` <span class="tag t${['新增','加碼','減碼','不變'].indexOf(h.chg)}">${h.chg}</span>`:''}</span><span class="gbar"><i style="width:${Math.min(100,h.w*2)}%"></i></span><b class="num">${h.w}%</b></div>`).join('')}
-  ${g.sold&&g.sold.length?`<h4 class="sh4">本季出清</h4><div class="mu">${g.sold.map(s=>String(s).replace(/[<>&]/g,'')).join('、')}</div>`:''}<p class="mu">資料來源：美國 SEC 13F 申報（季報，最多延遲 45 天）</p></div>`;return}
- const agg={};for(const g of G13.rows)for(const h of g.h.slice(0,15)){const a=agg[h.cu]=agg[h.cu]||{n:h.z||h.n,c:0,w:0};a.c++;a.w+=h.w}
- const hot=Object.values(agg).sort((a,b)=>b.c-a.c||b.w-a.w).slice(0,12);
- b.innerHTML=`<div class="grpT">熱門持股（幾位大師的前 15 大持股都有）</div>${hot.map(a=>`<div class="gh"><span class="grow">${String(a.n).replace(/[<>&]/g,'')}</span><b class="num">${a.c} 位</b></div>`).join('')}<div class="grpT">${G13.rows.length} 位投資大師</div>`+G13.rows.map(g=>`<div class="al gm" data-g="${g.cik}"><span class="grow"><b>${g.zh}</b><br><span class="mu">${g.fund} · ${g.date} · ${g.count} 檔</span><br><span class="mu">${g.h.slice(0,3).map(h=>String(h.z||h.n).replace(/[<>&]/g,'')+' '+h.w+'%').join('、')}</span></span><span>›</span></div>`).join('')}
-$('#guruL').onclick=e=>{const g=e.target.closest('[data-g]');if(g){gSel=+g.dataset.g;renderGuru()}if(e.target.id==='gBack'){gSel=null;renderGuru()}};
+let guCat='全部';
+async function renderGuru(){const b=$('#guruL'),G=window.SUGU;if(!G){b.innerHTML='<p class="mu pad">讀取中…</p>';return}
+ if(!G.list.length){b.innerHTML='<p class="mu pad">讀取中…</p>';await G.load()}
+ if(!G.list.length){b.innerHTML='<p class="mu pad">大師持倉資料準備中，請稍後再看</p>';return}
+ const cats=['全部',...new Set(G.list.map(g=>g.cat).filter(Boolean))];
+ const L=G.list.map((g,i)=>[g,i]).filter(([g])=>guCat==='全部'||g.cat===guCat);
+ const agg={};for(const g of G.list)for(const h of g.h.slice(0,10)){const k=h[0]||h[1];const a=agg[k]=agg[k]||{t:h[0],n:h[1],c:0};a.c++}
+ const hot=Object.values(agg).filter(a=>a.c>1).sort((a,b)=>b.c-a.c).slice(0,8);
+ b.innerHTML=(cats.length>2?`<div class="guCats">${cats.map(c=>`<button class="${c===guCat?'on':''}" data-gcat="${c}">${c}</button>`).join('')}</div>`:'')
+  +L.map(([g,i])=>`<div class="guRow" data-gi="${i}">${G.ava(i,36)}<div class="guT"><b>${g.n}</b><em>${g.firm}・${G.q(g.period)}</em><em class="guH">${g.h.slice(0,3).map(h=>(h[0]||h[1])+' '+h[2].toFixed(1)+'%').join('　')}</em></div><div class="guV"><b>${g.v}</b><em>${g.u}</em><em class="${g.chg==='—'?'':g.chg[0]==='-'?'dn':'up'}">${g.chg}</em></div></div>`).join('')
+  +(hot.length?`<div class="grpT">最多大師持有（前 10 大）</div>`+hot.map(a=>`<div class="guRow guHot"${a.t?` data-gt="${a.t}"`:''}><div class="guT"><b>${a.t||''} <span class="mu">${a.n}</span></b></div><div class="guV"><b>${a.c} 位</b></div></div>`).join(''):'')
+  +`<p class="mu pad" style="font-size:11px">資料來源：美國證管會 SEC 13F 季報，每天自動更新。</p>`}
+window.suGuruDesk=()=>{if($('#v-guru')&&$('#v-guru').offsetParent)renderGuru()};
+$('#guruL').onclick=e=>{const c=e.target.closest('[data-gcat]');if(c){guCat=c.dataset.gcat;renderGuru();return}
+ const r=e.target.closest('[data-gi]');if(r){window.SUGU.open(+r.dataset.gi);return}
+ const t=e.target.closest('[data-gt]');if(t){try{setSym(t.dataset.gt)}catch(x){}}};
 /* 圖上的經濟事件 */
 function ecoMarks(r,c,pw,ph){if(!CF().ev.eco||!CAL||!CAL.rows||XFORM.has(ctOf(r)))return;const B=TFS[S.panes[r.i].tf];if(B>86400)return;c.font='10px -apple-system,BlinkMacSystemFont,Roboto,sans-serif';
  for(const x of CAL.rows){if(x.imp<3)continue;const t=x._t!=null?x._t:(x._t=Date.parse(x.d)/1000+TZ),xx=xOf(r,t);if(xx==null||xx<0||xx>pw)continue;c.fillStyle=x.c==='USD'?'#f7a600':'#9598a1';c.beginPath();c.arc(xx,ph-14,6,0,7);c.fill();c.fillStyle='#fff';c.fillText('E',xx-3,ph-10.5);
@@ -3277,7 +3285,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796999728';
+const BUILD='1797000496';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4214,29 +4222,9 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
   </div>
 
   <div class="hp-pg on" data-pg="mkt">
-  <div class="hp-sec"><div class="hp-hd"><b>大師持倉</b><span id="hpGuAll">50 位 ›</span></div>
+  <div class="hp-sec"><div class="hp-hd"><b>大師持倉</b><span id="hpGuAll"></span></div>
     <div class="hp-scroll">
-      <div class="hp-guru" data-g="0">
-        <div class="hp-gu"><img class="hp-gph" alt="巴菲特" src="data:image/jpeg;base64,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"><div><b>巴菲特</b><em>波克夏・海瑟威・2026 Q3</em></div></div>
-        <div class="hp-hold"><em>持倉</em><b>3,042</b> 億美元 <span class="up">+1.7%</span></div>
-        <div class="hp-gl"><span>AAPL</span><i><u style="width:25%"></u></i><b>24.9%</b></div>
-        <div class="hp-gl"><span>AXP</span><i><u style="width:16%"></u></i><b>16.2%</b></div>
-        <div class="hp-gl"><span>KO</span><i><u style="width:11%"></u></i><b>11.3%</b></div>
-      </div>
-      <div class="hp-guru" data-g="1">
-        <div class="hp-gu"><img class="hp-gph" alt="黃仁勳" src="data:image/jpeg;base64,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"><div><b>黃仁勳</b><em>輝達・2026 Q3</em></div></div>
-        <div class="hp-hold"><em>持倉</em><b>1,706</b> 億美元 <span class="up">+3.1%</span></div>
-        <div class="hp-gl"><span>NVDA</span><i><u style="width:96%"></u></i><b>96.4%</b></div>
-        <div class="hp-gl"><span>現金</span><i><u style="width:2%"></u></i><b>2.2%</b></div>
-        <div class="hp-gl"><span>其他</span><i><u style="width:1%"></u></i><b>1.4%</b></div>
-      </div>
-      <div class="hp-guru" data-g="2">
-        <div class="hp-gu"><img class="hp-gph" alt="凱西・伍德" src="data:image/jpeg;base64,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"><div><b>凱西・伍德</b><em>方舟投資・2026 Q3</em></div></div>
-        <div class="hp-hold"><em>持倉</em><b>174</b> 億美元 <span class="up">+12.4%</span></div>
-        <div class="hp-gl"><span>TSLA</span><i><u style="width:12%"></u></i><b>12.1%</b></div>
-        <div class="hp-gl"><span>SPCX</span><i><u style="width:10%"></u></i><b>9.7%</b></div>
-        <div class="hp-gl"><span>TEM</span><i><u style="width:6%"></u></i><b>6.2%</b></div>
-      </div>
+      <div class="hp-guload">大師持倉讀取中…</div>
     </div>
   </div>
 
@@ -4489,6 +4477,25 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
 #hpMenu .mi span{color:var(--mu);font-size:14px;line-height:1}
 #hpMenu .ver{text-align:center;color:var(--mu);font-size:11.5px;padding:18px 0}
 /* ---- 大師持倉詳情 ---- */
+#guruL .guCats{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px}
+#guruL .guCats button{border:1px solid var(--ln,#333);background:none;color:inherit;border-radius:14px;padding:3px 10px;font-size:12px;cursor:pointer}
+#guruL .guCats button.on{background:#2962ff;border-color:#2962ff;color:#fff}
+#guruL .guRow{display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer}
+#guruL .guRow:hover{background:rgba(127,127,127,.12)}
+#guruL .guT{flex:1;min-width:0;display:flex;flex-direction:column}
+#guruL .guT b{font-size:13px;font-weight:600}
+#guruL .guT em,#guruL .guV em{font-style:normal;font-size:11px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#guruL .guV{text-align:right;display:flex;flex-direction:column}
+#guruL .guV b{font-size:13px}#guruL .up{color:#089981;opacity:1!important}#guruL .dn{color:#f23645;opacity:1!important}
+.hp-guload{padding:22px 10px;opacity:.6;font-size:13px}
+#hpGD .gph{position:relative;cursor:pointer;flex:0 0 auto;border-radius:50%}
+#hpGD .gph i{position:absolute;left:0;right:0;bottom:-16px;font-style:normal;font-size:10px;text-align:center;opacity:.55;white-space:nowrap}
+#hpGD .ghero em{display:block}
+#hpGD .gchs{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 14px}
+#hpGD .gchs span{font-size:12px;padding:3px 9px;border-radius:12px;background:rgba(127,127,127,.14)}
+#hpGD .gex{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+#hpGD .gex span{font-size:12px;padding:4px 9px;border-radius:6px;background:rgba(242,54,69,.1);cursor:pointer}
+#hpGD .gnote a{color:#2962ff}
 #hpGD{position:fixed;inset:0;z-index:9010;background:var(--bg);color:var(--tx);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #hpGD.on{display:block}
 #hpGD .in{max-width:560px;margin:0 auto;padding:12px 16px 64px}
@@ -5091,156 +5098,58 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
  window.hpAuthRender=hpAuthRender;
 
  /* ---- 大師持倉詳情 ---- */
-const HPG=[
-  {n:'巴菲特',co:'波克夏・海瑟威・2026 Q3',v:'3,042',u:'億美元',chg:'+1.7%',cnt:41,h:[['AAPL','蘋果',24.9,'+0.6'],['AXP','美國運通',16.2,'+0.3'],['KO','可口可樂',11.3,'0.0'],['BAC','美國銀行',8.9,'-1.2'],['CVX','雪佛龍',6.1,'+0.1'],['OXY','西方石油',4.8,'0.0'],['MCO','穆迪',4.2,'+0.2'],['KHC','卡夫亨氏',3.6,'-0.4']]},
-  {n:'黃仁勳',co:'輝達・2026 Q3',v:'1,706',u:'億美元',chg:'+3.1%',cnt:3,h:[['NVDA','輝達',96.4,'+0.1'],['CASH','現金與等價物',2.2,'0.0'],['OTHR','其他資產',1.4,'-0.1']]},
-  {n:'凱西・伍德',co:'方舟投資・2026 Q3',v:'174',u:'億美元',chg:'+12.4%',cnt:187,h:[['TSLA','特斯拉',12.1,'+0.8'],['SPCX','太空探索',9.7,'+1.4'],['COIN','Coinbase',6.8,'-0.3'],['TEM','Tempus AI',6.2,'+0.5'],['PLTR','Palantir',5.4,'+0.2'],['ROKU','Roku',3.9,'-0.2'],['HOOD','Robinhood',3.6,'+0.4']]},
-  {n:'伊隆・馬斯克',co:'特斯拉・執行長',v:'4,860',u:'億美元',chg:'+5.2%',cnt:4,h:[['TSLA','特斯拉',78.0,'+1.9'],['SPCX','太空探索',18.4,'+2.6'],['XAI','xAI 持股',2.2,'+0.4'],['CASH','現金',1.4,'-0.1']]},
-  {n:'賴瑞・艾里森',co:'甲骨文・創辦人',v:'2,410',u:'億美元',chg:'+6.8%',cnt:3,h:[['ORCL','甲骨文',88.0,'+2.1'],['TSLA','特斯拉',3.2,'+0.2'],['CASH','現金',8.8,'-0.4']]},
-  {n:'傑夫・貝佐斯',co:'亞馬遜・創辦人',v:'2,240',u:'億美元',chg:'+2.4%',cnt:2,h:[['AMZN','亞馬遜',92.5,'+0.6'],['CASH','現金',7.5,'0.0']]},
-  {n:'馬克・祖克柏',co:'Meta・執行長',v:'2,080',u:'億美元',chg:'+4.1%',cnt:2,h:[['META','Meta',96.0,'+1.2'],['CASH','現金',4.0,'0.0']]},
-  {n:'史蒂夫・鮑爾默',co:'前微軟執行長',v:'1,420',u:'億美元',chg:'+2.1%',cnt:4,h:[['MSFT','微軟',66.0,'+0.5'],['CASH','現金',30.0,'0.0'],['OTHR','其他',4.0,'0.0']]},
-  {n:'麥可・戴爾',co:'戴爾科技・執行長',v:'1,180',u:'億美元',chg:'+3.6%',cnt:3,h:[['DELL','戴爾',74.0,'+1.1'],['CASH','現金',22.0,'0.0'],['OTHR','其他',4.0,'+0.1']]},
-  {n:'比爾・蓋茲',co:'蓋茲基金會信託',v:'1,120',u:'億美元',chg:'+0.8%',cnt:24,h:[['BRK.B','波克夏',32.0,'+0.2'],['WM','廢棄物管理',9.8,'+0.1'],['CNI','加拿大國鐵',7.4,'0.0'],['CAT','卡特彼勒',5.1,'-0.3']]},
-{n:'裴洛西',co:'美國眾議院前議長・申報持股',v:'1.6',u:'億美元',chg:'+23.8%',cnt:9,h:[['NVDA','輝達',22.4,'+3.1'],['MSFT','微軟',18.6,'+0.4'],['AAPL','蘋果',15.2,'+0.2'],['GOOGL','谷歌',12.8,'+0.9'],['AMZN','亞馬遜',9.4,'+0.3'],['CRM','Salesforce',7.6,'+0.1'],['AXP','美國運通',5.2,'0.0'],['AB','聯博控股',4.1,'-0.2'],['CASH','現金',4.7,'0.0']]},
-  {n:'肯・費雪',co:'費雪投資',v:'340',u:'億美元',chg:'+3.0%',cnt:180,h:[['NVDA','輝達',8.0,'+0.5'],['MSFT','微軟',7.0,'0.0'],['AAPL','蘋果',6.0,'-0.1']]},
-  {n:'肯・格里芬',co:'Citadel',v:'320',u:'億美元',chg:'+3.0%',cnt:90,h:[['MSFT','微軟',6.4,'+0.1'],['NVDA','輝達',5.8,'+0.4'],['SPY','標普 500',4.2,'0.0']]},
-  {n:'史蒂夫・科恩',co:'Point72',v:'240',u:'億美元',chg:'+5.4%',cnt:60,h:[['NVDA','輝達',8.0,'+0.8'],['META','Meta',6.8,'+0.2'],['MSFT','微軟',5.4,'0.0']]},
-  {n:'大衛・泰珀',co:'Appaloosa',v:'218',u:'億美元',chg:'+3.2%',cnt:42,h:[['AMZN','亞馬遜',12.0,'+0.6'],['META','Meta',9.4,'+0.4'],['UBER','Uber',7.2,'+0.2'],['TSM','台積電',6.0,'-0.3']]},
-  {n:'比爾・艾克曼',co:'Pershing Square',v:'118',u:'億美元',chg:'+2.8%',cnt:9,h:[['BN','Brookfield',16.4,'+0.8'],['UBER','Uber',14.2,'+0.3'],['CP','加拿大太平洋',11.0,'0.0'],['APO','Apollo',8.6,'-0.2']]},
-  {n:'瑞・達里歐',co:'橋水基金',v:'96',u:'億美元',chg:'+0.6%',cnt:40,h:[['SPY','標普 500',12.0,'+0.2'],['GLD','黃金 ETF',8.4,'+0.3'],['VWO','新興市場',5.2,'0.0']]},
-  {n:'湯姆・蓋納',co:'Markel・投資長',v:'88',u:'億美元',chg:'+2.2%',cnt:26,h:[['GOOGL','谷歌',10.0,'+0.2'],['MSFT','微軟',9.0,'0.0'],['PGR','Progressive',7.0,'+0.1']]},
-  {n:'丹・洛布',co:'Third Point',v:'82',u:'億美元',chg:'+2.6%',cnt:24,h:[['GOOGL','谷歌',11.0,'+0.4'],['AMZN','亞馬遜',9.2,'+0.2'],['META','Meta',8.4,'0.0'],['NVDA','輝達',7.8,'+0.6']]},
-  {n:'保羅・辛格',co:'Elliott',v:'68',u:'億美元',chg:'+2.4%',cnt:45,h:[['SPY','標普 500',7.0,'0.0'],['QQQ','納指 100',6.0,'+0.1'],['XLE','能源 ETF',4.0,'+0.2']]},
-  {n:'布魯斯・科夫納',co:'Caxton',v:'62',u:'億美元',chg:'+2.2%',cnt:30,h:[['SPY','標普 500',8.0,'0.0'],['GOOGL','谷歌',6.6,'+0.2'],['NVDA','輝達',5.8,'+0.3']]},
-  {n:'查克・柯爾曼',co:'Tiger Global',v:'58',u:'億美元',chg:'+1.8%',cnt:32,h:[['GOOGL','谷歌',9.0,'+0.2'],['META','Meta',7.6,'0.0'],['BKNG','Booking',6.4,'+0.1']]},
-  {n:'比爾・尼格倫',co:'Oakmark',v:'46',u:'億美元',chg:'+1.4%',cnt:40,h:[['SPY','標普 500',9.0,'0.0'],['GOOGL','谷歌',7.0,'+0.2'],['JPM','摩根大通',5.0,'-0.1']]},
-  {n:'卡爾・伊坎',co:'Icahn Enterprises',v:'42',u:'億美元',chg:'-2.2%',cnt:7,h:[['IEP','Icahn Ent.',62.0,'-2.6'],['CVI','CVR Energy',9.0,'-0.4'],['CASH','現金',12.0,'+0.6']]},
-  {n:'保羅・都鐸・瓊斯',co:'Tudor',v:'42',u:'億美元',chg:'+1.4%',cnt:55,h:[['SPY','標普 500',6.0,'0.0'],['GLD','黃金 ETF',4.4,'+0.3'],['BTC','比特幣',3.2,'+0.4']]},
-  {n:'戴維・艾布拉姆斯',co:'Abrams Capital',v:'42',u:'億美元',chg:'+1.6%',cnt:30,h:[['GOOGL','谷歌',9.0,'0.0'],['META','Meta',7.0,'+0.2'],['STZ','星座集團',5.0,'-0.1']]},
-  {n:'大衛・魯賓斯坦',co:'Carlyle・共同創辦人',v:'40',u:'億美元',chg:'+1.2%',cnt:30,h:[['SPY','標普 500',10.0,'0.0'],['QQQ','納指 100',8.0,'+0.1'],['GLD','黃金 ETF',4.0,'0.2']]},
-  {n:'安德魯・魏斯',co:'Weiss Multi-Strategy',v:'38',u:'億美元',chg:'+2.8%',cnt:55,h:[['NVDA','輝達',9.0,'+0.6'],['GOOGL','谷歌',7.0,'+0.2'],['MSFT','微軟',6.0,'0.0']]},
-  {n:'李・庫珀曼',co:'Omega Advisors',v:'38',u:'億美元',chg:'+1.0%',cnt:20,h:[['GOOGL','谷歌',10.0,'0.0'],['AMZN','亞馬遜',8.0,'+0.2'],['MSFT','微軟',7.0,'0.0']]},
-  {n:'史丹利・德魯肯米勒',co:'Duquesne',v:'34',u:'億美元',chg:'+4.0%',cnt:56,h:[['NVDA','輝達',12.0,'+1.2'],['GOOGL','谷歌',8.4,'+0.3'],['COHR','Coherent',4.6,'0.0']]},
-  {n:'保羅・馬歇爾',co:'Marshall Wace',v:'34',u:'億美元',chg:'+2.0%',cnt:40,h:[['NVDA','輝達',7.0,'+0.3'],['GOOGL','谷歌',6.0,'0.0'],['META','Meta',5.0,'+0.1']]},
-  {n:'麥克・普拉特',co:'BlueCrest',v:'32',u:'億美元',chg:'+1.0%',cnt:18,h:[['GOOGL','谷歌',12.0,'0.0'],['BKNG','Booking',8.0,'+0.2'],['MSFT','微軟',5.0,'0.0']]},
-  {n:'喬治・索羅斯',co:'Soros Fund',v:'31',u:'億美元',chg:'+1.1%',cnt:78,h:[['SPY','標普 500',8.0,'0.0'],['QQQ','納指 100',6.4,'+0.2'],['AMZN','亞馬遜',4.1,'0.0']]},
-  {n:'約翰・保爾森',co:'Paulson & Co.',v:'30',u:'億美元',chg:'-2.0%',cnt:14,h:[['GLD','黃金 ETF',14.0,'-0.4'],['CASH','現金',40.0,'+0.2'],['OTHR','其他',6.0,'0.0']]},
-  {n:'唐納・亞克曼',co:'Yacktman',v:'30',u:'億美元',chg:'+1.8%',cnt:26,h:[['GOOGL','谷歌',8.0,'0.0'],['ROL','Rollins',6.0,'+0.1'],['MSFT','微軟',5.0,'0.0']]},
-  {n:'韋恩・休斯',co:'Broyhill',v:'30',u:'億美元',chg:'+1.2%',cnt:25,h:[['BRK.B','波克夏',8.0,'0.0'],['GOOGL','谷歌',7.0,'0.0'],['MSFT','微軟',5.0,'0.1']]},
-  {n:'瑞克・蓋林',co:'價值型長線',v:'26',u:'億美元',chg:'+1.2%',cnt:22,h:[['QCOM','高通',8.0,'+0.2'],['INTC','英特爾',7.0,'0.0'],['CSCO','思科',6.0,'0.0']]},
-  {n:'賽斯・克拉曼',co:'Baupost',v:'26',u:'億美元',chg:'+1.2%',cnt:18,h:[['BRK.B','波克夏',9.0,'0.0'],['GOOGL','谷歌',6.4,'+0.1'],['CASH','現金',30.0,'+0.2']]},
-  {n:'克里斯・霍恩',co:'Lindsell Train',v:'24',u:'億美元',chg:'+1.8%',cnt:24,h:[['MSFT','微軟',18.0,'+0.4'],['GOOGL','谷歌',12.0,'+0.2'],['AAPL','蘋果',9.0,'0.0']]},
-  {n:'大衛・艾因霍恩',co:'Greenlight',v:'24',u:'億美元',chg:'+1.6%',cnt:12,h:[['GRBK','Green Brick',12.0,'+0.4'],['SPY','標普 500',8.0,'0.0'],['CASH','現金',20.0,'0.0']]},
-  {n:'比爾・米勒',co:'Miller Value',v:'24',u:'億美元',chg:'+1.4%',cnt:20,h:[['AMZN','亞馬遜',10.0,'+0.2'],['GOOGL','谷歌',8.0,'0.0'],['META','Meta',5.0,'0.0']]},
-  {n:'惠特尼・蒂爾森',co:'Tilson',v:'22',u:'億美元',chg:'+1.0%',cnt:14,h:[['GT','Goodyear',8.0,'0.0'],['GOOGL','谷歌',6.0,'0.0'],['CASH','現金',18.0,'0.1']]},
-  {n:'霍華德・馬克斯',co:'Oaktree',v:'18',u:'億美元',chg:'+0.9%',cnt:22,h:[['VST','Vistra',6.0,'+0.2'],['SRE','Sempra',4.4,'0.0'],['TLT','長債 ETF',3.0,'0.1']]},
-  {n:'陶德・康姆斯',co:'波克夏投資經理',v:'18',u:'億美元',chg:'+1.0%',cnt:20,h:[['BRK.B','波克夏',10.0,'0.0'],['GOOGL','谷歌',6.0,'0.0'],['MSFT','微軟',4.0,'0.0']]},
-  {n:'泰德・韋斯勒',co:'波克夏投資經理',v:'16',u:'億美元',chg:'+0.9%',cnt:18,h:[['BRK.B','波克夏',9.0,'0.0'],['GOOGL','谷歌',5.0,'0.0'],['MA','萬事達',4.0,'0.1']]},
-  {n:'傑佛瑞・岡拉克',co:'DoubleLine',v:'12',u:'億美元',chg:'+0.4%',cnt:20,h:[['TLT','長債 ETF',12.0,'+0.3'],['SPY','標普 500',6.0,'0.0'],['GLD','黃金 ETF',3.0,'0.1']]},
-  {n:'菲利普・拉方',co:'家族辦公室',v:'12',u:'億美元',chg:'+0.8%',cnt:16,h:[['SPY','標普 500',8.0,'0.0'],['QQQ','納指 100',5.0,'0.1'],['GLD','黃金 ETF',3.0,'0.0']]},
-  {n:'麥可・貝瑞',co:'Scion Asset',v:'12',u:'億美元',chg:'-6.4%',cnt:6,h:[['BABA','阿里巴巴',26.0,'-1.2'],['JD','京東',18.0,'-0.9'],['BIDU','百度',9.0,'0.0'],['CASH','現金',12.0,'+1.4']]},
-  {n:'拉里・芬克',co:'貝萊德・執行長',v:'120',u:'億美元',chg:'+2.0%',cnt:60,h:[['BLK','貝萊德',22.0,'+0.4'],['SPY','標普 500',8.0,'0.0'],['OTHR','其他',20.0,'0.1']]},
-  {n:'保羅・托斯克',co:'Evercore 創辦人',v:'10',u:'億美元',chg:'+0.6%',cnt:12,h:[['SPY','標普 500',9.0,'0.0'],['QQQ','納指 100',6.0,'0.1'],['CASH','現金',10.0,'0.0']]},
-  {n:'史蒂芬・史瓦茲曼',co:'黑石集團',v:'3,200',u:'億美元',chg:'+3.4%',cnt:60,h:[['BX','黑石',18.0,'+0.6'],['SPY','標普 500',3.0,'0.0'],['CASH','現金',6.0,'0.1']]},
-  {n:'亨利・克拉維斯',co:'KKR',v:'1,180',u:'億美元',chg:'+2.6%',cnt:50,h:[['KKR','KKR',22.0,'+0.5'],['SPY','標普 500',4.0,'0.0'],['CASH','現金',5.0,'0.0']]},
-  {n:'喬治・羅伯茲',co:'KKR・共同創辦人',v:'1,120',u:'億美元',chg:'+2.4%',cnt:48,h:[['KKR','KKR',24.0,'+0.4'],['SPY','標普 500',3.5,'0.0'],['CASH','現金',4.5,'0.0']]},
-  {n:'大衛・邦德曼',co:'TPG・共同創辦人',v:'260',u:'億美元',chg:'+1.8%',cnt:30,h:[['TPG','TPG',16.0,'+0.2'],['SPY','標普 500',4.0,'0.0'],['CASH','現金',6.0,'0.1']]},
-  {n:'吉姆・庫爾特',co:'TPG・共同創辦人',v:'240',u:'億美元',chg:'+1.6%',cnt:28,h:[['TPG','TPG',15.0,'+0.2'],['SPY','標普 500',4.0,'0.0'],['CASH','現金',6.0,'0.0']]},
-  {n:'布魯斯・弗拉特',co:'Brookfield',v:'420',u:'億美元',chg:'+2.2%',cnt:40,h:[['BAM','Brookfield',20.0,'+0.4'],['BEP','Brookfield 綠能',8.0,'+0.1'],['CASH','現金',4.0,'0.0']]},
-  {n:'里昂・布雷克',co:'Apollo・共同創辦人',v:'190',u:'億美元',chg:'+1.4%',cnt:26,h:[['APO','Apollo',24.0,'+0.3'],['SPY','標普 500',4.0,'0.0'],['CASH','現金',5.0,'0.0']]},
-  {n:'馬克・羅文',co:'Apollo・執行長',v:'210',u:'億美元',chg:'+1.8%',cnt:28,h:[['APO','Apollo',26.0,'+0.4'],['SPY','標普 500',4.0,'0.0'],['CASH','現金',4.0,'0.0']]},
-  {n:'喬許・哈里斯',co:'Apollo・共同創辦人',v:'150',u:'億美元',chg:'+1.5%',cnt:24,h:[['APO','Apollo',18.0,'+0.3'],['SPY','標普 500',4.0,'0.0'],['CASH','現金',6.0,'0.0']]},
-  {n:'強納森・格雷',co:'黑石集團・總裁',v:'380',u:'億美元',chg:'+2.6%',cnt:32,h:[['BX','黑石',20.0,'+0.4'],['SPY','標普 500',5.0,'0.0'],['CASH','現金',6.0,'0.1']]},
-  {n:'羅伯特・史密斯',co:'Vista Equity',v:'120',u:'億美元',chg:'+2.4%',cnt:26,h:[['SPY','標普 500',6.0,'0.0'],['MSFT','微軟',5.0,'0.1'],['CASH','現金',10.0,'0.0']]},
-  {n:'奧蘭多・布拉沃',co:'Thoma Bravo',v:'140',u:'億美元',chg:'+2.8%',cnt:22,h:[['SPY','標普 500',6.0,'0.0'],['NOW','ServiceNow',4.0,'0.2'],['CASH','現金',8.0,'0.0']]},
-  {n:'尼爾森・佩爾茨',co:'Trian',v:'86',u:'億美元',chg:'+1.2%',cnt:9,h:[['PG','寶僑',12.0,'+0.1'],['DIS','迪士尼',8.0,'-0.2'],['WEN','Wendys',4.0,'0.0']]},
-  {n:'貝瑞・羅森斯坦',co:'JANA',v:'62',u:'億美元',chg:'+1.0%',cnt:30,h:[['SPY','標普 500',7.0,'0.0'],['GOOGL','谷歌',5.0,'0.1'],['CASH','現金',6.0,'0.0']]},
-  {n:'馬里奧・加貝利',co:'GAMCO',v:'120',u:'億美元',chg:'+1.6%',cnt:120,h:[['GOOGL','谷歌',6.0,'0.1'],['MSFT','微軟',5.0,'0.0'],['SPY','標普 500',3.0,'0.0']]},
-  {n:'朗・巴倫',co:'Baron Capital',v:'480',u:'億美元',chg:'+3.0%',cnt:90,h:[['TSLA','特斯拉',12.0,'+0.6'],['NVDA','輝達',9.0,'+0.5'],['MSFT','微軟',7.0,'0.0']]},
-  {n:'克里斯多福・戴維斯',co:'Davis Advisors',v:'260',u:'億美元',chg:'+1.4%',cnt:70,h:[['BRK.B','波克夏',9.0,'0.1'],['GOOGL','谷歌',7.0,'0.0'],['MSFT','微軟',5.0,'0.0']]},
-  {n:'大衛・赫羅',co:'Harris Oakmark',v:'80',u:'億美元',chg:'+1.3%',cnt:50,h:[['GOOGL','谷歌',8.0,'0.1'],['BABA','阿里巴巴',5.0,'-0.1'],['MSFT','微軟',4.0,'0.0']]},
-  {n:'梅森・霍金斯',co:'Southeastern',v:'260',u:'億美元',chg:'+1.2%',cnt:60,h:[['BRK.B','波克夏',10.0,'0.1'],['GOOGL','谷歌',7.0,'0.0'],['CNX','CNX 資源',4.0,'0.0']]},
-  {n:'華勒斯・威茲',co:'Weitz Investment',v:'26',u:'億美元',chg:'+1.1%',cnt:40,h:[['GOOGL','谷歌',8.0,'0.1'],['BRK.B','波克夏',6.0,'0.0'],['LBTYA','Liberty Global',4.0,'0.0']]},
-  {n:'李祿',co:'Himalaya Capital',v:'130',u:'億美元',chg:'+2.0%',cnt:8,h:[['BYDDY','比亞迪',36.0,'+0.8'],['PDD','拼多多',8.0,'+0.3'],['BRK.B','波克夏',6.0,'0.0']]},
-  {n:'莫尼斯・帕伯萊',co:'Pabrai Funds',v:'12',u:'億美元',chg:'+1.6%',cnt:10,h:[['BABA','阿里巴巴',22.0,'+0.5'],['BRK.B','波克夏',10.0,'0.0'],['CASH','現金',8.0,'0.1']]},
-  {n:'蓋伊・斯皮爾',co:'Aquamarine',v:'4',u:'億美元',chg:'+1.2%',cnt:12,h:[['BRK.B','波克夏',30.0,'0.2'],['BABA','阿里巴巴',10.0,'0.1'],['CASH','現金',12.0,'0.0']]},
-  {n:'葛倫・格林伯格',co:'Brave Warrior',v:'40',u:'億美元',chg:'+1.4%',cnt:20,h:[['GOOGL','谷歌',9.0,'0.1'],['MSFT','微軟',6.0,'0.0'],['SPY','標普 500',5.0,'0.0']]},
-  {n:'菲利普・拉方特',co:'Coatue',v:'260',u:'億美元',chg:'+3.2%',cnt:60,h:[['NVDA','輝達',9.0,'+0.6'],['META','Meta',7.0,'+0.3'],['AMZN','亞馬遜',6.0,'0.1']]},
-  {n:'安德烈亞斯・哈爾沃森',co:'Viking Global',v:'340',u:'億美元',chg:'+2.6%',cnt:80,h:[['NVDA','輝達',8.0,'+0.5'],['MSFT','微軟',6.0,'0.1'],['GOOGL','谷歌',5.0,'0.0']]},
-  {n:'史蒂芬・曼德爾',co:'Lone Pine',v:'180',u:'億美元',chg:'+2.4%',cnt:50,h:[['NVDA','輝達',7.0,'+0.4'],['META','Meta',6.0,'0.2'],['AMZN','亞馬遜',5.0,'0.1']]},
-  {n:'李・安斯利',co:'Maverick',v:'120',u:'億美元',chg:'+1.8%',cnt:40,h:[['MSFT','微軟',7.0,'0.1'],['GOOGL','谷歌',6.0,'0.0'],['AMZN','亞馬遜',5.0,'0.1']]},
-  {n:'伊茲・英格蘭德',co:'Millennium',v:'820',u:'億美元',chg:'+2.0%',cnt:200,h:[['SPY','標普 500',3.0,'0.0'],['NVDA','輝達',2.5,'0.1'],['MSFT','微軟',2.2,'0.0']]},
-  {n:'德米特里・巴利亞斯尼',co:'Balyasny',v:'320',u:'億美元',chg:'+2.2%',cnt:150,h:[['NVDA','輝達',4.0,'0.2'],['MSFT','微軟',3.5,'0.1'],['GOOGL','谷歌',3.0,'0.0']]},
-  {n:'路易斯・培根',co:'Moore Capital',v:'90',u:'億美元',chg:'+1.6%',cnt:40,h:[['SPY','標普 500',5.0,'0.0'],['GLD','黃金 ETF',5.0,'0.2'],['QQQ','納指 100',4.0,'0.1']]},
-  {n:'克利夫・阿斯尼斯',co:'AQR',v:'560',u:'億美元',chg:'+1.4%',cnt:300,h:[['AAPL','蘋果',3.0,'0.0'],['MSFT','微軟',2.8,'0.1'],['NVDA','輝達',2.6,'0.1']]},
-  {n:'傑瑞米・葛拉漢',co:'GMO',v:'60',u:'億美元',chg:'+0.8%',cnt:80,h:[['GOOGL','谷歌',6.0,'0.1'],['MSFT','微軟',5.0,'0.0'],['CASH','現金',10.0,'0.1']]},
-  {n:'喬爾・葛林布雷',co:'Gotham',v:'34',u:'億美元',chg:'+1.2%',cnt:25,h:[['GOOGL','谷歌',8.0,'0.1'],['MSFT','微軟',6.0,'0.0'],['SPY','標普 500',4.0,'0.0']]},
-  {n:'吉姆・查諾斯',co:'Chanos & Co.',v:'8',u:'億美元',chg:'-3.2%',cnt:6,h:[['CASH','現金',40.0,'+0.6'],['SPY','標普 500',8.0,'0.0'],['OTHR','其他',6.0,'0.0']]},
-  {n:'卡森・布洛克',co:'Muddy Waters',v:'6',u:'億美元',chg:'+0.6%',cnt:4,h:[['CASH','現金',30.0,'+0.2'],['SPY','標普 500',6.0,'0.0'],['OTHR','其他',4.0,'0.0']]},
-  {n:'馬克・庫班',co:'Cost Plus Drugs',v:'62',u:'億美元',chg:'+2.0%',cnt:15,h:[['SPY','標普 500',10.0,'0.1'],['COST','好市多',6.0,'0.1'],['CASH','現金',8.0,'0.0']]},
-  {n:'克里斯・薩卡',co:'Lowercase Capital',v:'28',u:'億美元',chg:'+2.4%',cnt:20,h:[['UBER','Uber',7.0,'0.2'],['SPY','標普 500',5.0,'0.0'],['CASH','現金',6.0,'0.1']]},
-  {n:'隆・康威',co:'SV Angel',v:'12',u:'億美元',chg:'+1.4%',cnt:40,h:[['SPY','標普 500',6.0,'0.0'],['MSFT','微軟',4.0,'0.1'],['CASH','現金',8.0,'0.0']]},
-  {n:'里德・霍夫曼',co:'Greylock',v:'44',u:'億美元',chg:'+2.2%',cnt:20,h:[['MSFT','微軟',8.0,'0.2'],['META','Meta',6.0,'0.1'],['SPY','標普 500',5.0,'0.0']]},
-  {n:'基思・拉博伊斯',co:'Founders Fund',v:'18',u:'億美元',chg:'+2.0%',cnt:25,h:[['META','Meta',7.0,'0.2'],['SPY','標普 500',5.0,'0.0'],['CASH','現金',6.0,'0.0']]},
-  {n:'馬克・安德森',co:'a16z',v:'190',u:'億美元',chg:'+3.4%',cnt:40,h:[['META','Meta',8.0,'0.3'],['COIN','Coinbase',6.0,'0.2'],['SPY','標普 500',4.0,'0.0']]},
-  {n:'班・霍洛維茲',co:'a16z・共同創辦人',v:'160',u:'億美元',chg:'+3.0%',cnt:35,h:[['META','Meta',7.0,'0.2'],['COIN','Coinbase',5.0,'0.2'],['SPY','標普 500',4.0,'0.0']]},
-  {n:'彼得・提爾',co:'Founders Fund',v:'320',u:'億美元',chg:'+2.6%',cnt:30,h:[['META','Meta',9.0,'0.3'],['PLTR','Palantir',6.0,'0.4'],['SPY','標普 500',4.0,'0.0']]},
-  {n:'維諾德・科斯拉',co:'Khosla Ventures',v:'60',u:'億美元',chg:'+2.4%',cnt:50,h:[['SPY','標普 500',6.0,'0.0'],['MSFT','微軟',5.0,'0.1'],['CASH','現金',6.0,'0.0']]},
-  {n:'約翰・多爾',co:'Kleiner Perkins',v:'92',u:'億美元',chg:'+2.2%',cnt:45,h:[['GOOGL','谷歌',7.0,'0.2'],['AMZN','亞馬遜',6.0,'0.1'],['SPY','標普 500',5.0,'0.0']]},
-  {n:'瑪麗・米克',co:'Bond Capital',v:'50',u:'億美元',chg:'+1.8%',cnt:30,f:1,h:[['MSFT','微軟',7.0,'0.2'],['GOOGL','谷歌',6.0,'0.1'],['SHOP','Shopify',5.0,'0.1']]},
-  {n:'查馬斯・帕里哈皮蒂亞',co:'Social Capital',v:'22',u:'億美元',chg:'+1.2%',cnt:18,h:[['SPY','標普 500',8.0,'0.0'],['CASH','現金',10.0,'0.1'],['OTHR','其他',4.0,'0.0']]},
-  {n:'比爾・葛羅斯',co:'PIMCO・共同創辦人',v:'32',u:'億美元',chg:'+0.4%',cnt:40,h:[['TLT','長債 ETF',12.0,'+0.2'],['SPY','標普 500',5.0,'0.0'],['GLD','黃金 ETF',4.0,'0.1']]},
-  {n:'彼得・林奇',co:'Fidelity・傳奇經理',v:'28',u:'億美元',chg:'+1.0%',cnt:60,h:[['SPY','標普 500',10.0,'0.1'],['MSFT','微軟',6.0,'0.0'],['CASH','現金',5.0,'0.0']]}
- ];
- const GP={
-  '喬治・索羅斯':'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/George_Soros_-_Festival_Economia_2018_1.jpg/330px-George_Soros_-_Festival_Economia_2018_1.jpg',
-  '裴洛西':'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Official_photo_of_Speaker_Nancy_Pelosi_in_2019.jpg/330px-Official_photo_of_Speaker_Nancy_Pelosi_in_2019.jpg',
-  '拉里・芬克':'https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Larry_Fink_with_Valdis_Dombrovskis_%28cropped%29.jpg/330px-Larry_Fink_with_Valdis_Dombrovskis_%28cropped%29.jpg',
-  '史蒂芬・史瓦茲曼':'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/DBT_Magdalen_College%2C_Oxford_%26_Stephen_Schwarzman_19_March_2024-5_-_53600715712_%28cropped%29.jpg/330px-DBT_Magdalen_College%2C_Oxford_%26_Stephen_Schwarzman_19_March_2024-5_-_53600715712_%28cropped%29.jpg',
-  '馬克・庫班':'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Mark_Cuban_2019_%28cropped%29.jpg/330px-Mark_Cuban_2019_%28cropped%29.jpg',
-  '里德・霍夫曼':'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/2022_Reid_Hoffman_%28cropped%29.jpg/330px-2022_Reid_Hoffman_%28cropped%29.jpg',
-  '彼得・提爾':'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Peter_Thiel_by_Gage_Skidmore.jpg/330px-Peter_Thiel_by_Gage_Skidmore.jpg',
-  '馬克・安德森':'https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Marc_Andreessen-9.jpg/330px-Marc_Andreessen-9.jpg',
-  '約翰・多爾':'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/John_Doerr_2013.jpg/330px-John_Doerr_2013.jpg',
-  '比爾・格利':'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Bill_Gurley%2C_2013.jpg/330px-Bill_Gurley%2C_2013.jpg',
-  '瑞・達里歐':'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Web_Summit_2018_-_Forum_-_Day_2%2C_November_7_HM1_7481_%2844858045925%29.jpg/330px-Web_Summit_2018_-_Forum_-_Day_2%2C_November_7_HM1_7481_%2844858045925%29.jpg',
-  '克里斯・霍恩':'https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Chris_Hohn_GFSS_2023.jpg/330px-Chris_Hohn_GFSS_2023.jpg',
-  '大衛・泰珀':'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/David_Tepper_01.jpg/330px-David_Tepper_01.jpg',
-  '大衛・魯賓斯坦':'https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/NBF2024-david-rubenstein_%28cropped%29.jpg/330px-NBF2024-david-rubenstein_%28cropped%29.jpg',
-  '史蒂夫・鮑爾默':'https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Steve_ballmer_2007_outdoors2-2.jpg/330px-Steve_ballmer_2007_outdoors2-2.jpg',
-  '馬克・祖克柏':'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/P20260929DT-1655_%2855561811540%29_%28cropped_2%29.jpg/330px-P20260929DT-1655_%2855561811540%29_%28cropped_2%29.jpg',
-  '約翰・多爾':'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/TechCrunch_SF_2013_SJP2372_%289727140956%29.jpg/330px-TechCrunch_SF_2013_SJP2372_%289727140956%29.jpg',
-  '查馬斯・帕里哈皮蒂亞':'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Chamath_Palihapitiya_in_2025.jpg/330px-Chamath_Palihapitiya_in_2025.jpg',
-  '比爾・艾克曼':'https://upload.wikimedia.org/wikipedia/commons/0/07/Valeant_Pharmaceuticals%27_Business_Model_%28headshot%29.jpg',
-  '大衛・邦德曼':'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Web_Summit_2016_-_Centre_Stage_-_Nov_8_-_Day_1_ws_%284_of_40%29_%2830840332786%29_%28cropped%29.jpg/330px-Web_Summit_2016_-_Centre_Stage_-_Nov_8_-_Day_1_ws_%284_of_40%29_%2830840332786%29_%28cropped%29.jpg',
-  '馬克・安德森':'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Marc_Andreessen-9_%28cropped%29.jpg/330px-Marc_Andreessen-9_%28cropped%29.jpg',
-  '麥可・戴爾':'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Michael_Dell_%2852548152888%29_%28cropped%29.jpg/330px-Michael_Dell_%2852548152888%29_%28cropped%29.jpg',
-  '保羅・辛格':'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/The_Global_Financial_Context_Paul_Singer_%28cropped%29.jpg/330px-The_Global_Financial_Context_Paul_Singer_%28cropped%29.jpg',
-  '肯・格里芬':'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Kenneth_C._Griffin.jpg/330px-Kenneth_C._Griffin.jpg',
-  '賴瑞・艾里森':'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Larry_Ellison_2016.png/330px-Larry_Ellison_2016.png',
-  '保羅・都鐸・瓊斯':'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Paul_Tudor_Jones_2006.jpg/330px-Paul_Tudor_Jones_2006.jpg',
-  '卡爾・伊坎':'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Carl_Icahn%2C_1980s.jpg/330px-Carl_Icahn%2C_1980s.jpg',
-  '史蒂夫・科恩':'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Steve_baseball_4_%281%29_%28cropped%29.jpg/330px-Steve_baseball_4_%281%29_%28cropped%29.jpg',
-  '伊隆・馬斯克':'https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg/330px-Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg',
-  '彼得・提爾':'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Peter_Thiel_by_Gage_Skidmore.jpg/330px-Peter_Thiel_by_Gage_Skidmore.jpg',
-  '傑夫・貝佐斯':'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg/330px-260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg',
-  '瑪麗・米克':'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Mary_Meeker%2C_Web_2.0_Conference.jpg/330px-Mary_Meeker%2C_Web_2.0_Conference.jpg',
-  '比爾・蓋茲':'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bill_Gates_at_the_European_Commission_-_P067383-987995_%28cropped%29_5.jpg/330px-Bill_Gates_at_the_European_Commission_-_P067383-987995_%28cropped%29_5.jpg',
-  '班・霍洛維茲':'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/TechCrunch_Disrupt_San_Francisco_2018_-_day_2_%2842713740520%29_%28cropped%29.jpg/330px-TechCrunch_Disrupt_San_Francisco_2018_-_day_2_%2842713740520%29_%28cropped%29.jpg',
-  '克利夫・阿斯尼斯':'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Cliff-asness-by-bill-cramer.jpg/330px-Cliff-asness-by-bill-cramer.jpg',
-  '維諾德・科斯拉':'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/2024-03-14_SXSW_Vinod-Khosla_08741.jpg/330px-2024-03-14_SXSW_Vinod-Khosla_08741.jpg'
- };
- const HPGNOTE='以上持倉依公開 13F、年報與媒體整理，數字為估算，僅供參考，不構成投資建議。標註示意圖的頭像非本人。';
- const PH=(function(){return [...document.querySelectorAll('#hp .hp-scroll img.hp-gph')].map(function(n){return n.src})})();
+ const HPG=[];
+ const HPGNOTE='資料來源：美國證管會 SEC 13F 季報（每季結束後 45 天內申報，只含美股多頭部位）。不構成投資建議。';
+ const GUQ=function(d){ if(!d)return ''; const m=+d.slice(5,7); return d.slice(0,4)+' Q'+Math.ceil(m/3) };
+ const GUV=function(x){ x=+x||0; if(x>=1e8)return [Math.round(x/1e8).toLocaleString(),'億美元']; return [Math.round(x/1e4).toLocaleString(),'萬美元'] };
+ const GUC=function(x){ if(x.c==='new')return ['新建倉','up']; if(x.c==='add')return ['加碼 +'+x.d+'%','up']; if(x.c==='cut')return [(x.d<=-99.5?'幾乎出清 ':'減碼 ')+x.d+'%','dn']; return ['持平',''] };
+ function guFrom(j){
+   HPG.length=0;
+   if(j&&j.g&&j.g.length){ j.g.forEach(function(g){
+     const v=GUV(g.total), pc=g.ptot?((g.total/g.ptot-1)*100):null;
+     HPG.push({k:g.k,n:g.n,co:g.firm+'・'+GUQ(g.period),firm:g.firm,v:v[0],u:v[1],
+       chg:pc==null?'—':(pc>=0?'+':'')+pc.toFixed(1)+'%',cnt:g.cnt,period:g.period,filed:g.filed,cat:g.cat,ctry:g.ctry,cik:g.cik,acc:g.acc,
+       nNew:g.nNew,nAdd:g.nAdd,nCut:g.nCut,nExit:g.nExit,
+       x:(g.x||[]).map(function(e){return [e.t||'',e.z||e.nm,GUV(e.v).join(' ')]}),
+       h:g.h.map(function(x){const c=GUC(x);return [x.t||'',x.z||x.nm,x.w,c[0],c[1]]})});
+   }); return }
+   if(j&&j.rows){ j.rows.forEach(function(g){ /* 備用：舊的 13F 資料檔 */
+     const v=GUV(g.total);
+     HPG.push({k:'c'+g.cik,n:g.zh.replace(/\s+[A-Za-z].*$/,''),co:g.fund+'・'+GUQ(g.date),firm:g.fund,v:v[0],u:v[1],chg:'—',cnt:g.count,period:g.date,filed:g.filed,cik:g.cik,acc:g.acc,
+       x:(g.sold||[]).map(function(n){return ['',n,'']}),
+       h:g.h.map(function(x){const c=x.chg==='新增'?['新建倉','up']:x.chg==='加碼'?['加碼','up']:x.chg==='減碼'?['減碼','dn']:['持平',''];return ['',x.z||x.n,x.w,c[0],c[1]]})});
+   }) }
+ }
+ let GUP=null;
+ function guLoad(){
+   if(GUP)return GUP;
+   GUP=(async function(){
+     let j=null;
+     try{ const r=await fetch('https://raw.githubusercontent.com/Gosu1-66/trading-su/guru-data/guru/guru.json?t='+Math.floor(Date.now()/36e5)); if(r.ok) j=await r.json() }catch(e){}
+     if(!j||!j.g||!j.g.length){ try{ const r=await fetch('data/13f.json?t='+Math.floor(Date.now()/36e5)); if(r.ok) j=await r.json() }catch(e){} }
+     guFrom(j); return HPG;
+   })();
+   return GUP;
+ }
+ let GUPH={}; try{GUPH=JSON.parse(localStorage.getItem('su_guph')||'{}')}catch(e){}
+ function guPick(i,done){
+   const g=HPG[i]; if(!g)return;
+   const f=document.createElement('input'); f.type='file'; f.accept='image/*';
+   f.onchange=function(){ const fl=f.files&&f.files[0]; if(!fl)return;
+     const im=new Image(); im.onload=function(){
+       const S=640, c=document.createElement('canvas'); c.width=c.height=S;
+       const m=Math.min(im.width,im.height), sx=(im.width-m)/2, sy=Math.max(0,(im.height-m)*0.3);
+       const x=c.getContext('2d'); x.imageSmoothingQuality='high'; x.drawImage(im,sx,sy,m,m,0,0,S,S);
+       GUPH[g.k]=c.toDataURL('image/jpeg',0.92);
+       try{localStorage.setItem('su_guph',JSON.stringify(GUPH))}catch(e){ try{hpToast('儲存空間不足，照片沒存起來')}catch(z){} }
+       URL.revokeObjectURL(im.src); done&&done();
+     }; im.src=URL.createObjectURL(fl);
+   }; f.click();
+ }
  function hpMono(n){ var s=(n||'').replace(/[・·．.\s]/g,''); if(/^[A-Za-z]/.test(s))return s.charAt(0).toUpperCase()||'S'; return s.slice(0,2)||'S' }
  function hpHue(i){ var h=(i*47+205)%360; return 'background:linear-gradient(150deg,hsl('+h+' 16% 34%),hsl('+h+' 20% 21%))' }
- function hpPhoto(i){
-   var g=HPG[i]; if(!g)return '';
-   if(PH[i])return PH[i];
-   if(GP[g.n])return GP[g.n];
-   return 'https://randomuser.me/api/portraits/'+(g.f?'women':'men')+'/'+((i*7+13)%90)+'.jpg';
- }
+ function hpPhoto(i){ var g=HPG[i]; return g&&GUPH[g.k]||'' }
+
  function hpAva(i,sz){
    var g=HPG[i], src=hpPhoto(i);
    return '<span class="hp-ava" style="width:'+sz+'px;height:'+sz+'px">'
@@ -5250,17 +5159,18 @@ const HPG=[
  }
  function hpGuruCards(){
    const box=document.querySelector('#hp .hp-scroll'); if(!box)return;
+   const hd=document.getElementById('hpGuAll');
+   if(!HPG.length){ box.innerHTML='<div class="hp-guload">大師持倉資料準備中，請稍後再看</div>'; if(hd)hd.textContent=''; return }
    box.innerHTML=HPG.map(function(g,i){
      const hd=g.h.slice(0,3).map(function(x){
-       return '<div class="hp-gl"><span>'+x[0]+'</span><i><u style="width:'+Math.min(100,x[2])+'%"></u></i><b>'+x[2].toFixed(1)+'%</b></div>';
+       return '<div class="hp-gl"><span>'+(x[0]||x[1])+'</span><i><u style="width:'+Math.min(100,x[2])+'%"></u></i><b>'+x[2].toFixed(1)+'%</b></div>';
      }).join('');
      const up=g.chg.charAt(0)!=='-';
      return '<div class="hp-guru" data-g="'+i+'">'
        +'<div class="hp-gu">'+hpAva(i,38)+'<div><b>'+g.n+'</b><em>'+g.co+'</em></div></div>'
-       +'<div class="hp-hold"><em>持倉</em><b>'+g.v+'</b> '+g.u+' <span class="'+(up?'up':'dn')+'">'+g.chg+'</span></div>'
+       +'<div class="hp-hold"><em>持倉</em><b>'+g.v+'</b> '+g.u+' <span class="'+(g.chg==='—'?'':up?'up':'dn')+'">'+g.chg+'</span></div>'
        +hd+'</div>';
    }).join('');
-   const hd=document.querySelector('#hpGuAll');
    if(hd){ hd.textContent=HPG.length+' 位 ›'; hd.style.cursor='pointer'; hd.onclick=function(){ hpGuruAll('rank') } }
  }
  let GASORT='rank';
@@ -5310,34 +5220,40 @@ const HPG=[
    const g=HPG[i]; if(!g)return;
    let m=el('#hpGD');
    if(!m){ m=document.createElement('div'); m.id='hpGD'; m.innerHTML='<div class="in"></div>'; document.body.appendChild(m) }
-   const max=Math.max.apply(null,g.h.map(function(x){return x[2]}));
+   const max=Math.max.apply(null,g.h.map(function(x){return x[2]}).concat([1]));
    const rows=g.h.map(function(x){
-     const cl=x[3]==='0.0'?'':(x[3].charAt(0)==='-'?'dn':'up');
      return '<div class="grow" data-hk="'+x[0]+'">'
-       +'<div><div class="gk">'+x[0]+'</div><div class="gn">'+x[1]+'</div></div>'
-       +'<div><div class="gv">'+x[2].toFixed(1)+'%</div><div class="gc '+cl+'">'+(x[3]==='0.0'?'持平':x[3])+'</div></div>'
+       +'<div><div class="gk">'+(x[0]||'—')+'</div><div class="gn">'+x[1]+'</div></div>'
+       +'<div><div class="gv">'+x[2].toFixed(2)+'%</div><div class="gc '+x[4]+'">'+x[3]+'</div></div>'
        +'<div class="gbar"><u style="width:'+Math.round(x[2]/max*100)+'%"></u></div></div>';
    }).join('');
+   const ex=(g.x||[]).length?'<div class="glab">本季出清<span>'+g.nExit+' 檔</span></div><div class="gex">'+g.x.map(function(x){return '<span'+(x[0]?' data-hk="'+x[0]+'"':'')+'>'+(x[0]?'<b>'+x[0]+'</b> ':'')+x[1]+'</span>'}).join('')+'</div>':'';
+   const chs=g.nNew!=null?'<div class="gchs"><span class="up">新建倉 '+g.nNew+'</span><span class="up">加碼 '+g.nAdd+'</span><span class="dn">減碼 '+g.nCut+'</span><span class="dn">出清 '+g.nExit+'</span></div>':'';
+   const url='https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK='+g.cik+'&type=13F-HR';
    m.querySelector('.in').innerHTML=
      '<div class="ghd"><button data-gx="1">‹</button><b>大師持倉</b></div>'
-    +'<div class="ghero">'+hpAva(i,56)+'<div><b>'+g.n+'</b><em>'+g.co+'</em></div></div>'
+    +'<div class="ghero"><span class="gph" data-gph="1" title="點一下換成你自己的照片">'+hpAva(i,64)+'<i>換照片</i></span><div><b>'+g.n+'</b><em>'+g.firm+'</em><em>'+GUQ(g.period)+' 持倉・'+g.filed+' 申報</em></div></div>'
     +'<div class="gstat"><div><em>持倉市值</em><b>'+g.v+'<small>'+g.u+'</small></b></div>'
-    +'<div><em>季變動</em><b class="'+(g.chg.charAt(0)==='-'?'dn':'up')+'">'+g.chg+'</b></div>'
+    +'<div><em>比上一季</em><b class="'+(g.chg==='—'?'':g.chg.charAt(0)==='-'?'dn':'up')+'">'+g.chg+'</b></div>'
     +'<div><em>持股檔數</em><b>'+g.cnt+'</b></div></div>'
-    +'<div class="glab">主要持倉<span>點代碼可切到圖表</span></div>'
-    +rows
-    +'<div class="gnote">'+HPGNOTE+'</div>'
+    +chs
+    +'<div class="glab">前 '+g.h.length+' 大持股<span>點代碼可切到圖表</span></div>'
+    +rows+ex
+    +'<div class="gnote">'+HPGNOTE+' <a href="'+url+'" target="_blank" rel="noopener">看 SEC 原始申報 ›</a></div>'
+    +(GUPH[g.k]?'<button class="gbtn" data-gdel="1">移除我上傳的照片</button>':'')
     +'<button class="gbtn" data-gx="1">關閉</button>';
    m.classList.add('on'); m.scrollTop=0;
    m.onclick=function(e){
      if(e.target.closest('[data-gx]')){ m.classList.remove('on'); return }
+     if(e.target.closest('[data-gph]')){ guPick(i,function(){ hpGuruOpen(i); hpGuruCards(); try{window.suGuruDesk&&window.suGuruDesk()}catch(z){} }); return }
+     if(e.target.closest('[data-gdel]')){ delete GUPH[g.k]; try{localStorage.setItem('su_guph',JSON.stringify(GUPH))}catch(z){} hpGuruOpen(i); hpGuruCards(); try{window.suGuruDesk&&window.suGuruDesk()}catch(z){} return }
      const r=e.target.closest('[data-hk]'); if(!r)return;
-     const k=r.dataset.hk;
-     if(k==='CASH'||k==='OTHR'||k==='XAI'||k==='SPCX'){ hpToast(k+' 不進圖表'); return }
+     const k=r.dataset.hk; if(!k){ hpToast('這檔沒有可對應的代碼'); return }
      m.classList.remove('on');
-     try{hset(k); hfClose(); hpToast('已切到 '+k)}catch(x){ hpToast('這個商品暫時沒有報價') }
+     try{ hset(k); hfClose(); hpToast('已切到 '+k)}catch(x){ hpToast('這個商品暫時沒有報價') }
    };
  }
+ window.SUGU={load:guLoad,list:HPG,ava:hpAva,open:hpGuruOpen,q:GUQ};
  (function(){
    const sc=document.querySelector('#hp .hp-scroll'); if(!sc)return;
    let sx=0,sy=0,skip=false;
@@ -5349,6 +5265,7 @@ const HPG=[
      hpGuruOpen(+c.dataset.g);
    });
    hpGuruCards();
+   guLoad().then(function(){ hpGuruCards() });
  })();
 /* ---- 市場頁二級頁（恐懼貪婪／T1T2T3／行情） ---- */
 function hpSheet(id,title,right,body){

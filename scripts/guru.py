@@ -6,7 +6,7 @@
 資料全部來自 SEC 正式申報，沒有任何手填數字。
 SEC 要求 User-Agent 帶聯絡方式：在 GitHub 的 Secrets 設 SEC_UA（例如「Trading SU 你的信箱」）。
 """
-import json, os, sys, time, urllib.request, xml.etree.ElementTree as ET
+import ast, json, os, sys, time, urllib.request, xml.etree.ElementTree as ET
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'guru'
 UA = {'User-Agent': os.environ.get('SEC_UA') or 'TradingSU/1.0 (+https://github.com/Gosu1-66/trading-su)', 'Accept-Encoding': 'identity'}
@@ -47,6 +47,29 @@ FILERS = [
     ('watsa', '普雷姆・瓦薩', 'Fairfax', 915191, 'FAIRFAX', '投資人', '加拿大'),
     ('burry', '麥可・貝瑞', 'Scion 資產管理', 1649339, 'SCION', '投資人', '美國'),
 ]
+
+
+def _load_zh():
+    # 沿用 fetch.py 裡的「英文公司名 → 中文名」對照表
+    try:
+        src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fetch.py'), encoding='utf-8').read()
+        for nd in ast.parse(src).body:
+            if isinstance(nd, ast.Assign) and any(getattr(t, 'id', '') == 'STK_ZH' for t in nd.targets):
+                return ast.literal_eval(nd.value)
+    except Exception as e:
+        print('zh map fail', e)
+    return {}
+
+
+STK_ZH = _load_zh()
+
+
+def zh(n):
+    u = (n or '').upper()
+    for k in sorted(STK_ZH, key=len, reverse=True):
+        if u.startswith(k) or (' ' + k) in (' ' + u):
+            return STK_ZH[k]
+    return ''
 
 
 def get(url, tries=4, raw=False):
@@ -178,11 +201,11 @@ def main():
             print('no table', key)
             continue
         eq, opt, tot = summarize(cur)
-        prev_eq = {}
+        prev_eq, ptot = {}, 0
         if len(fs) > 1:
             pt = info_table(cik, fs[1]['acc'])
             if pt:
-                prev_eq = summarize(pt)[0]
+                prev_eq, _, ptot = summarize(pt)
         eqv = sum(e['v'] for e in eq.values()) or 1
         hold = sorted(eq.values(), key=lambda e: -e['v'])
         for e in hold:
@@ -203,10 +226,10 @@ def main():
         out.append({
             'k': key, 'n': zh, 'firm': firm, 'sec': name, 'cik': cik, 'cat': cat, 'ctry': ctry,
             'period': fs[0]['period'], 'filed': fs[0]['filed'], 'prev': fs[1]['period'] if len(fs) > 1 else '',
-            'acc': fs[0]['acc'], 'total': round(tot), 'eq': round(eqv), 'opt': round(opt), 'cnt': len(eq),
-            'h': [{'t': cache.get(e['cusip'], ''), 'nm': e['name'], 'v': round(e['v']), 'sh': round(e['sh']),
+            'acc': fs[0]['acc'], 'total': round(tot), 'ptot': round(ptot), 'eq': round(eqv), 'opt': round(opt), 'cnt': len(eq),
+            'h': [{'t': cache.get(e['cusip'], ''), 'nm': e['name'], 'z': zh(e['name']), 'v': round(e['v']), 'sh': round(e['sh']),
                    'w': round(e['v'] / eqv * 100, 2), 'c': e['c'], 'd': e['d']} for e in top],
-            'x': [{'t': cache.get(p['cusip'], ''), 'nm': p['name'], 'v': round(p['v'])} for p in exits[:15]],
+            'x': [{'t': cache.get(p['cusip'], ''), 'nm': p['name'], 'z': zh(p['name']), 'v': round(p['v'])} for p in exits[:15]],
             'nNew': sum(1 for e in hold if e['c'] == 'new'), 'nAdd': sum(1 for e in hold if e['c'] == 'add'),
             'nCut': sum(1 for e in hold if e['c'] == 'cut'), 'nExit': len(exits),
         })
