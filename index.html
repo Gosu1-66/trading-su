@@ -1537,9 +1537,16 @@ function onClick(r,q){
  pend.lt=Date.now();pend.pts.push(pt);
  if(N>0&&pend.pts.length>=N)finishD(r);else{hint(`${TL[mode].l}：再點第 ${pend.pts.length+1} 個點${N===-1?'（雙擊或按 Enter 完成）':''}`);sched(r)}
 }
-function finishD(r){if(!pend)return;const k=S.panes[r.i].sym,m=pend.k,T2=TL[m];if(!pend.pts.length){pend=null;return}
+/* 輸入框（取代瀏覽器的 prompt：Claude 桌面版等 App 內瀏覽器不支援 prompt，按了沒反應） */
+function askP(title,def){return new Promise(res=>{const multi=/\n/.test(def||'')||/一行一個|表格|筆記/.test(title);const w=document.createElement('div');w.className='askW';
+ w.innerHTML=`<div class="askB"><div class="askT"></div>${multi?'<textarea class="askI" rows="6"></textarea>':'<input class="askI">'}<div class="askF"><button class="askC">取消</button><button class="askO">確定</button></div></div>`;
+ w.querySelector('.askT').textContent=title;const i=w.querySelector('.askI');i.value=def||'';document.body.appendChild(w);setTimeout(()=>{i.focus();try{i.select()}catch(_){}},30);
+ const done=v=>{w.remove();res(v)};w.querySelector('.askC').onclick=e=>{e.stopPropagation();done(null)};w.querySelector('.askO').onclick=e=>{e.stopPropagation();done(i.value)};w.onclick=e=>{e.stopPropagation();if(e.target===w)done(null)};w.onpointerdown=e=>e.stopPropagation();
+ i.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')done(null);if(e.key==='Enter'&&(!multi||e.ctrlKey||e.metaKey)){e.preventDefault();done(i.value)}}})}
+{const st=document.createElement('style');st.textContent='.askW{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}.askB{background:var(--pn,#1e222d);color:var(--tx,#d1d4dc);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.5);padding:18px;width:min(420px,92vw)}.askT{font-size:15px;margin-bottom:12px;white-space:pre-wrap}.askI{width:100%;box-sizing:border-box;background:transparent;color:inherit;border:1px solid var(--ln,#434651);border-radius:6px;padding:8px 10px;font-size:14px;outline:none}.askI:focus{border-color:#2962ff}.askF{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.askF button{border-radius:6px;padding:7px 16px;font-size:14px;cursor:pointer;border:1px solid var(--ln,#434651);background:transparent;color:inherit}.askF .askO{background:#2962ff;border-color:#2962ff;color:#fff}';document.head.appendChild(st)}
+async function finishD(r){if(!pend)return;const k=S.panes[r.i].sym,m=pend.k,T2=TL[m];if(!pend.pts.length){pend=null;return}
  const x={id:rid(),k:m,pts:pend.pts,c:['long','short','fib','fibx','fibch','fibtz','fibfan','fibc','fibarc','gbox','gfan','reg'].includes(m)?'#787b86':m==='hl'?'#f7a600':'#2962ff',w:m==='hl'?14:2};Object.assign(x,toolDef(m));
- if(T2.tx){let s='';try{s=prompt(m==='table'?'輸入表格（每列用換行，每格用 | 分隔）':'輸入文字',m==='table'?'項目|數值\n進場|\n停損|':'')}catch(e){}if(!s){setMode(null);return}x.txt=s.slice(0,400)}
+ if(T2.tx){let s='';try{s=await askP(m==='table'?'輸入表格（每列用換行，每格用 | 分隔）':'輸入文字',m==='table'?'項目|數值\n進場|\n停損|':'')}catch(e){}if(!s){setMode(null);return}x.txt=s.slice(0,400)}
  if(m==='emoji')x.txt=S.emo||'🚀';if(m==='sticker'){x.txt=S.stk||'🚀';x.fs=64}if(m==='icon'){x.ic=S.icoK||'up';x.c=S.icoC||'#2962ff'}
  if(m==='atxt'){try{const p0=pend.pts[0],X=xOf(r,p0.t),Y=r.cs.priceToCoordinate(p0.p),pw2=r.chart.timeScale().width(),ph2=r.chart.panes()[0].getHeight();x.fx=X/pw2;x.fy=Y/ph2}catch(e){}}
  if(m==='img'){const pk=document.createElement('input');pk.type='file';pk.accept='image/*';const xx=x;pk.onchange=()=>{const f=pk.files[0];if(!f)return;const im=new Image();im.onload=()=>{const s=Math.min(1,480/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*s;cv.height=im.height*s;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);xx.src=cv.toDataURL('image/jpeg',.82);save();redrawSym(k)};im.src=URL.createObjectURL(f)};pk.click()}
@@ -2094,7 +2101,7 @@ $('#dtbC').onclick=e=>{e.stopPropagation();const m=$('#dPal'),d=curD();$('#palG'
 $('#palG').onclick=e=>{const b=e.target.closest('[data-pc]');if(b)editD(d=>d.c=b.dataset.pc)};
 $('#palC').oninput=e=>editD(d=>d.c=e.target.value);$('#palO').oninput=e=>editD(d=>d.op=+e.target.value/100);
 $('#dtbE').onclick=()=>editD(d=>d.ext=((d.ext||0)+1)%4);
-$('#dtbT').onclick=()=>{const d=curD();if(!d)return;let s='';try{s=prompt('修改文字',d.txt||'')}catch(x){}if(s!=null)editD(z=>z.txt=s.slice(0,400))};
+$('#dtbT').onclick=async()=>{const d=curD();if(!d)return;let s='';try{s=await askP('修改文字',d.txt||'')}catch(x){}if(s!=null)editD(z=>z.txt=s.slice(0,400))};
 $('#dtbL').onclick=()=>editD(d=>d.lk=!d.lk);$('#dtbH').onclick=()=>{editD(d=>d.hid=true);sel=null;selUI();toast('已隱藏這條畫線（物件樹可以再打開）')};
 $('#dtbCl').onclick=()=>{const d=curD();if(!d)return;const k=sel.k;snap(k);const B=TFS[S.panes[S.active].tf]*5;const n={...JSON.parse(JSON.stringify(d)),id:rid()};n.pts=n.pts.map(p=>({t:p.t+(d.k==='h'?0:B),p:p.p}));S.draws[k].push(n);sel={k,id:n.id};save();redrawSym(k);selUI()};
 $('#dtbDel').onclick=()=>delSel();
@@ -2292,7 +2299,7 @@ S.ftf=S.ftf||['1m','5m','15m','1h','4h','1d','1w'];S.ctf=S.ctf||[];
 function renderTfs(){$('#tfs').innerHTML=S.ftf.map(t=>`<button class="tb tf" data-tf="${t}">${tfLab(t)}</button>`).join('')+`<button class="tb" id="bTf" title="所有週期">▾</button>`;$$('.tf').forEach(b=>b.classList.toggle('on',b.dataset.tf===S.panes[S.active].tf))}
 function tfMenu(btn){const all=[...new Set([...TFK,...S.ctf])].sort((a,b)=>tfSec(a)-tfSec(b)),grp=[['秒',/s$/],['分鐘',/m$/],['小時',/h$/],['天',/d$/],['週',/w$/],['月',/M$/]];
  let h='<button class="mi" data-v="add">＋ 新增自訂週期…</button>';for(const[n,re]of grp){const ks=all.filter(t=>re.test(t));if(!ks.length)continue;h+=`<div class="mh">${n}</div>`+ks.map(t=>`<div class="mir"><button class="mi${S.panes[S.active].tf===t?' on':''}" data-v="${t}">${tfLab(t)}${natTF(S.panes[S.active].sym,t)?'':' <span class="mu">（合成）</span>'}</button><button class="star${S.ftf.includes(t)?' on':''}" data-fav="${t}">${S.ftf.includes(t)?'★':'☆'}</button></div>`).join('')}
- fly(btn,h,v=>{if(v==='add'){let s='';try{s=prompt('輸入週期，例如 15s、2m、10m、45m、8h、2d、2w、3M','')}catch(e){}if(!s)return;s=s.trim();if(!/^\d+[smhdwM]$/.test(s)){toast('格式不對，例如 10m、8h、2d');return}if(!S.ctf.includes(s))S.ctf.push(s);save();setTF(s);renderTfs();return}setTF(v);renderTfs()});
+ fly(btn,h,async v=>{if(v==='add'){let s='';try{s=await askP('輸入週期，例如 15s、2m、10m、45m、8h、2d、2w、3M','')}catch(e){}if(!s)return;s=s.trim();if(!/^\d+[smhdwM]$/.test(s)){toast('格式不對，例如 10m、8h、2d');return}if(!S.ctf.includes(s))S.ctf.push(s);save();setTF(s);renderTfs();return}setTF(v);renderTfs()});
  $('#tFly').onclick=(old=>e=>{const f=e.target.closest('[data-fav]');if(f){e.stopPropagation();const t=f.dataset.fav,i=S.ftf.indexOf(t);if(i>=0)S.ftf.splice(i,1);else S.ftf.push(t);S.ftf.sort((a,b)=>tfSec(a)-tfSec(b));save();renderTfs();tfMenu(btn);return}old(e)})($('#tFly').onclick)}
 $('#tfs').addEventListener('click',e=>{if(e.target.closest('#bTf')){e.stopPropagation();tfMenu($('#bTf'))}});
 
@@ -2356,13 +2363,13 @@ $('#qsI').addEventListener('input',renderQS);$('#qsI').addEventListener('keydown
 $('#qsL').addEventListener('click',e=>{const r=e.target.closest('[data-qi]');if(r){$('#mQS').classList.remove('on');QS[+r.dataset.qi][2]()}});
 
 /* ---------- 跳到日期、時區 ---------- */
-function goDate(){let s='';try{s=prompt('跳到哪一天？格式 2026-11-20 或 2026-11-20 14:00','')}catch(e){}if(!s)return;const t=Date.parse(s.replace(' ','T'));if(!isFinite(t)){toast('日期格式不對');return}
+async function goDate(){let s='';try{s=await askP('跳到哪一天？格式 2026-11-20 或 2026-11-20 14:00','')}catch(e){}if(!s)return;const t=Date.parse(s.replace(' ','T'));if(!isFinite(t)){toast('日期格式不對');return}
  const r=R[S.active],tt=t/1000+TZ,d=r.data;if(!d.length)return;if(tt<d[0].time){toast('這個日期超出已載入的資料範圍，請先換大一點的週期');return}let i=d.findIndex(b=>b.time>=tt);if(i<0)i=d.length-1;r.chart.timeScale().setVisibleLogicalRange({from:i-60,to:i+60});toast('已跳到 '+s)}
 $('#clock').onclick=e=>{e.stopPropagation();fly2(e,TZL.map(([v,n])=>`<button class="mi${CF().tz===v?' on':''}" data-v="${v}">${n}</button>`).join(''),v=>{S.cf.tz=v;save();location.reload()})};
 
 /* ---------- 版面設定與管理 ---------- */
 const LAYS=[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[6,'6'],[8,'8'],[9,'9'],[12,'12'],[16,'16']];
-function saveLayout(){let n='';try{n=prompt('版面名稱',S.lname||'我的版面')}catch(e){}if(!n)return;S.lays=S.lays||{};S.lays[n]={layout:S.layout,panes:JSON.parse(JSON.stringify(S.panes)),inds:JSON.parse(JSON.stringify(S.inds)),sy:S.sy,t:Date.now()};S.lname=n;save();toast('已儲存版面：'+n);$('#lnT').textContent=n}
+async function saveLayout(){let n='';try{n=await askP('版面名稱',S.lname||'我的版面')}catch(e){}if(!n)return;S.lays=S.lays||{};S.lays[n]={layout:S.layout,panes:JSON.parse(JSON.stringify(S.panes)),inds:JSON.parse(JSON.stringify(S.inds)),sy:S.sy,t:Date.now()};S.lname=n;save();toast('已儲存版面：'+n);$('#lnT').textContent=n}
 function loadLayout(n){const L=S.lays?.[n];if(!L)return;S.panes=JSON.parse(JSON.stringify(L.panes));S.inds=JSON.parse(JSON.stringify(L.inds));S.sy=L.sy||{};S.lname=n;save();while(R.length)R.pop().el.remove();$('#grid').innerHTML='';setLayout(L.layout);refreshAll();renderTfs();$('#lnT').textContent=n;toast('已切換到：'+n)}
 $('#bLay').onclick=e=>{e.stopPropagation();S.sy=S.sy||{};fly($('#bLay'),`<div class="mh">版面</div><div class="lyg">${LAYS.map(([n])=>`<button class="ly${S.layout===n?' on':''}" data-v="L${n}">${n}</button>`).join('')}</div><div class="mh">同步（所有圖表）</div>${[['s','商品'],['i','週期'],['x','十字線'],['t','時間'],['d','日期範圍']].map(([k,n])=>`<button class="mi${S.sy[k]?' on':''}" data-v="S${k}">${n}</button>`).join('')}`,v=>{if(v[0]==='L')setLayout(+v.slice(1));else{S.sy[v.slice(1)]=!S.sy[v.slice(1)];if(v==='Sd')S.sy.t=S.sy.d;save()}})};
 $('#bLn').onclick=e=>{e.stopPropagation();const L=S.lays||{};fly($('#bLn'),`<button class="mi" data-v="+">儲存目前版面…</button><button class="mi" data-v="new">＋ 新版面（1 圖）</button><div class="mh">我的版面</div>${Object.keys(L).map(n=>`<div class="mir"><button class="mi${S.lname===n?' on':''}" data-v="o:${n.replace(/"/g,'')}">${n.replace(/[<>&]/g,'')}</button><button class="star" data-v="x:${n.replace(/"/g,'')}">✕</button></div>`).join('')||'<p class="mu pad">還沒有儲存的版面</p>'}`,v=>{if(v==='+')saveLayout();else if(v==='new'){S.lname='';setLayout(1);$('#lnT').textContent='未命名'}else if(v.startsWith('o:'))loadLayout(v.slice(2));else if(v.startsWith('x:')){const n=v.slice(2);delete S.lays[n];if(S.lname===n){S.lname='';$('#lnT').textContent='未命名'}save();toast('已刪除版面')}})};
@@ -2397,11 +2404,11 @@ function alPrice(k,p){let hit=false;const now=Date.now();for(const a of S.alerts
 /* ---------- 多個觀察清單＋旗標 ---------- */
 S.wls=S.wls||{'觀察清單':S.watch};S.wl=S.wl||Object.keys(S.wls)[0];if(!S.wls[S.wl])S.wls[S.wl]=S.watch;S.watch=S.wls[S.wl];S.flags=S.flags||{};
 const FLC=['#f23645','#2962ff','#089981','#f7a600','#9c27b0','#00bcd4','#e91e63'];
-$('#wName').onclick=e=>{e.stopPropagation();fly($('#wName'),Object.keys(S.wls).map(n=>`<div class="mir"><button class="mi${S.wl===n?' on':''}" data-v="o:${n.replace(/"/g,'')}">${n.replace(/[<>&]/g,'')}（${S.wls[n].length}）</button>${Object.keys(S.wls).length>1?`<button class="star" data-v="x:${n.replace(/"/g,'')}">✕</button>`:''}</div>`).join('')+'<hr><button class="mi" data-v="new">＋ 建立新清單…</button><button class="mi" data-v="ren">重新命名…</button><button class="mi" data-v="sec">＋ 新增分組標題…</button>'+FLC.map(c=>`<button class="mi" data-v="f:${c}"><i class="xd" style="background:${c}"></i>只看這個旗標的商品</button>`).join('').slice(0,0),v=>{
+$('#wName').onclick=e=>{e.stopPropagation();fly($('#wName'),Object.keys(S.wls).map(n=>`<div class="mir"><button class="mi${S.wl===n?' on':''}" data-v="o:${n.replace(/"/g,'')}">${n.replace(/[<>&]/g,'')}（${S.wls[n].length}）</button>${Object.keys(S.wls).length>1?`<button class="star" data-v="x:${n.replace(/"/g,'')}">✕</button>`:''}</div>`).join('')+'<hr><button class="mi" data-v="new">＋ 建立新清單…</button><button class="mi" data-v="ren">重新命名…</button><button class="mi" data-v="sec">＋ 新增分組標題…</button>'+FLC.map(c=>`<button class="mi" data-v="f:${c}"><i class="xd" style="background:${c}"></i>只看這個旗標的商品</button>`).join('').slice(0,0),async v=>{
   if(v.startsWith('o:')){S.wl=v.slice(2);S.watch=S.wls[S.wl]}else if(v.startsWith('x:')){delete S.wls[v.slice(2)];S.wl=Object.keys(S.wls)[0];S.watch=S.wls[S.wl]}
-  else if(v==='new'){let n='';try{n=prompt('清單名稱','新清單')}catch(x){}if(!n)return;S.wls[n]=[];S.wl=n;S.watch=S.wls[n]}
-  else if(v==='ren'){let n='';try{n=prompt('新名稱',S.wl)}catch(x){}if(!n||S.wls[n])return;S.wls[n]=S.wls[S.wl];delete S.wls[S.wl];S.wl=n}
-  else if(v==='sec'){let n='';try{n=prompt('分組標題','')}catch(x){}if(!n)return;S.watch.push('#'+n.slice(0,20))}
+  else if(v==='new'){let n='';try{n=await askP('清單名稱','新清單')}catch(x){}if(!n)return;S.wls[n]=[];S.wl=n;S.watch=S.wls[n]}
+  else if(v==='ren'){let n='';try{n=await askP('新名稱',S.wl)}catch(x){}if(!n||S.wls[n])return;S.wls[n]=S.wls[S.wl];delete S.wls[S.wl];S.wl=n}
+  else if(v==='sec'){let n='';try{n=await askP('分組標題','')}catch(x){}if(!n)return;S.watch.push('#'+n.slice(0,20))}
   save();wlName();renderLists();liveSync()})};
 function wlName(){$('#wName').firstChild.textContent=S.wl+' '}
 
@@ -2610,7 +2617,7 @@ $('#stBody').addEventListener('click',e=>{if(e.target.id==='stCsv'&&pineRes){dlF
 $('#pnRun').onclick=pineGo;
 $('#pnEx').innerHTML='<option value="">範例腳本…</option>'+Object.keys(PINE_EX).map(n=>`<option>${n}</option>`).join('')+Object.keys(S.pines).map(n=>`<option value="my:${n.replace(/"/g,'')}">${n.replace(/[<>&]/g,'')}</option>`).join('');
 $('#pnEx').onchange=e=>{const v=e.target.value;if(!v)return;$('#pnCode').value=v.startsWith('my:')?S.pines[v.slice(3)]:PINE_EX[v];pineOvr=[];e.target.value=''};
-$('#pnSave').onclick=()=>{let n='';try{n=prompt('腳本名稱','我的策略')}catch(e){}if(!n)return;S.pines[n]=$('#pnCode').value;save();toast('已儲存腳本：'+n)};
+$('#pnSave').onclick=async()=>{let n='';try{n=await askP('腳本名稱','我的策略')}catch(e){}if(!n)return;S.pines[n]=$('#pnCode').value;save();toast('已儲存腳本：'+n)};
 $('#pnClr').onclick=()=>{const r=R[S.active];pineClear(r);delete S.panes[S.active].pine;pineRes=null;save();renderST();$('#pnErr').textContent='已從圖上移除'};
 $('#pnCode').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const t=e.target,s=t.selectionStart;t.value=t.value.slice(0,s)+'    '+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=s+4}if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();pineGo()}});
 
@@ -2828,7 +2835,7 @@ $('#lqAll').onchange=lqRender;
 {const _pc=ptCheck;ptCheck=function(k,p){const pt=PT();for(const o of pt.ord)if(o.k===k&&o.trail){const q=pt.pos[k];if(o.side<0)o.px=Math.max(o.px,p*(1-o.trail));else o.px=Math.min(o.px,p*(1+o.trail))}
  const ids=new Set(pt.ord.map(o=>o.id));_pc(k,p);const gone=[...ids].filter(id=>!pt.ord.some(o=>o.id===id));if(gone.length){const filledBr=new Set();for(const h of[]);
   pt.ord=pt.ord.filter(o=>!(o.br&&o.k===k&&!pt.pos[k]));save();redrawSym(k);renderTrade()}}}
-$('#tTrail').onclick=()=>{const k=S.panes[S.active].sym,p=PT().pos[k];if(!p){toast('這個商品沒有持倉');return}let d='';try{d=prompt('移動停損距離（%），例如 1.5','1')}catch(e){}d=+d;if(!(d>0))return;const cur=T[k].p,side=p.q>0?-1:1;PT().ord.push({id:rid(),k,side,type:'stop',px:side<0?cur*(1-d/100):cur*(1+d/100),qty:Math.abs(p.q),t:Date.now(),trail:d/100,br:rid()});save();redrawSym(k);renderTrade();toast(`已設定移動停損 ${d}%`)};
+$('#tTrail').onclick=async()=>{const k=S.panes[S.active].sym,p=PT().pos[k];if(!p){toast('這個商品沒有持倉');return}let d='';try{d=await askP('移動停損距離（%），例如 1.5','1')}catch(e){}d=+d;if(!(d>0))return;const cur=T[k].p,side=p.q>0?-1:1;PT().ord.push({id:rid(),k,side,type:'stop',px:side<0?cur*(1-d/100):cur*(1+d/100),qty:Math.abs(p.q),t:Date.now(),trail:d/100,br:rid()});save();redrawSym(k);renderTrade();toast(`已設定移動停損 ${d}%`)};
 $('#tRev').onclick=()=>{const k=S.panes[S.active].sym,p=PT().pos[k];if(!p){toast('這個商品沒有持倉');return}fill(k,p.q>0?-1:1,T[k].p,Math.abs(p.q)*2,'反手')};
 $('#tAll').onclick=()=>{const ps=Object.entries(PT().pos);if(!ps.length){toast('沒有持倉');return}if(!confirm(`全部 ${ps.length} 個模擬持倉用市價平倉？`))return;for(const[k,p]of ps)if(T[k]?.p)fill(k,p.q>0?-1:1,T[k].p,Math.abs(p.q),'全部平倉');PT().ord=PT().ord.filter(o=>!o.br);save();renderTrade()};
 $('#rkGo').onclick=()=>{const k=S.panes[S.active].sym,e=$('#tType').value==='market'?T[k]?.p:+$('#tPx').value,sl=+$('#rkS').value,rk=+$('#rkP').value;if(!e||!sl||!rk){toast('請填停損價和風險 %');return}const risk=PT().bal*rk/100,q=risk/Math.abs(e-sl);$('#tQty').value=+q.toPrecision(4);$('#tSl').value=sl;$('#rkO').textContent=`最多虧 ${risk.toFixed(2)} USDT → 數量 ${q.toPrecision(4)}，倉位價值 ${(q*e).toFixed(2)} USDT`};
@@ -2843,7 +2850,7 @@ function renderJr(){const H=PT().hist.filter(h=>h.real).slice().reverse();const 
  <h4 class="sh4">每日損益</h4>${Object.entries(day).slice(-14).reverse().map(([d,v])=>`<div class="gh"><span class="grow">${d}</span><b class="num ${cl(v)}">${v>=0?'+':''}${v.toFixed(2)}</b></div>`).join('')}
  <h4 class="sh4">各商品</h4>${Object.entries(by).sort((a,b)=>b[1][0]-a[1][0]).map(([k,[v,n]])=>`<div class="gh"><span class="grow">${coin(k)} ${nm(k)} <span class="mu">${n} 筆</span></span><b class="num ${cl(v)}">${v>=0?'+':''}${v.toFixed(2)}</b></div>`).join('')}
  <h4 class="sh4">每筆紀錄（點「筆記」寫進出場理由）</h4>${H.slice().reverse().slice(0,100).map(h=>`<div class="al"><span class="grow"><span class="mu">${new Date(h.t).toLocaleString('zh-TW',{hour12:false,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}</span> <b>${nm(h.k)}</b> ${h.side>0?'買':'賣'} ${h.qty} @ ${fmt(h.px)} <span class="${cl(h.real)}">${h.real>=0?'+':''}${h.real.toFixed(2)}</span>${S.jrN[h.t]?`<br><span class="mu">筆記：${String(S.jrN[h.t]).replace(/[<>&]/g,'')}</span>`:''}</span><button class="sec" data-jn="${h.t}" style="height:26px">筆記</button></div>`).join('')}`}
-$('#jrB').onclick=e=>{const n=e.target.closest('[data-jn]');if(!n)return;let v='';try{v=prompt('這筆交易的筆記（進場理由、出場理由、心得）',S.jrN[n.dataset.jn]||'')}catch(e){}if(v==null)return;S.jrN[n.dataset.jn]=v;save();renderJr()};
+$('#jrB').onclick=async e=>{const n=e.target.closest('[data-jn]');if(!n)return;let v='';try{v=await askP('這筆交易的筆記（進場理由、出場理由、心得）',S.jrN[n.dataset.jn]||'')}catch(e){}if(v==null)return;S.jrN[n.dataset.jn]=v;save();renderJr()};
 function dlFile(name,text,type='text/csv'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 const csvq=v=>{const s=String(v??'');return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
 $('#jrCsv').onclick=()=>dlFile('交易紀錄.csv','時間,商品,方向,數量,價格,實現損益,手續費,原因,筆記\n'+PT().hist.map(h=>[new Date(h.t).toLocaleString('zh-TW',{hour12:false}),nm(h.k),h.side>0?'買':'賣',h.qty,h.px,h.real||0,h.fee,h.why,S.jrN[h.t]||''].map(csvq).join(',')).join('\n'));
@@ -2883,7 +2890,7 @@ const DRC={};
 {const _rd=renderDetail;let busy=0;renderDetail=async function(...a){const x=await _rd(...a);const k=S.panes[S.active].sym;const det=$('#det');let el0=det.querySelector('#drv');if(DRC[k]&&Date.now()-DRC[k].t<60000){if(!el0){el0=document.createElement('div');el0.id='drv';det.appendChild(el0)}if(el0.innerHTML!==DRC[k].h)el0.innerHTML=DRC[k].h;return x}if(busy)return x;busy=1;try{const html=await drvHtml(k);DRC[k]={t:Date.now(),h:html};const det=$('#det');let el=det.querySelector('#drv');if(!el){el=document.createElement('div');el.id='drv';det.appendChild(el)}if(S.panes[S.active].sym===k)el.innerHTML=html}catch(e){}busy=0;return x}}
 /* ---------- 觀察清單匯出／匯入 ---------- */
 $('#wExp').onclick=()=>dlFile((S.wl||'觀察清單')+'.csv','代碼,名稱,交易所,最新價,漲跌%\n'+S.watch.map(k=>k[0]==='#'?csvq(k):[k,nm(k),EXN[ex(k)],T[k]?.p??'',T[k]?.c?.toFixed(2)??''].map(csvq).join(',')).join('\n'));
-$('#wImp').onclick=()=>{let t='';try{t=prompt('貼上代碼，一行一個（例如 BTCUSDT、ETH、BINANCE:SOLUSDT.P、#分類名稱），或貼上匯出的 CSV','')}catch(e){}if(!t)return;
+$('#wImp').onclick=async()=>{let t='';try{t=await askP('貼上代碼，一行一個（例如 BTCUSDT、ETH、BINANCE:SOLUSDT.P、#分類名稱），或貼上匯出的 CSV','')}catch(e){}if(!t)return;
  const all=Object.keys(T);let n=0,miss=[];for(let line of t.split(/\r?\n/)){line=line.split(',')[0].trim().replace(/^"|"$/g,'');if(!line||line==='代碼')continue;
   if(line[0]==='#'){S.watch.push(line);continue}if(T[line]||/^[A-Z]+\|[A-Z]\|/.test(line)){S.watch.push(line);n++;continue}
   let q=line.toUpperCase().replace(/^[A-Z_]+:/,''),perp=q.endsWith('.P');q=q.replace(/\.P$/,'');const base=q.replace(/USDT$|USD$/,'');
@@ -3256,7 +3263,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796983941';
+const BUILD='1796984203';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3370,7 +3377,7 @@ function tplList(k){return [...(TVTPL[k]||[]),...((S.tpl||{})[k]||[])]}
 {const b=document.createElement('button');b.className='dtb-b';b.id='dtbTp';b.title='模板';b.innerHTML='<svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)"><rect x="6.5" y="6.5" width="6" height="6" rx="1"/><rect x="15.5" y="6.5" width="6" height="6" rx="1"/><rect x="6.5" y="15.5" width="6" height="6" rx="1"/><path d="M18.5 15v7M15 18.5h7"/></g></svg>';$('#dtbG').after(b);
  b.onclick=e=>{e.stopPropagation();const d=curD();if(!d)return;if(tvMenuEl.style.display==='block'&&tvMenuEl._a===b){tvMenuHide();return}
   const KEYS=['rows','va','pw','uc','dc','uva','dva','pocOn','pocC','pocW','vbg','c','f','w','st','txt','tc','fs','b','i','ext','pf','sf','lv','op','ta','va','ml','pct','rev','fill','hl','vl','lL','rL','tL','bL','fh','ht','fv','vt','fan'];
-  const items=[{t:'儲存繪圖模板為…',f:()=>{let n='';try{n=prompt('模板名稱','')}catch(x){}if(!n)return;const s={};for(const q of KEYS)if(d[q]!=null)s[q]=d[q];S.tpl=S.tpl||{};S.tpl[d.k]=[...(S.tpl[d.k]||[]).filter(z=>z.n!==n),{n,s}];save();toast('已儲存模板「'+n+'」')}},
+  const items=[{t:'儲存繪圖模板為…',f:async()=>{let n='';try{n=await askP('模板名稱','')}catch(x){}if(!n)return;const s={};for(const q of KEYS)if(d[q]!=null)s[q]=d[q];S.tpl=S.tpl||{};S.tpl[d.k]=[...(S.tpl[d.k]||[]).filter(z=>z.n!==n),{n,s}];save();toast('已儲存模板「'+n+'」')}},
    {t:'套用預設繪圖範本',f:()=>editD(z=>{for(const q of KEYS)delete z[q];Object.assign(z,{c:'#2962ff',w:2},toolDef(z.k))})}];
   const L=tplList(d.k);if(L.length)items.push('-',...L.map(tp=>({t:tp.n,f:()=>editD(z=>{for(const q of KEYS)delete z[q];Object.assign(z,toolDef(z.k),JSON.parse(JSON.stringify(tp.s)))})})));
   tvMenu(b,items,'l');tvMenuEl.style.maxHeight=(innerHeight-tvMenuEl.getBoundingClientRect().top-10)+'px';tvMenuEl.style.overflowY='auto'}}
@@ -3584,10 +3591,10 @@ tfMenu=function(btn){
   if(!c)h+=ks.map(t=>`<div class="tfi${cur===t?' on':''}" data-v="${t}"><span>${tfLong(t)}</span><i class="tfs${S.ftf.includes(t)?' f':''}" data-fav="${t}">${TFSTAR}</i></div>`).join('')}
  let m=$('#tfMenu');if(!m){m=document.createElement('div');m.id='tfMenu';document.body.appendChild(m)}
  m.innerHTML=h;m.style.display='block';const bb=btn.getBoundingClientRect();m.style.left=Math.min(bb.left,innerWidth-m.offsetWidth-8)+'px';const below=innerHeight-bb.bottom-16;if(below<300){m.style.maxHeight=(bb.top-16)+'px';m.style.top=Math.max(8,bb.top-4-Math.min(m.scrollHeight,bb.top-16))+'px'}else{m.style.top=(bb.bottom+4)+'px';m.style.maxHeight=below+'px'}
- m.onclick=e=>{e.stopPropagation();const f=e.target.closest('[data-fav]');if(f){const t=f.dataset.fav,i=S.ftf.indexOf(t);if(i>=0)S.ftf.splice(i,1);else S.ftf.push(t);S.ftf.sort((a,b)=>tfSec(a)-tfSec(b));save();renderTfs();f.classList.toggle('f',S.ftf.includes(t));return}
+ m.onclick=async e=>{e.stopPropagation();const f=e.target.closest('[data-fav]');if(f){const t=f.dataset.fav,i=S.ftf.indexOf(t);if(i>=0)S.ftf.splice(i,1);else S.ftf.push(t);S.ftf.sort((a,b)=>tfSec(a)-tfSec(b));save();renderTfs();f.classList.toggle('f',S.ftf.includes(t));return}
   const g=e.target.closest('[data-g]');if(g){col[g.dataset.g]=!col[g.dataset.g];save();const st=m.scrollTop;tfMenu(btn);m.scrollTop=st;return}
   const it=e.target.closest('[data-v]');if(!it)return;m.style.display='none';const v=it.dataset.v;
-  if(v==='add'){let s='';try{s=prompt('輸入週期，例如 15s、2m、10m、45m、8h、2d、2w、3M','')}catch(x){}if(!s)return;s=s.trim();if(!/^\d+[smhdwM]$/.test(s)){toast('格式不對，例如 10m、8h、2d');return}if(!S.ctf.includes(s))S.ctf.push(s);save();setTF(s);renderTfs();return}
+  if(v==='add'){let s='';try{s=await askP('輸入週期，例如 15s、2m、10m、45m、8h、2d、2w、3M','')}catch(x){}if(!s)return;s=s.trim();if(!/^\d+[smhdwM]$/.test(s)){toast('格式不對，例如 10m、8h、2d');return}if(!S.ctf.includes(s))S.ctf.push(s);save();setTF(s);renderTfs();return}
   setTF(v);renderTfs()}};
 document.addEventListener('mousedown',e=>{const m=$('#tfMenu');if(m&&m.style.display==='block'&&!e.target.closest('#tfMenu')&&!e.target.closest('#bTf'))m.style.display='none'},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=$('#tfMenu');if(m)m.style.display='none'}});
@@ -3804,15 +3811,15 @@ $('#wName').onclick=e=>{e.stopPropagation();let m=$('#wlNM');if(!m){m=document.c
   `<div class="wsep"></div>`+[['new','建立新清單…','<path d="M6 7h16v11H12l-5 4v-4H6zM14 10v5M11.5 12.5h5"/>'],['imp','上傳清單…','<path d="M14 18V7M9.5 11.5L14 7l4.5 4.5M7 21h14"/>']].map(([v,n,ic])=>`<div class="wmi" data-v="${v}">${SV(ic)}<span>${n}</span></div>`).join('')+
   `<div class="wsep"></div><div class="wmh">最近使用</div>`+rec.map(n=>`<div class="wmi wlr${S.wl===n?' sel':''}" data-o="${n.replace(/"/g,'')}"><span>${n.replace(/[<>&]/g,'')}</span><button class="wlfc" data-fc="${n.replace(/"/g,'')}" title="設定清單旗標顏色">${WLC[n]?FLG(WLC[n]):'<svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="#6a6a6a"><path d="M4 2v14"/><path d="M5 3h9l-2.3 3.2L14 9.5H5z"/></svg>'}</button>${Object.keys(S.wls).length>1?`<button class="wlx" data-x="${n.replace(/"/g,'')}" title="刪除清單">✕</button>`:''}</div>`).join('');
  m.style.display='block';const r=$('#wName').getBoundingClientRect();m.style.top=(r.bottom+4)+'px';m.style.left=Math.max(8,Math.min(r.left,innerWidth-m.offsetWidth-8))+'px';
- m.onclick=ev=>{ev.stopPropagation();const fc=ev.target.closest('[data-fc]');if(fc){const n=fc.dataset.fc,cs=['#f23645','#2962ff','#4caf50','#ff9800','#9c27b0',null],i=cs.indexOf(WLC[n]||null);const nc=cs[(i+1)%cs.length];if(nc)WLC[n]=nc;else delete WLC[n];save();wlChips();$('#wName').click();$('#wName').click();return}
+ m.onclick=async ev=>{ev.stopPropagation();const fc=ev.target.closest('[data-fc]');if(fc){const n=fc.dataset.fc,cs=['#f23645','#2962ff','#4caf50','#ff9800','#9c27b0',null],i=cs.indexOf(WLC[n]||null);const nc=cs[(i+1)%cs.length];if(nc)WLC[n]=nc;else delete WLC[n];save();wlChips();$('#wName').click();$('#wName').click();return}
   const x=ev.target.closest('[data-x]');if(x){const n=x.dataset.x;if(!confirm(`刪除清單「${n}」？`))return;delete S.wls[n];delete WLC[n];if(S.wl===n)swWL(Object.keys(S.wls)[0]);else{save();wlChips()}m.style.display='none';return}
   const o=ev.target.closest('[data-o]');if(o){m.style.display='none';swWL(o.dataset.o);return}
   const t=ev.target.closest('[data-v]');if(!t)return;m.style.display='none';const v=t.dataset.v;let n='';
-  if(v==='dup'){try{n=prompt('副本名稱',S.wl+' 副本')}catch(e){}if(!n||S.wls[n])return;S.wls[n]=S.watch.slice();swWL(n)}
-  else if(v==='ren'){try{n=prompt('新名稱',S.wl)}catch(e){}if(!n||S.wls[n])return;S.wls[n]=S.wls[S.wl];delete S.wls[S.wl];if(WLC[S.wl]){WLC[n]=WLC[S.wl];delete WLC[S.wl]}S.wl=n;save();wlName();wlChips()}
-  else if(v==='sec'){try{n=prompt('板塊名稱','')}catch(e){}if(!n)return;S.watch.push('#'+n.slice(0,20));save();renderLists()}
+  if(v==='dup'){try{n=await askP('副本名稱',S.wl+' 副本')}catch(e){}if(!n||S.wls[n])return;S.wls[n]=S.watch.slice();swWL(n)}
+  else if(v==='ren'){try{n=await askP('新名稱',S.wl)}catch(e){}if(!n||S.wls[n])return;S.wls[n]=S.wls[S.wl];delete S.wls[S.wl];if(WLC[S.wl]){WLC[n]=WLC[S.wl];delete WLC[S.wl]}S.wl=n;save();wlName();wlChips()}
+  else if(v==='sec'){try{n=await askP('板塊名稱','')}catch(e){}if(!n)return;S.watch.push('#'+n.slice(0,20));save();renderLists()}
   else if(v==='clr'){if(!confirm(`清空「${S.wl}」的所有商品？`))return;S.watch.splice(0);save();renderLists()}
-  else if(v==='new'){try{n=prompt('清單名稱','新清單')}catch(e){}if(!n||S.wls[n])return;S.wls[n]=[];swWL(n)}
+  else if(v==='new'){try{n=await askP('清單名稱','新清單')}catch(e){}if(!n||S.wls[n])return;S.wls[n]=[];swWL(n)}
   else if(v==='imp'){$('#wImp').click()}
   else if(v==='exp'){$('#wExp').click()}}};
 document.addEventListener('mousedown',e=>{const m=$('#wlNM');if(m&&m.style.display==='block'&&!e.target.closest('#wlNM')&&!e.target.closest('#wName'))m.style.display='none'},true);
@@ -4007,7 +4014,7 @@ S.ctpl=S.ctpl||{};if(S.tpl)for(const n of Object.keys(S.tpl)){const x=S.tpl[n];i
 function ctApply(x){S.cf=mergeD(mergeD(CFD,S.cf),JSON.parse(JSON.stringify(x.cf)));if(x.th)S.th=x.th;if(x.cc)S.cc=x.cc;applyCf();try{renderSet()}catch(e){}}
 {const f=document.querySelector('#mSet .setf');const b=document.createElement('button');b.className='sec';b.id='setTpl';b.innerHTML='範本 <span style="font-size:10px">▾</span>';f.prepend(b);$('#setReset').style.display='none';
  b.onclick=e=>{e.stopPropagation();const U=S.ctpl||{},names=[...TVCT.map(t=>t.n),...Object.keys(U).filter(n=>!TVCT.some(t=>t.n===n))];
-  const items=[{t:'套用預設值',f:()=>$('#setReset').click()},{t:'另存為…',f:()=>{let n='';try{n=prompt('範本名稱','')}catch(x){}n=(n||'').trim();if(!n)return;S.ctpl[n]={cf:JSON.parse(JSON.stringify(S.cf)),th:S.th,cc:S.cc};save();toast('已儲存範本：'+n)}},'-',
+  const items=[{t:'套用預設值',f:()=>$('#setReset').click()},{t:'另存為…',f:async()=>{let n='';try{n=await askP('範本名稱','')}catch(x){}n=(n||'').trim();if(!n)return;S.ctpl[n]={cf:JSON.parse(JSON.stringify(S.cf)),th:S.th,cc:S.cc};save();toast('已儲存範本：'+n)}},'-',
    ...names.map(n=>({t:n.replace(/[<>&]/g,''),f:()=>{ctApply(U[n]||TVCT.find(t=>t.n===n));toast('已套用範本：'+n)}}))];
   const mine=Object.keys(U);if(mine.length)items.push('-',...mine.map(n=>({t:'刪除「'+n.replace(/[<>&]/g,'')+'」',f:()=>{delete S.ctpl[n];save();toast('已刪除範本：'+n)}})));
   tvMenu(b,items,'l');tvMenuEl.style.zIndex=300;try{const r=b.getBoundingClientRect();tvMenuEl.style.top=Math.max(8,r.top-tvMenuEl.offsetHeight-6)+'px';tvMenuEl.style.left=r.left+'px'}catch(x){}}}
