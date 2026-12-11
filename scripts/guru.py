@@ -9,7 +9,7 @@ SEC 要求 User-Agent 帶聯絡方式：在 GitHub 的 Secrets 設 SEC_UA（例�
 import ast, json, os, sys, time, urllib.request, xml.etree.ElementTree as ET
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'guru'
-UA = {'User-Agent': os.environ.get('SEC_UA') or 'TradingSU/1.0 (+https://github.com/Gosu1-66/trading-su)', 'Accept-Encoding': 'identity'}
+UA = {'User-Agent': os.environ.get('SEC_UA') or 'TradingSU Research tradingsu.app@gmail.com', 'Accept-Encoding': 'identity'}
 
 # (代號, 中文名, 機構中文名, SEC CIK, SEC 名稱必須包含的字, 分類, 國家)
 FILERS = [
