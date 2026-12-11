@@ -3264,7 +3264,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1796991843';
+const BUILD='1796991934';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4065,7 +4065,7 @@ const HI={idx:[['NDX100USDT','那斯達克 100','NDX','#1f6feb'],['JP225USDT','�
  stk:[['NVDAUSDT','輝達','NVDA','#76b900'],['TSLAUSDT','特斯拉','TSLA','#e31937'],['AAPLUSDT','蘋果','AAPL','#555'],['MSFTUSDT','微軟','MSFT','#00a4ef'],['AMZNUSDT','亞馬遜','AMZN','#ff9900'],['METAUSDT','Meta','META','#0866ff'],['GOOGLUSDT','Google','GOOGL','#34a853'],['COINUSDT','Coinbase','COIN','#0052ff'],['MSTRUSDT','MicroStrategy','MSTR','#d9232e'],['JPMUSDT','摩根大通','JPM','#6b4f2c']],
  cmd:[['XAUUSDT','黃金','XAU','#d4a017'],['XAGUSDT','白銀','XAG','#9ca3af'],['CLUSDT','原油','CL','#64748b'],['NATGASUSDT','天然氣','NG','#0ea5e9'],['COPPERUSDT','銅','HG','#b87333']],
  fx:[['EURUSDUSDT','歐元／美元','EURUSD','#003399'],['USDJPYUSDT','美元／日圓','USDJPY','#bc002d'],['GBPUSDUSDT','英鎊／美元','GBPUSD','#012169'],['DXYUSDT','美元指數','DXY','#0284c7']],
- cry:[['BTCUSDT','比特幣','BTC','#f7931a'],['ETHUSDT','以太幣','ETH','#627eea'],['SOLUSDT','Solana','SOL','#9945ff'],['XRPUSDT','XRP','XRP','#23292f'],['BNBUSDT','BNB','BNB','#f3ba2f'],['DOGEUSDT','狗狗幣','DOGE','#c2a633']]};
+ cry:[['BTCUSDT','比特幣','BTC','#f7931a'],['ETHUSDT','以太幣','ETH','#627eea'],['SOLUSDT','Solana','SOL','#9945ff'],['XRPUSDT','XRP','XRP','#23292f'],['BNBUSDT','BNB','BNB','#f3ba2f']]};
 const RG=[['1天','5m',288],['5天','30m',240],['1個月','4H',180],['6個月','1D',183],['1年','1D',365]];
 let TK={},GL=null,cur=HI.idx[0][0],rg=0,ch=null,ser=null,tmr=null,spk={};
 const el=document.createElement('div');el.id='suHome';document.body.appendChild(el);
@@ -4094,7 +4094,7 @@ const st=document.createElement('style');st.textContent=`
 #suHome .h-lst .h-n b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#suHome .h-lst .h-n i{font-style:normal;color:var(--mu,#787b86);font-size:12px}
 #suHome .h-lst .h-p{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 #suHome .h-pill{min-width:70px;text-align:center;border-radius:6px;padding:4px 6px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
-#suHome .h-up{color:#089981}#suHome .h-dn{color:#f23645}#suHome .h-pill.up{background:rgba(8,153,129,.15)}#suHome .h-pill.dn{background:rgba(242,54,69,.15)}
+#suHome .h-up{color:#089981}#suHome .h-dn{color:#f23645}#suHome .h-pill.h-up{background:rgba(8,153,129,.15)}#suHome .h-pill.h-dn{background:rgba(242,54,69,.15)}
 #suHome .h-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
 #suHome .h-cd{border:1px solid var(--ln,#2a2e39);border-radius:12px;padding:14px 16px 10px;cursor:pointer;transition:border-color .15s}
 #suHome .h-cd:hover{border-color:#2962ff}
@@ -4135,7 +4135,7 @@ function layout(){
   <div><h3 style="margin:6px 0 8px;font-size:16px">主要指標</h3><div class="h-lst">${[...HI.idx,['XAUUSDT','黃金','XAU','#d4a017'],['CLUSDT','原油','CL','#64748b'],['EURUSDUSDT','歐元／美元','EURUSD','#003399']].map(row).join('')}</div></div></div>
  <h2>美股 <small>美股永續合約，24 小時即時報價</small></h2><div class="h-cards">${HI.stk.map(card).join('')}</div>
  <h2>加密貨幣</h2>
- <div class="h-stat"><div><small>加密貨幣總市值</small><b>${mc?'$'+fb(mc):'—'}</b><span class="${mcc>=0?'h-up':'h-dn'}" style="font-size:13px;font-weight:600">${pc(mcc)}</span></div><div><small>24 小時成交量</small><b>${vol?'$'+fb(vol):'—'}</b></div><div><small>比特幣市佔率</small><b>${isFinite(bd)?bd.toFixed(1)+'%':'—'}</b><div class="h-bar"><i style="width:${bd||0}%;background:#f7931a"></i><i style="width:${ed||0}%;background:#627eea"></i></div></div><div><small>以太幣市佔率</small><b>${isFinite(ed)?ed.toFixed(1)+'%':'—'}</b></div></div>
+ <div class="h-stat"><div><small>加密貨幣總市值</small><b>${mc?'$'+fb(mc):'—'}</b><span class="${mcc>=0?'h-up':'h-dn'}" style="font-size:13px;font-weight:600">${pc(mcc)}</span></div><div><small>24 小時成交量</small><b>${vol?'$'+fb(vol):'—'}</b></div><div><small>比特幣市佔率</small><b>${isFinite(bd)?bd.toFixed(1)+'%':'—'}</b><span class="h-bar"><i style="width:${bd||0}%;background:#f7931a"></i><i style="width:${ed||0}%;background:#627eea"></i></span></div><div><small>以太幣市佔率</small><b>${isFinite(ed)?ed.toFixed(1)+'%':'—'}</b></div></div>
  <div class="h-cards">${HI.cry.map(card).join('')}</div>
  <div class="h-two" style="margin-top:28px"><div><h3>漲幅最大</h3><div class="h-lst">${movers.slice(0,6).map(mrow).join('')}</div></div><div><h3>跌幅最大</h3><div class="h-lst">${movers.slice(-6).reverse().map(mrow).join('')}</div></div></div>
  <h2>期貨和商品</h2><div class="h-cards">${HI.cmd.map(card).join('')}</div>
