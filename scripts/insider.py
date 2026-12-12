@@ -14,21 +14,18 @@ WEB = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.
 
 # (代號, 中文名, 公司中文名, 職稱, 公司 SEC CIK, 股票代號, 申報人姓名必須包含的字)
 PEOPLE = [
-    ('musk', '伊隆・馬斯克', '特斯拉', '執行長', 1318605, 'TSLA', 'MUSK'),
+    ('musk', '伊隆・馬斯克', '特斯拉', '執行長', 1318605, 'TSLA', 'MUSK ELON'),
     ('huang', '黃仁勳', '輝達', '執行長', 1045810, 'NVDA', 'HUANG JEN'),
     ('zuckerberg', '馬克・祖克柏', 'Meta', '執行長', 1326801, 'META', 'ZUCKERBERG'),
     ('bezos', '傑夫・貝佐斯', '亞馬遜', '創辦人', 1018724, 'AMZN', 'BEZOS'),
     ('ellison', '賴瑞・艾利森', '甲骨文', '創辦人', 1341439, 'ORCL', 'ELLISON LAWRENCE'),
-    ('page', '賴瑞・佩吉', 'Alphabet 谷歌', '創辦人', 1652044, 'GOOGL', 'PAGE LAWRENCE'),
-    ('brin', '謝爾蓋・布林', 'Alphabet 谷歌', '創辦人', 1652044, 'GOOGL', 'BRIN SERGEY'),
+    ('page', '賴瑞・佩吉', 'Alphabet 谷歌', '創辦人', 1652044, 'GOOGL', ('PAGE LAWRENCE', 'LARRY PAGE', 'LAWRENCE PAGE', 'PAGE LARRY')),
+    ('brin', '謝爾蓋・布林', 'Alphabet 谷歌', '創辦人', 1652044, 'GOOGL', 'BRIN'),
     ('pichai', '桑德・皮查伊', 'Alphabet 谷歌', '執行長', 1652044, 'GOOGL', 'PICHAI'),
-    ('dell', '麥可・戴爾', '戴爾', '執行長', 1571996, 'DELL', 'DELL MICHAEL'),
     ('cook', '提姆・庫克', '蘋果', '執行長', 320193, 'AAPL', 'COOK TIMOTHY'),
     ('nadella', '薩蒂亞・納德拉', '微軟', '執行長', 789019, 'MSFT', 'NADELLA'),
     ('lisasu', '蘇姿丰', '超微 AMD', '執行長', 2488, 'AMD', 'SU LISA'),
     ('karp', '亞歷克斯・卡普', 'Palantir', '執行長', 1321655, 'PLTR', 'KARP'),
-    ('thiel', '彼得・提爾', 'Palantir', '共同創辦人', 1321655, 'PLTR', 'THIEL'),
-    ('saylor', '麥可・塞勒', 'Strategy', '執行董事長', 1050446, 'MSTR', 'SAYLOR'),
     ('armstrong', '布萊恩・阿姆斯壯', 'Coinbase', '執行長', 1679788, 'COIN', 'ARMSTRONG BRIAN'),
     ('dimon', '傑米・戴蒙', '摩根大通', '執行長', 19617, 'JPM', 'DIMON'),
     ('hastings', '里德・哈斯廷斯', 'Netflix', '共同創辦人', 1065280, 'NFLX', 'HASTINGS'),
@@ -145,7 +142,8 @@ def main():
         lines, last = {}, None
         for acc, f, fd, doc in subs.get(cik, []):  # 新 → 舊
             c = cache.get(acc)
-            if not c or not any(must in o for o in c['o']):
+            ms = must if isinstance(must, tuple) else (must,)
+            if not c or not any(m in o for o in c['o'] for m in ms):
                 continue
             if not last:
                 last = {'acc': acc, 'filed': fd, 'form': f}
