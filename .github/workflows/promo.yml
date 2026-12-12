@@ -1,0 +1,32 @@
+name: 宣傳片截圖
+on:
+  workflow_dispatch:
+  push:
+    paths: ['scripts/promo_cap.py', '.github/workflows/promo.yml']
+permissions:
+  contents: write
+jobs:
+  cap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y -q fonts-noto-cjk >/dev/null
+      - run: python scripts/promo_cap.py /tmp/pc/cap
+      - name: 推到 promo-cap 分支
+        run: |
+          cd /tmp/pc
+          git init -q -b promo-cap
+          git config user.name "trading-su-bot"
+          git config user.email "trading-su-bot@users.noreply.github.com"
+          git add -A
+          git commit -qm "promo $(date -u +'%H:%M')"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" promo-cap
