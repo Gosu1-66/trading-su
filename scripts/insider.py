@@ -95,7 +95,7 @@ def parse(b):
 
 
 def quote(tk):
-    d = get(f'https://query1.finance.yahoo.com/v8/finance/chart/{tk}?range=5d&interval=1d', WEB)
+    d = get(f'https://query1.finance.yahoo.com/v8/finance/chart/{tk}?range=1d&interval=5m', WEB)
     try:
         m = d['chart']['result'][0]['meta']
         return m.get('regularMarketPrice'), m.get('chartPreviousClose') or m.get('previousClose'), m.get('regularMarketTime')

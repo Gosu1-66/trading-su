@@ -3385,7 +3385,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797087647';
+const BUILD='1797089709';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -5284,7 +5284,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
      }; im.src=URL.createObjectURL(fl);
    }; f.click();
  }
- function hpMono(n){ var s=(n||'').replace(/[・·．.\s]/g,''); if(/^[A-Za-z]/.test(s))return s.charAt(0).toUpperCase()||'S'; return s.slice(0,2)||'S' }
+ function hpMono(n){ var pt=(n||'').split(/[・·]/); if(pt.length>1&&pt[pt.length-1])n=pt[pt.length-1]; var s=(n||'').replace(/[・·．.\s]/g,''); if(/^[A-Za-z]/.test(s))return s.charAt(0).toUpperCase()||'S'; return s.slice(0,2)||'S' }
  function hpHue(i){ var h=(i*47+205)%360; return 'background:linear-gradient(150deg,hsl('+h+' 16% 34%),hsl('+h+' 20% 21%))' }
  /* 網站內建照片：放在 img/guru/<代號>.jpg，名單寫在這裡（照片由站長提供） */
  var GUIMG=[];
