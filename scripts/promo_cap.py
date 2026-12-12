@@ -100,14 +100,19 @@ async def main():
         box2 = await pg.locator('#mPat .box').bounding_box()
         await snap(pg, 'resB', {'x': box2['x'], 'y': box2['y'], 'width': box2['width'], 'height': min(1080 - box2['y'], box2['height'])})
         info['resB'] = await pg.evaluate("()=>[...document.querySelectorAll('#pRes .res')].slice(0,6).map(x=>x.innerText)")
-        # 點第一名 → 圖上標出形態
-        try:
-            await pg.locator('#pRes .res').first.click()
-            for i in range(10):
-                await pg.wait_for_timeout(300)
-                await snap(pg, 'mark')
-        except Exception as e:
-            print('mark', e)
+        # 點結果 → 圖上標出形態（試前三名）
+        for idx in range(3):
+            try:
+                if idx:
+                    await pg.evaluate("()=>document.querySelector('#bPat').click()")
+                    await pg.wait_for_timeout(800)
+                await pg.locator('#pRes .res').nth(idx).click()
+                for i in range(16):
+                    await pg.wait_for_timeout(250)
+                    await snap(pg, f'mark{idx}')
+                await pg.wait_for_timeout(3000)
+            except Exception as e:
+                print('mark', e)
         await snap(pg, 'final')
         await b.close()
     json.dump(info, open(f'{OUT}/info.json', 'w'), ensure_ascii=False, indent=1)
