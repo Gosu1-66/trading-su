@@ -3382,7 +3382,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797086378';
+const BUILD='1797086983';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4361,13 +4361,6 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
     </div>
   </div>
 
-  <div class="hp-sec" data-sheet="t123"><div class="hp-hd"><b>T1 / T2 / T3</b><span class="hp-lk">全部 ›</span></div>
-    <div class="hp-card" style="padding:13px">
-      <div class="hp-t3" id="hpT3"><span>T1・0</span><span class="on">T2・1</span><span>T3・0</span><span class="tg">● 做多 ↗</span></div>
-      <div class="hp-t3row" data-code="ZETA"><i>Z</i><div><b>ZETA <span data-ch class="mu">—</span></b><em>放量反轉・量 1.3 億</em></div><span>8/100</span></div>
-    </div>
-  </div>
-
   <div class="hp-sec" data-sheet="mq"><div class="hp-hd"><b>行情</b><span class="hp-lk">全部 ›</span></div>
     <div class="hp-mq" id="hpMQ"></div>
   </div>
@@ -4390,7 +4383,6 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
       <div class="hp-tool" data-hp="fear"><i style="background:#8a5cf6">◐</i><small>恐懼貪婪</small></div>
       <div class="hp-tool" data-hp="guru"><i style="background:#e0a526">◎</i><small>名人持倉</small></div>
       <div class="hp-tool" data-hp="scr"><i style="background:#0b0d12;color:#fff">◇</i><small>篩選器</small></div>
-      <div class="hp-tool" data-hp="t123"><i style="background:#2f9bf0">≣</i><small>T1/T2/T3</small></div>
       <div class="hp-tool" data-hp="heat"><i style="background:#e8534f">▤</i><small>熱力圖</small></div>
       <div class="hp-tool" data-hp="book"><i style="background:#5b6bff">▥</i><small>訂單簿</small></div>
       <div class="hp-tool" data-hp="cal"><i style="background:#0ecb81">▦</i><small>行事曆</small></div>
@@ -5090,7 +5082,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
    el('#hpPtTabs').onclick=e=>{if(e.target.tagName!=='BUTTON')return;[...el('#hpPtTabs').children].forEach(b=>b.classList.toggle('on',b===e.target))};
    el('#hpPtTf').onclick=e=>{if(e.target.tagName!=='SPAN')return;[...el('#hpPtTf').children].forEach(b=>b.classList.toggle('on',b===e.target))};
    el('#hpPtChips').onclick=e=>{if(e.target.tagName!=='SPAN')return;hpToast('型態：'+e.target.textContent);};
-   el('#hpT3').onclick=e=>{if(e.target.tagName!=='SPAN'||e.target.classList.contains('tg'))return;
+   if(el('#hpT3'))el('#hpT3').onclick=e=>{if(e.target.tagName!=='SPAN'||e.target.classList.contains('tg'))return;
      [...el('#hpT3').children].forEach(b=>{if(!b.classList.contains('tg'))b.classList.toggle('on',b===e.target)})};
  }
 
@@ -5468,17 +5460,7 @@ function mqPaint(node,o){ if(!node||!o)return;
   if(b) b.textContent=mqFmt(o.p);
   if(s){ s.textContent=(o.c>=0?'+':'')+o.c.toFixed(2)+'%'; s.className=o.c>=0?'up':'dn' }
 }
-const HPTSIG=[
- {t:1,code:'PLTR',name:'Palantir',why:'跳空過前高・量 2.1 億',score:92,dir:'做多'},
- {t:1,code:'COIN',name:'Coinbase',why:'日線三角突破・量 1.6 億',score:88,dir:'做多'},
- {t:2,code:'ZETA',name:'Zeta Global',why:'放量反轉・量 1.3 億',score:8,dir:'做多'},
- {t:2,code:'SOFI',name:'SoFi',why:'站上月線・量 9,800 萬',score:6,dir:'做多'},
- {t:2,code:'RKLB',name:'Rocket Lab',why:'旗形收斂末端・量 7,200 萬',score:5,dir:'做多'},
- {t:2,code:'HOOD',name:'Robinhood',why:'缺口未補・量 6,400 萬',score:4,dir:'做多'},
- {t:2,code:'MARA',name:'Marathon',why:'底背離・量 5,100 萬',score:3,dir:'做多'},
- {t:3,code:'TSLA',name:'特斯拉',why:'跌破 20 日線・量 1.1 億',score:2,dir:'做空'},
- {t:3,code:'SMCI',name:'美超微',why:'頭肩頂成形・量 8,900 萬',score:1,dir:'做空'}
-];
+const HPTSIG=[];
 function hpT123All(k){
   const cnt=[0,0,0,0];
   HPTSIG.forEach(function(s){ cnt[s.t]++ });
@@ -5565,7 +5547,7 @@ function hpMQAll(){
   mqJina(row.dataset.code).then(function(o){ if(o) mqPaint(row,o) }).catch(function(){});
 }
  function hpSheets(){
-   const map={fear:hpFearAll,t123:function(){hpT123All(2)},mq:hpMQAll};
+   const map={fear:hpFearAll,mq:hpMQAll};
    document.querySelectorAll("#hp .hp-sec[data-sheet]").forEach(function(sec){
      const k=sec.dataset.sheet;
      sec.addEventListener("click",function(e){
