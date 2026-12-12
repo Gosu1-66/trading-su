@@ -1,115 +1,114 @@
-"""宣傳片素材：用真瀏覽器打開線上網站拍高解析截圖（GitHub Action 執行）。"""
-import asyncio, json, os, sys
+"""宣傳片素材：手畫找形態（SMC）實際操作過程，逐格截圖（GitHub Action 執行）。"""
+import asyncio, json, os, sys, math
 from playwright.async_api import async_playwright
 
 URL = 'https://gosu1-66.github.io/trading-su/'
 OUT = sys.argv[1]
-os.makedirs(OUT, exist_ok=True)
+os.makedirs(OUT + '/seq', exist_ok=True)
 info = {}
+n = [0]
 
 
-async def shot(pg, name, **kw):
+async def snap(pg, tag, clip=None):
+    n[0] += 1
+    p = f'{OUT}/seq/{n[0]:03d}_{tag}.jpg'
     try:
-        await pg.screenshot(path=f'{OUT}/{name}.jpg', type='jpeg', quality=95, **kw)
-        print('shot', name)
+        await pg.screenshot(path=p, type='jpeg', quality=92, clip=clip)
     except Exception as e:
-        print('fail', name, e)
-
-
-async def boxes(pg, name, sels):
-    r = {}
-    for s in sels:
-        try:
-            b = await pg.locator(s).first.bounding_box(timeout=2000)
-            if b:
-                r[s] = b
-        except Exception:
-            pass
-    info[name] = r
-
-
-async def desk(b):
-    c = await b.new_context(viewport={'width': 1920, 'height': 1080}, device_scale_factor=2, locale='zh-TW', color_scheme='dark')
-    pg = await c.new_page()
-    await pg.goto(URL + '?promo=1', wait_until='networkidle', timeout=90000)
-    await pg.wait_for_timeout(15000)
-    info['state'] = await pg.evaluate("()=>{try{return {k:TSU.R.k,n:(TSU.R.d||[]).length}}catch(e){return String(e)}}")
-    await shot(pg, 'd_chart')
-    await boxes(pg, 'd_chart', ['#bSym', 'canvas', '#favBar', '#dtb'])
-    # 換成暗色主題、4 小時，拍一張
-    for k, v in [('d_chart_eth', 'BINGX|P|ETH-USDT')]:
-        try:
-            await pg.evaluate(f"()=>TSU.setSym && TSU.setSym('{v}')")
-            await pg.wait_for_timeout(6000)
-            await shot(pg, k)
-        except Exception as e:
-            print('sym fail', e)
-    # 搜尋視窗
-    try:
-        await pg.click('#bSym', timeout=4000)
-        await pg.wait_for_timeout(1500)
-        await pg.keyboard.type('BTC', delay=120)
-        await pg.wait_for_timeout(2500)
-        await shot(pg, 'd_search')
-        await pg.keyboard.press('Escape')
-    except Exception as e:
-        print('search fail', e)
-    # 首頁
-    try:
-        await pg.evaluate("()=>window.suHomeOpen&&suHomeOpen()")
-        await pg.wait_for_timeout(9000)
-        await shot(pg, 'd_home')
-        await pg.mouse.wheel(0, 900)
-        await pg.wait_for_timeout(2500)
-        await shot(pg, 'd_home2')
-        await pg.evaluate("()=>{try{closeHome()}catch(e){};document.querySelectorAll('#suHome').forEach(x=>x.classList.remove('on'))}")
-    except Exception as e:
-        print('home fail', e)
-    # 大師持倉
-    try:
-        await pg.evaluate("async()=>{await SUGU.load();SUGU.open(0)}")
-        await pg.wait_for_timeout(2500)
-        await shot(pg, 'd_guru')
-        await pg.evaluate("()=>document.querySelector('#hpGD').classList.remove('on')")
-        await pg.evaluate("()=>{const t=document.querySelector('[data-v=\"guru\"],[data-t=\"guru\"]');t&&t.click()}")
-        await pg.wait_for_timeout(2500)
-        await shot(pg, 'd_guru_list')
-    except Exception as e:
-        print('guru fail', e)
-    await c.close()
-
-
-async def mob(b):
-    c = await b.new_context(viewport={'width': 430, 'height': 932}, device_scale_factor=3, is_mobile=True, has_touch=True, locale='zh-TW',
-                            user_agent='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1')
-    pg = await c.new_page()
-    await pg.goto(URL + '?promo=1', wait_until='networkidle', timeout=90000)
-    await pg.wait_for_timeout(15000)
-    await shot(pg, 'm_chart')
-    try:
-        await pg.evaluate("()=>window.hfOpen&&hfOpen()")
-        await pg.wait_for_timeout(8000)
-        await shot(pg, 'm_home')
-        await pg.evaluate("()=>{const s=document.querySelector('#hp');if(s)s.scrollTop=700}")
-        await pg.wait_for_timeout(2000)
-        await shot(pg, 'm_home2')
-        await pg.evaluate("()=>window.hfClose&&hfClose()")
-    except Exception as e:
-        print('mhome fail', e)
-    try:
-        await pg.evaluate("async()=>{await SUGU.load();SUGU.open(0)}")
-        await pg.wait_for_timeout(2500)
-        await shot(pg, 'm_guru')
-    except Exception as e:
-        print('mguru fail', e)
-    await c.close()
+        print('fail', tag, e)
 
 
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        await desk(b)
-        await mob(b)
+        c = await b.new_context(viewport={'width': 1920, 'height': 1080}, device_scale_factor=2, locale='zh-TW', color_scheme='dark')
+        pg = await c.new_page()
+        pg.on('console', lambda m: print('console', m.text[:150]) if m.type == 'error' else None)
+        await pg.goto(URL + '?promo=2', wait_until='networkidle', timeout=90000)
+        await pg.wait_for_timeout(12000)
+        # 用 Bitget 的 BTC 永續（掃描用成交量前 100 名）
+        try:
+            await pg.evaluate("()=>TSU.setSym('BITGET|P|BTCUSDT')")
+            await pg.wait_for_timeout(6000)
+        except Exception as e:
+            print('sym', e)
+        await snap(pg, 'chart0')
+        await pg.evaluate("()=>document.querySelector('#bPat').click()")
+        await pg.wait_for_timeout(1200)
+        box = await pg.locator('#mPat .box').bounding_box()
+        pad = await pg.locator('#padc').bounding_box()
+        info['box'] = box; info['pad'] = pad
+        clip = {'x': box['x'], 'y': box['y'], 'width': box['width'], 'height': box['height']}
+        await snap(pg, 'open', clip)
+        # A：手畫一段 W 底，逐格拍
+        x0, y0, w, h = pad['x'] + 20, pad['y'] + 15, pad['width'] - 40, pad['height'] - 30
+        ys = [.15, .75, .45, .78, .1]
+        def f(t):
+            x = t * (len(ys) - 1); j = min(len(ys) - 2, int(x)); q = x - j
+            q = (1 - math.cos(q * math.pi)) / 2
+            return ys[j] + (ys[j + 1] - ys[j]) * q
+        steps = 36
+        await pg.mouse.move(x0, y0 + f(0) * h)
+        await pg.mouse.down()
+        for i in range(1, steps + 1):
+            t = i / steps
+            await pg.mouse.move(x0 + t * w, y0 + f(t) * h, steps=3)
+            if i % 2 == 0:
+                await snap(pg, 'draw', clip)
+        await pg.mouse.up()
+        await snap(pg, 'drawn', clip)
+        await pg.evaluate("()=>document.querySelector('#pGo').click()")
+        for i in range(14):
+            await pg.wait_for_timeout(700)
+            await snap(pg, 'scanA', clip)
+            t = await pg.locator('#pProg').inner_text()
+            if t.startswith('找完了'):
+                break
+        info['progA'] = await pg.locator('#pProg').inner_text()
+        await pg.wait_for_timeout(500)
+        box2 = await pg.locator('#mPat .box').bounding_box()
+        await snap(pg, 'resA', {'x': box2['x'], 'y': box2['y'], 'width': box2['width'], 'height': min(1080 - box2['y'], box2['height'])})
+        # B：SMC / ICT 範本：結構轉變 CHoCH（多）
+        await pg.evaluate("()=>document.querySelector('#pClr').click()")
+        await pg.evaluate("()=>{const b=[...document.querySelectorAll('[data-pg]')].find(x=>x.dataset.pg.startsWith('SMC'));b&&b.click()}")
+        await pg.wait_for_timeout(600)
+        box = await pg.locator('#mPat .box').bounding_box()
+        clip = {'x': box['x'], 'y': box['y'], 'width': box['width'], 'height': min(1080 - box['y'], box['height'])}
+        await snap(pg, 'smcTab', clip)
+        opts = await pg.evaluate("()=>[...document.querySelectorAll('#patSel option')].map(o=>[o.value,o.textContent])")
+        info['opts'] = opts
+        for want in ['結構轉變 CHoCH（多）', '流動性掃蕩 海龜湯（多）', '訂單塊回測 OB（多）', 'FVG 回補（多）']:
+            v = next((o[0] for o in opts if o[1] == want), None)
+            if v is None:
+                continue
+            await pg.select_option('#patSel', v)
+            await pg.wait_for_timeout(700)
+            await snap(pg, 'smc_' + want[:4], clip)
+        v = next((o[0] for o in opts if o[1] == '結構轉變 CHoCH（多）'), None)
+        if v is not None:
+            await pg.select_option('#patSel', v)
+            await pg.wait_for_timeout(500)
+        await pg.evaluate("()=>document.querySelector('#pGo').click()")
+        for i in range(16):
+            await pg.wait_for_timeout(700)
+            await snap(pg, 'scanB', clip)
+            t = await pg.locator('#pProg').inner_text()
+            if t.startswith('找完了'):
+                break
+        info['progB'] = await pg.locator('#pProg').inner_text()
+        await pg.wait_for_timeout(500)
+        box2 = await pg.locator('#mPat .box').bounding_box()
+        await snap(pg, 'resB', {'x': box2['x'], 'y': box2['y'], 'width': box2['width'], 'height': min(1080 - box2['y'], box2['height'])})
+        info['resB'] = await pg.evaluate("()=>[...document.querySelectorAll('#pRes .res')].slice(0,6).map(x=>x.innerText)")
+        # 點第一名 → 圖上標出形態
+        try:
+            await pg.locator('#pRes .res').first.click()
+            for i in range(10):
+                await pg.wait_for_timeout(300)
+                await snap(pg, 'mark')
+        except Exception as e:
+            print('mark', e)
+        await snap(pg, 'final')
         await b.close()
     json.dump(info, open(f'{OUT}/info.json', 'w'), ensure_ascii=False, indent=1)
 
