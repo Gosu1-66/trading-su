@@ -464,6 +464,10 @@ nav{display:none}
 .lyg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:6px 12px}.ly{height:34px;border:1px solid var(--ln);border-radius:6px;background:var(--bg);cursor:pointer}.ly.on{border-color:var(--ac);color:var(--ac)}
 .kb{float:right;color:var(--mu);font-size:11px;margin-left:12px}#tFly hr,.menu hr{border:0;border-top:1px solid var(--ln);margin:4px 0}
 .lg u{text-decoration:none;pointer-events:auto;cursor:pointer;border-radius:3px}.lg u:hover{background:var(--hv)}
+.l1 .lfl{border:0;background:none;padding:2px 3px;cursor:pointer;display:none;place-items:center;pointer-events:auto;border-radius:4px;flex:none}
+.l1:hover .lfl,.l1 .lfl.on{display:grid}
+.l1 .lfl:hover{background:rgba(255,255,255,.08)}
+@media (hover:none){.l1 .lfl{display:grid}}
 #flPal{position:fixed;z-index:9999;display:none;gap:6px;align-items:center;padding:6px 8px;background:#1e1e1e;border:1px solid #333;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 #flPal .flc{width:20px;height:20px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--c);position:relative}
 #flPal .flc:hover{transform:scale(1.12)}
@@ -1277,7 +1281,7 @@ function legend(r,q){
  const ps=S.panes[r.i],k=ps.sym,d=vd(r),L=d[d.length-1],m=meta(k),cf=CF(),sl=cf.sl;
  let b=q&&q.time!=null?d.find(x=>x.time===q.time):null;if(!b)b=L;
  const ttl=sl.title==='none'?'':`<u class="lsym">${sl.title==='ticker'?m.d:m.d+' · '+m.desc}</u> · <u class="ltf">${tfLab(ps.tf)}</u> · ${EXN[ex(k)]}${sl.name&&sl.title==='ticker'?' · '+m.desc:''}`;
- let h=`<div class="l1">${sl.logo?coin(k):''}<span class="t">${ttl}</span><span class="ts">${m.d} · ${TF[ps.tf][2]} · ${EXN[ex(k)]}</span><span class="lst" data-lst="${r.i}"><span class="dot" style="background:${r.err?'var(--dn)':r.rp?'#f7a600':'var(--up)'}"></span>${ex(k)==='YAHOO'?'<b class="dly">D</b>':'<b class="rt">≈</b>'}</span>`;
+ let h=`<div class="l1">${sl.logo?coin(k):''}<span class="t">${ttl}</span>${ttl?`<button class="lfl${S.flags?.[k]?' on':''}" data-flag="${k}" title="旗標" style="color:${S.flags?.[k]||'#8c8c8c'}"><svg viewBox="0 0 12 14" width="12" height="14"><path d="M1 1h10l-3 4.5L11 10H1z" fill="${S.flags?.[k]?'currentColor':'none'}" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></button>`:''}<span class="ts">${m.d} · ${TF[ps.tf][2]} · ${EXN[ex(k)]}</span><span class="lst" data-lst="${r.i}"><span class="dot" style="background:${r.err?'var(--dn)':r.rp?'#f7a600':'var(--up)'}"></span>${ex(k)==='YAHOO'?'<b class="dly">D</b>':'<b class="rt">≈</b>'}</span>`;
  if(r.err)h+=`<span class="dn">${r.err}</span>`;
  else if(b&&b.open!=null){const cl=b.close>=b.open?'up':'dn',ch=b.close-b.open;
   if(sl.ohlc)h+=`<span class="o"><i>開</i><b class="${cl}">${fmt(b.open)}</b></span><span class="o"><i>高</i><b class="${cl}">${fmt(b.high)}</b></span><span class="o"><i>低</i><b class="${cl}">${fmt(b.low)}</b></span><span class="o"><i>收</i><b class="${cl}">${fmt(b.close)}</b></span>`;
@@ -2439,15 +2443,17 @@ function alPrice(k,p){let hit=false;const now=Date.now();for(const a of S.alerts
 
 /* ---------- 多個觀察清單＋旗標 ---------- */
 S.wls=S.wls||{'觀察清單':S.watch};S.wl=S.wl||Object.keys(S.wls)[0];if(!S.wls[S.wl])S.wls[S.wl]=S.watch;S.watch=S.wls[S.wl];S.flags=S.flags||{};
-const FLC=['#f23645','#2962ff','#089981','#f7a600','#9c27b0','#00bcd4','#e91e63'];
+const FLC=['#f7525f','#2962ff','#66bb6a','#ffca28','#ab47bc','#00bcd4','#f06292'];
+{const OLD=['#f23645','#2962ff','#089981','#f7a600','#9c27b0','#00bcd4','#e91e63','#ff9800','#4caf50'],NEW=['#f7525f','#2962ff','#66bb6a','#ffca28','#ab47bc','#00bcd4','#f06292','#ffca28','#66bb6a'];for(const k in S.flags){const i=OLD.indexOf(S.flags[k]);if(i>=0)S.flags[k]=NEW[i]}}
 /* 照 TV：按旗標跳出 7 色選盤，點同色＝取消 */
+document.addEventListener('click',e=>{const b=e.target.closest('.lfl[data-flag]');if(b){e.stopPropagation();e.preventDefault();flagPick(b,b.dataset.flag)}},true);
 function flagPick(a,k){let m=document.getElementById('flPal');if(!m){m=document.createElement('div');m.id='flPal';document.body.appendChild(m);
  document.addEventListener('pointerdown',e=>{if(m.style.display==='flex'&&!m.contains(e.target)&&!e.target.closest('[data-flag],[data-sflag]'))m.style.display='none'},true);
  addEventListener('keydown',e=>{if(e.key==='Escape')m.style.display='none'})}
  if(m.style.display==='flex'&&m._k===k){m.style.display='none';return}
  m._k=k;const cur=S.flags[k];
  m.innerHTML=FLC.map(c=>`<button class="flc${c===cur?' on':''}" data-c="${c}" style="--c:${c}" aria-label="旗標顏色"></button>`).join('');
- m.onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;if(S.flags[k]===c)delete S.flags[k];else S.flags[k]=c;save();m.style.display='none';renderLists();
+ m.onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;if(S.flags[k]===c)delete S.flags[k];else S.flags[k]=c;save();m.style.display='none';renderLists();try{R.forEach(r=>{r._lgh=null;legend(r)})}catch(z){}
   document.querySelectorAll(`[data-sflag="${CSS.escape(k)}"]`).forEach(x=>{const f=S.flags[k];x.classList.toggle('on',!!f);x.style.color=f||'#8c8c8c';const p=x.querySelector('path');if(p)p.setAttribute('fill',f?'currentColor':'none')})};
  m.style.display='flex';const r=a.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;
  let x=r.right+6,y=r.top+r.height/2-h/2;if(x+w>innerWidth-6)x=r.left-w-6;m.style.left=Math.max(6,x)+'px';m.style.top=Math.max(6,Math.min(innerHeight-h-6,y))+'px'}
@@ -2762,7 +2768,7 @@ const TVW={
  '📊 Stock':['#0050正二','YAHOO|D|00631L','#QQQ正二','YAHOO|D|QLD','#大盤ETF','YAHOO|D|0050','YAHOO|D|00878','YAHOO|D|TWII','YAHOO|D|QQQ','YAHOO|D|VOO','#個股','YAHOO|D|2327','HL|P|xyz:SPCX','HL|P|xyz:GOOGL','HL|P|xyz:AMD','HL|P|xyz:TSLA','HL|P|xyz:RKLB','HL|P|xyz:NVDA','HL|P|xyz:MSFT','YAHOO|D|M2K','HL|P|xyz:AMZN','HL|P|xyz:AAPL','YAHOO|D|2330','YAHOO|D|2317','HL|P|xyz:MU','YAHOO|D|DXY','BINANCE|S|BTCUSDT','HL|P|xyz:MSTR','#美股槓桿','YAHOO|D|SPCH','YAHOO|D|TSLL','YAHOO|D|GGLL','YAHOO|D|NVDL','YAHOO|D|MSFU','YAHOO|D|AMZU','YAHOO|D|2303']};
 function tvImport(){
  S.wls=S.wls||{};for(const[n,l]of Object.entries(TVW))S.wls[n]=l.slice();S.wl='💵Crypto虛擬幣';S.watch=S.wls[S.wl];
- for(const k of TVW['💵Crypto虛擬幣'].slice(7))if(k[0]!=='#')S.flags[k]=S.flags[k]||'#f23645';
+ for(const k of TVW['💵Crypto虛擬幣'].slice(7))if(k[0]!=='#')S.flags[k]=S.flags[k]||'#f7525f';
  S.th='dark';S.cc='mono';
  const cf=S.cf;Object.assign(cf,{tz:'Asia/Taipei',prevC:0,kc:{u:'#d1d4dc',ub:'#d1d4dc',d:'#434651',db:'#434651',wu:'#ffffff',wd:'#5d606b'}});
  Object.assign(cf.sl,{logo:1,title:'desc',ohlc:0,chg:0,vol:0,indT:1,indA:0,indV:1,bg:0});
@@ -2773,7 +2779,7 @@ function tvImport(){
  S.cf.tr.btn=0;S.tvImp=1;S.tvImp2=1;save();location.reload()}
 if(!S.tvImp)setTimeout(tvImport,0);
 if(S.tvImp&&!S.tvImp2){S.cf.tr.btn=0;S.tvImp2=1;save()}
-if(S.tvImp&&!S.tvImp3){for(const n of['💵Crypto虛擬幣','📊 Stock'])if(S.wls&&S.wls[n])S.wls[n]=TVW[n].slice();if(S.wls)S.watch=S.wls[S.wl]||S.watch;for(const k of TVW['💵Crypto虛擬幣'])if(k[0]!=='#'&&!/^YAHOO|XAU/.test(k))S.flags[k]=S.flags[k]||'#f23645';S.tvImp3=1;save()}
+if(S.tvImp&&!S.tvImp3){for(const n of['💵Crypto虛擬幣','📊 Stock'])if(S.wls&&S.wls[n])S.wls[n]=TVW[n].slice();if(S.wls)S.watch=S.wls[S.wl]||S.watch;for(const k of TVW['💵Crypto虛擬幣'])if(k[0]!=='#'&&!/^YAHOO|XAU/.test(k))S.flags[k]=S.flags[k]||'#f7525f';S.tvImp3=1;save()}
 
 /* ---------- 時間鬧鐘 ---------- */
 S.clocks=S.clocks||[];
@@ -3318,7 +3324,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797075661';
+const BUILD='1797076096';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
