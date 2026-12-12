@@ -61,9 +61,11 @@ async def group(pg, name, picks, tag):
     await pg.wait_for_timeout(500)
     await snap(pg, f'{tag}_res', await boxclip(pg))
     info[tag + '_res'] = await pg.evaluate("()=>[...document.querySelectorAll('#pRes .res')].slice(0,6).map(x=>x.innerText)")
-    for idx in range(4):
+    rs = info[tag + '_res']
+    order = [i for i, x in enumerate(rs) if '比例符合' in x] + [i for i, x in enumerate(rs) if '比例符合' not in x]
+    for idx in order[:4]:
         try:
-            if idx:
+            if idx != order[0]:
                 await pg.evaluate("()=>document.querySelector('#bPat').click()")
                 await pg.wait_for_timeout(1200)
             await pg.locator('#pRes .res').nth(idx).click()
