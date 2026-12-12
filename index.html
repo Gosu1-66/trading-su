@@ -468,6 +468,26 @@ nav{display:none}
 .l1:hover .lfl,.l1 .lfl.on{display:grid}
 .l1 .lfl:hover{background:rgba(255,255,255,.08)}
 @media (hover:none){.l1 .lfl{display:grid}}
+#calL .calH{display:grid;grid-template-columns:44px 1fr 52px 52px 52px;gap:6px;padding:6px 10px;font-size:11px;color:var(--mu);position:sticky;top:0;background:var(--pn);z-index:1;border-bottom:1px solid var(--ln)}
+#calL .calD{padding:8px 10px 6px;font-size:12px;font-weight:600;color:var(--tx);background:var(--pn2);border-top:1px solid var(--ln)}
+#calL .calR{display:grid;grid-template-columns:44px 1fr 52px 52px 52px;gap:6px;align-items:center;padding:7px 10px;font-size:12px;border-bottom:1px solid rgba(127,127,127,.12)}
+#calL .calR:hover{background:rgba(127,127,127,.08)}
+#calL .calR.nx{box-shadow:inset 2px 0 0 #2962ff}
+#calL .ct{font-variant-numeric:tabular-nums;color:var(--mu);font-size:11.5px}
+#calL .ct.hi{color:#fff;background:#f23645;border-radius:4px;padding:1px 4px;text-align:center;font-weight:600}
+#calL .calR:not(.fut) .ct.hi{background:rgba(242,54,69,.25);color:#f7525f}
+#calL .ce{display:flex;align-items:center;gap:6px;min-width:0}
+#calL .cfl{width:16px;height:16px;border-radius:50%;flex:none}
+#calL .cimp{display:inline-flex;gap:1.5px;align-items:flex-end;flex:none}
+#calL .cimp i{width:3px;height:9px;border-radius:1px;background:rgba(127,127,127,.35)}
+#calL .cimp i:nth-child(1){height:5px}#calL .cimp i:nth-child(2){height:7px}
+#calL .cimp i.on.i1{background:#f7a600}#calL .cimp i.on.i2{background:#ff7a00}#calL .cimp i.on.i3{background:#f23645}
+#calL .cn2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx)}
+#calL .r{text-align:right;font-variant-numeric:tabular-nums;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#calL .up{color:var(--up)}#calL .dn{color:var(--dn)}
+#rail .tb.rdrag{opacity:.9;background:var(--pn2);box-shadow:0 4px 14px rgba(0,0,0,.45);position:relative;z-index:5;cursor:grabbing}
+#rail.rsort .tb{transition:transform .12s}
+#rail .tb{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #flPal{position:fixed;z-index:9999;display:none;gap:6px;align-items:center;padding:6px 8px;background:#1e1e1e;border:1px solid #333;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 #flPal .flc{width:20px;height:20px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--c);position:relative}
 #flPal .flc:hover{transform:scale(1.12)}
@@ -769,17 +789,16 @@ body.bp #bpw{display:block}
    <div class="view" id="v-fund"><div class="ph"><b>資金費率和未平倉量</b></div><div id="fundCur" class="oxcur"></div><div class="oxseg" id="fundS"><button data-s="fd" class="on">資金費率 ↓</button><button data-s="fu">資金費率 ↑</button><button data-s="oi">未平倉量</button></div><div class="thd"><span>商品</span><span>最新價</span><span>資金費率</span><span>未平倉量</span></div><div id="fundL"><p class="mu pad">讀取中…</p></div><p class="mu oxsrc">資料：Bitget 永續合約，每 10 秒更新；未平倉量以 USDT 計</p></div>
    <div class="view" id="v-fng"><div class="ph"><b>恐懼貪婪指數</b></div><div id="fngB"><p class="mu pad">讀取中…</p></div></div>
    <div class="view" id="v-sq"><div class="ph"><b>廣場</b><span class="mu" id="sqN" style="margin-left:8px;font-size:12px"></span></div><div id="sqL"></div><div id="sqIn"></div></div>
-   <div class="view" id="v-guru"><div class="ph"><b>大師持倉</b></div><div id="guruL"></div></div>
+   <div class="view" id="v-guru"><div class="ph"><b>名人持倉</b></div><div id="guruL"></div></div>
    <div id="det"></div>
   </div>
   <div id="rail">
    <button class="tb on" data-t="watch" title="觀察清單"><svg class="i"><use href="#i-list"/></svg></button>
-   <button class="tb" data-t="market" title="市場"><svg class="i"><use href="#i-globe"/></svg></button>
    <button class="tb" data-t="alert" title="快訊"><svg class="i"><use href="#i-clock"/></svg></button>
    <button class="tb" data-t="trade" title="模擬交易"><svg class="i"><use href="#i-long"/></svg></button>
    <button class="tb" data-t="news" title="新聞"><svg class="i"><use href="#i-news"/></svg></button>
    <button class="tb" data-t="cal" title="經濟日曆"><svg class="i"><use href="#i-cal"/></svg></button>
-   <button class="tb" data-t="guru" title="大師持倉"><svg class="i"><use href="#i-guru"/></svg></button>
+   <button class="tb" data-t="guru" title="名人持倉"><svg class="i"><use href="#i-guru"/></svg></button>
    <button class="tb" data-t="book" title="訂單簿和爆倉"><svg class="i"><use href="#i-book"/></svg></button>
    <button class="tb" data-t="jr" title="交易日誌"><svg class="i"><use href="#i-jr"/></svg></button>
    <button class="tb" data-t="hot" title="熱門清單"><svg class="i" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M14 4c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-6 1-10z"/></svg></button>
@@ -2734,21 +2753,29 @@ async function renderHM(){const box=$('#hmBox'),W=box.clientWidth,H=box.clientHe
 $('#bp-hm').addEventListener('click',e=>{const m=e.target.closest('[data-hm]');if(m){hmSrc=m.dataset.hm;renderHM();return}const c=e.target.closest('[data-k]');if(c)setSym(c.dataset.k)});
 $('#hmEx').innerHTML=EXO.filter(e=>e!=='KRAKEN').map(e=>`<option value="${e}"${e==='BINANCE'?' selected':''}>${EXN[e]}</option>`).join('');$('#hmEx').onchange=renderHM;
 
-/* 新聞、經濟日曆、大師持倉（右側） */
+/* 新聞、經濟日曆、名人持倉（右側） */
 let NEWS=null,CAL=null,G13=null,newsCat='全部';
 async function renderNews(){if(!NEWS)NEWS=await loadJSON('news.json');const b=$('#newsL');if(!NEWS||!NEWS.rows){b.innerHTML='<p class="mu pad">新聞資料還沒準備好（排程每小時更新）</p>';return}
  const cats=['全部',...new Set(NEWS.rows.map(x=>x.cat))];$('#newsC').innerHTML=cats.map(c=>`<button class="chip${newsCat===c?' on':''}" data-nc="${c}">${c}</button>`).join('');
  b.innerHTML=NEWS.rows.filter(x=>newsCat==='全部'||x.cat===newsCat).slice(0,80).map(x=>`<a class="nw" href="${x.url}" target="_blank" rel="noopener"><span class="mu">${x.cat} · ${new Date(x.t*1000).toLocaleString('zh-TW',{hour12:false,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}</span><b>${String(x.title).replace(/[<>&]/g,'')}</b>${x.sum?`<span class="mu">${String(x.sum).replace(/[<>&]/g,'').slice(0,90)}…</span>`:''}</a>`).join('')+`<p class="mu pad">新聞來源：鉅亨網</p>`}
 $('#newsC').onclick=e=>{const c=e.target.closest('[data-nc]');if(c){newsCat=c.dataset.nc;renderNews()}};
+const CALCC={USD:'US',EUR:'EU',GBP:'GB',JPY:'JP',AUD:'AU',NZD:'NZ',CAD:'CA',CHF:'CH',CNY:'CN',HKD:'HK',SGD:'SG',KRW:'KR',TWD:'TW',INR:'IN',MXN:'MX',ZAR:'ZA',TRY:'TR',SEK:'SE',NOK:'NO',BRL:'BR',RUB:'RU',ALL:'EU'};
 async function renderCal(){if(!CAL)CAL=await loadJSON('calendar.json');const b=$('#calL');if(!CAL||!CAL.rows){b.innerHTML='<p class="mu pad">經濟日曆資料還沒準備好（排程每小時更新）</p>';return}
- const imp=+($('#calI').value||1),cs=$('#calCt').value;let day='';b.innerHTML=CAL.rows.filter(x=>x.imp>=imp&&(!cs||x.c===cs)).map(x=>{const d=new Date(x.d),ds=d.toLocaleDateString('zh-TW',{month:'2-digit',day:'2-digit',weekday:'short'});const hd=ds!==day?`<div class="grpT">${(day=ds)}</div>`:'';
-  return hd+`<div class="cal"><span class="num mu">${d.toLocaleTimeString('zh-TW',{hour12:false,hour:'2-digit',minute:'2-digit'})}</span><span class="imp i${x.imp}"></span><span class="grow"><b>${x.cz}</b> ${String(x.zh||x.en).replace(/[<>&]/g,'')}</span><span class="num cv">${x.a?`<b>${x.a}</b>`:''}<span class="mu">預 ${x.f||'—'}</span><span class="mu">前 ${x.p||'—'}</span></span></div>`}).join('')+`<p class="mu pad">來源：ForexFactory，時間為你的時區</p>`}
+ const imp=+($('#calI').value||1),cs=$('#calCt').value,now=Date.now(),esc=v=>String(v??'').replace(/[<>&]/g,'');let day='',nx=false;
+ const bars=n=>`<span class="cimp" title="${['','低','中','高'][n]||''}重要性">${[1,2,3].map(i=>`<i class="${i<=n?'on i'+n:''}"></i>`).join('')}</span>`;
+ b.innerHTML=`<div class="calH"><span>時間</span><span>事件</span><span class="r">實際</span><span class="r">預測</span><span class="r">前值</span></div>`+CAL.rows.filter(x=>x.imp>=imp&&(!cs||x.c===cs)).map(x=>{const d=new Date(x.d),t=+d,ds=d.toLocaleDateString('zh-TW',{month:'long',day:'numeric',weekday:'long'});
+  const hd=ds!==day?`<div class="calD">${(day=ds)}</div>`:'';const cc=CALCC[x.c]||'',soon=!x.a&&t>now&&!nx;if(soon)nx=true;
+  const tm=d.toLocaleTimeString('zh-TW',{hour12:false,hour:'2-digit',minute:'2-digit'});
+  const fl=cc?`<img class="cfl" src="https://s3-symbol-logo.tradingview.com/country/${cc}.svg" alt="" loading="lazy">`:'';
+  const ac=x.a?`<b class="${x.f&&parseFloat(x.a)>parseFloat(x.f)?'up':x.f&&parseFloat(x.a)<parseFloat(x.f)?'dn':''}">${esc(x.a)}</b>`:(t>now?'<span class="mu">—</span>':'<span class="mu">—</span>');
+  return hd+`<div class="calR${soon?' nx':''}${x.a?'':' fut'}"><span class="ct${x.imp>=3?' hi':''}">${tm}</span><span class="ce">${fl}${bars(x.imp)}<span class="cn2">${esc(x.zh||x.en)}</span></span><span class="r">${ac}</span><span class="r mu">${esc(x.f)||'—'}</span><span class="r mu">${esc(x.p)||'—'}</span></div>`}).join('')+`<p class="mu pad">來源：ForexFactory，時間為你的時區</p>`;
+ const n=b.querySelector('.calR.nx');if(n&&!b._sc){b._sc=1;n.scrollIntoView({block:'center'})}}
 $('#calI').onchange=renderCal;$('#calCt').onchange=renderCal;
 let gSel=null;
 let guCat='全部';
 async function renderGuru(){const b=$('#guruL'),G=window.SUGU;if(!G){b.innerHTML='<p class="mu pad">讀取中…</p>';return}
  if(!G.list.length){b.innerHTML='<p class="mu pad">讀取中…</p>';await G.load()}
- if(!G.list.length){b.innerHTML='<p class="mu pad">大師持倉資料準備中，請稍後再看</p>';return}
+ if(!G.list.length){b.innerHTML='<p class="mu pad">名人持倉資料準備中，請稍後再看</p>';return}
  const cats=['全部',...new Set(G.list.map(g=>g.cat).filter(Boolean))];
  const L=G.list.map((g,i)=>[g,i]).filter(([g])=>guCat==='全部'||g.cat===guCat);
  const agg={};for(const g of G.list)for(const h of g.h.slice(0,10)){const k=h[0]||h[1];const a=agg[k]=agg[k]||{t:h[0],n:h[1],c:0};a.c++}
@@ -3018,7 +3045,7 @@ $('#mfPen').onclick=()=>document.body.classList.toggle('tools');
 $('#mfInd').onclick=()=>$('#bInd').click();
 $('#mfUndo').onclick=()=>$('#bUndo').click();
 $('#mfDown').onclick=()=>{const k=S.panes[S.active].sym;setView('watch');shOpen(k)};
-const MM=[['圖表','📊',[['ct','K 線類型'],['cmp','加入比較'],['lay','多圖版面'],['set','圖表設定'],['cam','截圖'],['full','全螢幕']]],['分析','🔍',[['al','新增快訊'],['rp','K 線重播'],['pat','形態搜尋'],['str','自動結構'],['pine','Pine 編輯器'],['st','策略測試']]],['市場','🌐',[['scr','選股器'],['hm','熱力圖'],['news','新聞'],['cal','經濟日曆'],['guru','大師持倉'],['book','訂單簿／爆倉']]],['帳戶','👤',[['watch','自選清單'],['tree','物件樹']]]];
+const MM=[['圖表','📊',[['ct','K 線類型'],['cmp','加入比較'],['lay','多圖版面'],['set','圖表設定'],['cam','截圖'],['full','全螢幕']]],['分析','🔍',[['al','新增快訊'],['rp','K 線重播'],['pat','形態搜尋'],['str','自動結構'],['pine','Pine 編輯器'],['st','策略測試']]],['市場','🌐',[['scr','選股器'],['hm','熱力圖'],['news','新聞'],['cal','經濟日曆'],['guru','名人持倉'],['book','訂單簿／爆倉']]],['帳戶','👤',[['watch','自選清單'],['tree','物件樹']]]];
 const MI={ct:'🕯',cmp:'⚖️',lay:'▦',set:'⚙️',cam:'📷',full:'⛶',al:'⏰',rp:'⏪',pat:'✍️',str:'🧱',pine:'📝',st:'📈',scr:'🔎',hm:'🟩',news:'📰',cal:'📅',guru:'🏦',book:'📚',watch:'⭐',trade:'💱',jr:'📒',tree:'🌲'};
 function mMenu(html){$('#mMenu').innerHTML=html;$('#mMenu').hidden=false;$('#mMenuBg').hidden=false}
 function mMenuX(){$('#mMenu').hidden=true;$('#mMenuBg').hidden=true}
@@ -3087,7 +3114,7 @@ function moreSheet(){const ct=S.panes[S.active].ct||'candle',sm=+CF().sc.mode||0
  <div class="lhd">工具</div>${lr('al','alarm','新增快訊')+lr('pat','search','手繪形態搜尋')+lr('rp','replay','K 線重播')+lr('cmp','compare','比較商品')+lr('go','cal','前往日期')+lr('str','struct','自動結構')+lr('cam','camera','截圖')}
  <div class="lhd">版面</div>${lr('lay','layout','多圖版面')+lr('laysave','save','儲存版面')+lr('set','gear','圖表設定')}
  <div class="lhd">分析</div>${lr('pine','code','Pine 編輯器')+lr('st','strat','策略測試')+lr('scr','filter','選股器')+lr('hm','heat','熱力圖')}
- <div class="lhd">資訊</div>${lr('news','news','新聞')+lr('cal','cal','經濟日曆')+lr('guru','bank','大師持倉')+lr('book','book','訂單簿')}
+ <div class="lhd">資訊</div>${lr('news','news','新聞')+lr('cal','cal','經濟日曆')+lr('guru','bank','名人持倉')+lr('book','book','訂單簿')}
  <div class="lhd">帳戶</div>${lr('trade','trade','交易')+lr('jr','journal','交易日誌')+lr('tree','tree','物件樹')}</div></div>`)}
 $('#mfMore').onclick=moreSheet;
 $('#mMenu').addEventListener('click',e=>{const c=e.target.closest('[data-ct2]');if(c){e.stopImmediatePropagation();mMenuX();S.panes[S.active].ct=c.dataset.ct2;save();refresh(R[S.active]);setActive(S.active);return}
@@ -3333,7 +3360,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797077179';
+const BUILD='1797078433';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3580,7 +3607,7 @@ function moreSheet(){const ct=S.panes[S.active].ct||'candle',sm=+CF().sc.mode||0
  <div class="ohd">價格座標</div><div class="oseg">${[[0,'一般'],[1,'對數'],[2,'百分比']].map(([v,n])=>`<button data-sm2="${v}" class="${sm===v?'on':''}">${n}</button>`).join('')}</div>
  <div class="ohd">手機操作</div><div class="ochips">${MOPS.map(([k,n])=>`<button data-mop="${k}" class="${opOn(k)?'on':''}">${n}</button>`).join('')}</div>
  <div class="ohd">下方按鈕（點一下加入／拿掉）</div><div class="ochips">${MBTN.map(([k,n])=>`<button data-mbt="${k}" class="${u.mbtn.includes(k)?'on':''}">${u.mbtn.includes(k)?'✓ ':''}${n}</button>`).join('')}</div>
- <div class="ohd">更多功能</div><div class="ogrid4">${tl('news','news','新聞')+tl('cal','cal','經濟日曆')+tl('hm','heat','熱力圖')+tl('st','strat','策略測試')+tl('guru','bank','大師持倉')+tl('book','book','訂單簿')+tl('jr','journal','交易日誌')+tl('tree','tree','物件樹')+tl('laysave','save','儲存版面')}</div>
+ <div class="ohd">更多功能</div><div class="ogrid4">${tl('news','news','新聞')+tl('cal','cal','經濟日曆')+tl('hm','heat','熱力圖')+tl('st','strat','策略測試')+tl('guru','bank','名人持倉')+tl('book','book','訂單簿')+tl('jr','journal','交易日誌')+tl('tree','tree','物件樹')+tl('laysave','save','儲存版面')}</div>
  </div></div>`)}
 $('#mfMore').onclick=moreSheet;
 $('#mMenu').addEventListener('click',e=>{const o=e.target.closest('[data-mop]');if(o){e.stopImmediatePropagation();const k=o.dataset.mop;
@@ -4246,6 +4273,20 @@ let SHIFT=false;addEventListener('keydown',e=>{if(e.key==='Shift'){SHIFT=true;R.
  else if(r._dr&&r._dr.h&&r._dr.h.j>=0&&r._dr.h.j<10){const dr=r._dr,d=(S.draws[dr.k]||[]).find(z=>z.id===dr.h.d.id);if(d&&LN(d.k)&&d.pts.length>=2){const J=dr.h.j;a=d.pts[J===0?1:J-1]}}
  if(a)return{...pt,p:a.p};return pt}}
 
+/* 右側工具列：長按後拖曳排序（記住順序） */
+(function(){const rail=$('#rail');if(!rail)return;
+ const ap=()=>{const o=S.ui&&S.ui.railOrd;if(!o)return;const bs=[...rail.querySelectorAll('.tb[data-t]')],m={};bs.forEach(b=>m[b.dataset.t]=b);const last=bs[bs.length-1].nextSibling;o.forEach(t=>{if(m[t])rail.insertBefore(m[t],last)});bs.forEach(b=>{if(!o.includes(b.dataset.t))rail.insertBefore(b,last)})};ap();
+ let tm=0,st=null,drag=null,eat=false;
+ rail.addEventListener('pointerdown',e=>{const b=e.target.closest('.tb[data-t]');if(!b||e.button)return;st={b,y:e.clientY,x:e.clientX,id:e.pointerId};
+  tm=setTimeout(()=>{if(!st)return;drag=st.b;drag.classList.add('rdrag');rail.classList.add('rsort');try{rail.setPointerCapture(st.id)}catch(x){}if(navigator.vibrate)try{navigator.vibrate(15)}catch(x){}},350)});
+ rail.addEventListener('pointermove',e=>{if(!st)return;if(!drag){if(Math.hypot(e.clientX-st.x,e.clientY-st.y)>8){clearTimeout(tm);st=null}return}
+  e.preventDefault();const bs=[...rail.querySelectorAll('.tb[data-t]')].filter(x=>x!==drag&&x.offsetParent);let t=null;for(const x of bs){const r=x.getBoundingClientRect();if(e.clientY<r.top+r.height/2){t=x;break}}
+  if(t){if(t!==drag.nextSibling)rail.insertBefore(drag,t)}else{const l=bs[bs.length-1];if(l&&l.nextSibling!==drag)rail.insertBefore(drag,l.nextSibling)}},{passive:false});
+ const end=()=>{clearTimeout(tm);if(drag){drag.classList.remove('rdrag');rail.classList.remove('rsort');S.ui=S.ui||{};S.ui.railOrd=[...rail.querySelectorAll('.tb[data-t]')].map(x=>x.dataset.t);save();eat=true;setTimeout(()=>eat=false,300)}drag=null;st=null};
+ rail.addEventListener('pointerup',end);rail.addEventListener('pointercancel',end);
+ rail.addEventListener('click',e=>{if(eat){e.stopImmediatePropagation();e.preventDefault();eat=false}},true);
+ rail.addEventListener('contextmenu',e=>{if(drag||st)e.preventDefault()});
+})();
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(pollAll,15000)}
 
@@ -4270,9 +4311,9 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
   </div>
 
   <div class="hp-pg on" data-pg="mkt">
-  <div class="hp-sec"><div class="hp-hd"><b>大師持倉</b><span id="hpGuAll"></span></div>
+  <div class="hp-sec"><div class="hp-hd"><b>名人持倉</b><span id="hpGuAll"></span></div>
     <div class="hp-scroll">
-      <div class="hp-guload">大師持倉讀取中…</div>
+      <div class="hp-guload">名人持倉讀取中…</div>
     </div>
   </div>
 
@@ -4320,7 +4361,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
       <div class="hp-tool" data-hp="radar"><i style="background:#0a9b7a">◉</i><small>異動雷達</small></div>
       <div class="hp-tool" data-hp="news"><i style="background:#f6465d">✎</i><small>新聞</small></div>
       <div class="hp-tool" data-hp="fear"><i style="background:#8a5cf6">◐</i><small>恐懼貪婪</small></div>
-      <div class="hp-tool" data-hp="guru"><i style="background:#e0a526">◎</i><small>大師持倉</small></div>
+      <div class="hp-tool" data-hp="guru"><i style="background:#e0a526">◎</i><small>名人持倉</small></div>
       <div class="hp-tool" data-hp="scr"><i style="background:#0b0d12;color:#fff">◇</i><small>篩選器</small></div>
       <div class="hp-tool" data-hp="t123"><i style="background:#2f9bf0">≣</i><small>T1/T2/T3</small></div>
       <div class="hp-tool" data-hp="heat"><i style="background:#e8534f">▤</i><small>熱力圖</small></div>
@@ -4524,7 +4565,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
 #hpMenu .mi b{font-weight:500;flex:1;font-size:14.5px;color:var(--tx);letter-spacing:-.1px}
 #hpMenu .mi span{color:var(--mu);font-size:14px;line-height:1}
 #hpMenu .ver{text-align:center;color:var(--mu);font-size:11.5px;padding:18px 0}
-/* ---- 大師持倉詳情 ---- */
+/* ---- 名人持倉詳情 ---- */
 #guruL .guCats{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px}
 #guruL .guCats button{border:1px solid var(--ln,#333);background:none;color:inherit;border-radius:14px;padding:3px 10px;font-size:12px;cursor:pointer}
 #guruL .guCats button.on{background:#2962ff;border-color:#2962ff;color:#fff}
@@ -4552,7 +4593,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
 #hpGD .ghd{display:flex;align-items:center;gap:10px;padding:6px 0 14px;position:sticky;top:0;background:var(--bg);z-index:2}
 #hpGD .ghd button{width:30px;height:30px;border-radius:50%;border:1px solid var(--ln);background:none;color:var(--tx);font-size:17px;line-height:1;display:grid;place-items:center;cursor:pointer}
 #hpGD .ghd b{font-size:15px;font-weight:700;letter-spacing:-.2px}
-#hpGD .ghero{display:flex;align-items:center;gap:12px;padding:2px 0 18px}
+#hpGD .ghero{display:flex;align-items:center;gap:12px;padding:18px 0 22px}
 #hpGD .ghero img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:50% 22%;background:rgba(127,127,127,.2);flex:0 0 auto}
 #hpGD .ghero b{display:block;font-size:20px;font-weight:800;letter-spacing:-.3px;line-height:1.25}
 #hpGD .ghero em{font-style:normal;font-size:12.5px;color:var(--mu)}
@@ -5035,7 +5076,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
      const a=t.dataset.hp;
      if(a==='chart'){hfClose();return}
      if(a==='fear'||a==='guru'||a==='t123'||a==='cal'||a==='news'){
-       const map={fear:'恐懼貪婪',guru:'大師持倉',t123:'T1 / T2 / T3',cal:'行事曆',news:''};
+       const map={fear:'恐懼貪婪',guru:'名人持倉',t123:'T1 / T2 / T3',cal:'行事曆',news:''};
        if(a==='news'){hfClose();setTimeout(()=>{try{q('#bNews')&&q('#bNews').click();hpToast('新聞面板在圖表右側')}catch(x){}},200);return}
        const sec=[...document.querySelectorAll('#hp .hp-sec')].find(s=>s.querySelector('.hp-hd b')&&s.querySelector('.hp-hd b').textContent===map[a]);
        if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
@@ -5147,7 +5188,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
  }
  window.hpAuthRender=hpAuthRender;
 
- /* ---- 大師持倉詳情 ---- */
+ /* ---- 名人持倉詳情 ---- */
  const HPG=[];
  const HPGNOTE='資料來源：美國證管會 SEC 13F 季報（每季結束後 45 天內申報，只含美股多頭部位）。不構成投資建議。';
  const GUQ=function(d){ if(!d)return ''; const m=+d.slice(5,7); return d.slice(0,4)+' Q'+Math.ceil(m/3) };
@@ -5198,7 +5239,8 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
  }
  function hpMono(n){ var s=(n||'').replace(/[・·．.\s]/g,''); if(/^[A-Za-z]/.test(s))return s.charAt(0).toUpperCase()||'S'; return s.slice(0,2)||'S' }
  function hpHue(i){ var h=(i*47+205)%360; return 'background:linear-gradient(150deg,hsl('+h+' 16% 34%),hsl('+h+' 20% 21%))' }
- function hpPhoto(i){ var g=HPG[i]; return g&&GUPH[g.k]||'' }
+ var GUFL={buffett:'berkshire-hathaway',ackman:'pershing-square-holding',wood:'ark-etf-tr',icahn:'icahn-enterprises',nvidia:'nvidia',gayner:'markel',watsa:'fairfax-financial',marks:'brookfield'};
+ function hpPhoto(i){ var g=HPG[i]; if(!g)return ''; return GUPH[g.k]||(GUFL[g.k]?'https://s3-symbol-logo.tradingview.com/'+GUFL[g.k]+'--big.svg':'') }
 
  function hpAva(i,sz){
    var g=HPG[i], src=hpPhoto(i);
@@ -5210,7 +5252,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
  function hpGuruCards(){
    const box=document.querySelector('#hp .hp-scroll'); if(!box)return;
    const hd=document.getElementById('hpGuAll');
-   if(!HPG.length){ box.innerHTML='<div class="hp-guload">大師持倉資料準備中，請稍後再看</div>'; if(hd)hd.textContent=''; return }
+   if(!HPG.length){ box.innerHTML='<div class="hp-guload">名人持倉資料準備中，請稍後再看</div>'; if(hd)hd.textContent=''; return }
    box.innerHTML=HPG.map(function(g,i){
      const hd=g.h.slice(0,3).map(function(x){
        return '<div class="hp-gl"><span>'+(x[0]||x[1])+'</span><i><u style="width:'+Math.min(100,x[2])+'%"></u></i><b>'+x[2].toFixed(1)+'%</b></div>';
@@ -5251,7 +5293,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
    if(!m){ m=document.createElement('div'); m.id='hpGA'; m.innerHTML='<div class="in"></div>'; document.body.appendChild(m) }
    if(!el('#hpGA .glist')){
      m.querySelector('.in').innerHTML=
-       '<div class="ghd"><button data-gx="1">‹</button><b>大師持倉</b><span class="cnt">'+HPG.length+' 位</span></div>'
+       '<div class="ghd"><button data-gx="1">‹</button><b>名人持倉</b><span class="cnt">'+HPG.length+' 位</span></div>'
       +'<div class="gsort">'
       +'<button data-s="rank">影響力</button><button data-s="cap">市值</button><button data-s="gain">季增</button><button data-s="loss">季減</button><button data-s="name">名字</button>'
       +'</div><div class="glist"></div>';
@@ -5281,7 +5323,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
    const chs=g.nNew!=null?'<div class="gchs"><span class="up">新建倉 '+g.nNew+'</span><span class="up">加碼 '+g.nAdd+'</span><span class="dn">減碼 '+g.nCut+'</span><span class="dn">出清 '+g.nExit+'</span></div>':'';
    const url='https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK='+g.cik+'&type=13F-HR';
    m.querySelector('.in').innerHTML=
-     '<div class="ghd"><button data-gx="1">‹</button><b>大師持倉</b></div>'
+     '<div class="ghd"><button data-gx="1">‹</button><b>名人持倉</b></div>'
     +'<div class="ghero"><div class="gph" data-gph="1" title="點一下換成你自己的照片">'+hpAva(i,64)+'<i>換照片</i></div><div><b>'+g.n+'</b><em>'+g.firm+'</em><em>'+GUQ(g.period)+' 持倉・'+g.filed+' 申報</em></div></div>'
     +'<div class="gstat"><div><em>持倉市值</em><b>'+g.v+'<small>'+g.u+'</small></b></div>'
     +'<div><em>比上一季</em><b class="'+(g.chg==='—'?'':g.chg.charAt(0)==='-'?'dn':'up')+'">'+g.chg+'</b></div>'
