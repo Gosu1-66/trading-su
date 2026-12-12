@@ -3385,7 +3385,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797087321';
+const BUILD='1797087647';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3830,7 +3830,7 @@ function patShow(r,d,pat,score){
   const box=(s,x,y,bg,up)=>{c.font=F;const w=c.measureText(s).width+10,h=18,by=up?y-h-6:y+6;c.fillStyle=bg;c.beginPath();c.roundRect?c.roundRect(x-w/2,by,w,h,3):c.rect(x-w/2,by,w,h);c.fill();c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(s,x,by+h/2+.5);c.textAlign='left';c.textBaseline='alphabetic'};
   const harm=pat&&pat.g==='諧波型態',nm2=pat?pat.n:'手畫形態';
   if(harm&&P.length>=5){c.fillStyle='rgba(41,98,255,0.22)';[[0,1,2],[2,3,4]].forEach(([a,b,e])=>{c.beginPath();c.moveTo(P[a].x,P[a].y);c.lineTo(P[b].x,P[b].y);c.lineTo(P[e].x,P[e].y);c.closePath();c.fill()})}
-  if(P.length){c.strokeStyle='#ff9800';c.lineWidth=2;c.beginPath();P.forEach((o,i)=>i?c.lineTo(o.x,o.y):c.moveTo(o.x,o.y));c.stroke();P.forEach(o=>{c.fillStyle='#ff9800';c.beginPath();c.arc(o.x,o.y,3.5,0,7);c.fill()})}
+  if(P.length){c.strokeStyle='#f23645';c.lineWidth=2;c.beginPath();P.forEach((o,i)=>i?c.lineTo(o.x,o.y):c.moveTo(o.x,o.y));c.stroke();P.forEach(o=>{c.fillStyle='#f23645';c.beginPath();c.arc(o.x,o.y,3.5,0,7);c.fill()})}
   if(harm&&P.length>=5){const isTD=/三驅/.test(nm2),isAB=/^ABCD/.test(nm2),isSh=/Shark/.test(nm2);const LB=isTD?['0','1','A','2','B','3','']:isAB?['A','B','C','D','']:isSh?['0','X','A','B','C','']:['X','A','B','C','D',''];
    P.forEach((o,i)=>{if(LB[i])box(LB[i],o.x,o.y,'#2962ff',o.pk)});
    const hc=harmCheck(nm2,piv.map(o=>o.p));hc.items.forEach(it=>{const[a,b]=it.ln;if(!P[a]||!P[b])return;c.save();c.strokeStyle='rgba(255,255,255,0.7)';c.lineWidth=1;c.setLineDash([4,4]);c.beginPath();c.moveTo(P[a].x,P[a].y);c.lineTo(P[b].x,P[b].y);c.stroke();c.restore();box(`${it.tag} ${it.val.toFixed(3)}${it.rg?'（應 '+it.rg+'）':''}`,(P[a].x+P[b].x)/2,(P[a].y+P[b].y)/2+9,it.ok==null?'rgba(19,19,19,0.9)':it.ok?'#089981':'#f23645',true)});if(hc.ok!=null)box(hc.ok?'✓ 斐波比例符合':'✗ 斐波比例不符',P[4].x,P[4].y,hc.ok?'#089981':'#f23645',!piv[4].pk)}
