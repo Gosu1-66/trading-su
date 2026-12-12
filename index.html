@@ -90,7 +90,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .row.cur::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ac)}
 .row .s{display:flex;align-items:center;gap:6px;overflow:hidden;white-space:nowrap}
 .row .s em{font-style:normal;overflow:hidden;text-overflow:ellipsis;font-size:13px}
-.cn{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;position:relative;overflow:hidden;line-height:1}.cn.sm{font-size:7px;letter-spacing:-.3px}.cn.fx2{background:transparent!important;overflow:visible}.cn.fx2 img{position:absolute;border-radius:50%;object-fit:cover}.cn.fx2 .f1{width:72%;height:72%;left:0;bottom:0;z-index:1;box-shadow:0 0 0 1px var(--pn,#131722)}.cn.fx2 .f2{width:72%;height:72%;right:0;top:0}
+.cn{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;position:relative;overflow:hidden;line-height:1}.cn.sm{font-size:7px;letter-spacing:-.3px}.cn.fx2{background:transparent!important;overflow:visible}.cn.fx2 img{position:absolute;border-radius:50%;object-fit:cover}.cn.fx2 .f1{width:72%;height:72%;left:0;bottom:0;top:auto;right:auto;z-index:1;box-shadow:0 0 0 1px var(--pn,#131722)}.cn.fx2 .f2{width:72%;height:72%;right:0;top:0;left:auto;bottom:auto}
 .cn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:transparent}.cn.ok{color:transparent}.cn img.gly{inset:14%;width:72%;height:72%;object-fit:contain;border-radius:0}.cn img.sq{background:#fff}
 .star{border:0;background:none;color:var(--mu);cursor:pointer;padding:0;font-size:13px;width:14px;flex:none}
 .star.on{color:#f7a600}
@@ -3377,7 +3377,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797084768';
+const BUILD='1797084931';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
