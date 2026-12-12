@@ -903,7 +903,7 @@ function icoSrc(k){const m=meta(k),e=ex(k);let b=m.b.toUpperCase();const L=[];
  if(ICOL[b])return L;
  if(e==='YAHOO'){if(m.cat==='tw')L.push(`https://financialmodelingprep.com/image-stock/${sy(k)}.TW.png`,'https://flagcdn.com/w80/tw.png');else if(m.cat==='stk')L.push(`https://cdn.jsdelivr.net/gh/nvstly/icons@main/ticker_icons/${b}.png`,`https://financialmodelingprep.com/image-stock/${b}.png`);else if(b==='BTC1')L.push('https://static.okx.com/cdn/oksupport/asset/currency/icon/btc.png');return L}
  if(m.cat==='stk'||m.cat==='tw'){const t=b.replace(/^TW/,'');if(m.cat==='stk')L.push(`https://cdn.jsdelivr.net/gh/nvstly/icons@main/ticker_icons/${t.replace(/\./g,'_')}.png`);L.push(`https://financialmodelingprep.com/image-stock/${b==='GOOGL'?'GOOGL':t}.png`);return L}
- if(m.cat==='crypto'){b=b.replace(/^(1000000|1000|10000|100)(?=[A-Z])/,'').replace(/^K(?=[A-Z]{3,})/,'').toLowerCase();const B=b.toUpperCase(),st=[B.replace(/^R(?=[A-Z]{2,5}$)/,''),B.replace(/(X|ON)$/,'')].find(x=>x!==B&&STK.has(x));if(st){L.push(`https://cdn.jsdelivr.net/gh/nvstly/icons@main/ticker_icons/${st}.png`,`https://financialmodelingprep.com/image-stock/${st}.png`);return L}
+ if(m.cat==='crypto'){b=b.replace(/^(1000000|1000|10000|100)(?=[A-Z])/,'').replace(/^K(?=[A-Z]{3,})/,'').toLowerCase();const B=b.toUpperCase(),st=(e==='BITGET'&&/^R[A-Z]{1,5}$/.test(B)&&mk(k)==='S'&&!SPOT.has(b)&&!BINI.has(b))?B.slice(1):[B.replace(/^R(?=[A-Z]{2,5}$)/,''),B.replace(/(X|ON)$/,'')].find(x=>x!==B&&STK.has(x));if(st){L.push(`https://cdn.jsdelivr.net/gh/nvstly/icons@main/ticker_icons/${st}.png`,`https://financialmodelingprep.com/image-stock/${st}.png`);return L}
  if(SPOT.has(b))L.push(`https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/${b}.svg`);if(BINI.has(b))L.push(`https://cdn.jsdelivr.net/gh/vadimmalykhin/binance-icons@main/crypto/${b}.svg`);L.push(`https://static.okx.com/cdn/oksupport/asset/currency/icon/${b}.png`,`https://cdn.jsdelivr.net/gh/nvstly/icons@main/crypto_icons/${B}.png`,`https://assets.coincap.io/assets/icons/${b}@2x.png`)}
  return L}
 window.icoOk=img=>{const s=img.src,p=img.parentNode;if(!p)return;p.classList.add('ok');if(s.includes('/svg/color/')||s.includes('binance-icons')||s.startsWith('data:')||s.includes('flagcdn'))img.className='full';else if(s.includes('okx.com')||s.includes('coincap'))img.className='full';else if(s.includes('nvstly')){img.className='gly';p.style.background='#2a2e39'}else img.className='sq'};
@@ -3328,7 +3328,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797076403';
+const BUILD='1797076520';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
