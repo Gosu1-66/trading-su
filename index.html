@@ -2794,20 +2794,23 @@ async function renderCal(){if(!CAL)CAL=await loadJSON('calendar.json');const b=$
  const n=b.querySelector('.calR.nx');if(n&&!b._sc){b._sc=1;n.scrollIntoView({block:'center'})}}
 $('#calI').onchange=renderCal;$('#calCt').onchange=renderCal;
 let gSel=null;
-let guCat='全部';
+let guCat='全部',guSort='rank';
 async function renderGuru(){const b=$('#guruL'),G=window.SUGU;if(!G){b.innerHTML='<p class="mu pad">讀取中…</p>';return}
  if(!G.list.length){b.innerHTML='<p class="mu pad">讀取中…</p>';await G.load()}
  if(!G.list.length){b.innerHTML='<p class="mu pad">名人持倉資料準備中，請稍後再看</p>';return}
  const cats=['全部',...new Set(G.list.map(g=>g.cat).filter(Boolean))];
- const L=G.list.map((g,i)=>[g,i]).filter(([g])=>guCat==='全部'||g.cat===guCat);
- const agg={};for(const g of G.list)for(const h of g.h.slice(0,10)){const k=h[0]||h[1];const a=agg[k]=agg[k]||{t:h[0],n:h[1],c:0};a.c++}
+ const L=(G.order?G.order(guSort):G.list.map((g,i)=>i)).map(i=>[G.list[i],i]).filter(([g])=>guCat==='全部'||g.cat===guCat);
+ const SO=[['rank','預設'],['cap','市值'],['gain','漲幅'],['loss','跌幅'],['date','最新申報'],['name','名字']];
+ const agg={};for(const g of G.list.filter(g=>!g.ins))for(const h of g.h.slice(0,10)){const k=h[0]||h[1];const a=agg[k]=agg[k]||{t:h[0],n:h[1],c:0};a.c++}
  const hot=Object.values(agg).filter(a=>a.c>1).sort((a,b)=>b.c-a.c).slice(0,8);
  b.innerHTML=(cats.length>2?`<div class="guCats">${cats.map(c=>`<button class="${c===guCat?'on':''}" data-gcat="${c}">${c}</button>`).join('')}</div>`:'')
-  +L.map(([g,i])=>`<div class="guRow" data-gi="${i}">${G.ava(i,36)}<div class="guT"><b>${g.n}</b><em>${g.firm}・${G.q(g.period)}</em><em class="guH">${g.h.slice(0,3).map(h=>(h[0]||h[1])+' '+h[2].toFixed(1)+'%').join('　')}</em></div><div class="guV"><b>${g.v}</b><em>${g.u}</em><em class="${g.chg==='—'?'':g.chg[0]==='-'?'dn':'up'}">${g.chg}</em></div></div>`).join('')
+  +`<div class="guSort"><span>排序</span>${SO.map(([k,t])=>`<button class="${k===guSort?'on':''}" data-gsort="${k}">${t}</button>`).join('')}</div>`
+  +L.map(([g,i])=>`<div class="guRow" data-gi="${i}">${G.ava(i,36)}<div class="guT"><b>${g.n}</b><em>${g.ins?g.firm:g.firm+'・'+G.q(g.period)}</em><em class="guH">${g.ins?g.ins.tk+' $'+g.ins.px.toFixed(2)+'　持股 '+(g.ins.sh/1e8).toFixed(2)+' 億股':g.h.slice(0,3).map(h=>(h[0]||h[1])+' '+h[2].toFixed(1)+'%').join('　')}</em></div><div class="guV"><b>${g.v}</b><em>${g.u}</em><em class="${g.chg==='—'?'':g.chg[0]==='-'?'dn':'up'}">${g.chg}</em></div></div>`).join('')
   +(hot.length?`<div class="grpT">最多大師持有（前 10 大）</div>`+hot.map(a=>`<div class="guRow guHot"${a.t?` data-gt="${a.t}"`:''}><div class="guT"><b>${a.t||''} <span class="mu">${a.n}</span></b></div><div class="guV"><b>${a.c} 位</b></div></div>`).join(''):'')
-  +`<p class="mu pad" style="font-size:11px">資料來源：美國證管會 SEC 13F 季報，每天自動更新。</p>`}
+  +`<p class="mu pad" style="font-size:11px">企業家：SEC 內部人申報持股 × 最新股價（約 10 分鐘更新，漲跌為今日）。投資人與機構：SEC 13F 季報（法規每季申報一次，漲跌為比上一季）。</p>`}
 window.suGuruDesk=()=>{if($('#v-guru')&&$('#v-guru').offsetParent)renderGuru()};
 $('#guruL').onclick=e=>{const c=e.target.closest('[data-gcat]');if(c){guCat=c.dataset.gcat;renderGuru();return}
+ const so=e.target.closest('[data-gsort]');if(so){guSort=so.dataset.gsort;renderGuru();return}
  const r=e.target.closest('[data-gi]');if(r){window.SUGU.open(+r.dataset.gi);return}
  const t=e.target.closest('[data-gt]');if(t){try{setSym(t.dataset.gt)}catch(x){}}};
 /* 圖上的經濟事件 */
@@ -3382,7 +3385,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797086983';
+const BUILD='1797087321';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4588,6 +4591,8 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
 #guruL .guCats{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px}
 #guruL .guCats button{border:1px solid var(--ln,#333);background:none;color:inherit;border-radius:14px;padding:3px 10px;font-size:12px;cursor:pointer}
 #guruL .guCats button.on{background:#2962ff;border-color:#2962ff;color:#fff}
+#guruL .guSort{display:flex;gap:4px;align-items:center;padding:0 12px 8px;flex-wrap:wrap}#guruL .guSort span{font-size:11px;opacity:.55;margin-right:2px}#guruL .guSort button{border:0;background:rgba(127,127,127,.14);color:inherit;border-radius:4px;padding:3px 8px;font-size:12px;cursor:pointer}#guruL .guSort button.on{background:rgba(41,98,255,.22);color:#5b8cff}
+.hp-avw{position:relative;display:inline-block;flex:0 0 auto;line-height:0}.hp-avw .hp-bdg{position:absolute;right:-2px;bottom:-2px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--bg,#131722)}
 #guruL .guRow{display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer}
 #guruL .guRow:hover{background:rgba(127,127,127,.12)}
 #guruL .guT{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -5213,11 +5218,20 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
  const GUQ=function(d){ if(!d)return ''; const m=+d.slice(5,7); return d.slice(0,4)+' Q'+Math.ceil(m/3) };
  const GUV=function(x){ x=+x||0; if(x>=1e8)return [Math.round(x/1e8).toLocaleString(),'億美元']; return [Math.round(x/1e4).toLocaleString(),'萬美元'] };
  const GUC=function(x){ if(x.c==='new')return ['新建倉','up']; if(x.c==='add')return ['加碼 +'+x.d+'%','up']; if(x.c==='cut')return [(x.d<=-99.5?'幾乎出清 ':'減碼 ')+x.d+'%','dn']; return ['持平',''] };
+ const HPINOTE='資料來源：美國證管會 SEC 內部人申報（Form 3／4／5，持股異動後 2 個工作天內申報）× 最新股價（約 10 分鐘更新，美股收盤後為收盤價）。只算已持有的普通股，不含未行使的選擇權與未歸屬股票。不構成投資建議。';
+ function guInsRow(p){
+   const val=p.sh*p.px, v=GUV(val), pc=p.pc?((p.px/p.pc-1)*100):null;
+   return {k:p.k,n:p.n,co:p.co+' '+p.role,firm:p.co+'・'+p.role,v:v[0],u:v[1],val:val,pcn:pc==null?0:pc,
+     chg:pc==null?'—':(pc>=0?'+':'')+pc.toFixed(2)+'%',cnt:1,period:p.filed,filed:p.filed,cat:'企業家',ctry:'美國',cik:p.cik,acc:p.acc,
+     ins:p,h:[[p.tk,p.co,100,'','']],x:[]};
+ }
+ let GUINS=[];
  function guFrom(j){
    HPG.length=0;
+   GUINS.forEach(function(p){ HPG.push(guInsRow(p)) });
    if(j&&j.g&&j.g.length){ j.g.forEach(function(g){
      const v=GUV(g.eq||g.total), pc=g.peq?((g.eq/g.peq-1)*100):g.ptot?((g.total/g.ptot-1)*100):null;
-     HPG.push({k:g.k,n:g.n,co:g.firm+'・'+GUQ(g.period),firm:g.firm,v:v[0],u:v[1],
+     HPG.push({k:g.k,n:g.n,co:g.firm+'・'+GUQ(g.period),firm:g.firm,v:v[0],u:v[1],val:+(g.eq||g.total)||0,pcn:pc==null?0:pc,
        chg:pc==null?'—':(pc>=0?'+':'')+pc.toFixed(1)+'%',cnt:g.cnt,period:g.period,filed:g.filed,cat:g.cat,ctry:g.ctry,cik:g.cik,acc:g.acc,
        nNew:g.nNew,nAdd:g.nAdd,nCut:g.nCut,nExit:g.nExit,
        x:(g.x||[]).map(function(e){return [e.t||'',e.z||e.nm,GUV(e.v).join(' ')]}),
@@ -5230,12 +5244,26 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
        h:g.h.map(function(x){const c=x.chg==='新增'?['新建倉','up']:x.chg==='加碼'?['加碼','up']:x.chg==='減碼'?['減碼','dn']:['持平',''];return ['',x.z||x.n,x.w,c[0],c[1]]})});
    }) }
  }
- let GUP=null;
+ let GUP=null, GUJ=null;
+ async function guInsFetch(){
+   try{ const r=await fetch('https://raw.githubusercontent.com/Gosu1-66/trading-su/insider-data/ins/insider.json?t='+Math.floor(Date.now()/6e4)); if(r.ok){ const d=await r.json(); if(d&&d.p&&d.p.length) GUINS=d.p } }catch(e){}
+ }
+ /* 名人股價每 2 分鐘重抓一次，畫面開著就跟著更新 */
+ setInterval(async function(){
+   if(!GUJ&&!GUINS.length)return;
+   const vis=(el('#hpGA')&&el('#hpGA').classList.contains('on'))||(document.getElementById('v-guru')&&document.getElementById('v-guru').offsetParent);
+   if(!vis)return;
+   await guInsFetch(); guFrom(GUJ);
+   try{ if(el('#hpGA')&&el('#hpGA').classList.contains('on')) hpGuruList() }catch(e){}
+   try{ window.suGuruDesk&&window.suGuruDesk() }catch(e){}
+ },120000);
  function guLoad(){
    if(GUP)return GUP;
    GUP=(async function(){
      let j=null;
+     const ip=guInsFetch();
      try{ const r=await fetch('https://raw.githubusercontent.com/Gosu1-66/trading-su/guru-data/guru/guru.json?t='+Math.floor(Date.now()/36e5)); if(r.ok) j=await r.json() }catch(e){}
+     await ip; GUJ=j;
      if(!j||!j.g||!j.g.length){ try{ const r=await fetch('data/13f.json?t='+Math.floor(Date.now()/36e5)); if(r.ok) j=await r.json() }catch(e){} }
      guFrom(j); return HPG;
    })();
@@ -5258,8 +5286,11 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
  }
  function hpMono(n){ var s=(n||'').replace(/[・·．.\s]/g,''); if(/^[A-Za-z]/.test(s))return s.charAt(0).toUpperCase()||'S'; return s.slice(0,2)||'S' }
  function hpHue(i){ var h=(i*47+205)%360; return 'background:linear-gradient(150deg,hsl('+h+' 16% 34%),hsl('+h+' 20% 21%))' }
- var GUFL={buffett:'berkshire-hathaway',ackman:'pershing-square-holding',wood:'ark-etf-tr',icahn:'icahn-enterprises',nvidia:'nvidia',gayner:'markel',watsa:'fairfax-financial',marks:'brookfield'};
- function hpPhoto(i){ var g=HPG[i]; if(!g)return ''; return GUPH[g.k]||(GUFL[g.k]?'https://s3-symbol-logo.tradingview.com/'+GUFL[g.k]+'--big.svg':'') }
+ /* 網站內建照片：放在 img/guru/<代號>.jpg，名單寫在這裡（照片由站長提供） */
+ var GUIMG=[];
+ function hpPhoto(i){ var g=HPG[i]; if(!g)return ''; return GUPH[g.k]||(GUIMG.indexOf(g.k)>=0?'img/guru/'+g.k+'.jpg':'') }
+ function hpBadge(i,sz){ var g=HPG[i]; if(!g||!g.ins)return ''; var t=g.ins.tk, id=(typeof TVL!=='undefined'&&TVL[t]);
+   var b=Math.round(sz*0.42); return id?'<img class="hp-bdg" src="https://s3-symbol-logo.tradingview.com/'+id+'.svg" alt="" style="width:'+b+'px;height:'+b+'px">':'' }
 
  function hpAva(i,sz){
    var g=HPG[i], src=hpPhoto(i);
@@ -5267,6 +5298,8 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
      +'<i class="hp-mono" style="width:'+sz+'px;height:'+sz+'px;font-size:'+(sz>45?15:12)+'px;'+hpHue(i)+'">'+hpMono(g.n)+'</i>'
      +(src?'<img class="hp-ph" src="'+src+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':'')
      +'</span>';
+ }
+ function hpAvaB(i,sz){ var b=hpBadge(i,sz); return b?'<span class="hp-avw">'+hpAva(i,sz)+b+'</span>':hpAva(i,sz);
  }
  function hpGuruCards(){
    const box=document.querySelector('#hp .hp-scroll'); if(!box)return;
@@ -5278,7 +5311,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
      }).join('');
      const up=g.chg.charAt(0)!=='-';
      return '<div class="hp-guru" data-g="'+i+'">'
-       +'<div class="hp-gu">'+hpAva(i,38)+'<div><b>'+g.n+'</b><em>'+g.co+'</em></div></div>'
+       +'<div class="hp-gu">'+hpAvaB(i,38)+'<div><b>'+g.n+'</b><em>'+g.co+'</em></div></div>'
        +'<div class="hp-hold"><em>持倉</em><b>'+g.v+'</b> '+g.u+' <span class="'+(g.chg==='—'?'':up?'up':'dn')+'">'+g.chg+'</span></div>'
        +hd+'</div>';
    }).join('');
@@ -5288,9 +5321,10 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
  function hpGuruOrder(k){
    const idx=HPG.map(function(g,i){return i});
    const num=function(s){ return parseFloat(String(s).replace(/[^0-9.\-]/g,''))||0 };
-   if(k==='cap') idx.sort(function(a,b){return num(HPG[b].v)-num(HPG[a].v)});
-   else if(k==='gain') idx.sort(function(a,b){return num(HPG[b].chg)-num(HPG[a].chg)});
-   else if(k==='loss') idx.sort(function(a,b){return num(HPG[a].chg)-num(HPG[b].chg)});
+   if(k==='cap') idx.sort(function(a,b){return (HPG[b].val||num(HPG[b].v))-(HPG[a].val||num(HPG[a].v))});
+   else if(k==='gain') idx.sort(function(a,b){return (HPG[b].pcn||0)-(HPG[a].pcn||0)});
+   else if(k==='loss') idx.sort(function(a,b){return (HPG[a].pcn||0)-(HPG[b].pcn||0)});
+   else if(k==='date') idx.sort(function(a,b){return String(HPG[b].filed||'').localeCompare(String(HPG[a].filed||''))});
    else if(k==='name') idx.sort(function(a,b){return HPG[a].n.localeCompare(HPG[b].n,'zh-Hant')});
    return idx;
  }
@@ -5299,8 +5333,8 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
    const idx=hpGuruOrder(GASORT);
    box.innerHTML=idx.map(function(i){
      const g=HPG[i], up=g.chg.charAt(0)!=='-';
-     return '<div class="grow2" data-gg="'+i+'"><div class="ga">'+hpAva(i,40)+'</div>'
-       +'<div class="gt"><b>'+g.n+'</b><em>'+g.co.replace(/・2026 Q3$/,'')+'</em></div>'
+     return '<div class="grow2" data-gg="'+i+'"><div class="ga">'+hpAvaB(i,40)+'</div>'
+       +'<div class="gt"><b>'+g.n+'</b><em>'+(g.ins?g.co:g.co.replace(/・\d{4} Q\d$/,''))+'</em></div>'
        +'<div class="gv2"><b>'+g.v+'</b><em class="'+(up?'up':'dn')+'">'+g.chg+'</em></div><span class="gc2">›</span></div>';
    }).join('')+'<div class="gnote">'+HPGNOTE+'</div>';
    const sb=el('#hpGA .gsort');
@@ -5314,7 +5348,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
      m.querySelector('.in').innerHTML=
        '<div class="ghd"><button data-gx="1">‹</button><b>名人持倉</b><span class="cnt">'+HPG.length+' 位</span></div>'
       +'<div class="gsort">'
-      +'<button data-s="rank">影響力</button><button data-s="cap">市值</button><button data-s="gain">季增</button><button data-s="loss">季減</button><button data-s="name">名字</button>'
+      +'<button data-s="rank">預設</button><button data-s="cap">市值</button><button data-s="gain">漲幅</button><button data-s="loss">跌幅</button><button data-s="date">最新申報</button><button data-s="name">名字</button>'
       +'</div><div class="glist"></div>';
    }
    hpGuruList();
@@ -5331,6 +5365,21 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
    const g=HPG[i]; if(!g)return;
    let m=el('#hpGD');
    if(!m){ m=document.createElement('div'); m.id='hpGD'; m.innerHTML='<div class="in"></div>'; document.body.appendChild(m) }
+   if(g.ins){ const p=g.ins, pc=g.pcn, sh=p.sh>=1e8?(p.sh/1e8).toFixed(2)+' 億股':(p.sh/1e4).toFixed(0)+' 萬股';
+     const tt=p.pt?new Date(p.pt*1000).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+     const url='https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK='+p.cik+'&type=4&owner=only';
+     m.querySelector('.in').innerHTML=
+       '<div class="ghd"><button data-gx="1">‹</button><b>名人持倉</b></div>'
+      +'<div class="ghero"><div class="gph" data-gph="1" title="點一下換成你自己的照片">'+hpAva(i,64)+'<i>換照片</i></div><div><b>'+g.n+'</b><em>'+g.firm+'</em><em>最新申報 '+p.filed+'（Form '+p.form+'）</em></div></div>'
+      +'<div class="gstat"><div><em>持股市值</em><b>'+g.v+'<small>'+g.u+'</small></b></div>'
+      +'<div><em>今日</em><b class="'+(pc>=0?'up':'dn')+'">'+g.chg+'</b></div>'
+      +'<div><em>持股</em><b style="font-size:15px">'+sh+'</b></div></div>'
+      +'<div class="glab">持有股票<span>點代碼可切到圖表</span></div>'
+      +'<div class="grow" data-hk="'+p.tk+'"><div><div class="gk">'+p.tk+'</div><div class="gn">'+p.co+'</div></div><div><div class="gv">$'+p.px.toFixed(2)+'</div><div class="gc '+(pc>=0?'up':'dn')+'">'+(tt?'報價 '+tt:'')+'</div></div><div class="gbar"><u style="width:100%"></u></div></div>'
+      +'<div class="gnote">'+HPINOTE+' <a href="'+url+'" target="_blank" rel="noopener">看 SEC 原始申報 ›</a></div>'
+      +(GUPH[g.k]?'<button class="gbtn" data-gdel="1">移除我上傳的照片</button>':'')
+      +'<button class="gbtn" data-gx="1">關閉</button>';
+   } else {
    const max=Math.max.apply(null,g.h.map(function(x){return x[2]}).concat([1]));
    const rows=g.h.map(function(x){
      return '<div class="grow" data-hk="'+x[0]+'">'
@@ -5353,6 +5402,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
     +'<div class="gnote">'+HPGNOTE+' <a href="'+url+'" target="_blank" rel="noopener">看 SEC 原始申報 ›</a></div>'
     +(GUPH[g.k]?'<button class="gbtn" data-gdel="1">移除我上傳的照片</button>':'')
     +'<button class="gbtn" data-gx="1">關閉</button>';
+   }
    m.classList.add('on'); m.scrollTop=0;
    m.onclick=function(e){
      if(e.target.closest('[data-gx]')){ m.classList.remove('on'); return }
@@ -5364,7 +5414,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
      try{ hset(k); hfClose(); hpToast('已切到 '+k)}catch(x){ hpToast('這個商品暫時沒有報價') }
    };
  }
- window.SUGU={load:guLoad,list:HPG,ava:hpAva,open:hpGuruOpen,q:GUQ};
+ window.SUGU={load:guLoad,list:HPG,ava:hpAvaB,open:hpGuruOpen,q:GUQ,order:hpGuruOrder};
  (function(){
    const sc=document.querySelector('#hp .hp-scroll'); if(!sc)return;
    let sx=0,sy=0,skip=false;
