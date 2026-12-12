@@ -1,0 +1,40 @@
+name: 名人持股（SEC 內部人申報＋即時股價）
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['scripts/insider.py', '.github/workflows/insider.yml']
+permissions:
+  contents: write
+concurrency:
+  group: insider
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 取回申報快取
+        run: |
+          mkdir -p /tmp/ins/ins
+          curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/insider-data/ins/f4cache.json" -o /tmp/ins/ins/f4cache.json || true
+      - name: 抓 SEC 與股價
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
+        run: python scripts/insider.py /tmp/ins/ins
+      - name: 推到 insider-data 分支
+        run: |
+          cd /tmp/ins
+          git init -q -b insider-data
+          git config user.name "trading-su-bot"
+          git config user.email "trading-su-bot@users.noreply.github.com"
+          git add -A
+          git commit -qm "insider $(date -u +'%Y-%m-%d %H:%M')"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" insider-data
