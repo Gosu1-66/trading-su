@@ -90,7 +90,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .row.cur::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ac)}
 .row .s{display:flex;align-items:center;gap:6px;overflow:hidden;white-space:nowrap}
 .row .s em{font-style:normal;overflow:hidden;text-overflow:ellipsis;font-size:13px}
-.cn{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;position:relative;overflow:hidden;line-height:1}.cn.sm{font-size:7px;letter-spacing:-.3px}.cn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff}
+.cn{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;position:relative;overflow:hidden;line-height:1}.cn.sm{font-size:7px;letter-spacing:-.3px}.cn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:transparent}.cn.ok{color:transparent}.cn img.gly{inset:14%;width:72%;height:72%;object-fit:contain;border-radius:0}.cn img.sq{background:#fff}
 .star{border:0;background:none;color:var(--mu);cursor:pointer;padding:0;font-size:13px;width:14px;flex:none}
 .star.on{color:#f7a600}
 .p{border-radius:3px;padding:1px 3px}
@@ -464,7 +464,7 @@ nav{display:none}
 .lyg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:6px 12px}.ly{height:34px;border:1px solid var(--ln);border-radius:6px;background:var(--bg);cursor:pointer}.ly.on{border-color:var(--ac);color:var(--ac)}
 .kb{float:right;color:var(--mu);font-size:11px;margin-left:12px}#tFly hr,.menu hr{border:0;border-top:1px solid var(--ln);margin:4px 0}
 .lg u{text-decoration:none;pointer-events:auto;cursor:pointer;border-radius:3px}.lg u:hover{background:var(--hv)}
-.flg{border:0;background:none;padding:0;width:12px;font-size:11px;cursor:pointer;flex:none}.row:hover .flg[style*="transparent"]{color:var(--mu)!important}
+.flg{border:0;background:none;padding:0;width:12px;font-size:11px;cursor:pointer;flex:none;display:grid;place-items:center}.row:hover .flg[style*="transparent"]{color:var(--mu)!important}
 .grpT.sec{display:flex;justify-content:space-between;font-weight:600;color:var(--tx)}
 .dwr{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--ln);font-size:12px}
 .al.cur{background:var(--hv)}.qs{grid-template-columns:90px minmax(0,1fr)!important}
@@ -880,16 +880,18 @@ const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
 const FLAG={USD:'us',EUR:'eu',JPY:'jp',GBP:'gb',AUD:'au',NZD:'nz',CAD:'ca',CHF:'ch',CNY:'cn',HKD:'hk',SGD:'sg',KRW:'kr',TWD:'tw',MXN:'mx',ZAR:'za',TRY:'tr',SEK:'se',NOK:'no'};
 const ICOL={GOLD:['#f5c542','金'],XAU:['#f5c542','金'],XAUT:['#f5c542','金'],PAXG:['#f5c542','金'],MGC:['#f5c542','金'],GC:['#f5c542','金'],SILVER:['#b8bcc6','銀'],XAG:['#b8bcc6','銀'],XAGUSD:['#b8bcc6','銀'],CL:['#3d3d3d','油'],USOIL:['#3d3d3d','油'],BRENTOIL:['#3d3d3d','油'],COPPER:['#c56b3a','銅'],NATGAS:['#2a7de1','氣'],PLATINUM:['#9aa3ad','鉑'],PALLADIUM:['#8f98a3','鈀'],
  XYZ100:['#1e88e5','100'],NDX100:['#1e88e5','100'],NDX:['#1e88e5','100'],MNQ:['#1e88e5','100'],NQ:['#1e88e5','100'],SP500:['#e53935','500'],SPX:['#e53935','500'],MES:['#e53935','500'],ES:['#e53935','500'],M2K:['#8e24aa','2K'],VIX:['#ff7043','VIX'],DXY:['#2e7d32','$'],TWII:['#c62828','台'],JP225:['#c62828','日'],KR200:['#1565c0','韓']};
+const SPOT=new Set('0xbtc 1inch 2give aave abt act actn ada add adx ae aeon aeur agi agrs aion algo amb amp ampl ankr ant ape apex appc ardr arg ark arn arnx ary ast atlas atm atom audr aury auto avax aywa bab bal band bat bay bcbc bcc bcd bch bcio bcn bco bcpt bdl beam bela bix blcn blk block blz bnb bnt bnty booty bos bpt bq brd bsd bsv btc btcd btch btcp btcz btdx btg btm bts btt btx burst bze call cc cdn cdt cenz chain chat chips chsb chz cix clam cloak cmm cmt cnd cnx cny cob colx comp coqui cred crpt crv crw cs ctr ctxc cvc d dai dash dat data dbc dcn dcr deez dent dew dgb dgd dlt dnt dock doge dot drgn drop dta dth dtr ebst eca edg edo edoge ela elec elf elix ella emb emc emc2 eng enj entrp eon eop eos eqli equa etc eth ethos etn etp eur evx exmo exp fair fct fida fil fjc fldc flo flux fsn ftc fuel fun game gas gbp gbx gbyte generic gin glxt gmr gmt gno gnt gold grc grin grs grt gsc gto gup gusd gvt gxs gzr hight hns hodl hot hpb hsr ht html huc husd hush icn icp icx ignis ilk ink ins ion iop iost iotx iq itc jnt jpy kcs kin klown kmd knc krb ksm lbc lend leo link lkk loom lpt lrc lsk ltc lun maid mana matic max mcap mco mda mds med meetone mft miota mith mkr mln mnx mnz moac mod mona msr mth mtl music mzc nano nas nav ncash ndz nebl neo neos neu nexo ngc nio nkn nlc2 nlg nmc nmr npxs ntbc nuls nxs nxt oax ok omg omni one ong ont oot ost ox oxt oxy part pasc pasl pax paxg pay payx pink pirl pivx plr poa poe polis poly pot powr ppc ppp ppt pre prl pungo pura qash qiwi qlc qnt qrl qsp qtum r rads rap ray rcn rdd rdn ren rep repv2 req rhoc ric rise rlc rpx rub rvn ryo safe safemoon sai salt san sand sbd sberbank sc ser shift sib sin skl sky slr sls smart sngls snm snt snx soc sol spacehbit spank sphtx srn stak start steem storj storm stox stq strat stx sub sumo sushi sys taas tau tbx tel ten tern tgch theta tix tkn tks tnb tnc tnt tomo tpay trig trtl trx tusd tzc ubq uma uni unity usd usdc usdt utk veri vet via vib vibe vivo vrc vrsc vtc vtho wabi wan waves wax wbtc wgr wicc wings wpr wtc x xas xbc xbp xby xcp xdn xem xin xlm xmcc xmg xmo xmr xmy xp xpa xpm xpr xrp xsg xtz xuc xvc xvg xzc yfi yoyow zcl zec zel zen zest zil zilla zrx'.split(' '));
 function icoSrc(k){const m=meta(k),e=ex(k);let b=m.b.toUpperCase();const L=[];
  if(m.cat==='fx'){const f=FLAG[b];if(f)L.push(`https://flagcdn.com/w80/${f}.png`);return L}
  if(ICOL[b])return L;
- if(e==='YAHOO'){if(m.cat==='tw')L.push(`https://financialmodelingprep.com/image-stock/${sy(k)}.TW.png`);else if(m.cat==='stk')L.push(`https://financialmodelingprep.com/image-stock/${b}.png`);else if(b==='BTC1')L.push('https://static.okx.com/cdn/oksupport/asset/currency/icon/btc.png');return L}
- if(m.cat==='stk'||m.cat==='tw'){const t=b.replace(/^TW/,'');L.push(`https://financialmodelingprep.com/image-stock/${b==='GOOGL'?'GOOGL':t}.png`);return L}
- if(m.cat==='crypto'){b=b.replace(/^(1000000|1000|10000|100)(?=[A-Z])/,'').replace(/^K(?=[A-Z]{3,})/,'').toLowerCase();L.push(`https://static.okx.com/cdn/oksupport/asset/currency/icon/${b}.png`,`https://assets.coincap.io/assets/icons/${b}@2x.png`)}
+ if(e==='YAHOO'){if(m.cat==='tw')L.push(`https://financialmodelingprep.com/image-stock/${sy(k)}.TW.png`);else if(m.cat==='stk')L.push(`https://cdn.jsdelivr.net/gh/nvstly/icons@main/ticker_icons/${b}.png`,`https://financialmodelingprep.com/image-stock/${b}.png`);else if(b==='BTC1')L.push('https://static.okx.com/cdn/oksupport/asset/currency/icon/btc.png');return L}
+ if(m.cat==='stk'||m.cat==='tw'){const t=b.replace(/^TW/,'');if(m.cat==='stk')L.push(`https://cdn.jsdelivr.net/gh/nvstly/icons@main/ticker_icons/${t.replace(/\./g,'_')}.png`);L.push(`https://financialmodelingprep.com/image-stock/${b==='GOOGL'?'GOOGL':t}.png`);return L}
+ if(m.cat==='crypto'){b=b.replace(/^(1000000|1000|10000|100)(?=[A-Z])/,'').replace(/^K(?=[A-Z]{3,})/,'').toLowerCase();if(SPOT.has(b))L.push(`https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/${b}.svg`);L.push(`https://cdn.jsdelivr.net/gh/nvstly/icons@main/crypto_icons/${b.toUpperCase()}.png`,`https://static.okx.com/cdn/oksupport/asset/currency/icon/${b}.png`,`https://assets.coincap.io/assets/icons/${b}@2x.png`)}
  return L}
+window.icoOk=img=>{const s=img.src,p=img.parentNode;if(!p)return;p.classList.add('ok');if(s.includes('/svg/color/'))img.className='full';else if(s.includes('nvstly')||s.includes('okx.com')||s.includes('coincap')){img.className='gly';p.style.background='#2a2e39'}else img.className='sq'};
 window.icoErr=img=>{const n=(img.dataset.alt||'').split('|').filter(Boolean);if(n.length){img.dataset.alt=n.slice(1).join('|');img.src=n[0]}else img.remove()};
 const coin=k=>{const m=meta(k),b=m.b.toUpperCase(),c=ICOL[b],L=icoSrc(k);const t=c?c[1]:m.cat==='tw'&&m.zh?m.zh.slice(0,1):b.replace(/^\d{3,}(?=[A-Z])/,'').slice(0,1);
- return `<span class="cn${c&&c[1].length>1?' sm':''}" style="background:${c?c[0]:`hsl(${hue(b)} 55% 45%)`}">${t}${L.length?`<img src="${L[0]}" data-alt="${L.slice(1).join('|')}" onerror="icoErr(this)" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</span>`};
+ return `<span class="cn${c&&c[1].length>1?' sm':''}" style="background:${c?c[0]:`hsl(${hue(b)} 55% 45%)`}">${t}${L.length?`<img src="${L[0]}" data-alt="${L.slice(1).join('|')}" onerror="icoErr(this)" onload="icoOk(this)" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</span>`};
 
 const bar=r=>({time:Math.floor(+r[0]/1000)+TZ,open:+r[1],high:+r[2],low:+r[3],close:+r[4],volume:+r[5]});
 async function J(u,o){const r=await fetch(u,o);if(!r.ok)throw new Error(r.status);return r.json()}
@@ -1779,7 +1781,17 @@ function attachDrag(r){
    addEventListener('pointermove',mv);addEventListener('pointerup',up);return}
   if(mode)return;
   let h=hitD(r,p.x,p.y);
-  if(!h){if(sel){sel=null;selUI();R.forEach(sched)}return}
+  if(!h){if(sel){sel=null;selUI();R.forEach(sched)}
+   /* 照 TV：在圖上按住左鍵可以上下左右自由拖動（左右交給圖表本身，上下在這裡處理，拖了就關掉自動縮放） */
+   let ps=null,vr=null,ph=0,y0=e.clientY,on=false,lg=false,inv=false;
+   try{ps=r.chart.priceScale(PS());const o=ps.options();lg=o.mode===1||o.mode===2;inv=!!o.invertScale;ph=r.chart.panes()[0].getHeight()}catch(x){}
+   if(!ps||!ph||p.y>ph)return;
+   const f=v=>lg?Math.log(Math.max(v,1e-12)):v,g=v=>lg?Math.exp(v):v;
+   const mv=ev=>{const dy=ev.clientY-y0;if(!on){if(Math.abs(dy)<4)return;on=true;try{vr=ps.getVisibleRange();if(ps.options().autoScale)ps.applyOptions({autoScale:false});vr=ps.getVisibleRange()||vr}catch(x){}y0=ev.clientY;return}
+    if(!vr)return;const a=f(vr.from),b=f(vr.to),d=(b-a)*dy/ph*(inv?-1:1);try{ps.setVisibleRange({from:g(a+d),to:g(b+d)})}catch(x){}sched(r)};
+   const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};
+   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+   return}
   sel={k,id:h.d.id};selUI();sched(r);if(S.lockD||h.d.lk){e.stopPropagation();return}
   /* 照 TV：按住 Ctrl 拖曳＝複製一條再拖 */
   if((e.ctrlKey||e.metaKey)&&h.j<0){snap(k);const c=JSON.parse(JSON.stringify(h.d));c.id=rid();S.draws[k].push(c);h={...h,d:c};sel={k,id:c.id};selUI()}
@@ -1854,7 +1866,7 @@ function fillRow(el,t){
  c[2].textContent=t?fmt(t.ch,t.p):'—';c[2].className='ch '+cl;
  c[3].textContent=t?t.c.toFixed(2)+'%':'—';c[3].className='ch '+cl}
 function row(k){const t=T[k],cur=k===S.panes[S.active]?.sym,up=t&&t.c>=0,cl=t?(up?'up':'dn'):'';
- return `<div class="row${cur?' cur':''}" data-k="${k}"><span class="s"><button class="flg" data-flag="${k}" style="color:${S.flags?.[k]||'transparent'}" title="旗標">⚑</button>${coin(k)}<em>${nm(k)}</em>${ex(k)==='YAHOO'?'<sup class="dly" title="延遲報價">D</sup>':''}</span><span class="p">${t?fmt(t.p):'—'}</span><span class="ch ${cl}">${t?fmt(t.ch,t.p):'—'}</span><span class="ch ${cl}">${t?t.c.toFixed(2)+'%':'—'}</span></div>`}
+ return `<div class="row${cur?' cur':''}" data-k="${k}"><span class="s"><button class="flg" data-flag="${k}" style="color:${S.flags?.[k]||'transparent'}" title="旗標"><svg viewBox="0 0 12 14" width="10" height="12"><path d="M1 1h10l-3 4.5L11 10H1z" fill="currentColor"/></svg></button>${coin(k)}<em>${nm(k)}</em>${ex(k)==='YAHOO'?'<sup class="dly" title="延遲報價">D</sup>':''}</span><span class="p">${t?fmt(t.p):'—'}</span><span class="ch ${cl}">${t?fmt(t.ch,t.p):'—'}</span><span class="ch ${cl}">${t?t.c.toFixed(2)+'%':'—'}</span></div>`}
 function regVis(root){for(const el of root.querySelectorAll('.row[data-k]')){const k=el.dataset.k;if(!VIS.has(k))VIS.set(k,[]);VIS.get(k).push(el)}}
 function renderLists(){
  VIS.clear();
@@ -3285,7 +3297,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797001749';
+const BUILD='1797069084';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
