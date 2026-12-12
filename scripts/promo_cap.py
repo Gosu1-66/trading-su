@@ -40,31 +40,37 @@ async def group(pg, name, picks, tag):
         await pg.select_option('#patSel', v)
         await pg.wait_for_timeout(700)
         await snap(pg, f'{tag}_tpl_{picks.index(want)}', clip)
-    v = next((o[0] for o in opts if o[1] == picks[0]), None)
-    if v is not None:
+    tries = [o[1] for o in opts if o[0]] if tag == 'harm' else [picks[0]]
+    for want in tries:
+        v = next((o[0] for o in opts if o[1] == want), None)
         await pg.select_option('#patSel', v)
         await pg.wait_for_timeout(500)
-    await pg.evaluate("()=>document.querySelector('#pGo').click()")
-    for i in range(30):
-        await pg.wait_for_timeout(700)
-        await snap(pg, f'{tag}_scan', clip)
-        t = await pg.locator('#pProg').inner_text()
-        if t.startswith('找完了'):
+        await pg.evaluate("()=>document.querySelector('#pGo').click()")
+        for i in range(30):
+            await pg.wait_for_timeout(700)
+            await snap(pg, f'{tag}_scan', clip)
+            t = await pg.locator('#pProg').inner_text()
+            if t.startswith('找完了'):
+                break
+        ok = await pg.evaluate("()=>[...document.querySelectorAll('#pRes .res')].slice(0,4).some(x=>x.innerText.includes('比例符合'))")
+        print('try', want, ok)
+        info[tag + '_pick'] = want
+        if ok or tag != 'harm':
             break
     info[tag + '_prog'] = await pg.locator('#pProg').inner_text()
     await pg.wait_for_timeout(500)
     await snap(pg, f'{tag}_res', await boxclip(pg))
     info[tag + '_res'] = await pg.evaluate("()=>[...document.querySelectorAll('#pRes .res')].slice(0,6).map(x=>x.innerText)")
-    for idx in range(3):
+    for idx in range(4):
         try:
             if idx:
                 await pg.evaluate("()=>document.querySelector('#bPat').click()")
-                await pg.wait_for_timeout(800)
+                await pg.wait_for_timeout(1200)
             await pg.locator('#pRes .res').nth(idx).click()
             for i in range(10):
-                await pg.wait_for_timeout(300)
+                await pg.wait_for_timeout(400)
                 await snap(pg, f'{tag}_mark{idx}')
-            await pg.wait_for_timeout(2500)
+            await pg.wait_for_timeout(6000)
             await snap(pg, f'{tag}_markF{idx}')
         except Exception as e:
             print('mark', tag, idx, e)
@@ -120,6 +126,7 @@ async def main():
         pg = await c.new_page()
         await pg.goto(URL + '?promo=4', wait_until='networkidle', timeout=90000)
         await pg.wait_for_timeout(12000)
+        await snap(pg, 'm_home')
         try:
             await pg.evaluate("async()=>{await SUGU.load();SUGU.all('cap')}")
             await pg.wait_for_timeout(3000)
