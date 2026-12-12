@@ -41,7 +41,7 @@ def get(url, hd, raw=False, tries=3):
     for i in range(tries):
         try:
             time.sleep(0.15)
-            with urllib.request.urlopen(urllib.request.Request(url, headers=hd), timeout=30) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=hd), timeout=20) as r:
                 b = r.read()
                 return b if raw else json.loads(b.decode())
         except Exception as e:
@@ -126,6 +126,8 @@ def main():
         for acc, f, fd, doc in subs[cik]:
             if acc in cache:
                 continue
+            if time.time() - now > 18 * 60:  # 每次最多讀 18 分鐘，剩下的下次再讀
+                break
             fn = doc.split('/')[-1]
             b = get(f'https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace("-", "")}/{fn}', SEC, raw=True)
             if not b:
@@ -136,7 +138,7 @@ def main():
             except Exception as e:
                 print('bad xml', acc, e)
                 cache[acc] = {'o': [], 'l': {}}
-    json.dump(cache, open(cp, 'w'), separators=(',', ':'))
+        json.dump(cache, open(cp, 'w'), separators=(',', ':'))
 
     out = []
     for key, zhn, co, role, cik, tk, must in PEOPLE:
