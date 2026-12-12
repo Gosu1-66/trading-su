@@ -464,6 +464,16 @@ nav{display:none}
 .lyg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:6px 12px}.ly{height:34px;border:1px solid var(--ln);border-radius:6px;background:var(--bg);cursor:pointer}.ly.on{border-color:var(--ac);color:var(--ac)}
 .kb{float:right;color:var(--mu);font-size:11px;margin-left:12px}#tFly hr,.menu hr{border:0;border-top:1px solid var(--ln);margin:4px 0}
 .lg u{text-decoration:none;pointer-events:auto;cursor:pointer;border-radius:3px}.lg u:hover{background:var(--hv)}
+#flPal{position:fixed;z-index:9999;display:none;gap:6px;align-items:center;padding:6px 8px;background:#1e1e1e;border:1px solid #333;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+#flPal .flc{width:20px;height:20px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--c);position:relative}
+#flPal .flc:hover{transform:scale(1.12)}
+#flPal .flc.on{background:transparent;box-shadow:inset 0 0 0 2px var(--c)}
+#flPal .flc.on::after{content:'';position:absolute;inset:5px;border-radius:50%;background:var(--c)}
+[data-th=light] #flPal{background:#fff;border-color:#e0e3eb}
+.snm{display:flex;align-items:center;gap:6px;min-width:0}
+.sflg{border:0;background:none;padding:2px;cursor:pointer;display:grid;place-items:center;opacity:0;flex:none}
+.sr:hover .sflg,.sflg.on{opacity:1}
+@media (hover:none){.sflg{opacity:1}}
 .flg{border:0;background:none;padding:0;width:12px;font-size:11px;cursor:pointer;flex:none;display:grid;place-items:center}.row:hover .flg[style*="transparent"]{color:var(--mu)!important}
 .grpT.sec{display:flex;justify-content:space-between;font-weight:600;color:var(--tx)}
 .dwr{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--ln);font-size:12px}
@@ -1900,7 +1910,7 @@ function renderSrch(soft){
   if(q&&A.b===B.b)return(mk(a)>mk(b)?1:mk(a)<mk(b)?-1:0)||ei(a)-ei(b);return(T[b].v||0)-(T[a].v||0)});
  const total=ks.length;ks=ks.slice(0,150);
  const hl=s=>{s=String(s);if(!q)return s;const i=s.toUpperCase().indexOf(q);return i<0?s:s.slice(0,i)+'<em>'+s.slice(i,i+q.length)+'</em>'+s.slice(i+q.length)};
- $('#sList').innerHTML=ks.map(k=>{const w=S.watch.includes(k),m=meta(k),e=ex(k);return `<div class="sr" data-k="${k}">${coin(k)}<div class="sm"><b>${hl(m.d)}</b><div class="sl2"><span class="sd">${hl(m.desc)}</span><i class="sbg">${typ(k)}</i></div></div><span class="se"><span class="sen">${EXN[e]}</span>${exLogo(e)}</span><button class="xb sa${w?' on':''}" data-add="${k}" aria-label="加入自選">${w?'✓':'＋'}</button></div>`}).join('')||`<p class="pad mu">${polled?'找不到符合的商品':'行情載入中…'}</p>`;
+ $('#sList').innerHTML=ks.map(k=>{const w=S.watch.includes(k),m=meta(k),e=ex(k);return `<div class="sr" data-k="${k}">${coin(k)}<div class="sm"><div class="snm"><b>${hl(m.d)}</b><button class="sflg${S.flags?.[k]?' on':''}" data-sflag="${k}" title="旗標" style="color:${S.flags?.[k]||'#8c8c8c'}"><svg viewBox="0 0 12 14" width="11" height="13"><path d="M1 1h10l-3 4.5L11 10H1z" fill="${S.flags?.[k]?'currentColor':'none'}" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></button></div><div class="sl2"><span class="sd">${hl(m.desc)}</span><i class="sbg">${typ(k)}</i></div></div><span class="se"><span class="sen">${EXN[e]}</span>${exLogo(e)}</span><button class="xb sa${w?' on':''}" data-add="${k}" aria-label="加入自選">${w?'✓':'＋'}</button></div>`}).join('')||`<p class="pad mu">${polled?'找不到符合的商品':'行情載入中…'}</p>`;
  $('#sFoot').textContent=EXO.map(e=>EXN[e]).join(' · ')+' · '+Object.keys(T).length.toLocaleString()+' 個商品'+(total>150?`（顯示前 150 個，共 ${total.toLocaleString()} 個符合）`:'');
 }
 
@@ -2085,12 +2095,12 @@ $$('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove
 $$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on')}));
 $('#rail').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)setTab(b.dataset.t)});
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)setView(b.dataset.v)});
-$('#wl').addEventListener('click',e=>{const ws=e.target.closest('[data-wsec]');if(ws&&!e.target.closest('[data-wrm]')){const k=ws.dataset.wsec;S.wcol[k]=!S.wcol[k];save();renderLists();return}const fl=e.target.closest('[data-flag]');if(fl){e.stopPropagation();const k=fl.dataset.flag,cur=S.flags[k],i=cur?FLC.indexOf(cur):-1;if(i>=FLC.length-1)delete S.flags[k];else S.flags[k]=FLC[i+1];save();renderLists();return}const wr=e.target.closest('[data-wrm]');if(wr){S.watch.splice(S.watch.indexOf(wr.dataset.wrm),1);save();renderLists();return}const r=e.target.closest('.row');if(r)setSym(r.dataset.k)});
+$('#wl').addEventListener('click',e=>{const ws=e.target.closest('[data-wsec]');if(ws&&!e.target.closest('[data-wrm]')){const k=ws.dataset.wsec;S.wcol[k]=!S.wcol[k];save();renderLists();return}const fl=e.target.closest('[data-flag]');if(fl){e.stopPropagation();flagPick(fl,fl.dataset.flag);return}const wr=e.target.closest('[data-wrm]');if(wr){S.watch.splice(S.watch.indexOf(wr.dataset.wrm),1);save();renderLists();return}const r=e.target.closest('.row');if(r)setSym(r.dataset.k)});
 $('#det').addEventListener('click',e=>{const o=e.target.closest('[data-ov]');if(o&&window.hpsOpen){window.hpsOpen(o.getAttribute('data-ov'));return}const r=e.target.closest('.exr');if(r)setSym(r.dataset.k)});
 $('#sCat').onclick=e=>{const b=e.target.closest('[data-c]');if(b){sCat=b.dataset.c;renderSrch()}};
 $('#sEx').onclick=e=>{const b=e.target.closest('[data-e]');if(b){sEx=b.dataset.e;renderSrch()}};
 $('#sq').addEventListener('input',()=>renderSrch());
-$('#sList').addEventListener('click',e=>{
+$('#sList').addEventListener('click',e=>{const sf=e.target.closest('[data-sflag]');if(sf){e.stopPropagation();e.preventDefault();flagPick(sf,sf.dataset.sflag);return}
  const a=e.target.closest('[data-add]');
  if(a){const k=a.dataset.add,i=S.watch.indexOf(k);if(i>=0)S.watch.splice(i,1);else S.watch.push(k);save();liveSync();renderLists();return}
  const r=e.target.closest('.sr');if(!r)return;$('#mSrch').classList.remove('on');
@@ -2430,6 +2440,17 @@ function alPrice(k,p){let hit=false;const now=Date.now();for(const a of S.alerts
 /* ---------- 多個觀察清單＋旗標 ---------- */
 S.wls=S.wls||{'觀察清單':S.watch};S.wl=S.wl||Object.keys(S.wls)[0];if(!S.wls[S.wl])S.wls[S.wl]=S.watch;S.watch=S.wls[S.wl];S.flags=S.flags||{};
 const FLC=['#f23645','#2962ff','#089981','#f7a600','#9c27b0','#00bcd4','#e91e63'];
+/* 照 TV：按旗標跳出 7 色選盤，點同色＝取消 */
+function flagPick(a,k){let m=document.getElementById('flPal');if(!m){m=document.createElement('div');m.id='flPal';document.body.appendChild(m);
+ document.addEventListener('pointerdown',e=>{if(m.style.display==='flex'&&!m.contains(e.target)&&!e.target.closest('[data-flag],[data-sflag]'))m.style.display='none'},true);
+ addEventListener('keydown',e=>{if(e.key==='Escape')m.style.display='none'})}
+ if(m.style.display==='flex'&&m._k===k){m.style.display='none';return}
+ m._k=k;const cur=S.flags[k];
+ m.innerHTML=FLC.map(c=>`<button class="flc${c===cur?' on':''}" data-c="${c}" style="--c:${c}" aria-label="旗標顏色"></button>`).join('');
+ m.onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;if(S.flags[k]===c)delete S.flags[k];else S.flags[k]=c;save();m.style.display='none';renderLists();
+  document.querySelectorAll(`[data-sflag="${CSS.escape(k)}"]`).forEach(x=>{const f=S.flags[k];x.classList.toggle('on',!!f);x.style.color=f||'#8c8c8c';const p=x.querySelector('path');if(p)p.setAttribute('fill',f?'currentColor':'none')})};
+ m.style.display='flex';const r=a.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;
+ let x=r.right+6,y=r.top+r.height/2-h/2;if(x+w>innerWidth-6)x=r.left-w-6;m.style.left=Math.max(6,x)+'px';m.style.top=Math.max(6,Math.min(innerHeight-h-6,y))+'px'}
 $('#wName').onclick=e=>{e.stopPropagation();fly($('#wName'),Object.keys(S.wls).map(n=>`<div class="mir"><button class="mi${S.wl===n?' on':''}" data-v="o:${n.replace(/"/g,'')}">${n.replace(/[<>&]/g,'')}（${S.wls[n].length}）</button>${Object.keys(S.wls).length>1?`<button class="star" data-v="x:${n.replace(/"/g,'')}">✕</button>`:''}</div>`).join('')+'<hr><button class="mi" data-v="new">＋ 建立新清單…</button><button class="mi" data-v="ren">重新命名…</button><button class="mi" data-v="sec">＋ 新增分組標題…</button>'+FLC.map(c=>`<button class="mi" data-v="f:${c}"><i class="xd" style="background:${c}"></i>只看這個旗標的商品</button>`).join('').slice(0,0),async v=>{
   if(v.startsWith('o:')){S.wl=v.slice(2);S.watch=S.wls[S.wl]}else if(v.startsWith('x:')){delete S.wls[v.slice(2)];S.wl=Object.keys(S.wls)[0];S.watch=S.wls[S.wl]}
   else if(v==='new'){let n='';try{n=await askP('清單名稱','新清單')}catch(x){}if(!n)return;S.wls[n]=[];S.wl=n;S.watch=S.wls[n]}
@@ -3297,7 +3318,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797075425';
+const BUILD='1797075572';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3915,7 +3936,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lst]');con
 function renderMkt(){const q=($('#q').value||'').trim().toUpperCase(),x=$('#qx').value;let L=Object.keys(T).filter(k=>T[k]&&T[k].p);if(x)L=L.filter(k=>ex(k)===x);if(q)L=L.filter(k=>nm(k).toUpperCase().includes(q)||(meta(k).d||'').toUpperCase().includes(q));
  L.sort((a,b)=>(T[b].qv||T[b].v||0)-(T[a].qv||T[a].v||0));const el=$('#ml');el.innerHTML=L.slice(0,300).map(row).join('')||'<p class="mu" style="padding:16px 12px">沒有符合的商品</p>';regVis(el)}
 {const _st=setTab;setTab=function(t){_st(t);if(t==='market')renderMkt()};$('#q').addEventListener('input',renderMkt);$('#qx').addEventListener('change',renderMkt);
- $('#ml').addEventListener('click',e=>{const r=e.target.closest('.row[data-k]');if(r&&!e.target.closest('[data-flag]'))setSym(r.dataset.k)})}
+ $('#ml').addEventListener('click',e=>{const fl=e.target.closest('[data-flag]');if(fl){e.stopPropagation();flagPick(fl,fl.dataset.flag);return}const r=e.target.closest('.row[data-k]');if(r)setSym(r.dataset.k)})}
 $('#wl').addEventListener('contextmenu',e=>{const rw=e.target.closest('.row[data-k]');if(!rw)return;e.preventDefault();const k=rw.dataset.k;
  tvMenuAt(e.clientX,e.clientY,[{t:'開啟圖表',f:()=>setSym(k)},{t:'加入比較',f:()=>{try{const p=S.panes[S.active];p.cmp=[...(p.cmp||[]).filter(z=>z!==k),k];save();refresh(R[S.active])}catch(x){toast('無法加入比較')}}},{t:'建立快訊…',f:()=>openAlert(k)},'-',
   {t:'移到清單最上面',f:()=>{const i=S.watch.indexOf(k);if(i>=0){S.watch.splice(i,1);S.watch.unshift(k);save();renderLists()}}},{t:'設定旗標顏色',f:()=>{const cs=['#f23645','#ff9800','#4caf50','#2962ff','#9c27b0',null];const i=cs.indexOf(S.flags?.[k]||null);S.flags=S.flags||{};const n=cs[(i+1)%cs.length];if(n)S.flags[k]=n;else delete S.flags[k];save();renderLists()}},'-',
