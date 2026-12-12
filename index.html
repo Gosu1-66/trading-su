@@ -906,10 +906,11 @@ function icoSrc(k){const m=meta(k),e=ex(k);let b=m.b.toUpperCase();const L=[];
  if(m.cat==='crypto'){b=b.replace(/^(1000000|1000|10000|100)(?=[A-Z])/,'').replace(/^K(?=[A-Z]{3,})/,'').toLowerCase();const B=b.toUpperCase(),st=(e==='BITGET'&&/^R[A-Z]{1,5}$/.test(B)&&mk(k)==='S'&&!SPOT.has(b)&&!BINI.has(b))?B.slice(1):[B.replace(/^R(?=[A-Z]{2,5}$)/,''),B.replace(/(X|ON)$/,'')].find(x=>x!==B&&STK.has(x));if(st){L.push(`https://cdn.jsdelivr.net/gh/nvstly/icons@main/ticker_icons/${st}.png`,`https://financialmodelingprep.com/image-stock/${st}.png`);if(STK.has(st))return L}
  if(SPOT.has(b))L.push(`https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/${b}.svg`);if(BINI.has(b))L.push(`https://cdn.jsdelivr.net/gh/vadimmalykhin/binance-icons@main/crypto/${b}.svg`);L.push(`https://static.okx.com/cdn/oksupport/asset/currency/icon/${b}.png`,`https://cdn.jsdelivr.net/gh/nvstly/icons@main/crypto_icons/${B}.png`,`https://assets.coincap.io/assets/icons/${b}@2x.png`)}
  return L}
-window.icoOk=img=>{const s=img.src,p=img.parentNode;if(!p)return;p.classList.add('ok');if(s.includes('/svg/color/')||s.includes('binance-icons')||s.startsWith('data:')||s.includes('flagcdn'))img.className='full';else if(s.includes('okx.com')||s.includes('coincap'))img.className='full';else if(s.includes('nvstly')){img.className='gly';p.style.background='#2a2e39'}else img.className='sq'};
-window.icoErr=img=>{const n=(img.dataset.alt||'').split('|').filter(Boolean);if(n.length){img.dataset.alt=n.slice(1).join('|');img.src=n[0]}else img.remove()};
-const coin=k=>{const m=meta(k),b=m.b.toUpperCase(),c=ICOL[b],L=icoSrc(k);const t=c?c[1]:m.cat==='tw'&&m.zh?m.zh.slice(0,1):b.replace(/^\d{3,}(?=[A-Z])/,'').slice(0,1);
- return `<span class="cn${c&&c[1].length>1?' sm':''}" style="background:${c?c[0]:`hsl(${hue(b)} 55% 45%)`}">${t}${L.length?`<img src="${L[0]}" data-alt="${L.slice(1).join('|')}" onerror="icoErr(this)" onload="icoOk(this)" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</span>`};
+const ICOK=(()=>{try{return JSON.parse(localStorage.getItem('su_ico')||'{}')}catch(e){return{}}})();let icoT=0;const icoSave=()=>{clearTimeout(icoT);icoT=setTimeout(()=>{try{localStorage.setItem('su_ico',JSON.stringify(ICOK))}catch(e){}},1500)};
+window.icoOk=img=>{const s=img.src,p=img.parentNode;if(img.dataset.ik&&ICOK[img.dataset.ik]!==s){ICOK[img.dataset.ik]=s;icoSave()}if(!p)return;p.classList.add('ok');if(s.includes('/svg/color/')||s.includes('binance-icons')||s.startsWith('data:')||s.includes('flagcdn'))img.className='full';else if(s.includes('okx.com')||s.includes('coincap'))img.className='full';else if(s.includes('nvstly')){img.className='gly';p.style.background='#2a2e39'}else img.className='sq'};
+window.icoErr=img=>{const n=(img.dataset.alt||'').split('|').filter(Boolean);if(n.length){img.dataset.alt=n.slice(1).join('|');img.src=n[0]}else{if(img.dataset.ik){ICOK[img.dataset.ik]='';icoSave()}img.remove()}};
+const coin=k=>{const m=meta(k),b=m.b.toUpperCase(),c=ICOL[b],ik=ex(k)+'|'+b,ck=ICOK[ik],L=ck!==undefined?(ck?[ck]:[]):icoSrc(k);const t=c?c[1]:m.cat==='tw'&&m.zh?m.zh.slice(0,1):b.replace(/^\d{3,}(?=[A-Z])/,'').slice(0,1);
+ return `<span class="cn${c&&c[1].length>1?' sm':''}" style="background:${c?c[0]:`hsl(${hue(b)} 55% 45%)`}">${t}${L.length?`<img src="${L[0]}" data-ik="${ik}" data-alt="${L.slice(1).join('|')}" onerror="icoErr(this)" onload="icoOk(this)" alt="" ${ck?'':'loading="lazy"'} referrerpolicy="no-referrer">`:''}</span>`};
 
 const bar=r=>({time:Math.floor(+r[0]/1000)+TZ,open:+r[1],high:+r[2],low:+r[3],close:+r[4],volume:+r[5]});
 async function J(u,o){const r=await fetch(u,o);if(!r.ok)throw new Error(r.status);return r.json()}
@@ -3328,7 +3329,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797076601';
+const BUILD='1797076762';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
