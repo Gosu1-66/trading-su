@@ -468,22 +468,23 @@ nav{display:none}
 .l1:hover .lfl,.l1 .lfl.on{display:grid}
 .l1 .lfl:hover{background:rgba(255,255,255,.08)}
 @media (hover:none){.l1 .lfl{display:grid}}
-#calL .calH{display:grid;grid-template-columns:44px 1fr 52px 52px 52px;gap:6px;padding:6px 10px;font-size:11px;color:var(--mu);position:sticky;top:0;background:var(--pn);z-index:1;border-bottom:1px solid var(--ln)}
-#calL .calD{padding:8px 10px 6px;font-size:12px;font-weight:600;color:var(--tx);background:var(--pn2);border-top:1px solid var(--ln)}
-#calL .calR{display:grid;grid-template-columns:44px 1fr 52px 52px 52px;gap:6px;align-items:center;padding:7px 10px;font-size:12px;border-bottom:1px solid rgba(127,127,127,.12)}
+#calL .calD{padding:8px 12px 6px;font-size:12px;font-weight:600;color:var(--tx);background:var(--pn2);border-top:1px solid var(--ln);position:sticky;top:0;z-index:1}
+#calL .calR{display:grid;grid-template-columns:46px 1fr;column-gap:8px;row-gap:4px;padding:8px 12px;font-size:12.5px;border-bottom:1px solid rgba(127,127,127,.12)}
 #calL .calR:hover{background:rgba(127,127,127,.08)}
 #calL .calR.nx{box-shadow:inset 2px 0 0 #2962ff}
-#calL .ct{font-variant-numeric:tabular-nums;color:var(--mu);font-size:11.5px}
-#calL .ct.hi{color:#fff;background:#f23645;border-radius:4px;padding:1px 4px;text-align:center;font-weight:600}
-#calL .calR:not(.fut) .ct.hi{background:rgba(242,54,69,.25);color:#f7525f}
+#calL .ct{font-variant-numeric:tabular-nums;color:var(--mu);font-size:11.5px;align-self:start;margin-top:1px;text-align:center}
+#calL .ct.hi{color:#fff;background:#f23645;border-radius:4px;padding:1px 4px;font-weight:600}
+#calL .calR.past .ct.hi{background:rgba(242,54,69,.2);color:#f7525f}
 #calL .ce{display:flex;align-items:center;gap:6px;min-width:0}
 #calL .cfl{width:16px;height:16px;border-radius:50%;flex:none}
+#calL .cn2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx);flex:1;min-width:0}
 #calL .cimp{display:inline-flex;gap:1.5px;align-items:flex-end;flex:none}
 #calL .cimp i{width:3px;height:9px;border-radius:1px;background:rgba(127,127,127,.35)}
 #calL .cimp i:nth-child(1){height:5px}#calL .cimp i:nth-child(2){height:7px}
 #calL .cimp i.on.i1{background:#f7a600}#calL .cimp i.on.i2{background:#ff7a00}#calL .cimp i.on.i3{background:#f23645}
-#calL .cn2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx)}
-#calL .r{text-align:right;font-variant-numeric:tabular-nums;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#calL .cv3{grid-column:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--mu)}
+#calL .cv3 i{font-style:normal;margin-right:4px;opacity:.75}
+#calL .cv3 b{color:var(--tx)}
 #calL .up{color:var(--up)}#calL .dn{color:var(--dn)}
 #rail .tb.rdrag{opacity:.9;background:var(--pn2);box-shadow:0 4px 14px rgba(0,0,0,.45);position:relative;z-index:5;cursor:grabbing}
 #rail.rsort .tb{transition:transform .12s}
@@ -2763,12 +2764,12 @@ const CALCC={USD:'US',EUR:'EU',GBP:'GB',JPY:'JP',AUD:'AU',NZD:'NZ',CAD:'CA',CHF:
 async function renderCal(){if(!CAL)CAL=await loadJSON('calendar.json');const b=$('#calL');if(!CAL||!CAL.rows){b.innerHTML='<p class="mu pad">經濟日曆資料還沒準備好（排程每小時更新）</p>';return}
  const imp=+($('#calI').value||1),cs=$('#calCt').value,now=Date.now(),esc=v=>String(v??'').replace(/[<>&]/g,'');let day='',nx=false;
  const bars=n=>`<span class="cimp" title="${['','低','中','高'][n]||''}重要性">${[1,2,3].map(i=>`<i class="${i<=n?'on i'+n:''}"></i>`).join('')}</span>`;
- b.innerHTML=`<div class="calH"><span>時間</span><span>事件</span><span class="r">實際</span><span class="r">預測</span><span class="r">前值</span></div>`+CAL.rows.filter(x=>x.imp>=imp&&(!cs||x.c===cs)).map(x=>{const d=new Date(x.d),t=+d,ds=d.toLocaleDateString('zh-TW',{month:'long',day:'numeric',weekday:'long'});
+ b.innerHTML=CAL.rows.filter(x=>x.imp>=imp&&(!cs||x.c===cs)).map(x=>{const d=new Date(x.d),t=+d,ds=d.toLocaleDateString('zh-TW',{month:'long',day:'numeric',weekday:'long'});
   const hd=ds!==day?`<div class="calD">${(day=ds)}</div>`:'';const cc=CALCC[x.c]||'',soon=!x.a&&t>now&&!nx;if(soon)nx=true;
   const tm=d.toLocaleTimeString('zh-TW',{hour12:false,hour:'2-digit',minute:'2-digit'});
   const fl=cc?`<img class="cfl" src="https://s3-symbol-logo.tradingview.com/country/${cc}.svg" alt="" loading="lazy">`:'';
   const ac=x.a?`<b class="${x.f&&parseFloat(x.a)>parseFloat(x.f)?'up':x.f&&parseFloat(x.a)<parseFloat(x.f)?'dn':''}">${esc(x.a)}</b>`:(t>now?'<span class="mu">—</span>':'<span class="mu">—</span>');
-  return hd+`<div class="calR${soon?' nx':''}${x.a?'':' fut'}"><span class="ct${x.imp>=3?' hi':''}">${tm}</span><span class="ce">${fl}${bars(x.imp)}<span class="cn2">${esc(x.zh||x.en)}</span></span><span class="r">${ac}</span><span class="r mu">${esc(x.f)||'—'}</span><span class="r mu">${esc(x.p)||'—'}</span></div>`}).join('')+`<p class="mu pad">來源：ForexFactory，時間為你的時區</p>`;
+  return hd+`<div class="calR${soon?' nx':''}${t<now?' past':''}"><span class="ct${x.imp>=3?' hi':''}">${tm}</span><span class="ce">${fl}<span class="cn2">${esc(x.zh||x.en)}</span>${bars(x.imp)}</span><span class="cv3"><span><i>實際</i>${ac}</span><span><i>預測</i>${esc(x.f)||'—'}</span><span><i>前值</i>${esc(x.p)||'—'}</span></span></div>`}).join('')+`<p class="mu pad">來源：ForexFactory，時間為你的時區</p>`;
  const n=b.querySelector('.calR.nx');if(n&&!b._sc){b._sc=1;n.scrollIntoView({block:'center'})}}
 $('#calI').onchange=renderCal;$('#calCt').onchange=renderCal;
 let gSel=null;
@@ -3360,7 +3361,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797078433';
+const BUILD='1797078543';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
