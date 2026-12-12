@@ -2089,7 +2089,7 @@ $('#bSet').onclick=openSet;
 $('#bInd').onclick=()=>{renderInd();$('#mInd').classList.add('on')};
 $('#bPat').onclick=()=>{$('#mPat').classList.add('on');requestAnimationFrame(padSize)};
 $('#bAl').onclick=()=>openAlert();
-$('#bSym').onclick=function(){try{if(window.TSUSym)window.TSUSym.open();else openSrch()}catch(e){openSrch()}};$('#wAdd').onclick=openSrch;
+$('#bSym').onclick=()=>openSrch();window.openSrch=openSrch;$('#wAdd').onclick=openSrch;
 $('#bDraw').onclick=()=>document.body.classList.toggle('tools');
 $$('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('on'));
 $$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on')}));
@@ -3318,7 +3318,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797075572';
+const BUILD='1797075661';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -6246,6 +6246,7 @@ function hpMQAll(){
     if(sel>=flat.length)sel=0;
   }
   function openIt(){
+    if(window.openSrch){window.openSrch();return}
     $('mSym').classList.add('on');$('symQ').value='';sel=0;render();
     setTimeout(function(){try{$('symQ').focus()}catch(e){}},30);
     load('crypto').then(function(a){rows.crypto=a;render()});
