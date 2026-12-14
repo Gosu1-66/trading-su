@@ -176,6 +176,7 @@ nav{display:none}
 @media(max-width:900px){#mSrch{padding:0}.sbox{width:100%;height:100%;max-height:none;border-radius:0}.sr{grid-template-columns:18px minmax(0,1fr) auto 30px}.sd,.st{display:none}}
 
 /* TV 商品搜尋（照 TV 截圖） */
+#mSrch{z-index:9550}
 #mSrch .sbox{width:min(840px,100%);height:min(720px,92vh);background:#161616;border-radius:16px;font-size:14px;color:#dbdbdb}
 #mSrch .sh{padding:16px 20px 8px 20px;border:0;gap:12px;color:#dbdbdb}#mSrch .sh .i{width:24px;height:24px}
 #mSrch .sh input{font-size:17px;height:36px;color:#fff}
@@ -1097,11 +1098,11 @@ const T={},DOP={};
 function setT(k,x){if(!isFinite(x.p)||x.p<=0)return;const o=T[k];const n=Object.assign({},o,x);
  for(const f of['o24','v','hi','lo','fr','oi'])if(!isFinite(n[f]))n[f]=o?o[f]:undefined;
  const bo=DOP[k]>0?DOP[k]:n.o24;n.c=bo>0?(n.p/bo-1)*100:0;n.ch=bo>0?n.p-bo:0;T[k]=n;
- if(o&&o.p!==n.p)dirty(k,n.p>o.p);checkA(k,n.p);try{ptCheck(k,n.p)}catch(e){}}
+ if(o&&(o.p!==n.p||o.v!==n.v))dirty(k,n.p>=o.p);checkA(k,n.p);try{ptCheck(k,n.p)}catch(e){}}
 let polled=0;
 async function pollAll(){
  await Promise.all(Object.keys(ADP).map(async id=>{const e=id.slice(0,-1),M=id.slice(-1);
-  try{for(const t of await ADP[id].lst())if(t.s&&/^[A-Za-z0-9:_\-]+$/.test(t.s))setT(e+'|'+M+'|'+t.s,t)}catch(e){}
+  try{const now=Date.now();for(const t of await ADP[id].lst())if(t.s&&/^[A-Za-z0-9:_\-]+$/.test(t.s)){const k=e+'|'+M+'|'+t.s;if(!(T[k]?._lt>now-6e4))setT(k,t)}}catch(e){}
   if(!polled)renderLists()}));
  polled=1;renderLists();renderDetail();
 }
@@ -1928,7 +1929,8 @@ function fillRow(el,t){
  if(t&&ov&&ov!==nv&&ov!=='—'){let i=0;while(i<nv.length&&nv[i]===ov[i])i++;const u=t.p>=(p._v??t.p);p.innerHTML=nv.slice(0,i)+`<span class="${u?'up':'dn'}">${nv.slice(i)}</span>`}else if(ov!==nv)p.textContent=nv;p._v=t?.p;
  const up=t&&t.c>=0,cl=t?(up?'up':'dn'):'';
  c[2].textContent=t?fmt(t.ch,t.p):'—';c[2].className='ch '+cl;
- c[3].textContent=t?t.c.toFixed(2)+'%':'—';c[3].className='ch '+cl}
+ c[3].textContent=t?t.c.toFixed(2)+'%':'—';c[3].className='ch '+cl;
+ const vc=el.querySelector('.vc');if(vc){try{vc.textContent=fmtV(t?.v)}catch(e){}}}
 function row(k){const t=T[k],cur=k===S.panes[S.active]?.sym,up=t&&t.c>=0,cl=t?(up?'up':'dn'):'';
  return `<div class="row${cur?' cur':''}" data-k="${k}"><span class="s"><button class="flg" data-flag="${k}" style="color:${S.flags?.[k]||'transparent'}" title="旗標"><svg viewBox="0 0 12 14" width="10" height="12"><path d="M1 1h10l-3 4.5L11 10H1z" fill="currentColor"/></svg></button>${coin(k)}<em>${nm(k)}</em>${ex(k)==='YAHOO'?'<sup class="dly" title="延遲報價">D</sup>':''}</span><span class="p">${t?fmt(t.p):'—'}</span><span class="ch ${cl}">${t?fmt(t.ch,t.p):'—'}</span><span class="ch ${cl}">${t?t.c.toFixed(2)+'%':'—'}</span></div>`}
 function regVis(root){for(const el of root.querySelectorAll('.row[data-k]')){const k=el.dataset.k;if(!VIS.has(k))VIS.set(k,[]);VIS.get(k).push(el)}}
@@ -1949,7 +1951,7 @@ function setView(v){if(v==='market'){try{if(window.hfOpen){hfOpen();return}}catc
 const SC=[['','全部'],['P','永續合約'],['S','現貨'],['tw','台股'],['stk','美股'],['fx','外匯'],['cmdty','商品'],['idx','指數']];
 let sCat='',sEx='';
 let sMode='';
-function openSrch(m){sMode=typeof m==='string'?m:'';$('#sTitle').textContent=sMode==='cmp'?'加入比較商品':'商品搜尋';const qi=$('#sq');if(!sMode){try{qi.value=meta(S.panes[S.active].sym).d}catch(e){}}else qi.value='';$('#mSrch').classList.add('on');renderSrch();setTimeout(()=>{qi.focus();qi.select()},50)}
+function openSrch(m,q0){sMode=typeof m==='string'?m:'';$('#sTitle').textContent=sMode==='cmp'?'加入比較商品':'商品搜尋';const qi=$('#sq');if(typeof q0==='string')qi.value=q0;else if(!sMode){try{qi.value=meta(S.panes[S.active].sym).d}catch(e){}}else qi.value='';$('#mSrch').classList.add('on');renderSrch();setTimeout(()=>{qi.focus();qi.select()},50)}
 function renderSrch(soft){
  $('#sCat').innerHTML=SC.map(([v,n])=>`<button class="chip${sCat===v?' on':''}" data-c="${v}">${n}</button>`).join('');
  $('#sEx').innerHTML=`<button class="chip${sEx===''?' on':''}" data-e="">全部交易所</button>`+EXO.map(e=>`<button class="chip${sEx===e?' on':''}" data-e="${e}"><i class="xd" style="background:${EXC[e]}"></i>${EXN[e]}</button>`).join('');
@@ -2159,7 +2161,7 @@ $('#sList').addEventListener('click',e=>{const sf=e.target.closest('[data-sflag]
  if(a){const k=a.dataset.add,i=S.watch.indexOf(k);if(i>=0)S.watch.splice(i,1);else S.watch.push(k);save();liveSync();renderLists();return}
  const r=e.target.closest('.sr');if(!r)return;$('#mSrch').classList.remove('on');
  if(sMode==='cmp'){const ps=S.panes[S.active],k=r.dataset.k;if(k===ps.sym){toast('不能跟自己比較');return}ps.cmp=(ps.cmp||[]).filter(x=>x!==k).concat([k]).slice(-5);save();const rr=R[S.active];refresh(rr);loadCmp(rr);toast('已加入比較：'+nm(k));return}
- setSym(r.dataset.k)});
+ setSym(r.dataset.k);try{if(window.hpdShown&&hpdShown())hpdClose();if(window.suHomeClose)suHomeClose();if(window.hpsClose&&$('#hps')?.classList.contains('on'))hpsClose()}catch(x){}});
 $('#grid').addEventListener('click',e=>{
  const ie=e.target.closest('[data-ie]');if(ie){const d=S.inds[+ie.dataset.ie];d.hid=!d.hid;save();refreshAll();return}
  const ix=e.target.closest('[data-ix]');if(ix){S.inds.splice(+ix.dataset.ix,1);save();refreshAll();return}
@@ -3385,7 +3387,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797091062';
+const BUILD='1797225170';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4277,7 +4279,10 @@ function closeHome(){el.classList.remove('on');document.documentElement.style.ov
 el.addEventListener('click',e=>{const x=e.target.closest('#suhX');if(x)return closeHome();const tb=e.target.closest('[data-cur]');if(tb){cur=tb.dataset.cur;layout();return}
  const r=e.target.closest('[data-rg]');if(r){rg=+r.dataset.rg;el.querySelectorAll('[data-rg]').forEach(b=>b.classList.toggle('on',b===r));hero();return}
  const go=e.target.closest('[data-go]');if(go){closeHome();setSym('BITGET|P|'+go.dataset.go)}});
-el.addEventListener('keydown',e=>{if(e.target.id==='suhQ'&&e.key==='Enter'){const v=e.target.value.trim().toUpperCase().replace(/[\s\/]/g,'');if(!v)return;const all=[...HI.idx,...HI.stk,...HI.cmd,...HI.fx,...HI.cry];const hit=all.find(a=>a[1].toUpperCase()===v||a[2]===v)||(TK[v+'USDT']?[v+'USDT']:TK[v]?[v]:null);if(hit){closeHome();setSym('BITGET|P|'+hit[0])}else toast('找不到「'+v+'」')}});
+/* 首頁搜尋框＝同一個 TV 商品搜尋（照 TV 首頁：點搜尋框直接開商品搜尋視窗） */
+el.addEventListener('focusin',e=>{if(e.target.id!=='suhQ')return;const v=e.target.value;e.target.value='';e.target.blur();openSrch('',v)});
+el.addEventListener('input',e=>{if(e.target.id!=='suhQ')return;const v=e.target.value;e.target.value='';e.target.blur();openSrch('',v)});
+window.suHomeClose=()=>{if(el.classList.contains('on'))closeHome()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&el.classList.contains('on'))closeHome()});
 window.suHomeOpen=openHome;
 }
@@ -4317,6 +4322,21 @@ let SHIFT=false;addEventListener('keydown',e=>{if(e.key==='Shift'){SHIFT=true;R.
  rail.addEventListener('click',e=>{if(eat){e.stopImmediatePropagation();e.preventDefault();eat=false}},true);
  rail.addEventListener('contextmenu',e=>{if(drag||st)e.preventDefault()});
 })();
+/* BingX 24 小時行情（成交量、開高低、最新價）改走 WebSocket @ticker 即時推送；快照只當開頁初始值。
+   pollAll 遇到 60 秒內有即時推送的商品就不再用舊快照蓋掉。 */
+const BXTK={P:{url:'wss://open-api-swap.bingx.com/swap-market',ws:null,subs:new Set(),want:new Set()},S:{url:'wss://open-api-ws.bingx.com/market',ws:null,subs:new Set(),want:new Set()}};
+function bxTkSync(m){const h=BXTK[m],ws=h.ws;if(!ws||ws.readyState!==1)return;
+ for(const s of[...h.subs])if(!h.want.has(s)){ws.send(JSON.stringify({id:String(sid++),reqType:'unsub',dataType:s+'@ticker'}));h.subs.delete(s)}
+ for(const s of h.want)if(!h.subs.has(s)){ws.send(JSON.stringify({id:String(sid++),reqType:'sub',dataType:s+'@ticker'}));h.subs.add(s)}}
+function bxTkConn(m){const h=BXTK[m];if(h.ws&&h.ws.readyState<2)return;let ws;try{ws=new WebSocket(h.url)}catch(e){return}
+ h.ws=ws;h.subs=new Set();ws.binaryType='arraybuffer';ws.onopen=()=>bxTkSync(m);
+ ws.onmessage=async ev=>{let t;try{t=typeof ev.data==='string'?ev.data:await new Response(new Blob([ev.data]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}catch(e){return}
+  if(t==='Ping'){try{ws.send('Pong')}catch(e){}return}let j;try{j=JSON.parse(t)}catch(e){return}const d=j&&j.data;if(!d||d.e!=='24hTicker'||!h.want.has(d.s))return;
+  setT('BINGX|'+m+'|'+d.s,{p:+d.c,v:+d.q,o24:+d.o,hi:+d.h,lo:+d.l,_lt:Date.now()})};
+ ws.onclose=()=>{if(h.ws===ws)h.ws=null;if(h.want.size)setTimeout(()=>bxTkConn(m),3000)}}
+function bxTkWant(keys){for(const m of['P','S']){const h=BXTK[m];h.want=new Set(keys.filter(k=>ex(k)==='BINGX'&&mk(k)===m).map(k=>sy(k)));
+ if(h.want.size){bxTkConn(m);bxTkSync(m)}else if(h.ws){const w=h.ws;h.ws=null;try{w.close()}catch(e){}}}}
+{const _ls=liveSync;liveSync=function(){_ls.apply(this,arguments);try{bxTkWant([...S.watch.filter(k=>k[0]!=='#'),...S.panes.slice(0,S.layout).map(p=>p.sym)])}catch(e){}}}
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(pollAll,15000)}
 
@@ -4784,7 +4804,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
  const el=s=>$1(s);
  function hpCloseOverlays(){
    try{
-     document.querySelectorAll('.modal.on,#mSym.on,#sheet.on,#mMenu.on,#pxMenu.on,#tFly.on,#hpGD.on,#hpGA.on,#hpMenu.on').forEach(function(n){n.classList.remove('on')});
+     document.querySelectorAll('.modal.on,#sheet.on,#mMenu.on,#pxMenu.on,#tFly.on,#hpGD.on,#hpGA.on,#hpMenu.on').forEach(function(n){n.classList.remove('on')});
      ['#shBg','#mMenuBg','#mMenu','#tFly','#pxMenu'].forEach(function(s){var n=el(s); if(n){ try{n.hidden=true}catch(e){} n.classList.remove('on'); }});
    }catch(e){}
  }
@@ -5869,17 +5889,8 @@ function hpMQAll(){
   close();
  });
  var qi=$('hpdQ');
- if(qi){qi.addEventListener('keydown',function(e){
-   if(e.key!=='Enter')return;
-   var v=(qi.value||'').trim();if(!v)return;
-   var u=v.toUpperCase(),k;
-   if(v.indexOf('|')>0)k=v;
-   else if(/^\d{4,6}[A-Z]?$/.test(v))k='YAHOO|D|'+u; 
-   else if(/USDT|USDC/.test(u))k='BITGET|P|'+u;
-   else k='BITGET|P|'+u+'USDT';
-   try{if(B.setSym)B.setSym(k)}catch(x){}
-   qi.value='';close();
- });} var br=document.querySelector('#top .brand');
+ /* 首頁搜尋框＝同一個 TV 商品搜尋（不再自己猜代號、錯配到 BITGET） */
+ if(qi){var goS=function(){var v=qi.value||'';qi.value='';qi.blur();if(window.openSrch)window.openSrch('',v)};qi.addEventListener('focus',goS);qi.addEventListener('input',goS);} var br=document.querySelector('#top .brand');
  if(br){br.addEventListener('click',function(ev){ev.preventDefault();if(MOB()){if(window.hfOpen)window.hfOpen()}else if(window.suMainMenu){suMainMenu(br)}else{open()}});}window.suHomeOpen=window.suHomeOpen||open; var ob=$('hpBtn');
  if(ob){var nb=ob.cloneNode(true);ob.parentNode.replaceChild(nb,ob);
   nb.addEventListener('click',function(){ if(MOB()){ if(window.hfOpen)window.hfOpen() } else { open() } });}
@@ -6295,100 +6306,6 @@ function hpMQAll(){
  }catch(e){console.warn('hps init',e)}
 })();
 </script>
-<!-- ===== 商品搜尋（對照 TV Ctrl+K 搜尋商品） ===== -->
-<style>
-#mSym{position:fixed;inset:0;z-index:62;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding-top:11vh}
-#mSym.on{display:flex}
-#mSym .sb{background:var(--pn);border:1px solid var(--ln);border-radius:10px;box-shadow:var(--sh);width:min(520px,94vw);max-height:64vh;display:flex;flex-direction:column;overflow:hidden}
-#mSym .sbh{display:flex;align-items:center;gap:9px;padding:10px 14px;border-bottom:1px solid var(--ln)}
-#mSym .sbh .si{color:var(--mu);font-size:15px;line-height:1}
-#mSym #symQ{flex:1;border:0;background:transparent;color:var(--tx);font-size:14px;outline:none;font-family:inherit;height:26px}
-#mSym .sbk{color:var(--mu);font-size:11px;border:1px solid var(--ln);border-radius:4px;padding:1px 5px;white-space:nowrap}
-#mSym .sbl{overflow:auto;flex:1;padding:5px 0}
-#mSym .sg{color:var(--mu);font-size:11.5px;padding:9px 14px 4px}
-#mSym .sr{display:flex;align-items:center;gap:9px;padding:7px 14px;cursor:pointer;font-size:13.5px;color:var(--tx)}
-#mSym .sr.on,#mSym .sr:hover{background:var(--pn2)}
-#mSym .sr .ic{width:19px;height:19px;border-radius:5px;background:var(--pn2);display:flex;align-items:center;justify-content:center;font-size:9.5px;color:var(--mu);flex:0 0 auto;border:1px solid var(--ln)}
-#mSym .sr .nm2{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#mSym .sr .cd{color:var(--mu);font-size:12px;white-space:nowrap}
-#mSym .snone{padding:22px 14px;text-align:center;color:var(--mu);font-size:12.5px}
-#mSym .sbf{border-top:1px solid var(--ln);padding:7px 14px;color:var(--mu);font-size:11.5px;display:flex;justify-content:space-between}
-</style>
-<div id="mSym"><div class="sb">
-  <div class="sbh"><span class="si">⌕</span><input id="symQ" placeholder="搜尋商品、代碼或市場…" autocomplete="off" spellcheck="false"><span class="sbk">Ctrl K</span></div>
-  <div class="sbl" id="symList"></div>
-  <div class="sbf"><span>↑↓ 選擇 · Enter 開啟</span><span>Esc 關閉</span></div>
-</div></div>
-<script>
-(function(){
- try{
-  var B=window.TSU||{},$=function(i){return document.getElementById(i)};
-  var cache={},rows={},flat=[],sel=0;
-  var POP=[['BITGET|P|BTCUSDT','加密'],['BITGET|P|ETHUSDT','加密'],['BITGET|P|SOLUSDT','加密'],['BITGET|P|XRPUSDT','加密'],['BITGET|P|DOGEUSDT','加密'],
-           ['YAHOO|D|TWII','指數'],['YAHOO|D|2330','台股'],['YAHOO|D|2317','台股'],['YAHOO|D|2454','台股'],['YAHOO|D|0050','台股'],['YAHOO|D|SPX','指數']];
-  function nmOf(k){try{var n=B.nm(k);return (n&&n!==k)?n:k}catch(e){return k}}
-  function load(which){
-    if(cache[which])return cache[which];
-    var adp=B.ADP&&B.ADP[which==='crypto'?'BITGETP':'YAHOOD'];
-    if(!adp){cache[which]=Promise.resolve([]);return cache[which]}
-    var pre=which==='crypto'?'BITGET|P|':'YAHOO|D|';
-    cache[which]=adp.lst().then(function(l){
-      var o=[];for(var i=0;i<(l||[]).length;i++){var t=l[i];if(!t||!t.s)continue;
-        var k=pre+t.s;o.push({k:k,s:t.s,n:nmOf(k),g:which==='crypto'?'加密貨幣':'股票',x:which==='crypto'?'Bitget':'Yahoo'})}
-      return o;
-    }).catch(function(){return []});
-    return cache[which];
-  }
-  var STAT=[['TWII','加權指數'],['SPX','S&P 500'],['NDX','那斯達克 100'],['DXY','美元指數'],['VIX','波動率指數'],['USOIL','WTI 原油'],['XAGUSD','白銀'],['MGC','黃金'],['MNQ','微型那斯達克'],['2330','台積電'],['2317','鴻海'],['2454','聯發科'],['2303','聯電'],['2308','台達電'],['2412','中華電'],['2881','富邦金'],['2882','國泰金'],['2891','中信金'],['2603','長榮'],['2609','陽明'],['0050','元大台灣50'],['0056','元大高股息'],['00878','國泰永續高股息'],['00919','群益台灣精選高息'],['00631L','元大台灣50正2']];
-  function statRows(){return STAT.map(function(p){var k='YAHOO|D|'+p[0];var n=nmOf(k);if(!n||n===k)n=p[1];return {k:k,s:p[0],n:n,g:'股票與指數',x:'Yahoo'}})}
-  function hist(){try{var a=JSON.parse(localStorage.getItem('su.sym.hist')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
-  function pushHist(k){var h=hist().filter(function(x){return x!==k});h.unshift(k);try{localStorage.setItem('su.sym.hist',JSON.stringify(h.slice(0,6)))}catch(e){}}
-  function rowHtml(r,i){return '<div class="sr'+(i===sel?' on':'')+'" data-i="'+i+'"><span class="ic">'+((r.x||'?')[0])+'</span><span class="nm2">'+r.n+'</span><span class="cd">'+(r.x||'')+'</span></div>'}
-  function render(){
-    var q=($('symQ').value||'').trim().toUpperCase(),h='';flat=[];
-    function sec(title,arr){if(!arr.length)return;h+='<div class="sg">'+title+'</div>';for(var i=0;i<arr.length;i++){flat.push(arr[i]);h+=rowHtml(arr[i],flat.length-1)}}
-    if(!q){
-      var hs=hist().map(function(k){return {k:k,s:(k.split('|')[2]||k),n:nmOf(k),g:'',x:(k.split('|')[0]==='BITGET'?'Bitget':'Yahoo')}});
-      sec('最近',hs);
-      sec('熱門加密貨幣',POP.filter(function(p){return p[1]==='加密'}).map(function(p){return {k:p[0],s:p[0].split('|')[2],n:nmOf(p[0]),g:'加密貨幣',x:'Bitget'}}));
-      sec('熱門股票與指數',POP.filter(function(p){return p[1]!=='加密'}).map(function(p){return {k:p[0],s:p[0].split('|')[2],n:nmOf(p[0]),g:p[1],x:'Yahoo'}}));
-    }else{
-      function hits(arr){return (arr||[]).filter(function(r){return r.s.toUpperCase().indexOf(q)>=0||String(r.n).toUpperCase().indexOf(q)>=0}).slice(0,50)}
-      sec('加密貨幣',hits(rows.crypto));
-      sec('股票與指數',hits(rows.stk));
-    }
-    if(!flat.length)h='<div class="snone">找不到符合的商品</div>';
-    $('symList').innerHTML=h;
-    if(sel>=flat.length)sel=0;
-  }
-  function openIt(){
-    if(window.openSrch){window.openSrch();return}
-    $('mSym').classList.add('on');$('symQ').value='';sel=0;render();
-    setTimeout(function(){try{$('symQ').focus()}catch(e){}},30);
-    load('crypto').then(function(a){rows.crypto=a;render()});
-    load('stk').then(function(a){var m={},out=[];statRows().concat(a||[]).forEach(function(r){if(m[r.k])return;m[r.k]=1;out.push(r)});rows.stk=out;render()});
-  }
-  function closeIt(){$('mSym').classList.remove('on')}
-  function pick(i){var r=flat[i];if(!r)return;pushHist(r.k);closeIt();try{if(B.setSym)B.setSym(r.k)}catch(e){}}
-  $('symQ').addEventListener('input',function(){sel=0;render()});
-  $('symQ').addEventListener('keydown',function(e){
-    if(e.key==='ArrowDown'){e.preventDefault();if(flat.length){sel=(sel+1)%flat.length;render();var el=$('symList').querySelector('.sr.on');if(el)el.scrollIntoView({block:'nearest'})}return}
-    if(e.key==='ArrowUp'){e.preventDefault();if(flat.length){sel=(sel-1+flat.length)%flat.length;render();var el2=$('symList').querySelector('.sr.on');if(el2)el2.scrollIntoView({block:'nearest'})}return}
-    if(e.key==='Enter'){e.preventDefault();pick(sel);return}
-    if(e.key==='Escape'){e.preventDefault();closeIt();return}
-    e.stopPropagation();
-  });
-  $('symList').addEventListener('click',function(e){var t=e.target.closest('.sr');if(!t)return;pick(+t.getAttribute('data-i'))});
-  $('mSym').addEventListener('click',function(e){if(e.target===$('mSym'))closeIt()});
-  document.addEventListener('keydown',function(e){
-    if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key||'').toLowerCase()==='k'){e.preventDefault();openIt();return}
-    if($('mSym').classList.contains('on')){if(e.key==='Escape'){e.preventDefault();closeIt()}}
-  },true);
-
-  window.TSUSym={open:openIt};
- }catch(e){console.warn('sym search init',e)}
-})();
-</script>
 <script>
 /* 視窗尺寸／縮放比例變動時重新對齊裝置像素（瀏覽器縮放、換螢幕、拉窗寬都會重建畫布，避免整片糊） */
 (function(){
@@ -6564,6 +6481,6 @@ function hpMQAll(){
 @media(min-width:901px){#lt .tb{width:48px!important;height:44px!important}#lt .tb .i{width:24px!important;height:24px!important;stroke-width:1.2!important}[data-th=dark] #lt .tb{color:#d1d4dc}[data-th=dark] #lt .tb:hover{color:#fff}#lt .tri{opacity:0;transition:opacity .12s}#lt .tg:hover .tri{opacity:1}#lt hr{width:28px!important;margin:6px auto!important;border-top-color:#2a2e39!important}[data-th=dark] #lt .tb.on{background:#2a2e39!important}#lt .tb.on{border-radius:6px;width:40px!important;margin:0 4px}}
 #favBar{background:#131313!important;height:38px!important;border:0!important;border-radius:6px!important;box-shadow:0 0 2px #000,0 3px 9px #000!important}#favBar button{width:38px!important;height:38px!important;color:#b8b8b8!important;border-radius:0!important}#favBar svg{width:28px!important;height:28px!important}#favBar button:hover{background:#2e2e2e!important;color:#dbdbdb!important}#favBar button.on{color:#2962ff!important}
 </style>
-<script>/* 商品搜尋、快捷鍵、選股器等視窗原本被包在手機首頁容器裡，電腦版打不開：搬到最外層 */(function(){['mSym','mKey','mScr','hps'].forEach(function(id){var e=document.getElementById(id);if(e&&e.parentElement&&e.parentElement.id==='hp')document.body.appendChild(e)})})();</script>
+<script>/* 商品搜尋、快捷鍵、選股器等視窗原本被包在手機首頁容器裡，電腦版打不開：搬到最外層 */(function(){['mKey','mScr','hps'].forEach(function(id){var e=document.getElementById(id);if(e&&e.parentElement&&e.parentElement.id==='hp')document.body.appendChild(e)})})();</script>
 </body>
 </html>
