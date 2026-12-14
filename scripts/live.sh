@@ -43,7 +43,7 @@ while [ "$(date +%s)" -lt "$END" ]; do
       && push /tmp/cm cme-data "CME $(date -u +%H:%M)" new
   fi
   # 名人持股在背景跑（SEC 偶爾很慢，不要卡住 BingX）
-  if [ "$now" -ge "$ni" ] && ! kill -0 "${ipid:-0}" 2>/dev/null; then
+  if [ "$now" -ge "$ni" ] && { [ -z "${ipid:-}" ] || ! kill -0 "$ipid" 2>/dev/null; }; then
     ni=$((now + 600))
     ( timeout 1500 python scripts/insider.py /tmp/ins/ins && ok_json /tmp/ins/ins/insider.json p \
       && push /tmp/ins insider-data "insider $(date -u +'%Y-%m-%d %H:%M')" new ) &
