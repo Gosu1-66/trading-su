@@ -3491,7 +3491,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797248446';
+const BUILD='1797248701';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3566,6 +3566,9 @@ const TVDEF={
  curve:{c:'rgba(120,123,134,1)',w:2},dcurve:{c:'#673ab7',w:2},txt:{c:'rgba(255,255,255,1)',tc:'rgba(255,255,255,1)',fs:40,b:1},atxt:{tc:'rgba(255,255,255,1)',fs:40,b:1},comment:{c:'#2962FF',fs:16},pnote:{c:'#2962FF',fs:14},callout:{c:'rgba(156,156,156,1)',w:1,f:'rgba(242,54,69,0.68)',fs:22,b:1,i:1,tc:'#ffffff'},
  plabel:{c:'rgba(41,98,255,0.75)',fs:16},note:{c:'rgba(255,235,59,1)',tbg:'rgba(242,54,69,0.7)',tc:'rgba(255,235,59,1)',fs:14},icon:{c:'rgba(209,212,220,1)'}
 };
+ Object.assign(TVDEF,{arrowm:{c:'#1E53E5',tc:'#1E53E5',fs:16,b:1},table:{tbd:'#555555',tbg:'#000000',tc:'#DBDBDB',fs:14},flag:{c:'#2962FF'},pin:{c:'#2962FF'},sign:{c:'#2962FF',fs:12}});
+ /* 2026-12-14 照使用者 TV 帳號實測預設補上文字顏色／字級 */
+ for(const[k,v]of Object.entries({h:{tc:'#f23645',fs:40},v:{tc:'#ffeb3b',fs:16},ray:{tc:'#2962FF',fs:14},ext:{tc:'#2962FF',fs:14},info:{tc:'#2962FF',fs:14},angle:{fs:12},flat:{tc:'#FF9800',fs:12},disj:{tc:'#089981',fs:12},circle:{tc:'#FF9800',fs:14},ellipse:{tc:'#F23645',fs:14},drange:{tc:'#ffffff',fs:28},dprange:{tc:'#ffffff',fs:14},meas:{tc:'#ffffff',fs:12},long:{tc:'#ffffff',fs:12},short:{tc:'#ffffff',fs:14},xabcd:{tc:'#000000',fs:16},hs:{tc:'#ffffff',fs:12},tri:{tc:'#ffffff',fs:12},cypher:{tc:'#ffffff',fs:12},abcd:{tc:'#ffffff',fs:12},td:{tc:'#ffffff',fs:12},arrow:{tc:'#2962FF',fs:14},aup:{fs:14},adn:{fs:14}}))TVDEF[k]=Object.assign({},TVDEF[k]||{},v);
 function toolDef(k){return Object.assign({},TVDEF[k]||{},(S.tdef||{})[k]||{})}
 /* 顏色＋透明度互轉 */
 function c2a(c){const m=String(c||'').match(/rgba?\(([^)]+)\)/);if(m){const v=m[1].split(',').map(s=>+s);return{h:'#'+v.slice(0,3).map(x=>Math.round(x).toString(16).padStart(2,'0')).join(''),a:v[3]??1}}const s=String(c||'#2962ff');if(s.length===9)return{h:s.slice(0,7),a:parseInt(s.slice(7),16)/255};return{h:s.slice(0,7),a:1}}
@@ -6388,6 +6391,22 @@ function hpMQAll(){
 #lt hr{width:32px!important;margin:6px auto!important;border:0!important;border-top:1px solid #2e2e2e!important;flex:none}
 #lt .tri{opacity:0;transition:opacity .12s;z-index:2}#lt .tg:hover .tri{opacity:1}}
 #favBar{background:#131313!important;height:38px!important;border:0!important;border-radius:6px!important;box-shadow:0 0 2px #000,0 3px 9px #000!important}#favBar button{width:38px!important;height:38px!important;color:#b8b8b8!important;border-radius:0!important}#favBar svg{width:28px!important;height:28px!important}#favBar button:hover{background:#2e2e2e!important;color:#dbdbdb!important}#favBar button.on{color:#2962ff!important}
+</style>
+<style>
+/* 浮動畫線工具列照 TV 實測：高 38、無內距、按鈕 38×38、把手 24 寬、粗細鈕 68 寬、圖示 28、字 14px #b8b8b8、底 #131313 圓角 6 */
+@media(min-width:901px){
+body #dtb{height:38px!important;padding:0!important;gap:0!important;background:#131313!important;border-radius:6px!important;box-shadow:0 0 2px #000,0 3px 9px #000!important;color:#b8b8b8!important}
+body #dtb .dtb-g{width:24px!important;min-width:24px!important;height:38px!important;color:#555!important;display:inline-flex;align-items:center;justify-content:center}
+body #dtb .dtb-b,body #dtb>button{min-width:38px!important;width:38px;height:38px!important;padding:0!important;border-radius:0!important;color:#b8b8b8!important;font-size:14px!important}
+body #dtb .dtb-b:hover,body #dtb>button:hover{background:#2e2e2e!important;color:#dbdbdb!important}
+body #dtb #dtbW{width:68px!important;gap:4px!important}
+body #dtb #dtbWt{font-size:14px!important}
+body #dtb .dtb-b svg,body #dtb>button svg,body #dtb .dtb-b .i{width:28px!important;height:28px!important}
+body #dtb .dtb-g svg{width:28px!important;height:28px!important}
+body #dtb #dtbCb,body #dtb #dtbT .tcb{left:10px!important;right:10px!important;bottom:5px!important}
+body #dtb .dtb-d{display:none!important}
+[data-th=light] body #dtb,[data-th=light] #dtb{background:#fff!important;color:#131722!important;box-shadow:0 0 2px rgba(0,0,0,.2),0 3px 9px rgba(0,0,0,.2)!important}[data-th=light] body #dtb .dtb-b,[data-th=light] body #dtb>button{color:#131722!important}[data-th=light] body #dtb .dtb-b:hover,[data-th=light] body #dtb>button:hover{background:#f0f3fa!important;color:#131722!important}
+}
 </style>
 <script>/* 商品搜尋、快捷鍵、選股器等視窗原本被包在手機首頁容器裡，電腦版打不開：搬到最外層 */(function(){['mKey','mScr','hps'].forEach(function(id){var e=document.getElementById(id);if(e&&e.parentElement&&e.parentElement.id==='hp')document.body.appendChild(e)})})();</script>
 </body>
