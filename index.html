@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Trading SU"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Trading SU"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">
 <title>Trading SU</title>
 <meta name="application-name" content="Trading SU">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Trading SU">
 <meta property="og:title" content="Trading SU">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='1' y='1' width='62' height='62' rx='14' fill='#0b0f0e' stroke='#2b3531' stroke-width='2'/%3E%3Ctext x='32' y='35' text-anchor='middle' font-family='Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif' font-weight='700' font-size='24' fill='#ffffff'%3ESU%3C/text%3E%3Cpolyline points='13,53 23,47.5 29,50.5 44,42.5 46.7,41.1' fill='none' stroke='#22c55e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M52.5 38.2 L48.6 44.9 L44.8 37.4 Z' fill='#22c55e' stroke='#22c55e' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" href="favicon.ico" sizes="any">
 <style>
 :root{--gap:#ebebeb;--bg:#fff;--pn:#fff;--pn2:#f2f2f2;--hv:#f2f2f2;--ln:#ebebeb;--tx:#0f0f0f;--mu:#707070;--ac:#2962ff;--up:#089981;--dn:#f23645;--wm:rgba(19,23,34,.06);--sh:0 8px 28px rgba(0,0,0,.14)}
 [data-th=dark] .lg .ts{color:#9fa0a1}[data-th=dark] .lg{color:#d1d4dc}
@@ -3537,7 +3537,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797260848';
+const BUILD='1797260960';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4578,6 +4578,12 @@ function bxTkConn(m){const h=BXTK[m];if(h.ws&&h.ws.readyState<2)return;let ws;tr
 function bxTkWant(keys){for(const m of['P','S']){const h=BXTK[m];h.want=new Set(keys.filter(k=>ex(k)==='BINGX'&&mk(k)===m).map(k=>sy(k)));
  if(h.want.size){bxTkConn(m);bxTkSync(m)}else if(h.ws){const w=h.ws;h.ws=null;try{w.close()}catch(e){}}}}
 {const _ls=liveSync;liveSync=function(){_ls.apply(this,arguments);try{bxTkWant([...S.watch.filter(k=>k[0]!=='#'),...S.panes.slice(0,S.layout).map(p=>p.sym)])}catch(e){}}}
+/* 分頁標題：目前商品 即時價 ▲/▼ 漲跌%（同 TV） */
+function tabTitle(){try{const k=S.panes[S.active]?.sym;if(!k)return;const t=T[k],n=nm(k);let s=n+' · Trading SU';
+ if(t&&isFinite(t.p)){s=n+' '+fmt(t.p);if(isFinite(t.c))s+=' '+(t.c>=0?'▲ +':'▼ ')+t.c.toFixed(2)+'%'}
+ if(document.title!==s)document.title=s}catch(e){}}
+{const _sa=setActive;setActive=function(){_sa.apply(this,arguments);tabTitle()}}
+setInterval(tabTitle,500);
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(()=>{if(!document.hidden)pollAll()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollAll()})}
 
