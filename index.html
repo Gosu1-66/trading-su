@@ -692,7 +692,7 @@ body.bp #bpw{display:block}
 </svg>
 <div id="app">
 <header id="top">
- <span class="brand" aria-label="Trading SU" title="Trading SU"><svg viewBox="0 0 64 64" width="30" height="30"><rect x="1" y="1" width="62" height="62" rx="14" fill="#0b0f0e" stroke="#2b3531" stroke-width="2"/><text x="32" y="35" text-anchor="middle" font-family="Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-weight="700" font-size="24" fill="#ffffff">SU</text><polyline points="13,53 23,47.5 29,50.5 44,42.5 46.7,41.1" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M52.5 38.2 L48.6 44.9 L44.8 37.4 Z" fill="#22c55e" stroke="#22c55e" stroke-width="1.2" stroke-linejoin="round"/></svg></span>
+ <span class="brand" aria-label="Trading SU" title="Trading SU"><svg viewBox="0 0 64 64" width="34" height="34"><rect x="1" y="1" width="62" height="62" rx="14" fill="#0b0f0e" stroke="#2b3531" stroke-width="2"/><text x="32" y="35" text-anchor="middle" font-family="Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-weight="700" font-size="24" fill="#ffffff">SU</text><polyline points="13,53 23,47.5 29,50.5 44,42.5 46.7,41.1" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M52.5 38.2 L48.6 44.9 L44.8 37.4 Z" fill="#22c55e" stroke="#22c55e" stroke-width="1.2" stroke-linejoin="round"/></svg></span>
  <button class="tb sym" id="bSym"><b id="symT">BTCUSDT</b></button>
  <button class="tb" id="bCmp" title="加入比較商品"><svg class="i"><use href="#i-cmp"/></svg></button>
  <span class="dv"></span>
@@ -1930,7 +1930,7 @@ let AC=null;
 function acInit(){if(!AC)try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});setTimeout(sndChk,300)}
 function sndChk(){const b=document.getElementById('sndOn');if(b)b.hidden=!!(AC&&AC.state==='running')||!((S.alerts||[]).some(a=>a.on&&a.snd!==false)||(S.clocks||[]).length)}
 ['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,acInit,{capture:true}));try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}setTimeout(sndChk,1500);
-const SNDS=[['alarm','鬧鐘（鈴鈴鈴）'],['beep','嗶嗶聲'],['chime','叮咚'],['bell','鐘聲'],['siren','警笛'],['cash','收銀機'],['rise','上升音'],['fall','下降音']];
+const SNDS=[['alarm','鬧鐘（鈴鈴鈴）'],['beep','嗶嗶聲'],['chime','叮咚'],['bell','鐘聲'],['siren','警笛'],['cash','收銀機'],['rise','上升音'],['fall','下降音'],['fired','觸發'],['clock','鬧鐘時鐘'],['bb','嗶-嗶'],['calling','呼叫'],['chirpy','啁啾'],['hbell','手搖鈴'],['hint','提示'],['popup','彈出'],['notif','通知'],['whistle','哨聲'],['notes3','三音迴響'],['thin','清脆'],['drop','水滴'],['marimba','木琴'],['coin','金幣'],['radar','雷達']];
 const DURS=[[0,'響一次'],[5,'響 5 秒'],[15,'響 15 秒'],[60,'響 1 分鐘'],[-1,'一直響到我按停止']];
 function tone(f,t,d,type='sine',v=1,f2){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);o.connect(g);g.connect(AC.destination);const vol=.25*v*Math.max(0,Math.min(100,+(S.cf?.al?.vol??60)))/60;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(vol,.0002),t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.02)}
 function sndOnce(k='beep'){if(!AC)return 1;const t=AC.currentTime+.02;
@@ -1941,6 +1941,22 @@ function sndOnce(k='beep'){if(!AC)return 1;const t=AC.currentTime+.02;
  if(k==='cash'){tone(2100,t,.08,'square',.4);tone(2600,t+.09,.25,'sine',.8);tone(3200,t+.12,.35,'sine',.5);return .6}
  if(k==='rise'){[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.12,.2,'sine'));return .7}
  if(k==='fall'){[1047,784,659,523].forEach((f,i)=>tone(f,t+i*.12,.2,'sine'));return .7}
+ if(k==='fired'){tone(1568,t,.12,'square',.45);tone(2093,t+.13,.3,'sine',.8);return .5}
+ if(k==='clock'){for(let r=0;r<2;r++)for(let i=0;i<6;i++)tone(i%2?2200:1900,t+r*.6+i*.06,.05,'triangle',.6);return 1.2}
+ if(k==='bb'){tone(1000,t,.12,'square',.4);tone(1000,t+.22,.12,'square',.4);return .4}
+ if(k==='calling'){for(let i=0;i<4;i++){tone(784,t+i*.25,.11,'sine');tone(988,t+i*.25+.12,.11,'sine')}return 1.05}
+ if(k==='chirpy'){for(let i=0;i<3;i++)tone(2400,t+i*.13,.09,'sine',.7,3600);return .45}
+ if(k==='hbell'){for(let i=0;i<5;i++){tone(1318,t+i*.16,.5,'triangle',.6);tone(2637,t+i*.16,.3,'sine',.25)}return 1.3}
+ if(k==='hint'){tone(1175,t,.25,'sine',.7);tone(1568,t+.12,.4,'sine',.6);return .55}
+ if(k==='popup'){tone(500,t,.09,'sine',.8,1400);return .2}
+ if(k==='notif'){tone(1046,t,.18,'sine');tone(1318,t+.14,.18,'sine');tone(1568,t+.28,.4,'sine');return .7}
+ if(k==='whistle'){tone(1800,t,.35,'sine',.6,2600);tone(2600,t+.4,.45,'sine',.6,1600);return .9}
+ if(k==='notes3'){[659,784,1046].forEach((f,i)=>{tone(f,t+i*.18,1.2,'sine',.7);tone(f,t+i*.18+.25,.9,'sine',.25)});return 1.6}
+ if(k==='thin'){tone(3136,t,.25,'sine',.5);return .3}
+ if(k==='drop'){tone(1400,t,.12,'sine',.8,500);tone(1600,t+.18,.1,'sine',.5,700);return .35}
+ if(k==='marimba'){[523,659,784,659,523].forEach((f,i)=>{tone(f,t+i*.11,.25,'sine',.8);tone(f*4,t+i*.11,.06,'sine',.2)});return .8}
+ if(k==='coin'){tone(988,t,.08,'square',.35);tone(1319,t+.08,.4,'square',.35);return .5}
+ if(k==='radar'){for(let i=0;i<3;i++)tone(1200,t+i*.45,.35,'sine',.6,1150);return 1.35}
  [0,.2,.4].forEach(d=>tone(880,t+d,.16,'sine'));return .65}
 let ringTm=null;
 function ring(k,dur,msg){if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});stopRing();const end=dur<0?Infinity:Date.now()+dur*1000;
@@ -3450,7 +3466,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797242938';
+const BUILD='1797243242';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
