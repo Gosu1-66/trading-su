@@ -646,6 +646,10 @@ body.bp #bpw{display:block}
 #mSet .setw{flex-direction:column!important}#setNav{width:auto!important;flex-direction:row!important;overflow-x:auto;padding:0 12px 8px!important;gap:4px;border-bottom:1px solid #2e2e2e!important;scrollbar-width:none}#setNav::-webkit-scrollbar{display:none}
 #setNav{flex:none!important;height:auto!important;background:none!important;min-height:44px;align-items:center}#setNav .sn{width:auto!important;flex:none;flex-direction:row!important;align-items:center!important;white-space:nowrap;height:36px!important;min-height:36px!important;padding:0 10px!important;gap:6px!important;font-size:14px!important}#setNav .sn .i{width:20px;height:20px}
 #setBody{padding:14px 16px 0!important;column-gap:16px!important}#mSet .setf{padding:12px 16px calc(14px + env(safe-area-inset-bottom))!important;border-top:1px solid #2e2e2e!important}#mSet h3{padding:14px 16px 10px!important}}
+#sndDD{position:fixed;z-index:320;display:none;box-sizing:border-box;overflow-y:auto;padding:6px 0;background:#1e1e1e;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.55);scrollbar-width:thin;scrollbar-color:#4a4a4a transparent}
+#sndDD::-webkit-scrollbar{width:6px}#sndDD::-webkit-scrollbar-track{background:transparent}#sndDD::-webkit-scrollbar-thumb{background:#4a4a4a;border-radius:3px}#sndDD::-webkit-scrollbar-thumb:hover{background:#6a6a6a}
+#sndDD button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:34px;padding:0 12px;border:0;background:none;color:#dbdbdb;font-size:14px;text-align:left;cursor:pointer}
+#sndDD button svg{color:#8c8c8c;opacity:0}#sndDD button:hover{background:#2e2e2e}#sndDD button:hover svg{opacity:1}#sndDD button.on{background:#2e2e2e;color:#fff}#sndDD button.on svg{opacity:1;color:#dbdbdb}
 </style>
 </head>
 <body>
@@ -692,7 +696,7 @@ body.bp #bpw{display:block}
 </svg>
 <div id="app">
 <header id="top">
- <span class="brand" aria-label="Trading SU" title="Trading SU"><svg viewBox="0 0 64 64" width="34" height="34"><rect x="1" y="1" width="62" height="62" rx="14" fill="#0b0f0e" stroke="#2b3531" stroke-width="2"/><text x="32" y="35" text-anchor="middle" font-family="Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-weight="700" font-size="24" fill="#ffffff">SU</text><polyline points="13,53 23,47.5 29,50.5 44,42.5 46.7,41.1" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M52.5 38.2 L48.6 44.9 L44.8 37.4 Z" fill="#22c55e" stroke="#22c55e" stroke-width="1.2" stroke-linejoin="round"/></svg></span>
+ <span class="brand" aria-label="Trading SU" title="Trading SU"><svg viewBox="2 2 60 60" width="34" height="34"><rect x="1" y="1" width="62" height="62" rx="14" fill="#0b0f0e" stroke="#2b3531" stroke-width="2"/><text x="32" y="38" text-anchor="middle" font-family="Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-weight="800" font-size="31" fill="#ffffff">SU</text><polyline points="13,53 23,47.5 29,50.5 44,42.5 46.7,41.1" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M52.5 38.2 L48.6 44.9 L44.8 37.4 Z" fill="#22c55e" stroke="#22c55e" stroke-width="1.2" stroke-linejoin="round"/></svg></span>
  <button class="tb sym" id="bSym"><b id="symT">BTCUSDT</b></button>
  <button class="tb" id="bCmp" title="加入比較商品"><svg class="i"><use href="#i-cmp"/></svg></button>
  <span class="dv"></span>
@@ -2585,7 +2589,26 @@ function wlName(){$('#wName').firstChild.textContent=S.wl+' '}
 
 $('#bQS').onclick=openQS;$('#bGo').onclick=goDate;
 
-$('#alTry').onclick=()=>{acInit();sndOnce($('#alSnd').value)};$('#alSnd').onchange=e=>{S.alSnd=e.target.value;save()};$('#alDur').onchange=e=>{S.alDur=+e.target.value;save()};
+$('#alTry').onclick=()=>{acInit();sndOnce($('#alSnd').value)};
+/* 聲音清單：自訂下拉（點一下就選好並播放，清單不關，方便一個個試聽），細捲軸 */
+{const sel=$('#alSnd'),dd=document.createElement('div');dd.id='sndDD';document.body.appendChild(dd);
+ const hide=()=>{dd.style.display='none'};
+ const open=()=>{acInit();dd.innerHTML=[...sel.options].map(o=>`<button type="button" data-v="${o.value}" class="${o.value===sel.value?'on':''}"><span>${o.textContent}</span><svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7v4h3l4 3V4L6 7z"/><path d="M12.5 6.5a3.5 3.5 0 0 1 0 5"/></svg></button>`).join('');
+  dd.style.display='block';const r=sel.getBoundingClientRect(),w=Math.max(r.width,180);dd.style.width=w+'px';
+  const below=innerHeight-r.bottom-8,above=r.top-8,h=Math.min(dd.scrollHeight,360);
+  if(below>=h||below>=above){dd.style.top=(r.bottom+4)+'px';dd.style.maxHeight=Math.min(360,below)+'px'}else{dd.style.maxHeight=Math.min(360,above)+'px';dd.style.top=(r.top-4-Math.min(h,above))+'px'}
+  dd.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';const on=dd.querySelector('.on');if(on)on.scrollIntoView({block:'center'})};
+ const tog=e=>{e.preventDefault();e.stopPropagation();if(dd.style.display==='block')hide();else open()};
+ sel.addEventListener('mousedown',tog);sel.addEventListener('touchstart',tog,{passive:false});sel.addEventListener('click',e=>e.preventDefault());
+ sel.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'||e.key==='ArrowDown'){tog(e)}});
+ dd.addEventListener('pointerdown',e=>e.stopPropagation());dd.addEventListener('mousedown',e=>e.preventDefault());
+ dd.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;e.stopPropagation();sel.value=b.dataset.v;sel.dispatchEvent(new Event('change',{bubbles:true}));
+  dd.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x===b));acInit();stopRing&&stopRing();sndOnce(b.dataset.v)});
+ document.addEventListener('pointerdown',e=>{if(dd.style.display==='block'&&e.target!==sel)hide()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+ const m=document.getElementById('mAl');if(m)new MutationObserver(()=>{if(!m.classList.contains('on'))hide()}).observe(m,{attributes:true,attributeFilter:['class']});
+ addEventListener('resize',hide)}
+$('#alSnd').onchange=e=>{S.alSnd=e.target.value;save()};$('#alDur').onchange=e=>{S.alDur=+e.target.value;save()};
 
 /* ---------- Pine 腳本（常用語法子集）＋策略回測 ---------- */
 const PINE_EX={
@@ -3466,7 +3489,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797243242';
+const BUILD='1797245373';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
