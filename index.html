@@ -942,7 +942,14 @@ const coin=k=>{const m0=meta(k);if(m0.cat==='fx'){const B0=m0.b.toUpperCase();le
  return `<span class="cn${c&&c[1].length>1?' sm':''}" style="background:${c?c[0]:`hsl(${hue(b)} 55% 45%)`}">${t}${L.length?`<img src="${L[0]}" data-ik="${ik}" data-alt="${L.slice(1).join('|')}" onerror="icoErr(this)" onload="icoOk(this)" alt="" ${ck?'':'loading="lazy"'} referrerpolicy="no-referrer">`:''}</span>`};
 
 const bar=r=>({time:Math.floor(+r[0]/1000)+TZ,open:+r[1],high:+r[2],low:+r[3],close:+r[4],volume:+r[5]});
-async function J(u,o){const r=await fetch(u,o);if(!r.ok)throw new Error(r.status);return r.json()}
+/* Bitget 有每秒次數限制：排隊間隔 70ms，被擋（429）就等 1 秒再試一次，避免一次大量請求被拒 */
+let bgQ=Promise.resolve();
+async function J(u,o){
+ if(typeof u==='string'&&u.startsWith('https://api.bitget.com/')){
+  const go=bgQ.then(()=>new Promise(r=>setTimeout(r,70)));bgQ=go.catch(()=>{});await go;
+  let r=await fetch(u,o);if(r.status===429){await new Promise(z=>setTimeout(z,1000));r=await fetch(u,o)}
+  if(!r.ok)throw new Error(r.status);return r.json()}
+ const r=await fetch(u,o);if(!r.ok)throw new Error(r.status);return r.json()}
 const HLP=b=>J('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});
 const inv=o=>Object.fromEntries(Object.entries(o).map(([a,b])=>[b,a]));
 
@@ -973,7 +980,7 @@ const okWs={url:'wss://ws.okx.com:443/ws/v5/business',sub:(s,tf)=>({op:'subscrib
 const byWs=c=>({url:'wss://stream.bybit.com/v5/public/'+c,sub:(s,tf)=>({op:'subscribe',args:[`kline.${G_BY[tf]}.${s}`]}),unsub:(s,tf)=>({op:'unsubscribe',args:[`kline.${G_BY[tf]}.${s}`]}),
  parse:d=>{if(!d.topic||!Array.isArray(d.data))return null;const p=d.topic.split('.');return{s:p[2],tf:inv(G_BY)[p[1]],bars:d.data.map(x=>bar([x.start,x.open,x.high,x.low,x.close,x.volume]))}},ping:[20000,'{"op":"ping"}']});
 async function bgKl(base,params,n){let out=(await J(base+'candles?'+params+'&limit='+Math.min(n,1000))).data||[];let g=0;
- while(out.length&&out.length<n&&g<4){const end=Math.min(...out.map(r=>+r[0]))-1;const more=(await J(base+'history-candles?'+params+'&endTime='+end+'&limit=200')).data||[];const add=more.filter(r=>+r[0]<=end);if(!add.length)break;out=add.concat(out);g++}return out.map(bar)}
+ while(out.length&&out.length<n&&g<4){const end=Math.min(...out.map(r=>+r[0]))-1;let more=[];try{more=(await J(base+'history-candles?'+params+'&endTime='+end+'&limit=200')).data||[]}catch(e){break}const add=more.filter(r=>+r[0]<=end);if(!add.length)break;out=add.concat(out);g++}return out.map(bar)}
 /* ---------- 歷史 K 線：左側自動補載（可無限往回） ---------- */
 async function klb(k,tf,before,n){
  n=n||600;const a=ADP[ex(k)+mk(k)];if(!a)return[];
@@ -1131,7 +1138,7 @@ function subK(k,tf,cb){k=secK(k,tf);
  const key=s+'|'+tf;let set=h.subs.get(key);
  if(!set){set=new Set();h.subs.set(key,set);
   if(a.ws){if(h.ws&&h.ws.readyState===1)h.ws.send(JSON.stringify(a.ws.sub(s,tf)))}
-  else set.poll=setInterval(async()=>{try{const d=(await a.kl(s,tf,3)).sort((x,y)=>x.time-y.time);for(const b of d)for(const c of[...set])c(b)}catch(e){}},a.poll||3000)}
+  else set.poll=setInterval(async()=>{if(document.hidden)return;try{const d=(await a.kl(s,tf,3)).sort((x,y)=>x.time-y.time);for(const b of d)for(const c of[...set])c(b)}catch(e){}},a.poll||3000)}
  set.add(cb);
  return()=>{set.delete(cb);if(!set.size&&h.subs.get(key)===set){h.subs.delete(key);clearInterval(set.poll);if(a.ws&&h.ws&&h.ws.readyState===1)h.ws.send(JSON.stringify(a.ws.unsub(s,tf)))}}}
 async function kl(k,tf,n=600){k=secK(k,tf);const a=ADP[ex(k)+mk(k)];if(!a)return[];if(a.g&&a.g[tf]==null){const base=baseTF(a,tf);if(!base)throw new Error('不支援的週期');const ratio=tf.endsWith('M')?31*(+tf.slice(0,-1)||1):tfSec(tf)/tfSec(base);return aggr(await kl(k,base,Math.min(n*ratio,base==='1s'?15000:1500)),tf)}return(await a.kl(sy(k),tf,n)).sort((x,y)=>x.time-y.time).filter((b,i,arr)=>isFinite(b.close)&&(!i||b.time!==arr[i-1].time))}
@@ -1981,7 +1988,7 @@ function exLogo(e){return `<span class="xl" style="background:${EXC[e]}">${(EXN[
 $('#sClr').onclick=()=>{$('#sq').value='';renderSrch();$('#sq').focus()};
 
 /* ---------- 商品資訊 ---------- */
-const DC={};
+const DC={},DCP={};
 function detPrice(){const k=S.panes[S.active].sym,t=T[k];const p=$('#dP'),c=$('#dC');if(!p)return;
  const nv=t?fmt(t.p):'—',ov=p.dataset.v||'';if(p._k!==k){p._k=k;p._dir=t&&t.c>=0?'up':'dn';p._v=null}
  if(t&&p._v!=null&&t.p!==p._v)p._dir=t.p>p._v?'up':'dn';
@@ -1998,7 +2005,7 @@ async function renderDetail(){
  <h5>52 週區間</h5><div class="rng num" id="dRng"><span>—</span><span class="bar"></span><span>—</span></div>
  <h5>各交易所價格</h5>${same.map(x=>`<div class="exr" data-k="${x}"><i style="background:${EXC[ex(x)]}"></i><span style="flex:1">${EXN[ex(x)]}</span><b class="num">${fmt(T[x]?.p)}</b><span>${x===k?'目前':''}</span></div>`).join('')}`;
  detPrice();
- try{let d=DC[k];if(!d||Date.now()-d.t>3e5){const[b1,w1]=await Promise.all([kl(k,'1d',400),kl(k,'1w',60).catch(()=>[])]);d=DC[k]={t:Date.now(),b:b1,w:w1}}
+ try{let d=DC[k];if(!d||Date.now()-d.t>3e5){if(!DCP[k])DCP[k]=Promise.all([kl(k,'1d',400).catch(()=>[]),kl(k,'1w',60).catch(()=>[])]).then(([b1,w1])=>DC[k]={t:Date.now()-(b1.length?0:24e4),b:b1,w:w1}).finally(()=>{delete DCP[k]});d=await DCP[k]}
   if(k!==S.panes[S.active].sym)return;const b=d.b,n=b.length;if(!n)return;const p=T[k]?.p||b[n-1].close;
   const w=d.w||[],nw=w.length;const pf=N=>n>N?(p/b[n-1-N].close-1)*100:(N>=60&&nw>Math.round(N/7))?(p/w[nw-1-Math.round(N/7)].close-1)*100:null;const y0=new Date(new Date().getFullYear(),0,1).getTime()/1000+TZ;const yb=b[0]&&b[0].time<=y0+86400?b.find(x=>x.time>=y0):w.find(x=>x.time>=y0-6*86400);
   const vals=[pf(7),pf(30),pf(90),pf(180),yb?(p/yb.open-1)*100:null,pf(365)];
@@ -3392,7 +3399,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797237589';
+const BUILD='1797237938';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4364,7 +4371,7 @@ function bxTkWant(keys){for(const m of['P','S']){const h=BXTK[m];h.want=new Set(
  if(h.want.size){bxTkConn(m);bxTkSync(m)}else if(h.ws){const w=h.ws;h.ws=null;try{w.close()}catch(e){}}}}
 {const _ls=liveSync;liveSync=function(){_ls.apply(this,arguments);try{bxTkWant([...S.watch.filter(k=>k[0]!=='#'),...S.panes.slice(0,S.layout).map(p=>p.sym)])}catch(e){}}}
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
-if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(pollAll,15000)}
+if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(()=>{if(!document.hidden)pollAll()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollAll()})}
 
 }
 </script>
