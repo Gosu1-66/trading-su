@@ -3388,7 +3388,11 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797223681';
+<<<<<<< HEAD
+const BUILD='1797228970';
+=======
+const BUILD='1797225017';
+>>>>>>> 15fd8ff (修好財經日曆 cal_ff.json（FF 改 ISO 日期格式）；刪除沒用的 jin10.json 與寫死的假日曆 EV)
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4938,10 +4942,6 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
  }
 
  /* ---- 行事曆 ---- */
- const EV={'12-08':[['10:30','中國 出口','★★'],['10:30','中國 貿易收支','★★'],['21:30','美國 非農就業','★★★']],
-   '12-09':[['09:00','紐西蘭央行利率決議','★★'],['09:00','貨幣政策聲明','★★'],['09:30','中國 CPI','★★'],['10:00','紐西蘭央行記者會','★']],
-   '12-10':[['21:30','美國 CPI','★★★'],['23:00','美國 批發庫存','★']],
-   '12-11':[['20:45','歐洲央行利率決議','★★★'],['21:30','美國 初請失業金','★★']]};
  const CALSRC='https://raw.githubusercontent.com/Gosu1-66/trading-su/main/data/cal_ff.json';
  let CALROWS=null, CALSEL=null, CALBUSY=null;
  function calTp(dt){

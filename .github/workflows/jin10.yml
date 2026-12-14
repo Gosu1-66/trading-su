@@ -23,6 +23,8 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, urllib.request, datetime, os, time
+          from zoneinfo import ZoneInfo
+          TPE = ZoneInfo("Asia/Taipei")
           urls = [
             "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
             "https://nfs.faireconomy.media/ff_calendar_nextweek.json",
@@ -37,7 +39,8 @@ jobs:
               for it in arr:
                   raw = (it.get("date") or "").strip()
                   try:
-                      dt = datetime.datetime.strptime(raw[:19], "%m/%d/%Y %H:%M:%S")
+                      # FF 給 ISO 格式（2026-12-14T08:30:00-05:00），換成台北時間（網頁照台北時間顯示）
+                      dt = datetime.datetime.fromisoformat(raw).astimezone(TPE)
                   except Exception:
                       continue
                   key = (dt.isoformat(), it.get("country"), it.get("title"))
@@ -55,10 +58,13 @@ jobs:
                       "a": it.get("actual") or "",
                   })
           rows.sort(key=lambda r: (r["d"], r["t"]))
+          print("rows", len(rows))
+          if not rows:
+              # 抓不到就保留上一份，不要用空的蓋掉
+              raise SystemExit(0)
           os.makedirs("data", exist_ok=True)
           json.dump({"t": int(time.time()), "rows": rows},
                     open("data/cal_ff.json", "w", encoding="utf-8"), ensure_ascii=False)
-          print("rows", len(rows))
           PY
       - name: 存回倉庫
         run: |
