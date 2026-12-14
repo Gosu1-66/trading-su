@@ -3489,7 +3489,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797245702';
+const BUILD='1797246277';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4184,7 +4184,7 @@ $('#bCard').onclick=()=>{const r=R[S.active];if(!r||!r.chart){toast('圖表尚�
 {const OXI={cur:'<path d="M14 5v18M5 14h18" stroke="#2962ff" stroke-width="1.6"/>',trend:'<path d="M8 20L20 8"/><circle cx="7" cy="21" r="1.8"/><circle cx="21" cy="7" r="1.8"/>',fib:'<path d="M5 8h18M5 13.5h18M5 19h18"/><path d="M7 23L21 4"/>',pat:'<path d="M4 20l5-11 4.5 8 4.5-10 5 12"/><circle cx="4" cy="20" r="1.3"/><circle cx="9" cy="9" r="1.3"/><circle cx="13.5" cy="17" r="1.3"/><circle cx="18" cy="7" r="1.3"/><circle cx="23" cy="19" r="1.3"/>',
  fc:'<path d="M5 5v18h18"/><path d="M8 18l4.5-5 3.5 3 6-7"/><path d="M18 9h4v4"/>',shape:'<path d="M18.5 5.5l4 4L11 21l-5 1.2 1.2-5z"/><path d="M16 8l4 4"/>',note:'<path d="M8 7h12M14 7v15"/>',icon:'<circle cx="14" cy="14" r="9"/><path d="M10 16c1 2 2.4 3 4 3s3-1 4-3"/><circle cx="11" cy="12" r=".9" fill="currentColor"/><circle cx="17" cy="12" r=".9" fill="currentColor"/>'};
  const fix=()=>$$('#lt [data-g]').forEach(b=>{const d=OXI[b.dataset.g];if(!d)return;const sv=b.querySelector('svg');if(sv&&sv.dataset.ox==='1')return;const t=document.createElement('span');t.innerHTML=`<svg class="i" data-ox="1" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;if(sv)sv.replaceWith(t.firstElementChild);else b.prepend(t.firstElementChild)});
- const _tu=toolUI;toolUI=function(){_tu.apply(this,arguments);fix()};fix()}
+ /* 改回 TV：群組按鈕顯示最後用的工具圖示，不再固定 OX 圖示 */}
 
 /* 跟 TV 一樣：畫線隱藏中又選了畫圖工具 → 自動恢復顯示所有畫線 */
 {const _sm=setMode;setMode=function(m){if(m&&TL[m]&&TL[m].g!=='cur'&&m!=='erase'&&S.hide){S.hide=false;save();try{toolUI();refreshAll()}catch(e){}toast('畫線原本是「隱藏」狀態，已自動恢復顯示')}return _sm.apply(this,arguments)}}
@@ -6366,7 +6366,15 @@ function hpMQAll(){
 @media(max-width:900px){#bDm,#bCard{display:none}}
 </style>
 <style>
-@media(min-width:901px){#lt .tb{width:48px!important;height:44px!important}#lt .tb .i{width:24px!important;height:24px!important;stroke-width:1.2!important}[data-th=dark] #lt .tb{color:#d1d4dc}[data-th=dark] #lt .tb:hover{color:#fff}#lt .tri{opacity:0;transition:opacity .12s}#lt .tg:hover .tri{opacity:1}#lt hr{width:28px!important;margin:6px auto!important;border-top-color:#2a2e39!important}[data-th=dark] #lt .tb.on{background:#2a2e39!important}#lt .tb.on{border-radius:6px;width:40px!important;margin:0 4px}}
+/* 左側工具列照 TV（實測 TV：按鈕 52×38、圖示 28、選中底 34×34 圓角 6、群組間距 13） */
+@media(min-width:901px){#lt{padding:6px 0 0!important;gap:0!important;width:52px}#lt .tb{position:relative;width:52px!important;height:38px!important;margin:0!important;padding:0!important;border-radius:0!important;background:none!important;color:#b8b8b8;display:flex;align-items:center;justify-content:center}
+#lt .tb>svg,#lt .tb .i{position:relative;z-index:1;width:28px!important;height:28px!important;stroke-width:1.15!important}
+#lt .tb::before{content:'';position:absolute;top:2px;left:9px;width:34px;height:34px;border-radius:6px;background:transparent}
+#lt .tb:hover::before{background:#2e2e2e}#lt .tb:hover{color:#dbdbdb}
+#lt .tb.on::before,#lt #bMag.on::before,#lt #bKeep.on::before,#lt #bLock.on::before,#lt #bEye.on::before{background:#2e2e2e}#lt .tb.on,#lt #bMag.on,#lt #bKeep.on,#lt #bLock.on,#lt #bEye.on{color:#fff!important;background:none!important;width:52px!important}
+[data-th=light] #lt .tb{color:#131722}[data-th=light] #lt .tb:hover::before,[data-th=light] #lt .tb.on::before{background:#ebebeb}[data-th=light] #lt .tb.on{color:#000!important}
+#lt hr{width:32px!important;margin:6px auto!important;border:0!important;border-top:1px solid #2e2e2e!important;flex:none}
+#lt .tri{opacity:0;transition:opacity .12s;z-index:2}#lt .tg:hover .tri{opacity:1}}
 #favBar{background:#131313!important;height:38px!important;border:0!important;border-radius:6px!important;box-shadow:0 0 2px #000,0 3px 9px #000!important}#favBar button{width:38px!important;height:38px!important;color:#b8b8b8!important;border-radius:0!important}#favBar svg{width:28px!important;height:28px!important}#favBar button:hover{background:#2e2e2e!important;color:#dbdbdb!important}#favBar button.on{color:#2962ff!important}
 </style>
 <script>/* 商品搜尋、快捷鍵、選股器等視窗原本被包在手機首頁容器裡，電腦版打不開：搬到最外層 */(function(){['mKey','mScr','hps'].forEach(function(id){var e=document.getElementById(id);if(e&&e.parentElement&&e.parentElement.id==='hp')document.body.appendChild(e)})})();</script>
