@@ -1576,6 +1576,7 @@ function ovDraw(r){
  if(r.lockV!=null){const x=xOf(r,r.lockV);if(x!=null){c.strokeStyle=cssv('--mu');c.setLineDash([4,4]);c.beginPath();c.moveTo(x,0);c.lineTo(x,ph);c.stroke();c.setLineDash([])}}
  r._axq=[];try{drawD(r,c,pw,ph)}catch(e){}
  try{hiLo(r,c,pw,ph)}catch(e){}
+ try{ictLv(r,c,pw,ph)}catch(e){}
  c.restore();for(const f of r._axq||[]){try{f()}catch(e){}}r._axq=[];
 }
 
@@ -1590,6 +1591,27 @@ function pivots(d,n=5){
  const P=[];for(let i=n;i<d.length-n;i++){let h=1,l=1;for(let j=i-n;j<=i+n;j++){if(d[j].high>d[i].high)h=0;if(d[j].low<d[i].low)l=0}if(h)P.push({t:d[i].time,p:d[i].high,h:1});if(l)P.push({t:d[i].time,p:d[i].low,h:0})}
  const Z=[];for(const x of P){const L=Z[Z.length-1];if(L&&L.h===x.h){if(x.h?x.p>L.p:x.p<L.p)Z[Z.length-1]=x}else Z.push(x)}return Z;
 }
+/* ICT 短中長期高低點：STH=3 根 K 棒擺動高點；ITH=左右兩個 STH 都比它低；LTH=左右兩個 ITH 都比它低（低點相反） */
+function ictPiv(d){const SH=[],SL=[];
+ for(let i=1;i<d.length-1;i++){if(d[i].high>d[i-1].high&&d[i].high>=d[i+1].high)SH.push(i);if(d[i].low<d[i-1].low&&d[i].low<=d[i+1].low)SL.push(i)}
+ const up=(L,v,hi)=>{const o=[];for(let j=1;j<L.length-1;j++){const a=v(L[j-1]),b=v(L[j]),c=v(L[j+1]);if(hi?(b>a&&b>c):(b<a&&b<c))o.push(L[j])}return o};
+ const H=i=>d[i].high,Lw=i=>d[i].low,IH=up(SH,H,1),IL=up(SL,Lw,0);return{SH,SL,IH,IL,LH:up(IH,H,1),LL:up(IL,Lw,0)}}
+const strM=()=>S.strM||'cl';
+function ictMarks(r,d){const P=ictPiv(d),M=[],cu=C(),lv={};
+ for(const i of P.SH)lv['h'+i]=1;for(const i of P.IH)lv['h'+i]=2;for(const i of P.LH)lv['h'+i]=3;
+ for(const i of P.SL)lv['l'+i]=1;for(const i of P.IL)lv['l'+i]=2;for(const i of P.LL)lv['l'+i]=3;
+ for(const[k,v]of Object.entries(lv)){const h=k[0]==='h',i=+k.slice(1),col=h?cu.d:cu.u;
+  M.push(v===1?{time:d[i].time,position:h?'aboveBar':'belowBar',color:'rgba(120,123,134,.55)',shape:'circle',size:.15}
+   :{time:d[i].time,position:h?'aboveBar':'belowBar',color:v===3?col:a2c(col,.7),shape:'circle',size:v===3?.7:.35,text:(v===3?'L':'I')+'T'+(h?'H':'L')})}
+ r._ict={hi:[...P.IH.slice(-8).map(i=>({t:d[i].time,p:d[i].high,l:P.LH.includes(i)?3:2}))],lo:[...P.IL.slice(-8).map(i=>({t:d[i].time,p:d[i].low,l:P.LL.includes(i)?3:2}))]};
+ return M}
+/* 還沒被突破的 ITH/ITL、LTH/LTL 畫一條虛線延伸到右邊（流動性位置） */
+function ictLv(r,c,pw,ph){if(!S.str||strM()==='cl'||!r._ict||XFORM.has(ctOf(r)))return;const d=vd(r),cu=C();if(!d.length)return;
+ c.font='10px -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,sans-serif';
+ for(const[arr,h]of[[r._ict.hi,1],[r._ict.lo,0]])for(const z of arr){let br=false;for(let j=d.length-1;j>=0&&d[j].time>z.t;j--)if(h?d[j].high>z.p:d[j].low<z.p){br=true;break}if(br)continue;
+  const x=xOf(r,z.t),y=r.cs.priceToCoordinate(z.p);if(x==null||y==null||x>pw)continue;const col=h?cu.d:cu.u;
+  c.strokeStyle=z.l===3?col:a2c(col,.45);c.lineWidth=1;c.setLineDash(z.l===3?[6,4]:[2,3]);c.beginPath();c.moveTo(Math.max(x,0),Math.round(y)+.5);c.lineTo(pw,Math.round(y)+.5);c.stroke();c.setLineDash([]);
+  const tx=(z.l===3?'L':'I')+'T'+(h?'H':'L');c.fillStyle=z.l===3?col:a2c(col,.7);c.fillText(tx,pw-c.measureText(tx).width-6,h?y-3:y+11)}}
 function drawMarks(r){
  if(!r.cs)return;
  for(const p of r.pl)try{r.cs.removePriceLine(p)}catch(e){}
@@ -1599,12 +1621,13 @@ function drawMarks(r){
  for(const a of S.alerts)if(a.k===k&&(a.on||!CF().al.active))r.pl.push(r.cs.createPriceLine({price:a.p,color:a.on?CF().al.col:'#9598a1',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:a.on?'快訊':'已觸發'}));
  try{ptLines(r)}catch(e){}
  if(S.str&&d.length>20&&!XFORM.has(ctOf(r))){
-  const Z=pivots(d);let lh=null,lo=null;const M=[];
-  for(const z of Z){if(z.h){const tx=lh==null?'H':z.p>lh?'HH':'LH';lh=z.p;M.push({time:z.t,position:'aboveBar',color:tx==='HH'?C().u:'#787b86',shape:'circle',size:.4,text:tx})}else{const tx=lo==null?'L':z.p<lo?'LL':'HL';lo=z.p;M.push({time:z.t,position:'belowBar',color:tx==='LL'?C().d:'#787b86',shape:'circle',size:.4,text:tx})}}
+  const Z=pivots(d),cl=strM()!=='ict';let lh=null,lo=null;const M=[];r._ict=null;
+  if(cl)for(const z of Z){if(z.h){const tx=lh==null?'H':z.p>lh?'HH':'LH';lh=z.p;M.push({time:z.t,position:'aboveBar',color:tx==='HH'?C().u:'#787b86',shape:'circle',size:.4,text:tx})}else{const tx=lo==null?'L':z.p<lo?'LL':'HL';lo=z.p;M.push({time:z.t,position:'belowBar',color:tx==='LL'?C().d:'#787b86',shape:'circle',size:.4,text:tx})}}
+  if(strM()!=='cl'){M.push(...ictMarks(r,d));M.sort((a,b)=>a.time-b.time)}
   try{r.mk.setMarkers(M)}catch(e){}
-  const zz=[];for(const z of Z){if(zz.length&&zz[zz.length-1].time===z.t)zz.pop();zz.push({time:z.t,value:z.p})}
-  try{const s=r.chart.addSeries(LW.LineSeries,{color:'rgba(120,123,134,.75)',lineWidth:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,autoscaleInfoProvider:()=>null},0);r.ex.push(s);s.setData(zz)}catch(e){}
- }else try{r.mk.setMarkers([])}catch(e){}
+  if(cl){const zz=[];for(const z of Z){if(zz.length&&zz[zz.length-1].time===z.t)zz.pop();zz.push({time:z.t,value:z.p})}
+  try{const s=r.chart.addSeries(LW.LineSeries,{color:'rgba(120,123,134,.75)',lineWidth:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,autoscaleInfoProvider:()=>null},0);r.ex.push(s);s.setData(zz)}catch(e){}}
+ }else{r._ict=null;try{r.mk.setMarkers([])}catch(e){}}
  sched(r);
 }
 const redrawSym=k=>R.forEach(r=>{if(S.panes[r.i].sym===k){drawMarks(r);sched(r)}});
@@ -2211,7 +2234,10 @@ $('#bUndo').onclick=undo;$('#bRedo').onclick=redo;
 $('#bClr').onclick=e=>{e.stopPropagation();if(delSel())return;const k=S.panes[S.active].sym,nd=(S.draws[k]||[]).length,ni=S.inds.length;
  fly($('#bClr'),`<button class="mi" data-v="d">刪除 ${nd} 個畫線</button><button class="mi" data-v="i">刪除 ${ni} 個指標</button><button class="mi" data-v="b">刪除 ${nd} 個畫線和 ${ni} 個指標</button>`,v=>{if(v!=='i'){snap(k);S.draws[k]=[];redrawSym(k)}if(v!=='d'){S.inds=[];refreshAll()}save();toast('已刪除')})};
 const strBtn=()=>$('#bStr').classList.toggle('on',S.str);
-$('#bStr').onclick=()=>{S.str=!S.str;save();strBtn();R.forEach(drawMarks)};
+$('#bStr').onclick=e=>{e&&e.stopPropagation&&e.stopPropagation();const b=$('#bStr'),vis=b.offsetParent!==null,set=(on,m)=>{S.str=on;if(m)S.strM=m;save();strBtn();R.forEach(drawMarks)},m=strM();
+ const an=vis?b:{getBoundingClientRect:()=>({left:innerWidth/2-110,right:innerWidth/2+110,bottom:innerHeight/3}),contains:()=>false};
+ const CK='<path d="M7 14.5l4.5 4.5L21 9.5" stroke-width="1.6"/>',ck=o=>(o.on&&(o.i=CK),o);
+ tvMenu(an,[{h:'自動結構'},ck({t:'一般結構（HH／HL／LH／LL）',on:S.str&&m==='cl',f:()=>set(true,'cl')}),ck({t:'ICT 短中長期高低點',on:S.str&&m==='ict',f:()=>set(true,'ict')}),ck({t:'兩種一起顯示',on:S.str&&m==='both',f:()=>set(true,'both')}),'-',ck({t:'關閉結構',on:!S.str,f:()=>set(false)})])};
 function applyTheme(){document.documentElement.dataset.th=S.th;const c=C();document.documentElement.style.setProperty('--up',c.u);document.documentElement.style.setProperty('--dn',c.d);
  document.querySelector('meta[name=theme-color]').content=S.th==='dark'?'#151922':'#ffffff';
 }
@@ -3500,7 +3526,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797251793';
+const BUILD='1797255623';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
