@@ -334,8 +334,8 @@ async def desktop(b):
         await rec.start('d_grid')
         await click_sel(pg, '#bLay')
         await pg.wait_for_timeout(700)
-        info['lays'] = await pg.evaluate("()=>[...document.querySelectorAll('[data-v^=\"L\"]')].map(b=>b.dataset.v+':'+(b.offsetParent!==null))")
-        p = await pg.evaluate("()=>{const b=[...document.querySelectorAll('[data-v=\"L16\"]')].find(x=>x.offsetParent!==null);if(!b)return null;const q=b.getBoundingClientRect();return [q.x+q.width/2,q.y+q.height/2]}")
+        info['lays'] = await pg.evaluate("()=>[...document.querySelectorAll('[data-l]')].map(b=>b.dataset.l)")
+        p = await pg.evaluate("()=>{const b=[...document.querySelectorAll('[data-l^=\"16|\"]')].find(x=>x.offsetParent!==null);if(!b)return null;const q=b.getBoundingClientRect();return [q.x+q.width/2,q.y+q.height/2]}")
         if p:
             await click(pg, p[0], p[1])
         else:
@@ -345,7 +345,7 @@ async def desktop(b):
         await still(pg, 'd_grid16')
         await pg.evaluate("()=>{document.querySelector('#bLay').click()}")
         await pg.wait_for_timeout(500)
-        await pg.evaluate("()=>{const b=[...document.querySelectorAll('[data-v=\"L1\"]')].find(x=>x.offsetParent!==null);b&&b.click()}")
+        await pg.evaluate("()=>{const b=[...document.querySelectorAll('[data-l^=\"1|\"]')].find(x=>x.offsetParent!==null);b&&b.click();const m=document.querySelector('#layMenu');if(m)m.style.display='none'}")
         await pg.wait_for_timeout(4000)
     except Exception as e:
         print('grid', e); await stop(rec)
