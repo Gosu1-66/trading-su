@@ -3399,7 +3399,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797237938';
+const BUILD='1797242572';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4434,15 +4434,15 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
   <div class="hp-sec" style="margin-bottom:10px"><div class="hp-hd"><b>工具</b><span></span></div>
     <div class="hp-card hp-tools">
       <div class="hp-tool" data-hp="pat"><i style="background:#3b6bff">◈</i><small>形態畫板</small></div>
-      <div class="hp-tool" data-hp="radar"><i style="background:#0a9b7a">◉</i><small>異動雷達</small></div>
+      
       <div class="hp-tool" data-hp="news"><i style="background:#f6465d">✎</i><small>新聞</small></div>
       <div class="hp-tool" data-hp="fear"><i style="background:#8a5cf6">◐</i><small>恐懼貪婪</small></div>
       <div class="hp-tool" data-hp="guru"><i style="background:#e0a526">◎</i><small>名人持倉</small></div>
       <div class="hp-tool" data-hp="scr"><i style="background:#0b0d12;color:#fff">◇</i><small>篩選器</small></div>
-      <div class="hp-tool" data-hp="heat"><i style="background:#e8534f">▤</i><small>熱力圖</small></div>
+      
       <div class="hp-tool" data-hp="book"><i style="background:#5b6bff">▥</i><small>訂單簿</small></div>
       <div class="hp-tool" data-hp="cal"><i style="background:#0ecb81">▦</i><small>行事曆</small></div>
-      <div class="hp-tool" data-hp="rank"><i style="background:#7a5cff">↗</i><small>排行</small></div>
+      
     </div>
     <div class="hp-pad"></div>
   </div>
@@ -4470,7 +4470,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
  <div class="hp-nav">
    <button data-t="wl"><span>☰</span>觀察清單</button>
    <button data-t="mkt" class="on"><span>▦</span>市場</button>
-   <button data-t="pz"><span>◎</span>廣場</button>
+   
    <button data-t="menu"><span>≡</span>選單</button>
  </div>
 </div>
@@ -5165,9 +5165,6 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
          else if(a==='al'){hpToast('在圖表按右鍵或工具列可建立快訊')}
          else if(a==='scr'){q('#bScr')&&q('#bScr').click()}
          else if(a==='book'){q('#bBook')&&q('#bBook').click()}
-         else if(a==='heat'){hpToast('熱力圖還沒接上，先看行情卡')}
-         else if(a==='radar'){hpToast('異動雷達：漲跌幅超過 5% 的標的會在行情卡標紅')}
-         else if(a==='rank'){hpToast('排行還沒接上資料源')}
          else if(a==='ai'){hpToast('AI 尚未串接模型')}
        }catch(x){}
      },160);
