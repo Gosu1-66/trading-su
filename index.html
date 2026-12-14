@@ -1834,7 +1834,7 @@ function drawD(r,c,pw,ph){
     const dec=(String(fmt(pa.p)).split('.')[1]||'').length,ticks=Math.round(dp/Math.pow(10,-dec)),vol=r.data.filter(z=>z.time>=Math.min(pa.t,pb.t)&&z.time<=Math.max(pa.t,pb.t)).reduce((s,z)=>s+(z.volume||0),0);
     const l1=`${fmt(dp,pa.p)} (${(dp/pa.p*100).toFixed(2)}%) ${ticks.toLocaleString('en-US')}`,l2=`${bars}根K棒, ${span}`,l3=vol?`成交量 ${ab(vol)}`:'';
     const s=x.k==='meas'?l1:x.k==='drange'?l2:[l1,l2,l3].filter(Boolean).join('\n');const fs=x.fs||12;
-    TX(s,xm,(up&&x.k!=='drange'?yT-8-(s.split('\n').length-1)*fs*1.35:yB+fs+8),{al:'c',bg:x.lbg||(x.k==='dprange'?'#2A2E39':x.k==='drange'?'rgba(184,184,184,0.4)':'#222222'),col:x.tc||'#fff',fs});break}
+    TX(s,xm,(up?yT-8-(s.split('\n').length-1)*fs*1.35:yB+fs+8),{al:'c',bg:x.lbg||(x.k==='dprange'?'#2A2E39':x.k==='drange'?'rgba(184,184,184,0.4)':'#222222'),col:x.tc||'#fff',fs});break}
    case 'brush':case 'hl':{c.lineWidth=x.k==='hl'?(x.w||14):(x.w||2);c.strokeStyle=x.k==='hl'?al(col,.35):col;PL(P);break}
    case 'arrowm':{c.lineWidth=Math.max(4,lw*2);L(a,b);AH(a,b,18);break}
    case 'arrow':lineX(a,b);if(x.re!==0)AH(a,b,12);if(x.le)AH(b,a,12);MID(a,b);LT(a,b);PLAB(a,b);STAT(a,b);break;
@@ -3491,7 +3491,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797248972';
+const BUILD='1797251487';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
