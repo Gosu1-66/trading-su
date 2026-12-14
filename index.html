@@ -1138,7 +1138,7 @@ function subK(k,tf,cb){k=secK(k,tf);
  const key=s+'|'+tf;let set=h.subs.get(key);
  if(!set){set=new Set();h.subs.set(key,set);
   if(a.ws){if(h.ws&&h.ws.readyState===1)h.ws.send(JSON.stringify(a.ws.sub(s,tf)))}
-  else set.poll=setInterval(async()=>{try{const d=(await a.kl(s,tf,3)).sort((x,y)=>x.time-y.time);for(const b of d)for(const c of[...set])c(b)}catch(e){}},a.poll||3000)}
+  else set.poll=setInterval(async()=>{if(document.hidden)return;try{const d=(await a.kl(s,tf,3)).sort((x,y)=>x.time-y.time);for(const b of d)for(const c of[...set])c(b)}catch(e){}},a.poll||3000)}
  set.add(cb);
  return()=>{set.delete(cb);if(!set.size&&h.subs.get(key)===set){h.subs.delete(key);clearInterval(set.poll);if(a.ws&&h.ws&&h.ws.readyState===1)h.ws.send(JSON.stringify(a.ws.unsub(s,tf)))}}}
 async function kl(k,tf,n=600){k=secK(k,tf);const a=ADP[ex(k)+mk(k)];if(!a)return[];if(a.g&&a.g[tf]==null){const base=baseTF(a,tf);if(!base)throw new Error('不支援的週期');const ratio=tf.endsWith('M')?31*(+tf.slice(0,-1)||1):tfSec(tf)/tfSec(base);return aggr(await kl(k,base,Math.min(n*ratio,base==='1s'?15000:1500)),tf)}return(await a.kl(sy(k),tf,n)).sort((x,y)=>x.time-y.time).filter((b,i,arr)=>isFinite(b.close)&&(!i||b.time!==arr[i-1].time))}
@@ -3399,7 +3399,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797237870';
+const BUILD='1797237938';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
