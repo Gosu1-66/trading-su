@@ -3489,7 +3489,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797246472';
+const BUILD='1797246848';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4184,7 +4184,18 @@ $('#bCard').onclick=()=>{const r=R[S.active];if(!r||!r.chart){toast('圖表尚�
 {const OXI={cur:'<path d="M14 5v18M5 14h18" stroke="#2962ff" stroke-width="1.6"/>',trend:'<path d="M8 20L20 8"/><circle cx="7" cy="21" r="1.8"/><circle cx="21" cy="7" r="1.8"/>',fib:'<path d="M5 8h18M5 13.5h18M5 19h18"/><path d="M7 23L21 4"/>',pat:'<path d="M4 20l5-11 4.5 8 4.5-10 5 12"/><circle cx="4" cy="20" r="1.3"/><circle cx="9" cy="9" r="1.3"/><circle cx="13.5" cy="17" r="1.3"/><circle cx="18" cy="7" r="1.3"/><circle cx="23" cy="19" r="1.3"/>',
  fc:'<path d="M5 5v18h18"/><path d="M8 18l4.5-5 3.5 3 6-7"/><path d="M18 9h4v4"/>',shape:'<path d="M18.5 5.5l4 4L11 21l-5 1.2 1.2-5z"/><path d="M16 8l4 4"/>',note:'<path d="M8 7h12M14 7v15"/>',icon:'<circle cx="14" cy="14" r="9"/><path d="M10 16c1 2 2.4 3 4 3s3-1 4-3"/><circle cx="11" cy="12" r=".9" fill="currentColor"/><circle cx="17" cy="12" r=".9" fill="currentColor"/>'};
  const fix=()=>$$('#lt [data-g]').forEach(b=>{const d=OXI[b.dataset.g];if(!d)return;const sv=b.querySelector('svg');if(sv&&sv.dataset.ox==='1')return;const t=document.createElement('span');t.innerHTML=`<svg class="i" data-ox="1" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;if(sv)sv.replaceWith(t.firstElementChild);else b.prepend(t.firstElementChild)});
- /* 改回 TV：群組按鈕顯示最後用的工具圖示，不再固定 OX 圖示 */}
+ }
+/* 左側工具列圖示照 TV（固定顯示 TV 的預設圖示：十字、趨勢線、斐波那契、XABCD、多頭倉位、筆刷、文字、表情） */
+{const TVI={cur:'<path d="M14 3v9M14 16v9M3 14h9M16 14h9"/>',
+ trend:'<path d="M8.3 19.7L19.7 8.3"/><circle cx="7" cy="21" r="1.8"/><circle cx="21" cy="7" r="1.8"/>',
+ fib:'<path d="M9 7h16M4 14h21M9 21h16"/><circle cx="5.5" cy="7" r="1.8"/><circle cx="5.5" cy="21" r="1.8"/>',
+ pat:'<path d="M6.2 19.6L8.6 8.4M10.3 8.2l3.9 8.3M15.6 16.6l3.4-8.4M20.4 8.6l2.4 11M7 21l14-13.5M10 7l11.5 13.4"/><circle cx="5.8" cy="21" r="1.5"/><circle cx="9.3" cy="7" r="1.5"/><circle cx="14.9" cy="18" r="1.5"/><circle cx="19.8" cy="7" r="1.5"/><circle cx="23.2" cy="21" r="1.5"/>',
+ fc:'<path d="M8 7h17M4 21h21M4 12h8v4H4zM14 14h11"/><circle cx="5.5" cy="7" r="1.8"/>',
+ shape:'<path d="M23.5 4.5c-4 2.6-7.4 6-10 10.3"/><path d="M13.5 14.8c-2.6-1.4-5.3-.1-6 2.4-.6 2.1-1.5 3.8-3.2 4.6 3.8.8 7.6-.4 8.9-3.4.5-1.2.5-2.4.3-3.6z"/>',
+ note:'<path d="M7 9V6h14v3M14 6v16M11 22h6"/>',
+ icon:'<circle cx="14" cy="14" r="10"/><path d="M9.5 16.5c1.2 2 2.8 3 4.5 3s3.3-1 4.5-3"/><circle cx="10.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="11.5" r="1" fill="currentColor" stroke="none"/>'};
+ const fix=()=>$$('#lt [data-g]').forEach(b=>{const d=TVI[b.dataset.g];if(!d)return;const sv=b.querySelector('svg');if(sv&&sv.dataset.tvi==='1')return;const t=document.createElement('span');t.innerHTML=`<svg class="i" data-tvi="1" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;if(sv)sv.replaceWith(t.firstElementChild);else b.prepend(t.firstElementChild)});
+ const _tu=toolUI;toolUI=function(){_tu.apply(this,arguments);fix()};fix()}
 
 /* 跟 TV 一樣：畫線隱藏中又選了畫圖工具 → 自動恢復顯示所有畫線 */
 {const _sm=setMode;setMode=function(m){if(m&&TL[m]&&TL[m].g!=='cur'&&m!=='erase'&&S.hide){S.hide=false;save();try{toolUI();refreshAll()}catch(e){}toast('畫線原本是「隱藏」狀態，已自動恢復顯示')}return _sm.apply(this,arguments)}}
