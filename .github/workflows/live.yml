@@ -1,0 +1,59 @@
+name: 即時資料常駐（BingX／CME／名人持股）
+# GitHub 的 schedule 實際一天只跑約 2 次，*/5 的 cron 等於沒用。
+# 改成一個 job 迴圈跑約 5 小時 20 分（scripts/live.sh），結束前自己觸發下一輪接力，24 小時不斷。
+# schedule 只當保險：接力斷掉時（例如 GitHub 故障）把它重新帶起來；已經有一輪在跑就直接結束。
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      chain:
+        description: '接力（自動用，手動不用填）'
+        required: false
+        default: ''
+  push:
+    branches: [main]
+    paths: ['scripts/live.sh', 'scripts/bingx.py', 'scripts/cme.py', 'scripts/insider.py', '.github/workflows/live.yml']
+permissions:
+  contents: write
+  actions: write
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: 已經有一輪在跑就不重複
+        id: guard
+        run: |
+          if [ "${{ github.event.inputs.chain }}" = "1" ]; then echo "run=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          n=0
+          for st in in_progress queued; do
+            c=$(gh api "repos/${{ github.repository }}/actions/workflows/live.yml/runs?status=$st&per_page=20" \
+              --jq "[.workflow_runs[]|select(.id != ${{ github.run_id }})]|length")
+            n=$((n + c))
+          done
+          echo "其他執行中：$n"
+          if [ "$n" -gt 0 ]; then echo "run=0" >> "$GITHUB_OUTPUT"; else echo "run=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.guard.outputs.run == '1'
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-python@v5
+        if: steps.guard.outputs.run == '1'
+        with:
+          python-version: '3.12'
+      - name: 迴圈更新
+        if: steps.guard.outputs.run == '1'
+        continue-on-error: true
+        timeout-minutes: 348
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
+          RUN_MIN: '320'
+        run: bash scripts/live.sh
+      - name: 接力下一輪
+        if: ${{ steps.guard.outputs.run == '1' && !cancelled() }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/live.yml/dispatches" \
+            -f ref=main -f 'inputs[chain]=1'

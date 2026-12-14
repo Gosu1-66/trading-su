@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# 常駐更新：GitHub 的 cron 實際一天只跑約 2 次，所以改成一個 job 自己迴圈，跑滿 RUN_MIN 分鐘後
+# 由 live.yml 最後一步觸發下一輪接力。
+#   BingX：每 60 秒抓各週期最後 90 根（<代號>_t.json），每 30 分鐘抓一次完整歷史
+#   CME：每 5 分鐘　　名人持股：每 10 分鐘
+# 各自推到 *-data 分支。完整更新時重開單一 commit；中間的小更新疊在上面（git 只送差異，分支不會無限長大）。
+set -u
+END=$(( $(date +%s) + ${RUN_MIN:-340} * 60 ))
+REPO="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+RAW="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}"
+
+push() { # 目錄 分支 訊息 [new=重開單一 commit]
+  ( cd "$1" || exit 1
+    if [ "${4:-}" = new ] || [ ! -d .git ]; then
+      rm -rf .git && git init -q -b "$2" && git config user.name "trading-su-bot" \
+        && git config user.email "trading-su-bot@users.noreply.github.com"
+    fi
+    git add -A && git commit -q --allow-empty -m "$3" && git push -qf "$REPO" "$2" ) || echo "推 $2 失敗"
+}
+ok_json() { # 檔案 欄位：欄位是非空陣列才推（抓失敗時保留分支上的舊資料）
+  python3 -c "import json,sys;d=json.load(open('$1'));sys.exit(0 if d.get('$2') else 1)" 2>/dev/null
+}
+
+mkdir -p /tmp/bx/bx /tmp/cm/cme /tmp/ins/ins
+curl -sfL "$RAW/insider-data/ins/f4cache.json" -o /tmp/ins/ins/f4cache.json || true
+
+nf=0; nt=0; nc=0; ni=0
+while [ "$(date +%s)" -lt "$END" ]; do
+  now=$(date +%s)
+  # 目錄不清空：某檔這輪抓失敗時沿用上一輪的
+  if [ "$now" -ge "$nf" ]; then
+    nf=$((now + 1800)); nt=$((now + 60))
+    timeout 600 python scripts/bingx.py /tmp/bx/bx && ok_json /tmp/bx/bx/list.json P \
+      && push /tmp/bx bingx-data "BingX 完整 $(date -u +%H:%M)" new
+  elif [ "$now" -ge "$nt" ]; then
+    nt=$((now + 60))
+    timeout 240 python scripts/bingx.py /tmp/bx/bx tail && ok_json /tmp/bx/bx/list.json P \
+      && push /tmp/bx bingx-data "BingX $(date -u +%H:%M)"
+  fi
+  if [ "$now" -ge "$nc" ]; then
+    nc=$((now + 300))
+    timeout 300 python scripts/cme.py /tmp/cm/cme && ok_json /tmp/cm/cme/list.json rows \
+      && push /tmp/cm cme-data "CME $(date -u +%H:%M)" new
+  fi
+  # 名人持股在背景跑（SEC 偶爾很慢，不要卡住 BingX）
+  if [ "$now" -ge "$ni" ] && ! kill -0 "${ipid:-0}" 2>/dev/null; then
+    ni=$((now + 600))
+    ( timeout 1500 python scripts/insider.py /tmp/ins/ins && ok_json /tmp/ins/ins/insider.json p \
+      && push /tmp/ins insider-data "insider $(date -u +'%Y-%m-%d %H:%M')" new ) &
+    ipid=$!
+  fi
+  sleep 5
+done
+wait
+echo "本輪結束，交給下一輪"

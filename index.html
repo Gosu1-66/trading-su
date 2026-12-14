@@ -959,8 +959,11 @@ const bgWs=t=>({url:'wss://ws.bitget.com/v2/ws/public',sub:(s,tf)=>({op:'subscri
 const G_BX={'1m':'1m','5m':'5m','15m':'15m','1h':'1h','4h':'4h','1d':'1d'},BXW={'1m':'1min','5m':'5min','15m':'15min','1h':'60min','4h':'4hour','1d':'1day'};
 const BXR='https://raw.githubusercontent.com/Gosu1-66/trading-su/bingx-data/bx/';let BXL=null,BXT=0;
 async function bxList(){if(!BXL||Date.now()-BXT>12e4){BXL=await J(BXR+'list.json?t='+Math.floor(Date.now()/12e4));BXT=Date.now()}return BXL}
-async function bxKl(m,s,tf,n){const d=await J(`${BXR}${m}/${s}_${tf}.json?t=${Math.floor(Date.now()/6e4)}`);let out=d.slice(-n).map(x=>bar([x[0]*1000,x[1],x[2],x[3],x[4],x[5]]));
- const sec=tfSec(tf),last=d.length?d[d.length-1][0]:0;if(last&&Date.now()/1000-last>sec*1.5){try{const b=s.split('-')[0];const g=await J(`https://fapi.binance.com/fapi/v1/klines?symbol=${b}USDT&interval=${G_BN[tf]}&startTime=${(last+sec)*1000}&limit=100`);out=out.concat(g.map(bar).filter(x=>x.time>out[out.length-1].time))}catch(e){}}return out}
+async function bxKl(m,s,tf,n){const q='?t='+Math.floor(Date.now()/6e4);
+ /* 完整歷史（每 30 分鐘更新）＋最後 90 根（每分鐘更新）合併，都是 BingX 自己的資料；缺口由 gapHeal 定時補 */
+ const[d,t]=await Promise.all([J(`${BXR}${m}/${s}_${tf}.json${q}`).catch(()=>[]),J(`${BXR}${m}/${s}_t.json${q}`).catch(()=>null)]);
+ const mp=new Map();for(const x of d)mp.set(x[0],x);for(const x of(t&&t[tf])||[])mp.set(x[0],x);if(!mp.size)throw new Error('no data');
+ return[...mp.values()].sort((x,y)=>x[0]-y[0]).slice(-n).map(x=>bar([x[0]*1000,x[1],x[2],x[3],x[4],x[5]]))}
 const G_BNS={'1s':'1s',...G_BN};
 const bnWs=(u,G=G_BN)=>({url:u,sub:(s,tf)=>({method:'SUBSCRIBE',params:[s.toLowerCase()+'@kline_'+G[tf]],id:sid++}),unsub:(s,tf)=>({method:'UNSUBSCRIBE',params:[s.toLowerCase()+'@kline_'+G[tf]],id:sid++}),
  parse:d=>d.e==='kline'&&d.k?{s:d.s,tf:inv(G)[d.k.i],bars:[bar([d.k.t,d.k.o,d.k.h,d.k.l,d.k.c,d.k.v])]}:null});
@@ -3385,7 +3388,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797091062';
+const BUILD='1797223681';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4317,6 +4320,26 @@ let SHIFT=false;addEventListener('keydown',e=>{if(e.key==='Shift'){SHIFT=true;R.
  rail.addEventListener('click',e=>{if(eat){e.stopImmediatePropagation();e.preventDefault();eat=false}},true);
  rail.addEventListener('contextmenu',e=>{if(drag||st)e.preventDefault()});
 })();
+/* 缺口補齊：BingX／CME 的歷史 K 線放在 GitHub 分支（每 1～5 分鐘更新），即時 K 線走 WebSocket／輪詢。
+   載入時歷史最後一根和即時之間若有缺口，每 45 秒重抓同一來源補上（只用同交易所的真資料），補滿或 40 分鐘後停止。 */
+function gapCnt(r){const d=r.data,tf=S.panes[r.i].tf;if(!d||d.length<2||/[wM]$/.test(tf))return 0;const s=tfSec(tf);let n=0;
+ for(let i=d.length-1;i>0&&i>=d.length-300;i--)if(d[i].time-d[i-1].time>s*1.5)n++;return n}
+async function gapHeal(r,g){
+ if(g!==r.lg||!r.data.length||r.rp)return;
+ const ps=S.panes[r.i],k=ps.sym,tf=ps.tf,s=tfSec(tf);if(!gapCnt(r))return 1;
+ let d;try{d=await kl(k,tf,1000)}catch(e){return}if(g!==r.lg||!d.length)return;
+ const live=r.data[r.data.length-1].time,have=new Set(r.data.map(b=>b.time));
+ const add=d.filter(b=>b.time>=r.data[0].time&&b.time<live&&!have.has(b.time));
+ if(add.length){let lr=null;try{lr=r.chart.timeScale().getVisibleLogicalRange()}catch(e){}
+  r.data=r.data.concat(add).sort((x,y)=>x.time-y.time);applyData(r);
+  if(lr)try{r.chart.timeScale().setVisibleLogicalRange({from:lr.from+add.length,to:lr.to+add.length})}catch(e){}}
+ return!gapCnt(r)}
+{const _ld=load;load=async function(r){
+ clearInterval(r.gapIv);r.gapIv=0;await _ld.apply(this,arguments);
+ const k=S.panes[r.i]&&S.panes[r.i].sym;if(!k||!/^(BINGX|CME)$/.test(ex(k)))return;
+ const g=r.lg,t0=Date.now();
+ r.gapIv=setInterval(async()=>{if(g!==r.lg||Date.now()-t0>40*60e3){clearInterval(r.gapIv);return}
+  if(r.gapBusy)return;r.gapBusy=1;try{if(await gapHeal(r,g)&&Date.now()-t0>3*60e3)clearInterval(r.gapIv)}finally{r.gapBusy=0}},45e3)}}
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(pollAll,15000)}
 

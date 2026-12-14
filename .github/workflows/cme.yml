@@ -1,10 +1,7 @@
 name: CME 期貨（延遲）
 on:
-  schedule:
-    - cron: '*/5 * * * *'
+  # 排程改由 live.yml 常駐迴圈負責；這裡只留手動執行
   workflow_dispatch:
-  push:
-    paths: ['scripts/cme.py', '.github/workflows/cme.yml']
 permissions:
   contents: write
 concurrency:

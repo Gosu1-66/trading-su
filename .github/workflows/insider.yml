@@ -1,10 +1,7 @@
 name: 名人持股（SEC 內部人申報＋即時股價）
 on:
-  schedule:
-    - cron: '*/10 * * * *'
+  # 排程改由 live.yml 常駐迴圈負責；這裡只留手動執行
   workflow_dispatch:
-  push:
-    paths: ['scripts/insider.py', '.github/workflows/insider.yml']
 permissions:
   contents: write
 concurrency:

@@ -3,6 +3,10 @@ import json, os, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'bx'
+# tail 模式：只抓每個週期最後 TAIL 根，寫成 <代號>_t.json（{週期: K 線}），檔案小、可以每分鐘推；
+# 完整模式（預設）：抓完整歷史 <代號>_<週期>.json，同時也寫 tail 檔。
+TAILMODE = len(sys.argv) > 2 and sys.argv[2] == 'tail'
+TAIL = 90
 API = 'https://open-api.bingx.com'
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36'}
 TFS = {'1m': 1000, '5m': 600, '15m': 600, '1h': 600, '4h': 500, '1d': 500}
@@ -71,20 +75,28 @@ def main():
     def one(job):
         m, s, tf = job
         time.sleep(0.15)
+        lim = TAIL if TAILMODE else TFS[tf]
         if m == 'P':
-            d = get(f'/openApi/swap/v3/quote/klines?symbol={s}&interval={tf}&limit={TFS[tf]}')
+            d = get(f'/openApi/swap/v3/quote/klines?symbol={s}&interval={tf}&limit={lim}')
             bars = [[int(x['time']) // 1000, num(x['open']), num(x['high']), num(x['low']), num(x['close']), num(x['volume'])] for x in d or []]
         else:
-            d = get(f'/openApi/spot/v2/market/kline?symbol={s}&interval={tf}&limit={TFS[tf]}&timestamp={int(time.time()*1000)}')
+            d = get(f'/openApi/spot/v2/market/kline?symbol={s}&interval={tf}&limit={lim}&timestamp={int(time.time()*1000)}')
             bars = [[int(x[0]) // 1000, num(x[1]), num(x[2]), num(x[3]), num(x[4]), num(x[5])] for x in d or []]
         bars.sort(key=lambda b: b[0])
-        if bars:
+        if bars and not TAILMODE:
             save(f'{m}/{s}_{tf}.json', bars)
-        return len(bars)
+        return bars
 
     with ThreadPoolExecutor(3) as ex:
         n = list(ex.map(one, jobs))
-    print('kline files', sum(1 for x in n if x), '/', len(jobs))
+    tails = {}
+    for (m, s, tf), bars in zip(jobs, n):
+        if bars:
+            tails.setdefault((m, s), {})[tf] = bars[-TAIL:]
+    for (m, s), d in tails.items():
+        d['t'] = int(time.time())
+        save(f'{m}/{s}_t.json', d)
+    print('kline', 'tail' if TAILMODE else 'full', sum(1 for x in n if x), '/', len(jobs))
 
 
 main()
