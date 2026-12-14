@@ -618,7 +618,7 @@ body.bp #bpw{display:block}
 
 /* 設定視窗照 TV：色塊按鈕、底部按鈕、關閉鈕 */
 #setBody .tsw{display:inline-flex;align-items:center;gap:6px;height:34px;min-width:34px;box-sizing:border-box;padding:5px;border:1px solid #3a3a3a;border-radius:8px;background:#131313;cursor:pointer;flex:none}
-#setBody .tsw:hover{border-color:#5d5d5d}#setBody .tsw i{display:block;width:22px;height:22px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);background-clip:padding-box;position:relative}
+#setBody .tsw:hover{border-color:#5d5d5d}#setBody .tsw.on{border-color:#2962ff}#setBody .tsw i{display:block;width:22px;height:22px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);background-clip:padding-box;position:relative}
 #setBody .tsw i::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:4px;background:repeating-conic-gradient(#5d5d5d 0 25%,#9c9c9c 0 50%) 0 0/8px 8px}#setBody .tsw{isolation:isolate}
 #setBody .tswl{padding-right:8px}#setBody .tswl .tls{width:26px}
 .tls{display:block;height:0;border-top:1px solid #b8b8b8}.tls.ls2{border-top-style:dashed}.tls.ls1{border-top-style:dotted;border-top-width:2px}
@@ -641,6 +641,7 @@ body.bp #bpw{display:block}
 #mSet #setOk{font-size:14px;padding:0 12px!important}
 #mSet h3 .sx{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;color:#b8b8b8;background:none;border:0;font-size:0;cursor:pointer}#mSet h3 .sx:hover{background:#2e2e2e;color:#dbdbdb}
 #setNav .sn .i{stroke-width:1.3}
+#setBody .ctl,#setBody .srow.sb{margin:0!important}#setBody .ctl{gap:8px!important}
 </style>
 </head>
 <body>
@@ -2357,7 +2358,7 @@ let swWas=null;$('#setBody').addEventListener('pointerdown',e=>{const b=e.target
 $('#setBody').addEventListener('click',e=>{const sw=e.target.closest('[data-sw]');if(sw){e.preventDefault();if(swWas===sw){swWas=null;tvPalHide();return}
   const p=sw.dataset.sw,ls=sw.dataset.ls,cv=c2a(gp(CF(),p)||sw.dataset.def);let h=cv.h,a=cv.a,raf=0;
   const put=()=>{const val=a>=.999?h:a2c(h,a);sp(S.cf,p,val);sw.querySelector('i').style.background=val;save();cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>applyCf())};
-  tvPal(sw,{_a:sw,c:h,op:a,onC:c=>{h=c;put()},onO:v=>{a=v;put()},st:ls?(+gp(CF(),ls)||0):null,onS:ls?v=>{sp(S.cf,ls,v);sw.querySelector('.tls').className='tls ls'+v;applyCf()}:null});return}
+  tvPalHide();sw.classList.add('on');tvPal(sw,{_a:sw,c:h,op:a,onC:c=>{h=c;put()},onO:v=>{a=v;put()},st:ls?(+gp(CF(),ls)||0):null,onS:ls?v=>{sp(S.cf,ls,v);sw.querySelector('.tls').className='tls ls'+v;applyCf()}:null});return}
  const c=e.target.closest('[data-clr]');if(c){sp(S.cf,c.dataset.clr,'');renderSet();applyCf()}
  if(e.target.id==='tplS'){const n=$('#tplN').value.trim();if(!n)return;S.tpl=S.tpl||{};S.tpl[n]={cf:JSON.parse(JSON.stringify(S.cf)),th:S.th,cc:S.cc};save();renderSet();toast('已儲存範本：'+n)}
  const tl=e.target.closest('[data-tl]');if(tl){const x=S.tpl[tl.dataset.tl];S.cf=mergeD(CFD,x.cf);S.th=x.th;S.cc=x.cc;applyCf();renderSet();toast('已套用範本')}
@@ -3389,7 +3390,7 @@ const TVPAL=[["#ffffff","#dbdbdb","#b8b8b8","#9c9c9c","#808080","#636363","#4646
 ["#b22833","#f57c00","#fbc02d","#388e3c","#056656","#0097a7","#1848cc","#512da8","#7b1fa2","#c2185b"],["#801922","#e65100","#f57f17","#1b5e20","#00332a","#006064","#0c3299","#311b92","#4a148c","#880e4f"]];
 const tvPalEl=document.createElement('div');tvPalEl.id='tvPal';document.body.appendChild(tvPalEl);
 let tvPO=null;
-function tvPalHide(){tvPalEl.style.display='none';tvPO=null}
+function tvPalHide(){tvPalEl.style.display='none';if(tvPO&&tvPO._a)tvPO._a.classList.remove('on');tvPO=null}
 function tvPal(anchor,o){tvPO=o;S.custC=S.custC||[];const cur=String(o.c||'').toLowerCase().slice(0,7);
  const sw=c=>`<button class="tps${c===cur?' on':''}" data-tc="${c}" style="background:${c}"></button>`;
  const rw=r=>`<div class="tpr">${r.map(sw).join('')}</div>`;
@@ -3399,9 +3400,9 @@ function tvPal(anchor,o){tvPO=o;S.custC=S.custC||[];const cur=String(o.c||'').to
  const setP=v=>{v=Math.max(0,Math.min(1,v));const k=tvPalEl.querySelector('.tpk');if(!k)return;tvPalEl.querySelector('.tpp').style.left=(v*(k.offsetWidth-12))+'px';tvPalEl.querySelector('.tpi').value=Math.round(v*100)+'%'};
  tvPalEl.style.display='block';tvPos(anchor);
  if(o.onO){setP(o.op??1);const k=tvPalEl.querySelector('.tpk');
-  k.onpointerdown=e=>{k.setPointerCapture(e.pointerId);const f=ev=>{const r=k.getBoundingClientRect();const v=(ev.clientX-r.left-6)/(r.width-12);setP(v);o.onO(Math.max(0,Math.min(1,v)))};f(e);k.onpointermove=f;k.onpointerup=()=>k.onpointermove=null};
-  tvPalEl.querySelector('.tpi').onchange=e=>{const v=parseFloat(e.target.value)/100;if(!isNaN(v)){setP(v);o.onO(Math.max(0,Math.min(1,v)))}}}
- tvPalEl.querySelector('.tpa').onclick=e=>{e.stopPropagation();tvCust(anchor,o,cur||'#2962ff')};
+  k.onpointerdown=e=>{k.setPointerCapture(e.pointerId);const f=ev=>{const r=k.getBoundingClientRect();const v=Math.max(0,Math.min(1,(ev.clientX-r.left-6)/(r.width-12)));setP(v);o.op=v;o.onO(v)};f(e);k.onpointermove=f;k.onpointerup=()=>k.onpointermove=null};
+  tvPalEl.querySelector('.tpi').onchange=e=>{let v=parseFloat(e.target.value)/100;if(!isNaN(v)){v=Math.max(0,Math.min(1,v));setP(v);o.op=v;o.onO(v)}}}
+ tvPalEl.querySelector('.tpa').onclick=e=>{e.stopPropagation();tvCust(anchor,o,String(o.c||'#2962ff').toLowerCase().slice(0,7))};
 }
 function tvPos(anchor){const b=anchor.getBoundingClientRect();
  let x=b.left,y=b.bottom+4;if(x+tvPalEl.offsetWidth>innerWidth-8)x=innerWidth-tvPalEl.offsetWidth-8;if(y+tvPalEl.offsetHeight>innerHeight-8)y=Math.max(8,b.top-tvPalEl.offsetHeight-4);
@@ -3419,7 +3420,7 @@ function tvCust(anchor,o,c0){const h2v=h=>{const n=parseInt(h.slice(1),16),r=(n>
  const add=()=>{const c=v2h(H,Sa,V).toLowerCase();S.custC=[c,...(S.custC||[]).filter(x=>x!==c)].slice(0,9);save();o.onC(c);tvPal(anchor,{...o,c})};
  q('.tca').onclick=e=>{e.stopPropagation();add()};inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}};
  draw();tvPos(anchor);setTimeout(()=>{inp.focus();inp.select()},0)}
-tvPalEl.addEventListener('click',e=>{e.stopPropagation();const L=e.target.closest('[data-tls]');if(L&&tvPO&&tvPO.onS){const v=+L.dataset.tls;tvPO.st=v;tvPO.onS(v);tvPalEl.querySelectorAll('[data-tls]').forEach(x=>x.classList.toggle('on',x===L));return}const b=e.target.closest('[data-tc]');if(!b||!tvPO)return;const c=b.dataset.tc;tvPO.onC(c);tvPalEl.querySelectorAll('.tps').forEach(x=>x.classList.toggle('on',x.dataset.tc===c));const g=tvPalEl.querySelector('.tpgr');if(g)g.style.background=`linear-gradient(90deg,transparent,${c})`});
+tvPalEl.addEventListener('click',e=>{e.stopPropagation();const L=e.target.closest('[data-tls]');if(L&&tvPO&&tvPO.onS){const v=+L.dataset.tls;tvPO.st=v;tvPO.onS(v);tvPalEl.querySelectorAll('[data-tls]').forEach(x=>x.classList.toggle('on',x===L));return}const b=e.target.closest('[data-tc]');if(!b||!tvPO)return;const c=b.dataset.tc;tvPO.c=c;tvPO.onC(c);tvPalEl.querySelectorAll('.tps').forEach(x=>x.classList.toggle('on',x.dataset.tc===c));const g=tvPalEl.querySelector('.tpgr');if(g)g.style.background=`linear-gradient(90deg,transparent,${c})`});
 tvPalEl.addEventListener('pointerdown',e=>e.stopPropagation());
 document.addEventListener('pointerdown',e=>{if(tvPalEl.style.display==='block'&&!tvPalEl.contains(e.target)&&!e.target.closest('#dtbC'))tvPalHide()});
 /* 畫線顏色 → TV 調色盤 */
@@ -3445,7 +3446,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797242762';
+const BUILD='1797242850';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
