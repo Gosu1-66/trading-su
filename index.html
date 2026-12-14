@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Trading SU"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Trading SU"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">
 <title>Trading SU</title>
 <meta name="application-name" content="Trading SU">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Trading SU">
 <meta property="og:title" content="Trading SU">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='1' y='1' width='62' height='62' rx='14' fill='#0b0f0e' stroke='#2b3531' stroke-width='2'/%3E%3Ctext x='32' y='35' text-anchor='middle' font-family='Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif' font-weight='700' font-size='24' fill='#ffffff'%3ESU%3C/text%3E%3Cpolyline points='13,53 23,47.5 29,50.5 44,42.5 46.7,41.1' fill='none' stroke='#22c55e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M52.5 38.2 L48.6 44.9 L44.8 37.4 Z' fill='#22c55e' stroke='#22c55e' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" href="favicon.ico" sizes="any">
 <style>
 :root{--gap:#ebebeb;--bg:#fff;--pn:#fff;--pn2:#f2f2f2;--hv:#f2f2f2;--ln:#ebebeb;--tx:#0f0f0f;--mu:#707070;--ac:#2962ff;--up:#089981;--dn:#f23645;--wm:rgba(19,23,34,.06);--sh:0 8px 28px rgba(0,0,0,.14)}
 [data-th=dark] .lg .ts{color:#9fa0a1}[data-th=dark] .lg{color:#d1d4dc}
@@ -59,6 +59,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 #det .dh{display:flex;align-items:center;gap:6px}
 .pane.act::after{content:"";position:absolute;inset:0;border:1px solid var(--ac);pointer-events:none;z-index:5}
 .cv{position:absolute;inset:0}
+.suwm{position:absolute;left:12px;bottom:38px;width:32px;height:30px;pointer-events:none;z-index:2;user-select:none}.suwm svg{display:block;width:100%;height:100%}.suwm .s{fill:#131722}.suwm.dk .s{fill:#d1d4dc}
 .ov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .wm{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;z-index:2;color:var(--wm);opacity:.55}
 .wm b{font-size:clamp(28px,7vw,92px);font-weight:600;line-height:1;white-space:nowrap}
@@ -3567,7 +3568,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797261792';
+const BUILD='1797261806';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4352,15 +4353,59 @@ function ltApply(){const off=!!(S.ui&&S.ui.ltOff)&&!mobile();$('#lt').style.disp
 {const _u=uiApply;uiApply=function(){_u.apply(this,arguments);const off=!!(S.ui&&S.ui.ltOff)&&!mobile();document.body.classList.toggle('ltOff',off);if(off)$('#mid').style.gridTemplateColumns=`0px minmax(0,1fr) ${S.ui.rpW||350}px`}}
 {const st=document.createElement('style');st.textContent='body.ltOff #lt{visibility:hidden;width:0!important;min-width:0!important;padding:0!important;border:0!important;overflow:hidden}';document.head.appendChild(st)}
 setTimeout(()=>{if(S.ui&&S.ui.ltOff)uiApply()},300);
+/* 個人檔案（照 TV 點選單上方的使用者列 → 個人檔案頁；只做單純個人檔案：頭像、名稱、簡介、加入時間；不做粉絲／想法／腳本） */
+function suProf(){const u=window.SUAUTH&&SUAUTH.user;if(!u)return null;const p=(S.prof&&S.prof.uid===u.uid)?S.prof:{};
+ let join='';try{const d=new Date(u.metadata&&u.metadata.creationTime);if(!isNaN(d))join=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日'}catch(_){}
+ return {u,n:p.n||u.displayName||(u.email||'').split('@')[0]||'使用者',ph:p.ph||u.photoURL||'',bio:p.bio||'',join,email:u.email||''}}
+function suProfSet(k,v){const u=window.SUAUTH&&SUAUTH.user;if(!u)return;if(!S.prof||S.prof.uid!==u.uid)S.prof={uid:u.uid};if(v)S.prof[k]=v;else delete S.prof[k];save();try{window.hpAuthRender&&hpAuthRender()}catch(_){}}
+function suAvHTML(p,sz){const e=t=>String(t||'').replace(/[<>&"]/g,'');return p.ph?`<img src="${e(p.ph)}" referrerpolicy="no-referrer" style="width:${sz}px;height:${sz}px;border-radius:50%;object-fit:cover;display:block">`:`<b style="width:${sz}px;height:${sz}px;border-radius:50%;display:grid;place-items:center;background:#2962ff;color:#fff;font-weight:600;font-size:${Math.round(sz*.45)}px">${e(p.n[0]||'?')}</b>`}
+function suProfOpen(){const p0=suProf();if(!p0){toast('請先登入');return}
+ let w=$('#suProf');if(!w){w=document.createElement('div');w.id='suProf';document.body.appendChild(w);
+  const st=document.createElement('style');st.textContent=`#suProf{position:fixed;inset:0;z-index:9500;background:var(--bg,#0f0f0f);color:var(--tx,#d1d4dc);overflow-y:auto;display:none;font-size:14px}#suProf.on{display:block}
+#suProf .pf-bar{position:sticky;top:0;display:flex;align-items:center;gap:12px;height:60px;padding:0 32px;border-bottom:1px solid var(--ln,#2a2e39);background:var(--bg,#0f0f0f)}#suProf .pf-bar b{font-size:18px;font-weight:700;flex:1}
+#suProf .pf-x{width:36px;height:36px;border:0;border-radius:6px;background:none;color:inherit;font-size:22px;cursor:pointer}#suProf .pf-x:hover{background:var(--hv,rgba(128,128,128,.15))}
+#suProf .pf-w{max-width:1320px;margin:0 auto;padding:40px 32px 64px;display:flex;gap:32px;align-items:flex-start}
+#suProf .pf-av{position:relative;width:160px;height:160px;flex:none;border-radius:50%;overflow:hidden;cursor:pointer}#suProf .pf-av:after{content:"更換頭像";position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.55);color:#fff;font-size:14px;font-weight:600;opacity:0;transition:opacity .15s}#suProf .pf-av:hover:after{opacity:1}
+#suProf .pf-n{display:flex;align-items:center;gap:10px;font-size:32px;font-weight:700;line-height:1.2;margin:4px 0 14px;word-break:break-all}
+#suProf .pf-ed{width:30px;height:30px;border:0;border-radius:6px;background:none;color:var(--mu,#787b86);cursor:pointer;flex:none}#suProf .pf-ed:hover{background:var(--hv,rgba(128,128,128,.15));color:var(--tx,#d1d4dc)}
+#suProf .pf-bio{color:var(--tx,#d1d4dc);white-space:pre-wrap;margin-bottom:12px;max-width:640px}#suProf .pf-lk{color:#2962ff;font-weight:600;cursor:pointer;background:none;border:0;padding:0;font:inherit;font-weight:600}#suProf .pf-lk:hover{text-decoration:underline}
+#suProf .pf-j{display:flex;align-items:center;gap:6px;font-weight:600;margin-top:14px}#suProf .pf-m{color:var(--mu,#787b86);font-size:13px;margin-top:10px}
+#suProf .pf-acts{margin-left:auto;display:flex;flex-direction:column;gap:8px}#suProf .pf-btn{height:40px;padding:0 18px;border-radius:8px;border:1px solid var(--ln,#434651);background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}#suProf .pf-btn:hover{background:var(--hv,rgba(128,128,128,.15))}
+@media(max-width:700px){#suProf .pf-bar{padding:0 16px}#suProf .pf-w{flex-direction:column;align-items:center;text-align:center;padding:28px 16px}#suProf .pf-av{width:110px;height:110px}#suProf .pf-n{justify-content:center;font-size:26px}#suProf .pf-j{justify-content:center}#suProf .pf-acts{margin:8px 0 0;width:100%}}`;document.head.appendChild(st);
+  const fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.style.display='none';fi.id='suProfF';document.body.appendChild(fi);
+  fi.onchange=()=>{const f=fi.files&&fi.files[0];fi.value='';if(!f)return;const img=new Image(),url=URL.createObjectURL(f);
+   img.onload=()=>{const c=document.createElement('canvas'),s=256,m=Math.min(img.width,img.height);c.width=c.height=s;c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,s,s);URL.revokeObjectURL(url);suProfSet('ph',c.toDataURL('image/jpeg',.85));draw();toast('頭像已更新')};
+   img.onerror=()=>{URL.revokeObjectURL(url);toast('這個檔案不是圖片')};img.src=url};
+  w.onclick=async e=>{const t=e.target.closest('[data-pf]');if(!t)return;const a=t.dataset.pf,p=suProf();if(!p){close();return}
+   if(a==='x')close();
+   else if(a==='av')$('#suProfF').click();
+   else if(a==='n'){let v=null;try{v=await askP('顯示名稱',p.n)}catch(_){}if(v==null)return;v=v.trim().slice(0,40);suProfSet('n',v&&v!==p.u.displayName?v:'');draw()}
+   else if(a==='bio'){let v=null;try{v=await askP('個人簡介',p.bio)}catch(_){}if(v==null)return;suProfSet('bio',v.trim().slice(0,300));draw()}
+   else if(a==='rst'){suProfSet('ph','');draw();toast('已改回 Google 頭像')}
+   else if(a==='out'){close();try{await SUAUTH.signOut()}catch(_){}toast('已登出')}};
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('on')&&!document.querySelector('.askW'))close()})}
+ function close(){w.classList.remove('on');document.documentElement.style.overflow=''}
+ function draw(){const p=suProf();if(!p){close();return}const e=t=>String(t||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+  const pen='<svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12.5 3.5l2 2L6 14H4v-2z"/></svg>';
+  const own=S.prof&&S.prof.uid===p.u.uid&&S.prof.ph;
+  w.innerHTML=`<div class="pf-bar"><b>個人檔案</b><button class="pf-x" data-pf="x" title="關閉">×</button></div>
+<div class="pf-w"><div class="pf-av" data-pf="av" title="更換頭像">${suAvHTML(p,160).replace(/160px/g,'100%')}</div>
+<div style="min-width:0;flex:1"><div class="pf-n"><span>${e(p.n)}</span><button class="pf-ed" data-pf="n" title="修改名稱">${pen}</button></div>
+${p.bio?`<div class="pf-bio">${e(p.bio)}</div><button class="pf-lk" data-pf="bio">編輯個人簡介</button>`:`<button class="pf-lk" data-pf="bio">撰寫簡短的個人簡介</button>`}
+${p.join?`<div class="pf-j"><svg viewBox="0 0 64 64" width="18" height="18"><rect x="1" y="1" width="62" height="62" rx="14" fill="#0b0f0e" stroke="#2b3531" stroke-width="2"/><text x="32" y="40" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="800" fill="#fff">SU</text></svg>加入時間${e(p.join)}</div>`:''}
+<div class="pf-m">${e(p.email)}・雲端同步：${e(SUAUTH.status||'已同步')}</div></div>
+<div class="pf-acts"><button class="pf-btn" data-pf="av">更換頭像</button>${own?'<button class="pf-btn" data-pf="rst">改回 Google 頭像</button>':''}<button class="pf-btn" data-pf="out">登出</button></div></div>`}
+ draw();w.classList.add('on');document.documentElement.style.overflow='hidden'}
+window.suProfOpen=suProfOpen;window.suProf=suProf;window.suAvHTML=suAvHTML;
 const SUMI={bk:'<path d="M14 5v12M9 12l5 5 5-5M6 21h16"/>',rs:'<path d="M14 21V9M9 14l5-5 5 5M6 5h16"/>',home:'<path d="M5 13l9-7 9 7M8 11v10h12V11"/>',help:'<circle cx="14" cy="14" r="9"/><path d="M11.5 11.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.6v.6M14 19v.5"/>',news:'<path d="M15 4l-7 11h6l-1 9 7-11h-6z"/>',moon:'<path d="M19 17.5A8 8 0 0 1 10.5 9a8 8 0 1 0 8.5 8.5z"/>',pen:'<rect x="5" y="5" width="18" height="18" rx="2"/><path d="M10 5v18"/>',lang:'<circle cx="14" cy="14" r="9"/><path d="M5 14h18M14 5c3 3 3 15 0 18M14 5c-3 3-3 15 0 18"/>',kb:'<rect x="4" y="8" width="20" height="12" rx="2"/><path d="M8 12h1M12 12h1M16 12h1M20 12h0M9 16h10"/>',pc:'<path d="M5 19l6-6 4 4 8-8"/><path d="M18 9h5v5"/>',in:'<path d="M12 9l4 5-4 5M16 14H5M14 5h8v18h-8"/>',out:'<path d="M17 9l4 5-4 5M21 14H10M12 5H5v18h7"/>'};
 function suMainMenu(anchor){let m=$('#suMM');if(!m){m=document.createElement('div');m.id='suMM';document.body.appendChild(m);
-  const st=document.createElement('style');st.textContent='#suMM{position:fixed;z-index:80;min-width:250px;background:var(--pn);color:var(--tx);border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.2),0 8px 24px rgba(0,0,0,.25);padding:6px 0;display:none;font-size:14px}#suMM .su-i{display:flex;align-items:center;gap:10px;width:100%;height:36px;padding:0 14px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:left}#suMM .su-i:hover{background:var(--hv,rgba(128,128,128,.15))}#suMM .su-i svg{width:22px;height:22px;flex:none}#suMM .su-i span{flex:1}#suMM .su-i em{font-style:normal;color:var(--mu);font-size:12px}#suMM .su-s{height:1px;background:var(--ln);margin:6px 0}#suMM .su-u{display:flex;align-items:center;gap:10px;padding:8px 14px 10px}#suMM .su-u img,#suMM .su-u b{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;background:#2962ff;color:#fff;font-weight:600}#suMM .su-u div{min-width:0}#suMM .su-u small{display:block;color:var(--mu);font-size:12px;overflow:hidden;text-overflow:ellipsis}#suMM .tg{width:34px;height:18px;border-radius:9px;background:#787b86;position:relative;flex:none}#suMM .tg:after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}#suMM .tg.on{background:#2962ff}#suMM .tg.on:after{left:18px}';document.head.appendChild(st);
+  const st=document.createElement('style');st.textContent='#suMM{position:fixed;z-index:80;min-width:250px;background:var(--pn);color:var(--tx);border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.2),0 8px 24px rgba(0,0,0,.25);padding:6px 0;display:none;font-size:14px}#suMM .su-i{display:flex;align-items:center;gap:10px;width:100%;height:36px;padding:0 14px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:left}#suMM .su-i:hover{background:var(--hv,rgba(128,128,128,.15))}#suMM .su-i svg{width:22px;height:22px;flex:none}#suMM .su-i span{flex:1}#suMM .su-i em{font-style:normal;color:var(--mu);font-size:12px}#suMM .su-me span{font-weight:600}#suMM .su-me svg{color:var(--mu)}#suMM .su-s{height:1px;background:var(--ln);margin:6px 0}#suMM .su-u{display:flex;align-items:center;gap:10px;padding:8px 14px 10px}#suMM .su-u img,#suMM .su-u b{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;background:#2962ff;color:#fff;font-weight:600}#suMM .su-u div{min-width:0}#suMM .su-u small{display:block;color:var(--mu);font-size:12px;overflow:hidden;text-overflow:ellipsis}#suMM .tg{width:34px;height:18px;border-radius:9px;background:#787b86;position:relative;flex:none}#suMM .tg:after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}#suMM .tg.on{background:#2962ff}#suMM .tg.on:after{left:18px}';document.head.appendChild(st);
   document.addEventListener('pointerdown',e=>{if(m.style.display==='block'&&!m.contains(e.target)&&!anchor.contains(e.target))m.style.display='none'});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')m.style.display='none'})}
  if(m.style.display==='block'){m.style.display='none';return}
  const ic=k=>`<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.2">${SUMI[k]}</svg>`,u=window.SUAUTH&&SUAUTH.user,esc=t=>String(t||'').replace(/[<>&"]/g,'');
  const row=(v,k,t,r='')=>`<button class="su-i" data-su="${v}">${ic(k)}<span>${t}</span>${r}</button>`,tg=on=>`<i class="tg${on?' on':''}"></i>`;
- m.innerHTML=(u?`<div class="su-u">${u.photoURL?`<img src="${esc(u.photoURL)}" referrerpolicy="no-referrer">`:`<b>${esc((u.displayName||u.email||'?')[0])}</b>`}<div><div>${esc(u.displayName||'')}</div><small>${esc(u.email||'')}</small></div></div><div class="su-s"></div>`:'')+
+ const pf=suProf();m.innerHTML=(pf?`<button class="su-i su-me" data-su="prof">${suAvHTML(pf,22)}<span>${esc(pf.n)}</span><svg viewBox="0 0 18 18" width="18" height="18" style="width:18px;height:18px" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M7 4.5l4.5 4.5L7 13.5"/></svg></button><div class="su-s"></div>`:'')+
   
   row('home','home','首頁')+'<div class="su-s"></div>'+row('dark','moon','暗色主題',tg(S.th==='dark'))+row('lt','pen','繪圖面板',tg(!(S.ui&&S.ui.ltOff)))+row('lang','lang','語言','<em>繁體中文</em>')+row('kb','kb','鍵盤快捷鍵','<em>Ctrl + /</em>')+row('pc','pc','獲取電腦版')+row('bk','bk','備份資料')+row('rs','rs','還原資料')+'<div class="su-s"></div>'+
   (u?row('out','out','登出'):row('in','in','登入'));
@@ -4369,7 +4414,8 @@ function suMainMenu(anchor){let m=$('#suMM');if(!m){m=document.createElement('di
   if(v==='dark'){S.th=S.th==='dark'?'light':'dark';save();applyCf();b.querySelector('.tg').classList.toggle('on',S.th==='dark');return}
   if(v==='lt'){S.ui=S.ui||{};S.ui.ltOff=!S.ui.ltOff;save();uiApply();try{refreshAll()}catch(_){}b.querySelector('.tg').classList.toggle('on',!S.ui.ltOff);return}
   m.style.display='none';
-  if(v==='home'){if(window.suHomeOpen)suHomeOpen()}
+  if(v==='prof')suProfOpen();
+  else if(v==='home'){if(window.suHomeOpen)suHomeOpen()}
   else if(v==='help'){window.open('https://tw.tradingview.com/support/','_blank','noopener')}
   else if(v==='news')suNews();
   else if(v==='lang')toast('目前介面只有繁體中文');
@@ -4563,6 +4609,22 @@ function bxTkConn(m){const h=BXTK[m];if(h.ws&&h.ws.readyState<2)return;let ws;tr
 function bxTkWant(keys){for(const m of['P','S']){const h=BXTK[m];h.want=new Set(keys.filter(k=>ex(k)==='BINGX'&&mk(k)===m).map(k=>sy(k)));
  if(h.want.size){bxTkConn(m);bxTkSync(m)}else if(h.ws){const w=h.ws;h.ws=null;try{w.close()}catch(e){}}}}
 {const _ls=liveSync;liveSync=function(){_ls.apply(this,arguments);try{bxTkWant([...S.watch.filter(k=>k[0]!=='#'),...S.panes.slice(0,S.layout).map(p=>p.sym)])}catch(e){}}}
+/* 分頁標題：目前商品 即時價 ▲/▼ 漲跌%（同 TV） */
+function tabTitle(){try{const k=S.panes[S.active]?.sym;if(!k)return;const t=T[k],n=nm(k);let s=n+' · Trading SU';
+ if(t&&isFinite(t.p)){s=n+' '+fmt(t.p);if(isFinite(t.c))s+=' '+(t.c>=0?'▲ +':'▼ ')+t.c.toFixed(2)+'%'}
+ if(document.title!==s)document.title=s}catch(e){}}
+{const _sa=setActive;setActive=function(){_sa.apply(this,arguments);tabTitle()}}
+setInterval(tabTitle,500);
+/* 圖表左下角 SU Logo（同 TV 左下角浮水印；只有 SU 字和綠色箭頭，不擋點擊） */
+const SUWM_SVG='<svg viewBox="11 15 44 41" xmlns="http://www.w3.org/2000/svg"><text class="s" x="32" y="35" text-anchor="middle" font-family="Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-weight="700" font-size="24">SU</text><polyline points="13,53 23,47.5 29,50.5 44,42.5 46.7,41.1" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M52.5 38.2 L48.6 44.9 L44.8 37.4 Z" fill="#22c55e" stroke="#22c55e" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+const suCx=document.createElement('canvas').getContext('2d');
+function suDark(c){if(!c||c==='transparent')return S.th==='dark';try{suCx.fillStyle='#fff';suCx.fillStyle=c;suCx.clearRect(0,0,1,1);suCx.fillRect(0,0,1,1);const d=suCx.getImageData(0,0,1,1).data;if(d[3]<40)return S.th==='dark';return(d[0]*.299+d[1]*.587+d[2]*.114)<140}catch(x){return S.th==='dark'}}
+function suWm(){try{R.forEach(r=>{if(!r.el||!r.chart)return;let e=r.suWm;if(!e||!e.isConnected){e=document.createElement('div');e.className='suwm';e.innerHTML=SUWM_SVG;r.el.insertBefore(e,r.ov||null);r.suWm=e}
+ let th=0,lw=0;try{th=r.chart.timeScale().height()||0}catch(x){}try{lw=r.chart.priceScale('left').width()||0}catch(x){}
+ let bg='';try{const b=r.chart.options().layout.background;bg=b.type==='gradient'?b.bottomColor:b.color}catch(x){}
+ if(bg!==r.suBg){r.suBg=bg;e.classList.toggle('dk',suDark(bg))}
+ const L=(lw+12)+'px',B=(th+10)+'px';if(e.style.left!==L)e.style.left=L;if(e.style.bottom!==B)e.style.bottom=B})}catch(e){}}
+setInterval(suWm,700);addEventListener('resize',()=>setTimeout(suWm,50));
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(()=>{if(!document.hidden)pollAll()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollAll()})}
 
@@ -5409,6 +5471,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
          SUAUTH.signIn().then(()=>{hpToast('已用 Google 登入，自選與設定會自動同步')}).catch(err=>{hpToast('登入失敗：'+(err&&err.code||err))}).finally(()=>hpAuthRender());
          return;
        }
+       if(e.target.closest('[data-prof]')&&window.suProfOpen){m.classList.remove('on');HP.menu=false;suProfOpen();return}
        if(e.target.closest('[data-lgo]')){
          if(window.SUAUTH)SUAUTH.signOut().then(()=>{hpAuthRender();hpToast('已登出')});
          return;
@@ -5437,9 +5500,10 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
    const u=window.SUAUTH&&SUAUTH.user;
    const esc=s=>String(s||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
    if(u){
-     const av=u.photoURL?'<img src="'+esc(u.photoURL)+'" referrerpolicy="no-referrer" style="width:100%;height:100%;border-radius:50%;object-fit:cover">':esc((u.displayName||u.email||'?').slice(0,1));
-     box.innerHTML='<div class="hpauth-u"><div class="hpauth-av" style="background:#4285f4;overflow:hidden">'+av+'</div>'
-       +'<div class="hpauth-tx"><b>'+esc(u.displayName||'Google 使用者')+'</b><em>'+esc(u.email||'')+'・'+esc(SUAUTH.status||'已同步')+'</em></div>'
+     const pf=window.suProf?suProf():null,ph=pf?pf.ph:u.photoURL,nm=pf?pf.n:(u.displayName||'Google 使用者');
+     const av=ph?'<img src="'+esc(ph)+'" referrerpolicy="no-referrer" style="width:100%;height:100%;border-radius:50%;object-fit:cover">':esc((nm||u.email||'?').slice(0,1));
+     box.innerHTML='<div class="hpauth-u"><div class="hpauth-av" data-prof="1" style="background:#4285f4;overflow:hidden;cursor:pointer">'+av+'</div>'
+       +'<div class="hpauth-tx" data-prof="1" style="cursor:pointer"><b>'+esc(nm)+' ›</b><em>'+esc(u.email||'')+'・'+esc(SUAUTH.status||'已同步')+'</em></div>'
        +'<span class="hpauth-out" data-lgo="1">登出</span></div>';
    }else{
      box.innerHTML='<div class="hpauth-u"><div class="hpauth-av">?</div>'
@@ -6440,14 +6504,15 @@ function hpMQAll(){
 /* 電腦版：右上角帳號按鈕（TV 風格下拉） */
 (function(){const bt=document.getElementById('bAcct');if(!bt)return;const m=document.createElement('div');m.id='acMenu';document.body.appendChild(m);
  const esc=s=>String(s||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
- const av=u=>u&&u.photoURL?'<img src="'+esc(u.photoURL)+'" referrerpolicy="no-referrer">':esc(u?(u.displayName||u.email||'?').slice(0,1):'?');
+ const av=u=>{const pf=u&&window.suProf?suProf():null,ph=pf?pf.ph:(u&&u.photoURL),nm=pf?pf.n:(u&&(u.displayName||u.email));return ph?'<img src="'+esc(ph)+'" referrerpolicy="no-referrer">':esc(u?(nm||'?').slice(0,1):'?')};
  const G='<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
  const render=()=>{const A=window.SUAUTH,u=A&&A.user;bt.querySelector('.acav').innerHTML=av(u);bt.title=u?(u.displayName||u.email):'帳號登入';
-  m.innerHTML=u?'<div class="acu"><span class="acav">'+av(u)+'</span><div><b>'+esc(u.displayName||'Google 使用者')+'</b><em>'+esc(u.email||'')+'</em></div></div><div class="acn">雲端同步：'+esc(A.status||'已同步')+'</div><button class="out" data-ac="out" style="margin-top:12px">登出</button>'
+  m.innerHTML=u?'<div class="acu" data-ac="prof" style="cursor:pointer" title="個人檔案"><span class="acav">'+av(u)+'</span><div><b>'+esc((window.suProf&&suProf()||{}).n||u.displayName||'Google 使用者')+' ›</b><em>'+esc(u.email||'')+'</em></div></div><div class="acn">雲端同步：'+esc(A.status||'已同步')+'</div><button class="out" data-ac="out" style="margin-top:12px">登出</button>'
    :'<div class="acu"><span class="acav">?</span><div><b>尚未登入</b><em>登入後自選、畫線、指標設定跨裝置同步</em></div></div><button data-ac="in">'+G+'用 Google 登入</button>'};
  window.acRender=render;const old=window.hpAuthRender;window.hpAuthRender=function(){try{old&&old()}catch(e){}render()};
  bt.onclick=e=>{e.stopPropagation();if(m.style.display==='block'){m.style.display='none';return}render();m.style.display='block';const r=bt.getBoundingClientRect();m.style.top=(r.bottom+6)+'px';m.style.left=Math.max(8,r.right-280)+'px'};
  m.onclick=e=>{e.stopPropagation();const b=e.target.closest('[data-ac]');if(!b||!window.SUAUTH)return;
+  if(b.dataset.ac==='prof'){m.style.display='none';if(window.suProfOpen)suProfOpen();return}
   if(b.dataset.ac==='in'){b.disabled=true;b.textContent='請在跳出的視窗選擇帳號…';SUAUTH.signIn().catch(err=>{alert('登入失敗：'+(err&&err.code||err))}).finally(render)}
   else SUAUTH.signOut().then(render)};
  document.addEventListener('mousedown',e=>{if(!e.target.closest('#acMenu,#bAcct'))m.style.display='none'});
