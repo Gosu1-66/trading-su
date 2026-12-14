@@ -920,7 +920,7 @@ const PAL=['#f7a600','#2962ff','#9c27b0','#e91e63','#00897b','#ff6d00','#43a047'
 const tfLong=k=>{const m=/^(\d+)([smhdwM])$/.exec(k||'');if(!m)return k;return m[1]+' '+{s:'秒',m:'分鐘',h:'小時',d:'天',w:'週',M:'月'}[m[2]]};
 
 /* ---------- 交易所 ---------- */
-const EXO=['BITGET','BINANCE','OKX','BYBIT','BINGX','TWSE','TPEX','KRAKEN','GATE','HL','PIONEX','UST','HTX','CDC','CME','YAHOO'];
+const EXO=['BITGET','BINANCE','OKX','BYBIT','BINGX','TWSE','TPEX','KRAKEN','GATE','HL','UST','HTX','CDC','CME','YAHOO'];
 const EXN={CME:'CME（延遲）',BITGET:'Bitget',BINANCE:'Binance',OKX:'OKX',BYBIT:'Bybit',GATE:'Gate',HTX:'HTX',CDC:'Crypto.com',HL:'Hyperliquid',KRAKEN:'Kraken',BINGX:'BingX',YAHOO:'Yahoo（延遲）',TWSE:'上市',TPEX:'上櫃',UST:'美債',PIONEX:'Pionex 派網'};
 const EXC={CME:'#0a2d6e',HTX:'#2ea6ff',CDC:'#1199fa',BITGET:'#00c2d6',BINANCE:'#f0b90b',OKX:'var(--tx)',BYBIT:'#f7a600',GATE:'#2354e6',HL:'#50d2c1',KRAKEN:'#5741d9',BINGX:'#2a54ff',YAHOO:'#7e1fff',TWSE:'#e53935',TPEX:'#f57c00',UST:'#3f6bd8',PIONEX:'#ff7a1a'};
 const CMEC={MNQ:['idx','微型那斯達克 100 期貨'],NQ:['idx','那斯達克 100 期貨'],MES:['idx','微型標普 500 期貨'],ES:['idx','標普 500 期貨'],MYM:['idx','微型道瓊期貨'],YM:['idx','道瓊期貨'],M2K:['idx','微型羅素 2000 期貨'],RTY:['idx','羅素 2000 期貨'],MGC:['cmdty','微型黃金期貨'],GC:['cmdty','黃金期貨'],SI:['cmdty','白銀期貨'],HG:['cmdty','銅期貨'],MCL:['cmdty','微型原油期貨'],CL:['cmdty','WTI 原油期貨'],NG:['cmdty','天然氣期貨'],ZN:['idx','美國 10 年期公債期貨'],ZB:['idx','美國 30 年期公債期貨'],'6E':['cmdty','歐元期貨'],'6J':['cmdty','日圓期貨'],BTC:['crypto','CME 比特幣期貨'],MBT:['crypto','CME 微型比特幣期貨'],ETH:['crypto','CME 以太幣期貨']};
@@ -2099,7 +2099,7 @@ function renderSrch(soft){
 
 
 const EXD={CME:'cmegroup.com',HTX:'htx.com',CDC:'crypto.com',BITGET:'bitget.com',BINANCE:'binance.com',OKX:'okx.com',BYBIT:'bybit.com',GATE:'gate.io',BINGX:'bingx.com',HL:'hyperliquid.xyz',KRAKEN:'kraken.com',YAHOO:'finance.yahoo.com',TWSE:'twse.com.tw',TPEX:'tpex.org.tw',UST:'treasury.gov',PIONEX:'pionex.com'};
-function exLogo(e){return `<span class="xl" style="background:${EXC[e]}">${(EXN[e]||'?')[0]}<img src="https://www.google.com/s2/favicons?domain=${EXD[e]}&sz=64" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>`}
+function exLogo(e){if(e==='TWSE'||e==='TPEX'||e==='UST')return `<span class="xl" style="background:${EXC[e]}">${(EXN[e]||'?')[0]}</span>`;return `<span class="xl" style="background:${EXC[e]}">${(EXN[e]||'?')[0]}<img src="https://www.google.com/s2/favicons?domain=${EXD[e]}&sz=64" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>`}
 $('#sClr').onclick=()=>{$('#sq').value='';renderSrch();$('#sq').focus()};
 
 /* ---------- 商品資訊 ---------- */
@@ -3567,7 +3567,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797261651';
+const BUILD='1797261695';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
