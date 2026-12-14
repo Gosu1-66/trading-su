@@ -3,6 +3,8 @@ import asyncio, base64, json, os, sys, time
 from playwright.async_api import async_playwright
 
 URL = 'https://gosu1-66.github.io/trading-su/'
+ONLY = set(sys.argv[2].split(',')) if len(sys.argv) > 2 else None
+def want(k): return ONLY is None or k in ONLY
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 info = {}
@@ -265,8 +267,8 @@ async def desktop(b):
         cl = await pg.evaluate("async()=>{const k=Object.keys(TSU.T).filter(k=>k.startsWith('BINGX|P|')).sort((a,b)=>TSU.T[b].v-TSU.T[a].v).slice(0,12);for(const s of ['BINGX|P|ETH-USDT','BINGX|P|SOL-USDT',...k]){try{const d=await TSU.kl(s,TSU.S.panes[0].tf,60);if(d&&d.length>=55)return {s,c:d.map(b=>b.close)}}catch(e){}}return null}")
         info['pat_src'] = cl and cl['s']
         if cl:
-            c = cl['c']
-            sm = [sum(c[max(0, i - 2):i + 3]) / len(c[max(0, i - 2):i + 3]) for i in range(len(c))]
+            c0 = cl['c']
+            sm = [sum(c0[max(0, i - 2):i + 3]) / len(c0[max(0, i - 2):i + 3]) for i in range(len(c0))]
             mn, mx = min(sm), max(sm)
             pts = []
             for i in range(len(sm) - 1):
@@ -309,7 +311,7 @@ async def desktop(b):
         print('pat', e); await stop(rec)
 
     # 6. 諧波、SMC/ICT：選範本 → 自動找 → 點結果標在圖上
-    for grp, tag, want in [('諧波', 'harm', ['Gartley 加特利（多）', '蝙蝠 Bat（多）', '蝴蝶 Butterfly（多）', 'Cypher 賽福（多）']), ('SMC', 'smc', ['ICT 2022 模型（多）'])]:
+    for grp, tag, want in [('傳統', 'pick', ['雙頂 M頭', '頭肩底']), ('諧波', 'harm', ['Gartley 加特利（多）', '蝙蝠 Bat（多）', '蝴蝶 Butterfly（多）', 'Cypher 賽福（多）']), ('SMC', 'smc', ['ICT 2022 模型（多）'])]:
         try:
             await pg.evaluate("()=>{document.querySelectorAll('.modal.on').forEach(x=>x.classList.remove('on'));TSU.setSym('BINGX|P|BTC-USDT')}")
             await pg.wait_for_timeout(2000)
@@ -327,7 +329,12 @@ async def desktop(b):
             if v is None:
                 v = next(o[0] for o in opts if o[0])
             info[tag + '_pick'] = v
-            await pg.evaluate("v=>{const s=document.querySelector('#patSel');s.value=v;s.onchange&&s.onchange()}", v)
+            # 看得到的操作：點「選擇型態…」下拉，再點型態
+            await click_sel(pg, '#mPat .patDB')
+            await pg.wait_for_timeout(700)
+            await pg.evaluate("v=>{const it=document.querySelector('#mPat .patDL [data-v=\"'+v+'\"]');it&&it.scrollIntoView({block:'center'})}", v)
+            await pg.wait_for_timeout(500)
+            await click_sel(pg, f'#mPat .patDL [data-v="{v}"]')
             for i in range(40):
                 await pg.wait_for_timeout(400)
                 t = await pg.locator('#pProg').inner_text()
