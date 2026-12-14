@@ -1963,7 +1963,7 @@ function renderSrch(soft){
   return!q||m.b.includes(q)||m.d.includes(q)});
  const ei=k=>EXO.indexOf(ex(k));
  ks.sort((a,b)=>{const A=meta(a),B=meta(b);if(q){const x=(B.d===q)-(A.d===q)||(B.b===q)-(A.b===q);if(x)return x}
-  if(q&&A.b===B.b)return(mk(a)>mk(b)?1:mk(a)<mk(b)?-1:0)||ei(a)-ei(b);return(T[b].v||0)-(T[a].v||0)});
+  if(q&&A.b===B.b)return(mk(a)>mk(b)?1:mk(a)<mk(b)?-1:0)||(ex(b)==='BINGX')-(ex(a)==='BINGX')||ei(a)-ei(b);return(T[b].v||0)-(T[a].v||0)});
  const total=ks.length;ks=ks.slice(0,150);
  const hl=s=>{s=String(s);if(!q)return s;const i=s.toUpperCase().indexOf(q);return i<0?s:s.slice(0,i)+'<em>'+s.slice(i,i+q.length)+'</em>'+s.slice(i+q.length)};
  $('#sList').innerHTML=ks.map(k=>{const w=S.watch.includes(k),m=meta(k),e=ex(k);return `<div class="sr" data-k="${k}">${coin(k)}<div class="sm"><div class="snm"><b>${hl(m.d)}</b><button class="sflg${S.flags?.[k]?' on':''}" data-sflag="${k}" title="旗標" style="color:${S.flags?.[k]||'#8c8c8c'}"><svg viewBox="0 0 12 14" width="11" height="13"><path d="M1 1h10l-3 4.5L11 10H1z" fill="${S.flags?.[k]?'currentColor':'none'}" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></button></div><div class="sl2"><span class="sd">${hl(m.desc)}</span><i class="sbg">${typ(k)}</i></div></div><span class="se"><span class="sen">${EXN[e]}</span>${exLogo(e)}</span><button class="xb sa${w?' on':''}" data-add="${k}" aria-label="加入自選">${w?'✓':'＋'}</button></div>`}).join('')||`<p class="pad mu">${polled?'找不到符合的商品':'行情載入中…'}</p>`;
@@ -3387,7 +3387,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797225170';
+const BUILD='1797225274';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
