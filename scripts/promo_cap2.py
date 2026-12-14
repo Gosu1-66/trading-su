@@ -261,19 +261,34 @@ async def desktop(b):
         bx = await pg.locator('#padc').bounding_box()
         info['pad'] = bx
         x0, y0, w, h = bx['x'], bx['y'], bx['width'], bx['height']
-        P = [(.05, .2), (.27, .85), (.47, .42), (.67, .85), (.95, .1)]
-        pts = []
-        for i in range(len(P) - 1):
-            for j in range(26):
-                t = j / 26
-                e = t * t * (3 - 2 * t)
-                pts.append((P[i][0] + (P[i + 1][0] - P[i][0]) * t, P[i][1] + (P[i + 1][1] - P[i][1]) * e))
-        pts.append(P[-1])
+        # 照某個熱門合約最近 60 根的走勢畫（平滑），找出來的相似度才會高
+        cl = await pg.evaluate("async()=>{const k=Object.keys(TSU.T).filter(k=>k.startsWith('BINGX|P|')).sort((a,b)=>TSU.T[b].v-TSU.T[a].v).slice(0,12);for(const s of ['BINGX|P|ETH-USDT','BINGX|P|SOL-USDT',...k]){try{const d=await TSU.kl(s,TSU.S.panes[0].tf,60);if(d&&d.length>=55)return {s,c:d.map(b=>b.close)}}catch(e){}}return null}")
+        info['pat_src'] = cl and cl['s']
+        if cl:
+            c = cl['c']
+            sm = [sum(c[max(0, i - 2):i + 3]) / len(c[max(0, i - 2):i + 3]) for i in range(len(c))]
+            mn, mx = min(sm), max(sm)
+            pts = []
+            for i in range(len(sm) - 1):
+                for j in range(3):
+                    t = j / 3
+                    v = sm[i] + (sm[i + 1] - sm[i]) * t
+                    pts.append((.05 + .9 * (i + t) / (len(sm) - 1), .12 + .76 * (1 - (v - mn) / ((mx - mn) or 1))))
+            pts.append((.95, .12 + .76 * (1 - (sm[-1] - mn) / ((mx - mn) or 1))))
+        else:
+            P = [(.05, .2), (.27, .85), (.47, .42), (.67, .85), (.95, .1)]
+            pts = []
+            for i in range(len(P) - 1):
+                for j in range(26):
+                    t = j / 26
+                    e = t * t * (3 - 2 * t)
+                    pts.append((P[i][0] + (P[i + 1][0] - P[i][0]) * t, P[i][1] + (P[i + 1][1] - P[i][1]) * e))
+            pts.append(P[-1])
         await go(pg, x0 + w * pts[0][0], y0 + h * pts[0][1], 20)
         await pg.mouse.down()
         for (u, v) in pts:
             await pg.mouse.move(x0 + w * u, y0 + h * v)
-            await pg.wait_for_timeout(16)
+            await pg.wait_for_timeout(10)
         await pg.mouse.up()
         CUR[0], CUR[1] = x0 + w * pts[-1][0], y0 + h * pts[-1][1]
         await pg.wait_for_timeout(900)
