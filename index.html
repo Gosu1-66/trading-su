@@ -3489,7 +3489,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797246848';
+const BUILD='1797247136';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3516,7 +3516,12 @@ const magMM=e=>{if(!drawing()||S.mag!==1)return;for(const r of R){const el=r.cha
 document.addEventListener('mousemove',magMM,false);
 document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')return;magMM(e)},false);
 /* 畫線的點：開磁鐵且在畫圖時一律照十字線位置吸附 */
-{const _p=ptAt;ptAt=function(r,x,y){const sv=S.mag;if(!drawing()){S.mag=0}const o=_p(r,x,y);S.mag=sv;return o}}
+/* 拖已畫好線的端點（含多空部位的目標／停損／進場點）也照磁鐵吸附，同 TV */
+const hDrag=r=>!!(r&&r._dr&&r._dr.h&&r._dr.h.j>=0);
+{const _p=ptAt;ptAt=function(r,x,y){const sv=S.mag;if(!drawing()&&!hDrag(r)){S.mag=0}const o=_p(r,x,y);S.mag=sv;return o}}
+/* 拖動畫線時圖表自己的十字線被擋住不會動：手動把十字線放到吸附後（或游標）的位置 */
+addEventListener('pointermove',e=>{for(const r of R){const dr=r._dr;if(!dr||!dr.moved)continue;try{const b=r.cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let p=r.cs.coordinateToPrice(y),t=r.chart.timeScale().coordinateToTime(x);
+ if(dr.h.j>=0&&S.mag){const m=magNear(r,x,y,S.mag===2);if(m){p=m.p;if(m.t!=null)t=m.t}}if(p!=null&&t!=null)r.chart.setCrosshairPosition(p,t,r.cs)}catch(_){}}},false);
 setTimeout(magApply,800);
 
 /* ---------- TV 選單元件（照 TV 量測：#131313、圓角 6、列高 32、圖示 28、字 14、快捷鍵 12 灰、標題 11 灰、hover #222） ---------- */
