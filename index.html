@@ -1137,7 +1137,7 @@ async function twBase0(){const d=await J('data/tw.json?t='+Math.floor(Date.now()
  B.TWSE.unshift({c:'TAIEX'});B.TPEX.unshift({c:'TWOI'});for(const k in META)if(/^(TWSE|TPEX)\|/.test(k))delete META[k];return B}
 async function twLst(e){const q=TWQ[e];if(q.r&&Date.now()-q.t<(twOpen()?3e4:6e5))return q.r;const B=(await twBase())[e],cs=B.map(r=>r.c),got={};
  for(let i=0;i<cs.length;i+=100){try{const j=await J(CNY+'quote/quotes/'+cs.slice(i,i+100).map(cnSym).join(','));for(const x of j.data||[]){const c=String(x['0']).split(':')[1],c2=c==='TSE01'?'TAIEX':c==='OTC01'?'TWOI':c;got[c2]=x}}catch(err){}}
- const r=B.map(b=>{const x=got[b.c];if(x&&x['6']>0)return{s:b.c,p:+x['6'],o24:+x['21']||undefined,hi:+x['12']||undefined,lo:+x['13']||undefined,v:(+x['200067']||0)/32};if(b.p>0)return{s:b.c,p:b.p,o24:b.ch!=null?b.p-b.ch:undefined,hi:b.h,lo:b.l,v:(b.val||0)/32};return null}).filter(Boolean);
+ const r=B.map(b=>{const x=got[b.c];if(x&&x['6']>0)return{s:b.c,p:+x['6'],o24:+x['21']||undefined,hi:+x['12']||undefined,lo:+x['13']||undefined,v:+x['200067']||0};if(b.p>0)return{s:b.c,p:b.p,o24:b.ch!=null?b.p-b.ch:undefined,hi:b.h,lo:b.l,v:b.val||0};return null}).filter(Boolean);
  q.t=Date.now();q.r=r;return r}
 const G_TW={'1m':'1','5m':'5','1h':'60','1d':'D','1w':'W','1M':'M'},TWH='https://raw.githubusercontent.com/Gosu1-66/trading-su/tw-data/tw/';
 async function twKl(s,tf,n){if(tf==='1h'){const td=aggr(await twKl(s,'5m',300),'1h');if(n<=5)return td.slice(-n);let h=[];try{h=(await J(`${TWH}${s}.json?d=${Math.floor(Date.now()/36e5)}`)).map(x=>bar([x[0]*1000,x[1],x[2],x[3],x[4],x[5]]))}catch(e){}const t0=td.length?td[0].time:Infinity;return h.filter(b=>b.time<t0).concat(td).slice(-n)}
@@ -3567,7 +3567,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797261758';
+const BUILD='1797261792';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
