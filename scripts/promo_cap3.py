@@ -245,7 +245,10 @@ async def desktop(b):
         info['logo_search'] = best
         top = best['out'][0]
         info['logo_best'] = top
-        await pg.evaluate("tf=>{const e=document.querySelector('[data-tf=\"'+tf+'\"]');e&&e.click()}", top[0])
+        await pg.evaluate("()=>{document.querySelectorAll('.modal.on').forEach(x=>x.classList.remove('on'))}")
+        await pg.evaluate("()=>document.querySelector('#bTf').click()")
+        await pg.wait_for_timeout(600)
+        await pg.evaluate("tf=>{const e=[...document.querySelectorAll('[data-v]')].find(x=>x.dataset.v===tf&&x.offsetParent!==null);e&&e.click()}", top[0])
         await pg.wait_for_timeout(2500)
         await pg.evaluate("v=>{const e=document.querySelector('#pL');e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}", str(top[1]))
         info['tf_now'] = await pg.evaluate("()=>TSU.S.panes[TSU.S.active].tf")
