@@ -3491,7 +3491,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797248812';
+const BUILD='1797248911';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3569,6 +3569,8 @@ const TVDEF={
  Object.assign(TVDEF,{arrowm:{c:'#1E53E5',tc:'#1E53E5',fs:16,b:1},table:{tbd:'#555555',tbg:'#000000',tc:'#DBDBDB',fs:14},flag:{c:'#2962FF'},pin:{c:'#2962FF'},sign:{c:'#2962FF',fs:12}});
  /* 2026-12-14 照使用者 TV 帳號實測預設補上文字顏色／字級 */
  for(const[k,v]of Object.entries({h:{tc:'#f23645',fs:40},v:{tc:'#ffeb3b',fs:16},ray:{tc:'#2962FF',fs:14},ext:{tc:'#2962FF',fs:14},info:{tc:'#2962FF',fs:14},angle:{fs:12},flat:{tc:'#FF9800',fs:12},disj:{tc:'#089981',fs:12},circle:{tc:'#FF9800',fs:14},ellipse:{tc:'#F23645',fs:14},drange:{tc:'#ffffff',fs:28},dprange:{tc:'#ffffff',fs:14},meas:{tc:'#ffffff',fs:12},long:{tc:'#ffffff',fs:12},short:{tc:'#ffffff',fs:14},xabcd:{tc:'#000000',fs:16},hs:{tc:'#ffffff',fs:12},tri:{tc:'#ffffff',fs:12},cypher:{tc:'#ffffff',fs:12},abcd:{tc:'#ffffff',fs:12},td:{tc:'#ffffff',fs:12},arrow:{tc:'#2962FF',fs:14},aup:{fs:14},adn:{fs:14}}))TVDEF[k]=Object.assign({},TVDEF[k]||{},v);
+ /* 江恩箱：使用者 TV 目前的預設（價格 0／0.5／1 顯示、填色透明 69、時間水平全關、扇形關） */
+ TVDEF.gbox={c:'rgba(21,56,153,0.8)',w:2,st:0,hl:[[0,'rgba(136,14,79,0)',1],[0.309,'rgba(76,175,80,0)',0],[0.189,'rgba(102,187,106,0)',0],[0.5,'rgba(128,25,34,0)',1],[0.691,'rgba(242,54,69,0)',0],[0.81,'rgba(255,255,255,0)',0],[1,'rgba(27,94,32,0)',1]],vl:[[0,'#787B86',0],[0.25,'#FF9800',0],[0.382,'#00bcd4',0],[0.5,'#4caf50',0],[0.618,'#089981',0],[0.75,'#2962FF',0],[1,'#787B86',0]],lL:1,rL:1,tL:0,bL:0,fh:1,ht:69.1,fv:1,vt:0,rev:0,fan:['#9598A1',0]};
 function toolDef(k){return Object.assign({},TVDEF[k]||{},(S.tdef||{})[k]||{})}
 /* 顏色＋透明度互轉 */
 function c2a(c){const m=String(c||'').match(/rgba?\(([^)]+)\)/);if(m){const v=m[1].split(',').map(s=>+s);return{h:'#'+v.slice(0,3).map(x=>Math.round(x).toString(16).padStart(2,'0')).join(''),a:v[3]??1}}const s=String(c||'#2962ff');if(s.length===9)return{h:s.slice(0,7),a:parseInt(s.slice(7),16)/255};return{h:s.slice(0,7),a:1}}
