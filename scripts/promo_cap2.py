@@ -272,6 +272,92 @@ async def desktop(b):
         if rec.dir:
             await rec.stop()
 
+    # 4b. 諧波、SMC/ICT：選範本（畫板出現發光線）→ 自動找 → 點結果標在圖上
+    for grp, tag, want in [('諧波', 'harm', ['Gartley 加特利（多）', '蝙蝠 Bat（多）', '蝴蝶 Butterfly（多）', 'Cypher 賽福（多）']), ('SMC', 'smc', [])]:
+        try:
+            await pg.evaluate("()=>{document.querySelectorAll('.modal.on').forEach(x=>x.classList.remove('on'));TSU.setSym('BINGX|P|BTC-USDT')}")
+            await pg.wait_for_timeout(2500)
+            await rec.start('d_' + tag)
+            await click_sel(pg, '#bPat')
+            await pg.wait_for_timeout(800)
+            await click_sel(pg, f'[data-pg^="{grp}"]')
+            await pg.wait_for_timeout(600)
+            opts = await pg.evaluate("()=>[...document.querySelectorAll('#patSel option')].map(o=>[o.value,o.textContent])")
+            info[tag + '_opts'] = opts
+            v = None
+            for w in want:
+                v = next((o[0] for o in opts if o[1] == w), None)
+                if v: break
+            if v is None:
+                v = next(o[0] for o in opts if o[0])
+            info[tag + '_pick'] = v
+            await pg.evaluate("v=>{const s=document.querySelector('#patSel');s.value=v;s.onchange&&s.onchange()}", v)
+            for i in range(40):
+                await pg.wait_for_timeout(400)
+                t = await pg.locator('#pProg').inner_text()
+                if t.startswith('找完了'):
+                    break
+            await pg.wait_for_timeout(1200)
+            info[tag + '_res'] = await pg.evaluate("()=>[...document.querySelectorAll('#pRes .res')].slice(0,6).map(x=>x.innerText)")
+            await still(pg, f'd_{tag}_res')
+            idx = await pg.evaluate("()=>{const a=[...document.querySelectorAll('#pRes .res')];const i=a.findIndex(x=>x.innerText.includes('比例符合'));return i<0?0:i}")
+            await click_sel(pg, f'#pRes .res >> nth={idx}')
+            await pg.wait_for_timeout(4500)
+            await rec.stop()
+            await still(pg, f'd_{tag}_mark')
+        except Exception as e:
+            print('grp', tag, e)
+            if rec.dir:
+                await rec.stop()
+
+    # 4c. 天亮→天黑：淺色主題 → 點選單切暗色
+    try:
+        await pg.evaluate("()=>{document.querySelectorAll('.modal.on').forEach(x=>x.classList.remove('on'));TSU.setSym('BINGX|P|BTC-USDT')}")
+        await pg.wait_for_timeout(2500)
+        await pg.evaluate("()=>{document.querySelector('#top .brand').click()}")
+        await pg.wait_for_timeout(500)
+        await pg.evaluate("()=>{document.querySelector('[data-su=\"dark\"]').click()}")
+        await pg.wait_for_timeout(300)
+        await pg.keyboard.press('Escape')
+        await pg.mouse.click(5, 790)
+        await pg.wait_for_timeout(2500)
+        info['th1'] = await pg.evaluate("()=>TSU.S.th")
+        await still(pg, 'd_light')
+        await rec.start('d_theme')
+        await pg.wait_for_timeout(600)
+        await click_sel(pg, '#top .brand')
+        await pg.wait_for_timeout(700)
+        await click_sel(pg, '[data-su="dark"]')
+        await pg.wait_for_timeout(1500)
+        await rec.stop()
+        info['th2'] = await pg.evaluate("()=>TSU.S.th")
+        await pg.keyboard.press('Escape')
+        await pg.mouse.click(5, 790)
+        await pg.wait_for_timeout(1000)
+        await still(pg, 'd_dark')
+    except Exception as e:
+        print('theme', e)
+        if rec.dir:
+            await rec.stop()
+
+    # 4d. 一次看 16 張圖
+    try:
+        await rec.start('d_grid')
+        await click_sel(pg, '#bLay')
+        await pg.wait_for_timeout(600)
+        await click_sel(pg, '#tFly [data-v="L16"]')
+        await pg.wait_for_timeout(9000)
+        await rec.stop()
+        await still(pg, 'd_grid16')
+        await click_sel(pg, '#bLay')
+        await pg.wait_for_timeout(500)
+        await click_sel(pg, '#tFly [data-v="L1"]')
+        await pg.wait_for_timeout(4000)
+    except Exception as e:
+        print('grid', e)
+        if rec.dir:
+            await rec.stop()
+
     # 5. 商品搜尋：台股 2330、上市／上櫃、美債
     try:
         await pg.evaluate("()=>document.querySelectorAll('.modal.on').forEach(x=>x.classList.remove('on'))")
