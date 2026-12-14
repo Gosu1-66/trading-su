@@ -33,7 +33,7 @@ scripts/bingx.py  BingX 行情快照（BingX REST 不能從瀏覽器直接打，
 scripts/fetch.py  Yahoo 等資料抓取
 .github/workflows/bingx.yml  每 5 分鐘跑 bingx.py → 推到 bingx-data 分支
 .github/workflows/data.yml   Yahoo 資料
-.github/workflows/jin10.yml  金十快訊
+.github/workflows/jin10.yml  財經日曆（檔名是舊的；抓 ForexFactory → data/cal_ff.json，首頁日曆的備援）
 ```
 
 另一個倉庫 **Gosu1-66/Gosu1-66.github.io**：只放 Google Search Console 驗證檔 `google2e606869ca9d16f1.html` 和一個轉址到 /trading-su/ 的 index.html。**不要刪**，Google 品牌驗證靠它。
