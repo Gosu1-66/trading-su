@@ -48,7 +48,7 @@ class Rec:
         os.makedirs(self.dir, exist_ok=True)
         self.n = 0
         self.meta = []
-        await self.cdp.send('Page.startScreencast', {'format': 'jpeg', 'quality': 90, 'maxWidth': self.w, 'maxHeight': self.h, 'everyNthFrame': 1})
+        await self.cdp.send('Page.startScreencast', {'format': 'jpeg', 'quality': 85, 'maxWidth': self.w, 'maxHeight': self.h, 'everyNthFrame': 1})
         print('rec', name)
 
     async def stop(self):
@@ -148,7 +148,7 @@ async def pat_tab(pg, grp):
 
 
 async def desktop(b):
-    W, H, K = 960, 1707, 2
+    W, H, K = 1920, 1080, 2
     c = await b.new_context(viewport={'width': W, 'height': H}, device_scale_factor=K, locale='zh-TW', color_scheme='dark')
     await c.add_init_script(CURSOR_JS)
     pg = await c.new_page()
