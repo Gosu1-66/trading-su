@@ -2256,7 +2256,7 @@ const SETT=[
   ['s','tz','時區',TZL]]],
  ['狀態列','i-list',[
   ['h','商品'],['b','sl.logo','Logo'],['s','sl.title','標題',[['desc','商品和名稱'],['ticker','商品'],['none','隱藏']]],
-  ['b','sl.ohlc','圖表值'],['b','sl.chg','K棒漲跌值'],['b','sl.vol','成交量'],['b','tr.btn','買入/賣出按鈕'],
+  ['b','sl.ohlc','圖表值'],['b','sl.chg','K棒漲跌值'],['b','sl.vol','成交量'],
   ['h','技術指標'],['b','sl.indT','標題'],['b','sl.indA','輸入'],['b','sl.indV','數值'],['b','sl.bg','背景']]],
  ['比例和線條','i-meas',[
   ['h','價格刻度'],['s','sc.mode','坐標模式',[[0,'常規'],[2,'百分比'],[3,'基準100'],[1,'對數']]],['s','sc.side','刻度放置',[['right','右'],['left','左']]],['b','sc.inv','翻轉刻度'],
@@ -2377,7 +2377,7 @@ $('#tType').onchange=()=>{$('#tPx').style.display=$('#tType').value==='market'?'
 function confirmTrade(msg){try{return confirm('模擬交易確認：\n'+msg)}catch(e){return true}}
 /* 價格軸上的「＋」選單 */
 function pxMenu(r,price,ev){const k=S.panes[r.i].sym,cur=T[k]?.p||r.data[r.data.length-1]?.close,below=price<cur,f=fmt(price),q=qtyDef(k);
- const m=$('#pxMenu');m.innerHTML=`<button class="mi" data-px="al">⏰ 在 ${f} 增加關於 ${nm(k)} 的快訊</button><button class="mi" data-px="b">︽ 買入 ${q} ${nm(k)} @ ${f} ${below?'限價':'停損'}</button><button class="mi" data-px="s">︾ 賣出 ${q} ${nm(k)} @ ${f} ${below?'停損':'限價'}</button><button class="mi" data-px="o">▣ 在 ${nm(k)} 以 ${f} 新增訂單…</button><button class="mi" data-px="h">─ 在 ${f} 繪製水平線</button>`;
+ const m=$('#pxMenu');m.innerHTML=`<button class="mi" data-px="al">⏰ 在 ${f} 增加關於 ${nm(k)} 的快訊</button><button class="mi" data-px="h">─ 在 ${f} 繪製水平線</button>`;
  m.onclick=e=>{const a=e.target.closest('[data-px]')?.dataset.px;m.style.display='none';if(!a)return;
   if(a==='al')addAlert(k,price);
   else if(a==='h'){snap(k);dl(k).push({id:rid(),k:'h',pts:[{t:0,p:price}],c:'#2962ff'});save();redrawSym(k)}
@@ -2402,7 +2402,7 @@ $('#tfs').addEventListener('click',e=>{if(e.target.closest('#bTf')){e.stopPropag
 function ctxMenu(r,e){e.preventDefault();const b=r.cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,k=S.panes[r.i].sym,h=hitD(r,x,y);
  if(h){sel={k,id:h.d.id};selUI();sched(r);fly2(e,`<button class="mi" data-v="clone">複製一份</button><button class="mi" data-v="lock">${h.d.lk?'解除鎖定':'鎖定'}</button><button class="mi" data-v="hide">隱藏</button><button class="mi" data-v="del">刪除</button>`,v=>{if(v==='clone')$('#dtbCl').click();if(v==='lock')editD(d=>d.lk=!d.lk);if(v==='hide')$('#dtbH').click();if(v==='del')delSel()});return}
  const p=r.cs.coordinateToPrice(y);if(p==null)return;const cur=T[k]?.p||r.data.at(-1)?.close,below=p<cur,f=fmt(p),q=qtyDef(k),nd=(S.draws[k]||[]).length;
- fly2(e,`<button class="mi" data-v="copy">複製價格 ${f}</button><button class="mi" data-v="al">在 ${f} 增加 ${nm(k)} 的快訊…<span class="kb">Alt+A</span></button><button class="mi" data-v="s">賣出 ${q} ${nm(k)} @ ${f} ${below?'停損':'限價'}</button><button class="mi" data-v="b">買入 ${q} ${nm(k)} @ ${f} ${below?'限價':'停損'}</button><button class="mi" data-v="o">在 ${nm(k)} 以 ${f} 新增委託…</button><hr><button class="mi" data-v="lv">${r.lockV?'解除鎖定垂直游標線':'依時間鎖定垂直游標線'}</button><button class="mi" data-v="tree">物件樹</button><hr><button class="mi" data-v="ri">移除 ${S.inds.length} 個指標</button><button class="mi" data-v="rd">移除 ${nd} 個畫線</button><hr><button class="mi" data-v="set">設定…</button>`,v=>{
+ fly2(e,`<button class="mi" data-v="copy">複製價格 ${f}</button><button class="mi" data-v="al">在 ${f} 增加 ${nm(k)} 的快訊…<span class="kb">Alt+A</span></button><hr><button class="mi" data-v="lv">${r.lockV?'解除鎖定垂直游標線':'依時間鎖定垂直游標線'}</button><button class="mi" data-v="tree">物件樹</button><hr><button class="mi" data-v="ri">移除 ${S.inds.length} 個指標</button><button class="mi" data-v="rd">移除 ${nd} 個畫線</button><hr><button class="mi" data-v="set">設定…</button>`,v=>{
   if(v==='copy'){try{navigator.clipboard.writeText(String(+p.toFixed(dec(p))));toast('已複製 '+f)}catch(x){}}
   if(v==='al')openAlert(k,p);if(v==='s'||v==='b'){const side=v==='b'?1:-1,type=(side>0)===below?'limit':'stop';if(!CF().tr.instant&&!confirmTrade(`${sideN(side)} ${q} ${nm(k)} @ ${f} ${typN[type]}`))return;placeOrder(k,side,type,p,q)}
   if(v==='o'){if(mobile())setView('trade');else setTab('trade');$('#tType').value=below?'limit':'stop';$('#tPx').style.display='';$('#tPx').value=+p.toFixed(dec(p));renderTrade()}
@@ -2451,7 +2451,7 @@ $('#treeL').addEventListener('click',e=>{const t=e.target,k=S.panes[S.active].sy
 function qsItems(){const it=[];for(const[k,v]of Object.entries(TL))if(v.g!=='al')it.push(['畫圖',v.l,()=>setMode(k)]);for(const[t,I]of Object.entries(IND))it.push(['指標',I.l,()=>{S.inds.push({t,p:I.p.slice()});save();refreshAll()}]);
  for(const[v,n]of CT)it.push(['圖表類型',n,()=>{S.panes[S.active].ct=v;save();refresh(R[S.active]);setActive(S.active)}]);for(const t of[...new Set([...TFK,...S.ctf])])it.push(['週期',tfLab(t),()=>setTF(t)]);
  SETT.forEach(([n],i)=>it.push(['設定',n,()=>{cfTab=i;openSet()}]));
- [['動作','截圖',()=>snapDl()],['動作','全螢幕',()=>$('#bFull').click()],['動作','K 線重播',()=>$('#bRp').click()],['動作','手畫找形態',()=>$('#bPat').click()],['動作','比較商品',()=>openSrch('cmp')],['動作','建立快訊',()=>openAlert()],['動作','物件樹',()=>mobile()?setView('tree'):setTab('tree')],['動作','模擬交易',()=>mobile()?setView('trade'):setTab('trade')],['動作','儲存版面',()=>saveLayout()],['動作','跳到日期',()=>goDate()]].forEach(x=>it.push(x));return it}
+ [['動作','截圖',()=>snapDl()],['動作','全螢幕',()=>$('#bFull').click()],['動作','K 線重播',()=>$('#bRp').click()],['動作','手畫找形態',()=>$('#bPat').click()],['動作','比較商品',()=>openSrch('cmp')],['動作','建立快訊',()=>openAlert()],['動作','物件樹',()=>mobile()?setView('tree'):setTab('tree')],['動作','儲存版面',()=>saveLayout()],['動作','跳到日期',()=>goDate()]].forEach(x=>it.push(x));return it}
 let QS=[];function openQS(){$('#mQS').classList.add('on');$('#qsI').value='';renderQS();setTimeout(()=>$('#qsI').focus(),30)}
 function renderQS(){const q=$('#qsI').value.trim().toLowerCase();QS=qsItems().filter(([g,n])=>!q||n.toLowerCase().includes(q)||g.includes(q)).slice(0,60);$('#qsL').innerHTML=QS.map(([g,n],i)=>`<div class="sr qs" data-qi="${i}"><span class="st" style="text-align:left">${g}</span><b>${n}</b></div>`).join('')||'<p class="pad mu">找不到</p>'}
 $('#qsI').addEventListener('input',renderQS);$('#qsI').addEventListener('keydown',e=>{if(e.key==='Enter'&&QS[0]){$('#mQS').classList.remove('on');QS[0][2]()}});
@@ -2829,7 +2829,7 @@ loadJSON('calendar.json').then(j=>{CAL=j;R.forEach(sched)});
 /* ---------- 匯入使用者 TradingView「GOSU」版面設定（只做一次） ---------- */
 const TVW={
  '💵Crypto虛擬幣':['#比特幣期貨','CME|D|BTC','#CME','CME|D|MNQ','CME|D|MES','CME|D|MGC','BINGX|P|NCCOGOLD2USD-USDT','#關注','BINGX|S|ONDO-USDT','BINGX|P|SOL-USDT','BINGX|S|ZEC-USDT','BINGX|S|NEAR-USDT',
-  '#BINGX','BINGX|P|BTC-USDT','BINGX|P|ETH-USDT','BINGX|S|LINK-USDT','BINGX|P|DOGE-USDT','BINGX|P|BNB-USDT','BINGX|P|WIF-USDT','BINGX|P|AAVE-USDT','BINGX|P|AVAX-USDT','BINGX|P|SUI-USDT','BINGX|P|DOT-USDT','BINGX|P|WLD-USDT','BINGX|P|ARB-USDT','BINGX|S|SIGN-USDT','BINGX|P|APT-USDT','BINGX|S|XRP-USDT','BINGX|P|SUSHI-USDT','BINGX|P|SEI-USDT','BINGX|P|PYTH-USDT','BINGX|P|ADA-USDT','BINGX|P|OP-USDT','BINGX|P|LUNA-USDT','BINGX|P|GMT-USDT','BINGX|P|GALA-USDT','BINANCE|S|YGGUSDT','BINGX|P|TAC-USDT','BINGX|S|RATS-USDT','GATE|S|BONE_USDT','BINGX|P|ORDI-USDT','OKX|S|TON-USDT','BINGX|P|LTC-USDT'],
+  '#BINGX','BINGX|P|BTC-USDT','BINGX|P|ETH-USDT','BINGX|S|LINK-USDT','BINGX|P|DOGE-USDT','BINGX|P|BNB-USDT','BINGX|P|WIF-USDT','BINGX|P|AAVE-USDT','BINGX|P|AVAX-USDT','BINGX|P|SUI-USDT','BINGX|P|DOT-USDT','BINGX|P|WLD-USDT','BINGX|P|ARB-USDT','BINGX|S|SIGN-USDT','BINGX|P|APT-USDT','BINGX|S|XRP-USDT','BINGX|P|SUSHI-USDT','BINGX|P|SEI-USDT','BINGX|P|PYTH-USDT','BINGX|P|ADA-USDT','BINGX|P|OP-USDT','BINGX|P|LUNA-USDT','BINGX|P|GMT-USDT','BINGX|P|GALA-USDT','BINANCE|S|YGGUSDT','BINGX|P|TAC-USDT','GATE|S|RATS_USDT','GATE|S|BONE_USDT','BINGX|P|ORDI-USDT','BINANCE|S|TONUSDT','BINGX|P|LTC-USDT'],
  '🇬🇧Forex外匯':['YAHOO|D|DXY','YAHOO|D|USOIL','YAHOO|D|AUDNZD','YAHOO|D|AUDCHF','KRAKEN|F|AUDUSD','YAHOO|D|AUDCAD','YAHOO|D|XAGUSD','KRAKEN|F|USDCAD','YAHOO|D|GBPJPY','KRAKEN|F|GBPUSD','YAHOO|D|GBPCAD','YAHOO|D|GBPNZD','KRAKEN|F|USDCHF','#待觀察👁️','YAHOO|D|NZDUSD','KRAKEN|F|USDJPY','#OPEN TRADES📈📉','KRAKEN|F|EURUSD','YAHOO|D|AUDJPY','YAHOO|D|GBPAUD'],
  '📊 Stock':['#0050正二','YAHOO|D|00631L','#QQQ正二','YAHOO|D|QLD','#大盤ETF','YAHOO|D|0050','YAHOO|D|00878','YAHOO|D|TWII','YAHOO|D|QQQ','YAHOO|D|VOO','#個股','YAHOO|D|2327','HL|P|xyz:SPCX','HL|P|xyz:GOOGL','HL|P|xyz:AMD','HL|P|xyz:TSLA','HL|P|xyz:RKLB','HL|P|xyz:NVDA','HL|P|xyz:MSFT','YAHOO|D|M2K','HL|P|xyz:AMZN','HL|P|xyz:AAPL','YAHOO|D|2330','YAHOO|D|2317','HL|P|xyz:MU','YAHOO|D|DXY','BINANCE|S|BTCUSDT','HL|P|xyz:MSTR','#美股槓桿','YAHOO|D|SPCH','YAHOO|D|TSLL','YAHOO|D|GGLL','YAHOO|D|NVDL','YAHOO|D|MSFU','YAHOO|D|AMZU','YAHOO|D|2303']};
 function tvImport(){
@@ -3145,7 +3145,7 @@ function moreSheet(){const ct=S.panes[S.active].ct||'candle',sm=+CF().sc.mode||0
  <div class="lhd">版面</div>${lr('lay','layout','多圖版面')+lr('laysave','save','儲存版面')+lr('set','gear','圖表設定')}
  <div class="lhd">分析</div>${lr('pine','code','Pine 編輯器')+lr('st','strat','策略測試')+lr('scr','filter','選股器')+lr('hm','heat','熱力圖')}
  <div class="lhd">資訊</div>${lr('news','news','新聞')+lr('cal','cal','經濟日曆')+lr('guru','bank','名人持倉')+lr('book','book','訂單簿')}
- <div class="lhd">帳戶</div>${lr('trade','trade','交易')+lr('jr','journal','交易日誌')+lr('tree','tree','物件樹')}</div></div>`)}
+ <div class="lhd">帳戶</div>${lr('tree','tree','物件樹')}</div></div>`)}
 $('#mfMore').onclick=moreSheet;
 $('#mMenu').addEventListener('click',e=>{const c=e.target.closest('[data-ct2]');if(c){e.stopImmediatePropagation();mMenuX();S.panes[S.active].ct=c.dataset.ct2;save();refresh(R[S.active]);setActive(S.active);return}
  const s=e.target.closest('[data-sm2]');if(s){e.stopImmediatePropagation();mMenuX();CF().sc.mode=+s.dataset.sm2;save();try{applyCf()}catch(x){}return}
@@ -3390,7 +3390,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797229043';
+const BUILD='1797237512';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3632,12 +3632,12 @@ function moreSheet(){const ct=S.panes[S.active].ct||'candle',sm=+CF().sc.mode||0
  const tl=(v,i,n)=>`<button class="otile2" data-mm="${v}">${ico(i)}<span>${n}</span></button>`;
  const opOn=k=>k==='two'?S.layout===2:k==='bar'?u.mbar!==0:!!u[k];
  mMenu(`<div class="lsh osh"><div class="lttl">更多<button id="mshX" aria-label="關閉">${SV('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div><div class="lbody obody">
- <div class="ohd">工具</div><div class="ogrid4">${tl('al','alarm','快訊')+tl('pat','search','形態找幣')+tl('rp','replay','K線重播')+tl('cam','camera','分享圖片')+tl('cmp','compare','比較商品')+tl('trade','trade','連交易所')+tl('go','cal','前往日期')+tl('set','gear','圖表設定')+tl('str','struct','自動結構')+tl('lay','layout','多圖版面')+tl('pine','code','Pine')+tl('scr','filter','選股器')}</div>
+ <div class="ohd">工具</div><div class="ogrid4">${tl('al','alarm','快訊')+tl('pat','search','形態找幣')+tl('rp','replay','K線重播')+tl('cam','camera','分享圖片')+tl('cmp','compare','比較商品')+tl('go','cal','前往日期')+tl('set','gear','圖表設定')+tl('str','struct','自動結構')+tl('lay','layout','多圖版面')+tl('pine','code','Pine')+tl('scr','filter','選股器')}</div>
  <div class="ohd">K線樣式</div><div class="oct">${CTL.map(([v,i,n])=>`<button data-ct2="${v}" class="${ct===v?'on':''}">${ico(i)}<span>${n}</span></button>`).join('')}</div>
  <div class="ohd">價格座標</div><div class="oseg">${[[0,'一般'],[1,'對數'],[2,'百分比']].map(([v,n])=>`<button data-sm2="${v}" class="${sm===v?'on':''}">${n}</button>`).join('')}</div>
  <div class="ohd">手機操作</div><div class="ochips">${MOPS.map(([k,n])=>`<button data-mop="${k}" class="${opOn(k)?'on':''}">${n}</button>`).join('')}</div>
  <div class="ohd">下方按鈕（點一下加入／拿掉）</div><div class="ochips">${MBTN.map(([k,n])=>`<button data-mbt="${k}" class="${u.mbtn.includes(k)?'on':''}">${u.mbtn.includes(k)?'✓ ':''}${n}</button>`).join('')}</div>
- <div class="ohd">更多功能</div><div class="ogrid4">${tl('news','news','新聞')+tl('cal','cal','經濟日曆')+tl('hm','heat','熱力圖')+tl('st','strat','策略測試')+tl('guru','bank','名人持倉')+tl('book','book','訂單簿')+tl('jr','journal','交易日誌')+tl('tree','tree','物件樹')+tl('laysave','save','儲存版面')}</div>
+ <div class="ohd">更多功能</div><div class="ogrid4">${tl('news','news','新聞')+tl('cal','cal','經濟日曆')+tl('hm','heat','熱力圖')+tl('st','strat','策略測試')+tl('guru','bank','名人持倉')+tl('book','book','訂單簿')+tl('tree','tree','物件樹')+tl('laysave','save','儲存版面')}</div>
  </div></div>`)}
 $('#mfMore').onclick=moreSheet;
 $('#mMenu').addEventListener('click',e=>{const o=e.target.closest('[data-mop]');if(o){e.stopImmediatePropagation();const k=o.dataset.mop;
@@ -3671,7 +3671,7 @@ const MIC={reset:'<path d="M7 9.5A8 8 0 1 1 6 15"/><path d="M6 5v5h5"/>',copy:'<
 const mi=(k)=>`<g transform="translate(.5 .5)">${MIC[k]}</g>`;
 function chartMenu(r,e,x,y){const k=S.panes[r.i].sym,p=r.cs.coordinateToPrice(y);if(p==null)return;const cur=T[k]?.p||r.data.at(-1)?.close,below=p<cur,f=fmt(p),q=qtyDef(k),nd=(S.draws[k]||[]).length;
  tvMenuAt(e.clientX,e.clientY,[{i:mi('reset'),t:'重設圖表視圖',k:'Alt + R',f:()=>{r.chart.timeScale().resetTimeScale();r.chart.priceScale('right').applyOptions({autoScale:true})}},{i:mi('copy'),t:`複製價格 ${f}`,f:()=>{try{navigator.clipboard.writeText(String(+p.toFixed(dec(p))));toast('已複製 '+f)}catch(x){}}},{i:mi('paste'),t:'貼上',k:'Ctrl + V',dis:!window._clipD,f:()=>document.dispatchEvent(new KeyboardEvent('keydown',{key:'v',ctrlKey:true}))},'-',
-  {i:mi('alert'),t:`在${f}增加關於${nm(k)}的快訊…`,k:'Alt + A',f:()=>openAlert(k,p)},{i:mi('sell'),t:`賣出 ${q} ${nm(k)} @ ${f} ${below?'停損':'限價'}`,k:'Alt + Shift + S',f:()=>{const type=below?'stop':'limit';if(!CF().tr.instant&&!confirmTrade(`賣出 ${q} ${nm(k)} @ ${f}`))return;placeOrder(k,-1,type,p,q)}},{i:mi('buy'),t:`買入 ${q} ${nm(k)} @ ${f} ${below?'限價':'停損'}`,f:()=>{const type=below?'limit':'stop';if(!CF().tr.instant&&!confirmTrade(`買入 ${q} ${nm(k)} @ ${f}`))return;placeOrder(k,1,type,p,q)}},{i:mi('order'),t:`在${nm(k)}以${f}新增訂單…`,k:'Shift + T',f:()=>{if(mobile())setView('trade');else setTab('trade');$('#tType').value=below?'limit':'stop';$('#tPx').style.display='';$('#tPx').value=+p.toFixed(dec(p));renderTrade()}},'-',
+  {i:mi('alert'),t:`在${f}增加關於${nm(k)}的快訊…`,k:'Alt + A',f:()=>openAlert(k,p)},'-',
   {i:mi('lock'),t:r.lockV?'解除鎖定垂直游標線':'按時間鎖定垂直游標線',f:()=>{r.lockV=r.lockV?null:tOf(r,x);sched(r)}},'-',
   {i:mi('table'),t:'表格視圖',f:()=>{try{bpTab('st')}catch(x){}}},{i:mi('tree'),t:'物件樹',f:()=>{mobile()?setView('tree'):setTab('tree')}},{i:mi('tpl'),t:'圖表模板',f:()=>$('#bLn').click()},'-',
   {i:mi('trash'),t:`移除${nd}繪圖`,dis:!nd,f:()=>{snap(k);S.draws[k]=[];save();redrawSym(k)}},{i:mi('trash'),t:`移除${S.inds.length}指標`,dis:!S.inds.length,f:()=>{S.inds=[];save();refreshAll()}},'-',{i:mi('gear'),t:'設定…',f:()=>openSet()}])}
@@ -4361,6 +4361,8 @@ function bxTkConn(m){const h=BXTK[m];if(h.ws&&h.ws.readyState<2)return;let ws;tr
 function bxTkWant(keys){for(const m of['P','S']){const h=BXTK[m];h.want=new Set(keys.filter(k=>ex(k)==='BINGX'&&mk(k)===m).map(k=>sy(k)));
  if(h.want.size){bxTkConn(m);bxTkSync(m)}else if(h.ws){const w=h.ws;h.ws=null;try{w.close()}catch(e){}}}}
 {const _ls=liveSync;liveSync=function(){_ls.apply(this,arguments);try{bxTkWant([...S.watch.filter(k=>k[0]!=='#'),...S.panes.slice(0,S.layout).map(p=>p.sym)])}catch(e){}}}
+/* 沒有資料的商品換到有即時資料的交易所（RATS：BingX 現貨沒資料 → Gate；TON：OKX 已下架 → Binance） */
+{const M={'BINGX|S|RATS-USDT':'GATE|S|RATS_USDT','OKX|S|TON-USDT':'BINANCE|S|TONUSDT'};let ch=0;for(const n in S.wls||{})if(Array.isArray(S.wls[n]))S.wls[n]=S.wls[n].map(k=>M[k]?(ch=1,M[k]):k);(S.panes||[]).forEach(p=>{if(M[p.sym]){p.sym=M[p.sym];ch=1}});if(ch){save();try{renderLists()}catch(e){}}}
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(pollAll,15000)}
 
