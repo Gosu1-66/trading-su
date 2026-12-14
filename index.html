@@ -615,6 +615,32 @@ body.bp #bpw{display:block}
 /* 不做模擬交易：拿掉買賣按鈕、交易面板、交易日誌、設定裡的交易頁、重播下單 */#bTrade,#shTr,[data-t="trade"],[data-t="jr"],[data-v="trade"],#mSet .sn[data-st="4"],#rpBuy,#rpSell,#rpFlat,.bsb{display:none!important}
 /* 捲軸照 TV：平常看不到，滑鼠移上去才出現細細的灰色捲軸 */:where(*){scrollbar-width:thin;scrollbar-color:transparent transparent}:where(*:hover){scrollbar-color:rgba(120,123,134,.45) transparent}[data-th=light] :where(*:hover){scrollbar-color:rgba(106,109,120,.35) transparent}
 /* 拿掉廣場（使用者要求）與依賴它的彈幕 */[data-t="sq"],[data-v="sq"],#bDm{display:none!important}
+
+/* 設定視窗照 TV：色塊按鈕、底部按鈕、關閉鈕 */
+#setBody .tsw{display:inline-flex;align-items:center;gap:6px;height:34px;min-width:34px;box-sizing:border-box;padding:5px;border:1px solid #3a3a3a;border-radius:8px;background:#131313;cursor:pointer;flex:none}
+#setBody .tsw:hover{border-color:#5d5d5d}#setBody .tsw i{display:block;width:22px;height:22px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);background-clip:padding-box;position:relative}
+#setBody .tsw i::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:4px;background:repeating-conic-gradient(#5d5d5d 0 25%,#9c9c9c 0 50%) 0 0/8px 8px}#setBody .tsw{isolation:isolate}
+#setBody .tswl{padding-right:8px}#setBody .tswl .tls{width:26px}
+.tls{display:block;height:0;border-top:1px solid #b8b8b8}.tls.ls2{border-top-style:dashed}.tls.ls1{border-top-style:dotted;border-top-width:2px}
+#tvPal .tpls{display:flex;border:1px solid #3a3a3a;border-radius:6px;overflow:hidden;margin-bottom:8px}#tvPal .tpls button{flex:1;height:30px;border:0;background:none;display:grid;place-items:center;cursor:pointer;padding:0 14px}
+#tvPal .tpls button+button{border-left:1px solid #3a3a3a}#tvPal .tpls button.on{background:#dbdbdb}#tvPal .tpls button.on .tls{border-color:#131313}#tvPal .tpls .tls{width:100%}
+#tvPal .tcf{display:flex;align-items:center;gap:0;height:26px;margin:0 0 12px}#tvPal .tcs{width:26px;height:26px;border-radius:4px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+#tvPal .tcw{position:relative;margin-left:8px;width:76px}#tvPal .tcw span{position:absolute;left:6px;top:4px;color:#8c8c8c;font-size:14px}
+#tvPal .tci{width:100%;height:26px;box-sizing:border-box;border:1px solid #3a3a3a;border-radius:4px;background:none;color:#dbdbdb;font-size:14px;padding:0 4px 0 17px;outline:0}#tvPal .tci:focus{border-color:#2962ff}
+#tvPal .tca{margin-left:auto;height:28px;padding:0 8px;border-radius:8px;border:1px solid #dbdbdb;background:#dbdbdb;color:#131313;font-size:14px;cursor:pointer}#tvPal .tca:hover{background:#fff}
+#tvPal .tcb{display:flex;gap:7px;height:184px;margin-bottom:6px}#tvPal .tcsv{position:relative;flex:1;border-radius:2px;background-image:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent);cursor:crosshair;touch-action:none}
+#tvPal .tcp{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.5);box-sizing:border-box;pointer-events:none}
+#tvPal .tchu{position:relative;width:17px;border-radius:2px;background:linear-gradient(#f00 0,#ff0 17%,#0f0 33%,#0ff 50%,#00f 67%,#f0f 83%,#f00 100%);cursor:pointer;touch-action:none}
+#tvPal .tchp{position:absolute;left:-2px;right:-2px;height:9px;margin-top:-4px;border:2px solid #fff;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.5);box-sizing:border-box;pointer-events:none}
+#tvPal{z-index:300}
+#setBody .srg{display:flex;align-items:center;width:200px}#setBody .srg input{width:100%;accent-color:#dbdbdb}
+#mSet .setf{display:flex;align-items:center;gap:12px}#mSet .setf .sp{flex:1}
+#mSet #setTpl{display:inline-flex;align-items:center;justify-content:space-between;gap:6px;width:100px;height:34px;padding:0 8px 0 14px;border:1px solid #3a3a3a!important;border-radius:8px!important;background:none!important;color:#dbdbdb!important;font-size:14px}
+#mSet #setTpl span{flex:1;text-align:center}#mSet #setTpl:hover{border-color:#5d5d5d!important}
+#mSet #setCancel{height:34px;padding:0 12px;border:1px solid #dbdbdb!important;border-radius:8px!important;background:none!important;color:#dbdbdb!important;font-size:14px;font-weight:600}#mSet #setCancel:hover{background:#2e2e2e!important}
+#mSet #setOk{font-size:14px;padding:0 12px!important}
+#mSet h3 .sx{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;color:#b8b8b8;background:none;border:0;font-size:0;cursor:pointer}#mSet h3 .sx:hover{background:#2e2e2e;color:#dbdbdb}
+#setNav .sn .i{stroke-width:1.3}
 </style>
 </head>
 <body>
@@ -623,6 +649,7 @@ body.bp #bpw{display:block}
  <symbol id="i-ind" viewBox="0 0 24 24"><g transform="translate(.5 .5)"><path d="M3 17l5-6 4 4 8-9"/><path d="M15 6h5v5"/></g></symbol>
  <symbol id="i-pat" viewBox="0 0 24 24"><g transform="translate(.5 .5)"><path d="M3 7l4 10 5-8 5 8 4-10"/></g></symbol>
  <symbol id="i-str" viewBox="0 0 24 24"><g transform="translate(.5 .5)"><path d="M3 18l5-7 3 3 5-8 5 6"/><circle cx="8" cy="11" r="1.3"/><circle cx="16" cy="6" r="1.3"/></g></symbol>
+ <symbol id="st-sym" viewBox="0 0 24 24"><path d="M8 3v18M16 3v18"/><rect x="6" y="7" width="4" height="10" rx="1"/><rect x="14" y="6" width="4" height="7" rx="1"/></symbol><symbol id="st-sl" viewBox="0 0 24 24"><path d="M4 5h16M4 9h11M4 13h16M4 17h8M4 21h13"/></symbol><symbol id="st-sc" viewBox="0 0 24 24"><path d="M5 3v16h16"/><path d="M3 5l2-2 2 2M19 17l2 2-2 2"/><path d="M9 15l9-9"/></symbol><symbol id="st-cv" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></symbol><symbol id="st-al" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M4 6l3-3M20 6l-3-3M7 19l-2 2M17 19l2 2"/></symbol><symbol id="st-ev" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
  <symbol id="i-clock" viewBox="0 0 24 24"><g transform="translate(.5 .5)"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></g></symbol>
  <symbol id="i-undo" viewBox="0 0 24 24"><g transform="translate(.5 .5)"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></g></symbol>
  <symbol id="i-gear" viewBox="0 0 24 24"><g transform="translate(.5 .5)"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></g></symbol>
@@ -828,7 +855,7 @@ body.bp #bpw{display:block}
 <div id="dtb"><span class="dtb-g" id="dtbG" title="拖曳"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)"><circle cx="11" cy="8" r="1" fill="currentColor"/><circle cx="17" cy="8" r="1" fill="currentColor"/><circle cx="11" cy="14" r="1" fill="currentColor"/><circle cx="17" cy="14" r="1" fill="currentColor"/><circle cx="11" cy="20" r="1" fill="currentColor"/><circle cx="17" cy="20" r="1" fill="currentColor"/></g></svg></span><span id="dtbN" hidden></span><button class="dtb-b" id="dtbC" title="線條顏色"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)"><path d="M17.5 5.5l5 5L11 22H6v-5z"/><path d="M15 8l5 5"/></g></svg><i id="dtbCb"></i></button><button class="dtb-b dtb-w" id="dtbW" title="線條粗細"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)"><path d="M6 14h16" stroke-width="2"/></g></svg><span id="dtbWt">2px</span></button><button class="dtb-b" id="dtbS" title="線條樣式"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)"><path d="M5 14h4M12 14h4M19 14h4"/></g></svg></button><span class="dtb-d"></span><button class="dtb-b" id="dtbE" title="延伸"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)"><path d="M4 20L24 8" stroke-dasharray="2 2"/><path d="M9 17l10-6"/><circle cx="9" cy="17" r="1.5"/><circle cx="19" cy="11" r="1.5"/></g></svg></button><button class="dtb-b" id="dtbT" title="文字"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)"><path d="M8 8h12M14 8v13"/></g></svg></button><button class="dtb-b" id="dtbA" title="在這條線建立快訊"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)"><circle cx="14" cy="15" r="7"/><path d="M14 11v4l2.5 2M8 6l-3 3M20 6l3 3"/></g></svg></button><button class="dtb-b" id="dtbL" title="鎖定"><svg class="i"><use href="#i-lock"/></svg></button><button class="dtb-b" id="dtbCl" title="複製一份"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)"><rect x="10" y="10" width="11" height="11" rx="1.5"/><path d="M7 17V8.5C7 7.7 7.7 7 8.5 7H17"/></g></svg></button><button class="dtb-b" id="dtbH" title="隱藏"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)"><path d="M4 14s3.5-6 10-6 10 6 10 6-3.5 6-10 6S4 14 4 14z"/><circle cx="14" cy="14" r="2.5"/><path d="M6 22L22 6"/></g></svg></button><button class="dtb-b" id="dtbDel" title="刪除（Delete）"><svg class="i"><use href="#i-trash"/></svg></button></div><div id="favBar"><span class="dtb-g" id="fbG" title="拖曳"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)"><circle cx="11" cy="8" r="1" fill="currentColor"/><circle cx="17" cy="8" r="1" fill="currentColor"/><circle cx="11" cy="14" r="1" fill="currentColor"/><circle cx="17" cy="14" r="1" fill="currentColor"/><circle cx="11" cy="20" r="1" fill="currentColor"/><circle cx="17" cy="20" r="1" fill="currentColor"/></g></svg></span><span id="fbL"></span></div>
 <div class="menu" id="dPal"><div class="pal" id="palG"></div><div style="display:flex;gap:8px;align-items:center;padding:8px 12px"><span class="mu">自訂</span><input type="color" id="palC"><span class="mu">填色透明度</span><input type="range" id="palO" min="0" max="100" value="15" style="flex:1"></div></div>
 <div class="menu" id="tFly"></div>
-<div class="modal" id="mSet"><div class="box setbox"><h3>設定<button class="xb" data-close>✕</button></h3><div class="setw"><nav id="setNav"></nav><div id="setBody"></div></div><div class="setf"><button class="sec" id="bkExp" title="把所有設定、清單、畫線、快訊存成檔案">備份</button><button class="sec" id="bkImp">還原</button><button class="sec" id="setReset">恢復預設</button><span class="sp"></span><button class="sec" id="setCancel">取消</button><button class="pri" id="setOk">確認</button></div></div></div>
+<div class="modal" id="mSet"><div class="box setbox"><h3>設定<button class="xb sx" data-close aria-label="關閉"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 3l12 12M15 3L3 15"/></svg></button></h3><div class="setw"><nav id="setNav"></nav><div id="setBody"></div></div><div class="setf"><button class="sec" id="bkExp" hidden>備份</button><button class="sec" id="bkImp" hidden>還原</button><button class="sec" id="setReset">恢復預設</button><span class="sp"></span><button class="sec" id="setCancel">取消</button><button class="pri" id="setOk">確認</button></div></div></div>
 <div class="menu" id="pxMenu"></div>
 <div class="modal" id="mPat"><div class="box"><h3>手畫找形態<button class="xb" data-close>✕</button></h3><div class="bd">
  <p class="mu" style="margin:0 0 8px">在下面由左到右畫出你想找的走勢，會從成交量前幾名的合約裡找出最近走勢最像的。</p>
@@ -1294,7 +1321,7 @@ function build(r){
  const DW=['日','一','二','三','四','五','六'];
  r.chart=LW.createChart(r.cv,{autoSize:false,
   layout:{background:(cv.bgMode==='grad'||cv.bg2&&cv.bgMode!=='solid')?{type:'gradient',topColor:bg,bottomColor:cv.bg2||bg}:{type:'solid',color:bg},textColor:tx,fontSize:+cv.fs||11,fontFamily:'-apple-system, sans-serif',attributionLogo:false,panes:{separatorColor:cv.sepC||ln,separatorHoverColor:cv.sepC||ln,enableResize:true}},
-  grid:{vertLines:{color:gdv,visible:+cv.gridV!==0},horzLines:{color:gdh,visible:+cv.gridH!==0}},crosshair:{mode:0,vertLine:ch,horzLine:ch},
+  grid:{vertLines:{color:gdv,visible:+cv.gridV!==0,style:+cv.gridSV||0},horzLines:{color:gdh,visible:+cv.gridH!==0,style:+cv.gridSH||0}},crosshair:{mode:0,vertLine:ch,horzLine:ch},
   rightPriceScale:{borderColor:ln,visible:side==='right',invertScale:!!cf.sc.inv,scaleMargins:sm},leftPriceScale:{borderColor:ln,visible:side==='left',invertScale:!!cf.sc.inv,scaleMargins:sm},
   localization:{timeFormatter:t=>{const d=new Date((t)*1000),p2=x=>String(x).padStart(2,'0');let h=d.getUTCHours(),ap='';if(!cf.sc.h24){ap=h<12?' 上午':' 下午';h=h%12||12}return `${cf.sc.dow?'週'+DW[d.getUTCDay()]+' ':''}${d.getUTCFullYear()}-${p2(d.getUTCMonth()+1)}-${p2(d.getUTCDate())}${S.panes[r.i].tf==='1d'||S.panes[r.i].tf==='1w'?'':ap+' '+p2(h)+':'+p2(d.getUTCMinutes())}`},priceFormatter:cf.prec==='auto'?undefined:p=>(+p).toFixed(+cf.prec)},
   timeScale:{borderColor:ln,timeVisible:true,secondsVisible:false,rightOffset:+cv.ro||0},
@@ -2256,22 +2283,21 @@ if(S.cf.tz&&S.cf.tz!=='local'){try{const p=Object.fromEntries(new Intl.DateTimeF
 const TZL=[['local','電腦時間'],['UTC','UTC'],['Asia/Taipei','台北 (UTC+8)'],['America/New_York','紐約'],['Europe/London','倫敦'],['Asia/Tokyo','東京'],['Asia/Hong_Kong','香港'],['Asia/Singapore','新加坡'],['Asia/Bangkok','曼谷'],['Australia/Sydney','雪梨']];
 const PS=()=>CF().sc.side==='left'?'left':'right';
 const SETT=[
- ['商品','i-chart',[
-  ['h','主題'],['t','theme','主題'],
+ ['商品','st-sym',[
   ['h','K線'],['b','prevC','K線顏色基於前一收盤價'],
   ['cc','kc.u|kc.d','主體','kc.bOff'],['cc','kc.ub|kc.db','邊框','kc.bdOff'],['cc','kc.wu|kc.wd','燭芯','kc.wkOff'],
   ['h','數據修改'],
   ['s','prec','精確度',[['auto','系統預設'],['0','1'],['1','0.1'],['2','0.01'],['3','0.001'],['4','0.0001'],['5','0.00001'],['6','0.000001'],['8','0.00000001']]],
   ['s','tz','時區',TZL]]],
- ['狀態列','i-list',[
+ ['狀態列','st-sl',[
   ['h','商品'],['b','sl.logo','Logo'],['s','sl.title','標題',[['desc','商品和名稱'],['ticker','商品'],['none','隱藏']]],
   ['b','sl.ohlc','圖表值'],['b','sl.chg','K棒漲跌值'],['b','sl.vol','成交量'],
   ['h','技術指標'],['b','sl.indT','標題'],['b','sl.indA','輸入'],['b','sl.indV','數值'],['b','sl.bg','背景']]],
- ['比例和線條','i-meas',[
+ ['比例和線條','st-sc',[
   ['h','價格刻度'],['s','sc.mode','坐標模式',[[0,'常規'],[2,'百分比'],[3,'基準100'],[1,'對數']]],['s','sc.side','刻度放置',[['right','右'],['left','左']]],['b','sc.inv','翻轉刻度'],
   ['h','價格標籤和價格線'],['b','sc.plus','加號按鈕'],['b','sc.cd','K棒關閉倒數計時'],['b','sc.lastLbl','商品價格標籤'],['b','sc.lastLine','商品價格線'],['b','sc.indLbl','指標和財務數據'],['b','sc.hl','高價和低價'],
   ['h','時間刻度'],['b','sc.dow','標籤上的星期幾'],['b','sc.h24','24小時制']]],
- ['版面','i-pen',[
+ ['版面','st-cv',[
   ['h','圖表基本樣式'],
   ['bg','cv.bgMode','背景',[['solid','純色'],['grad','漸層']]],
   ['cb','cv.gridV','垂直網格線','cv.gridCV'],
@@ -2289,8 +2315,8 @@ const SETT=[
  ['交易','i-long',[
   ['h','一般'],['b','tr.btn','買入/賣出按鈕'],['b','tr.instant','一鍵交易（無需確認即可下單）'],['b','tr.snd','執行音效'],['s','tr.noti','通知',[['all','全部'],['rej','僅顯示拒絕通知']]],
   ['h','外觀'],['s','tr.pnl','獲利和虧損值',[['pct','百分比'],['money','資金']]],['b','tr.ord','持倉和訂單'],['b','tr.exe','執行標記']]],
- ['快訊','i-bell',[['h','圖表線可見性'],['c','al.col','快訊線'],['b','al.active','僅有效快訊'],['h','通知'],['n','al.vol','快訊成交量（0~100）'],['b','al.hide','自動隱藏提示']]],
- ['事件','i-clock',[['h','事件'],['b','ev.eco','經濟事件'],['note','股息、分割、財報、投資想法只適用於個股，加密貨幣和合約沒有這些資料。']]]];
+ ['快訊','st-al',[['h','圖表線可見性'],['c','al.col','快訊線'],['b','al.active','僅有效快訊'],['h','通知'],['rg','al.vol','快訊成交量'],['b','al.hide','自動隱藏提示']]],
+ ['事件','st-ev',[['h','事件'],['b','ev.eco','經濟事件'],['note','股息、分割、財報、投資想法只適用於個股，加密貨幣和合約沒有這些資料。']]]];
 let cfTab=0,cfBak=null;
 const gp=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
 const sp=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();const t=ks.reduce((a,k)=>a[k]=a[k]||{},o);if(v===''||v==null)delete t[l];else t[l]=v};
@@ -2298,6 +2324,7 @@ function renderSet(){
  $('#setNav').innerHTML=SETT.map(([n,ic],i)=>`<button class="sn${i===cfTab?' on':''}" data-st="${i}"><svg class="i"><use href="#${ic}"/></svg>${n}</button>`).join('');
  if(cfTab===9){const T2=S.tpl||{};$('#setBody').innerHTML=`<p class="mu">把目前所有設定存成範本，之後一鍵切換。</p><div style="display:flex;gap:6px"><input class="in" id="tplN" placeholder="範本名稱"><button class="pri" id="tplS">儲存</button></div>`+Object.keys(T2).map(n=>`<div class="al"><span class="grow">${n.replace(/[<>&]/g,'')}</span><button class="sec" data-tl="${n.replace(/"/g,'')}">套用</button><button class="xb" data-td="${n.replace(/"/g,'')}">✕</button></div>`).join('');return}
  const cf=CF();
+ const swc=(p,d,ls)=>{const v=gp(cf,p)||d,st=ls?(+gp(cf,ls)||0):0;return `<button type="button" class="tsw${ls?' tswl':''}" data-sw="${p}" data-def="${d}"${ls?` data-ls="${ls}"`:''}><i style="background:${v}"></i>${ls?`<b class="tls ls${st}"></b>`:''}</button>`};
  $('#setBody').innerHTML=SETT[cfTab][2].map(([ty,p,l,opts])=>{
   if(ty==='h')return `<h4 class="sh4">${p}</h4>`;if(ty==='note')return `<p class="mu">${p}</p>`;
   const v=gp(cf,p);
@@ -2306,32 +2333,38 @@ function renderSet(){
   if(ty==='x')return `<label class="srow"><span>${l}</span><input class="in" style="width:140px" data-p="${p}" value="${String(v??'').replace(/"/g,'&quot;')}"></label>`;
   if(ty==='n')return `<label class="srow"><span>${l}</span><input class="in" style="width:90px" type="number" data-p="${p}" value="${v}"></label>`;
   if(ty==='nu')return `<label class="srow"><span>${l}</span><span class="nunit"><input class="in" type="number" data-p="${p}" value="${v}"><i>${opts||''}</i></span></label>`;
-  if(ty==='wm')return `<label class="srow"><span>${l}</span><span class="ctl"><select class="sec" data-p="${p}"><option value="0" ${+v?'':'selected'}>隱藏</option><option value="1" ${+v?'selected':''}>顯示</option></select><input type="color" data-p="cv.wmC" value="${gp(cf,'cv.wmC')||'#c9a227'}"><button class="xb" data-clr="cv.wmC" title="清除，用預設">↺</button></span></label>`;
-  if(ty==='bg')return `<label class="srow"><span>${l}</span><span class="ctl"><select class="sec" data-p="${p}">${opts.map(([a,b])=>`<option value="${a}" ${String(v||'solid')===String(a)?'selected':''}>${b}</option>`).join('')}</select><input type="color" data-p="cv.bg" value="${gp(cf,'cv.bg')||'#131722'}"><button class="xb" data-clr="cv.bg" title="清除，用預設">↺</button></span></label>`+((v||'solid')==='grad'?`<label class="srow"><span>漸層第二色</span><input type="color" data-p="cv.bg2" value="${gp(cf,'cv.bg2')||'#1e222d'}"></label>`:'');
-  if(ty==='cb')return `<label class="srow sb"><input type="checkbox" data-p="${p}" ${v?'checked':''}><span style="width:92px">${l}</span><input type="color" data-p="${opts}" value="${gp(cf,opts)||'#2a2e39'}"><button class="xb" data-clr="${opts}" title="清除，用預設">↺</button></label>`;
-  if(ty==='cs')return `<label class="srow"><span>${l}</span><span style="display:flex;gap:8px;align-items:center"><input type="color" data-p="${p}" value="${v||'#9598a1'}"><button class="xb" data-clr="${p}" title="清除，用預設">↺</button><select class="sec" style="min-width:74px" data-p="${opts}">${[[10,'10'],[11,'11'],[12,'12'],[13,'13'],[14,'14'],[16,'16']].map(([a,b])=>`<option value="${a}" ${String(+gp(cf,opts)||11)===String(a)?'selected':''}>${b}</option>`).join('')}</select></span></label>`;
-  if(ty==='ch')return `<label class="srow"><span>${l}</span><span style="display:flex;gap:8px;align-items:center"><input type="color" data-p="${p}" value="${v||'#758696'}"><button class="xb" data-clr="${p}" title="清除，用預設">↺</button><label class="inline-ck"><input type="checkbox" data-dash="1" ${(+gp(cf,'cv.chS')||0)===2?'checked':''}><span>虛線</span></label></span></label>`;
-  if(ty==='t')return `<label class="srow"><span>${l}</span><select class="sec" data-th><option value="light" ${S.th==='light'?'selected':''}>淺色</option><option value="dark" ${S.th==='dark'?'selected':''}>深色</option></select></label><label class="srow"><span>K 線配色主題</span><select class="sec" data-cc><option value="mono" ${S.cc==='mono'?'selected':''}>黑白</option><option value="gr" ${S.cc==='gr'?'selected':''}>綠漲紅跌</option><option value="rg" ${S.cc==='rg'?'selected':''}>紅漲綠跌</option></select></label>`;
-  if(ty==='cc'){const[p1,p2]=p.split('|'),bp=opts;return `<div class="srow ccr"><label class="ccl">${bp?`<input type="checkbox" data-pn="${bp}" ${gp(cf,bp)?'':'checked'}>`:''}<span>${l}</span></label><span style="display:flex;gap:8px"><input type="color" data-p="${p1}" value="${gp(cf,p1)||'#888888'}"><input type="color" data-p="${p2}" value="${gp(cf,p2)||'#888888'}"></span></div>`}
-  if(ty==='c')return `<label class="srow"><span>${l}</span><span style="display:flex;gap:6px;align-items:center"><input type="color" data-p="${p}" value="${v||'#888888'}" ${v?'':'data-empty="1"'}><button class="xb" data-clr="${p}" title="清除，用預設">↺</button></span></label>`;
+  if(ty==='rg')return `<label class="srow"><span>${l}</span><span class="srg"><input type="range" min="0" max="100" data-p="${p}" value="${+v||0}"></span></label>`;
+  if(ty==='wm')return `<label class="srow"><span>${l}</span><span class="ctl"><select class="sec" data-p="${p}"><option value="0" ${+v?'':'selected'}>隱藏</option><option value="1" ${+v?'selected':''}>顯示</option></select>${swc('cv.wmC','#c9a227')}</span></label>`;
+  if(ty==='bg'){const g=(v||'solid')==='grad';return `<label class="srow"><span>${l}</span><span class="ctl"><select class="sec" data-p="${p}">${opts.map(([a,b])=>`<option value="${a}" ${String(v||'solid')===String(a)?'selected':''}>${b}</option>`).join('')}</select>${swc('cv.bg',S.th==='light'?'#ffffff':'#131722')}${g?swc('cv.bg2',S.th==='light'?'#ffffff':'#1e222d'):''}</span></label>`}
+  if(ty==='cb')return `<label class="srow sb"><input type="checkbox" data-p="${p}" ${v?'checked':''}><span style="width:92px">${l}</span>${swc(opts,S.th==='light'?'#f3f4f7':'#1b2029',opts==='cv.gridCV'?'cv.gridSV':'cv.gridSH')}</label>`;
+  if(ty==='cs')return `<label class="srow"><span>${l}</span><span class="ctl">${swc(p,S.th==='light'?'#131722':'#9598a1')}<select class="sec" style="min-width:74px" data-p="${opts}">${[[10,'10'],[11,'11'],[12,'12'],[13,'13'],[14,'14'],[16,'16']].map(([a,b])=>`<option value="${a}" ${String(+gp(cf,opts)||11)===String(a)?'selected':''}>${b}</option>`).join('')}</select></span></label>`;
+  if(ty==='ch')return `<label class="srow"><span>${l}</span><span class="ctl">${swc(p,S.th==='light'?'#9598a1':'#758696','cv.chS')}</span></label>`;
+  if(ty==='cc'){const[p1,p2]=p.split('|'),bp=opts,k0=K();return `<div class="srow ccr"><label class="ccl">${bp?`<input type="checkbox" data-pn="${bp}" ${gp(cf,bp)?'':'checked'}>`:''}<span>${l}</span></label><span class="ctl">${swc(p1,k0[p1.slice(3)]||'#888888')}${swc(p2,k0[p2.slice(3)]||'#888888')}</span></div>`}
+  if(ty==='c')return `<label class="srow"><span>${l}</span><span class="ctl">${swc(p,p==='al.col'?'#ff6d00':(S.th==='light'?'#e0e3eb':'#2a2e39'))}</span></label>`;
  }).join('');
 }
 function applyCf(){save();applyTheme();refreshAll();renderLists();renderDetail();R.forEach(r=>{legend(r);updCd(r)});try{paneCtlApply()}catch(e){}}
-function openSet(){cfBak=JSON.stringify({cf:S.cf,th:S.th,cc:S.cc});renderSet();$('#mSet').classList.add('on')}
+function openSet(){cfBak=JSON.stringify({cf:S.cf,th:S.th,cc:S.cc});if(typeof tvPalHide==='function')tvPalHide();renderSet();$('#mSet').classList.add('on')}
 $('#setNav').onclick=e=>{const b=e.target.closest('[data-st]');if(b){cfTab=+b.dataset.st;renderSet()}};
 $('#setBody').addEventListener('change',e=>{const t=e.target;
- if(t.dataset.dash){sp(S.cf,'cv.chS',t.checked?2:0);applyCf();return}
  if(t.dataset.th!=null){S.th=t.value;applyCf();return}if(t.dataset.cc!=null){S.cc=t.value;applyCf();return}
  if(t.dataset.pn){sp(S.cf,t.dataset.pn,t.checked?0:1);applyCf();return}
  const p=t.dataset.p;if(!p)return;let v=t.type==='checkbox'?(t.checked?1:0):t.type==='number'?+t.value:t.value;
  if(t.tagName==='SELECT'&&/^-?\d+$/.test(v)&&p!=='prec')v=+v;
  const oldTz=CF().tz;sp(S.cf,p,v);if(p==='tz'&&v!==oldTz){save();toast('時區已更換，重新整理中…');setTimeout(()=>location.reload(),600);return}applyCf()});
-$('#setBody').addEventListener('click',e=>{const c=e.target.closest('[data-clr]');if(c){sp(S.cf,c.dataset.clr,'');renderSet();applyCf()}
+$('#setBody').addEventListener('input',e=>{const t=e.target;if(t.type==='range'&&t.dataset.p){sp(S.cf,t.dataset.p,+t.value);save()}});
+let swWas=null;$('#setBody').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-sw]');swWas=b&&tvPalEl.style.display==='block'&&tvPO&&tvPO._a===b?b:null});
+$('#setBody').addEventListener('click',e=>{const sw=e.target.closest('[data-sw]');if(sw){e.preventDefault();if(swWas===sw){swWas=null;tvPalHide();return}
+  const p=sw.dataset.sw,ls=sw.dataset.ls,cv=c2a(gp(CF(),p)||sw.dataset.def);let h=cv.h,a=cv.a,raf=0;
+  const put=()=>{const val=a>=.999?h:a2c(h,a);sp(S.cf,p,val);sw.querySelector('i').style.background=val;save();cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>applyCf())};
+  tvPal(sw,{_a:sw,c:h,op:a,onC:c=>{h=c;put()},onO:v=>{a=v;put()},st:ls?(+gp(CF(),ls)||0):null,onS:ls?v=>{sp(S.cf,ls,v);sw.querySelector('.tls').className='tls ls'+v;applyCf()}:null});return}
+ const c=e.target.closest('[data-clr]');if(c){sp(S.cf,c.dataset.clr,'');renderSet();applyCf()}
  if(e.target.id==='tplS'){const n=$('#tplN').value.trim();if(!n)return;S.tpl=S.tpl||{};S.tpl[n]={cf:JSON.parse(JSON.stringify(S.cf)),th:S.th,cc:S.cc};save();renderSet();toast('已儲存範本：'+n)}
  const tl=e.target.closest('[data-tl]');if(tl){const x=S.tpl[tl.dataset.tl];S.cf=mergeD(CFD,x.cf);S.th=x.th;S.cc=x.cc;applyCf();renderSet();toast('已套用範本')}
  const td=e.target.closest('[data-td]');if(td){delete S.tpl[td.dataset.td];save();renderSet()}});
-$('#setOk').onclick=()=>{save();$('#mSet').classList.remove('on')};
-$('#setCancel').onclick=()=>{if(cfBak){const b=JSON.parse(cfBak);S.cf=b.cf;S.th=b.th;S.cc=b.cc;applyCf()}$('#mSet').classList.remove('on')};
+$('#setOk').onclick=()=>{tvPalHide();save();$('#mSet').classList.remove('on')};
+$('#mSet').addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target.id==='mSet')tvPalHide()});
+$('#setCancel').onclick=()=>{tvPalHide();if(cfBak){const b=JSON.parse(cfBak);S.cf=b.cf;S.th=b.th;S.cc=b.cc;applyCf()}$('#mSet').classList.remove('on')};
 $('#setReset').onclick=()=>{S.cf=JSON.parse(JSON.stringify(CFD));renderSet();applyCf();toast('已恢復預設')};
 
 /* ---------- 模擬交易（Paper Trading） ---------- */
@@ -3361,19 +3394,32 @@ function tvPal(anchor,o){tvPO=o;S.custC=S.custC||[];const cur=String(o.c||'').to
  const sw=c=>`<button class="tps${c===cur?' on':''}" data-tc="${c}" style="background:${c}"></button>`;
  const rw=r=>`<div class="tpr">${r.map(sw).join('')}</div>`;
  tvPalEl.innerHTML=`<div class="tpg">${TVPAL.slice(0,2).map(rw).join('')}</div><div class="tpg">${TVPAL.slice(2).map(rw).join('')}</div><div class="tpl"></div>
- <div class="tpr">${S.custC.slice(0,9).map(sw).join('')}<button class="tpa" title="自訂顏色">${SV('<path d="M12 6v12M6 12h12"/>')}</button><input type="color" class="tvpx" value="${cur||'#2962ff'}"></div>
- ${o.onO?`<div class="tpt">不透明度</div><div class="tpo"><div class="tpk"><div class="tpgr" style="background:linear-gradient(90deg,transparent,${cur||'#d1d4dc'})"></div><div class="tpp"></div></div><input class="tpi" value="${Math.round((o.op??1)*100)}%"></div>`:''}`;
+ <div class="tpr">${S.custC.slice(0,9).map(sw).join('')}<button class="tpa" title="自訂顏色">${SV('<path d="M12 6v12M6 12h12"/>')}</button></div>
+ ${o.onO?`<div class="tpt">不透明度</div><div class="tpo"><div class="tpk"><div class="tpgr" style="background:linear-gradient(90deg,transparent,${cur||'#d1d4dc'})"></div><div class="tpp"></div></div><input class="tpi" value="${Math.round((o.op??1)*100)}%"></div>`:''}${o.onS?`<div class="tpt">線條樣式</div><div class="tpls">${[0,2,1].map(v=>`<button data-tls="${v}" class="${v===o.st?'on':''}"><b class="tls ls${v}"></b></button>`).join('')}</div>`:''}`;
  const setP=v=>{v=Math.max(0,Math.min(1,v));const k=tvPalEl.querySelector('.tpk');if(!k)return;tvPalEl.querySelector('.tpp').style.left=(v*(k.offsetWidth-12))+'px';tvPalEl.querySelector('.tpi').value=Math.round(v*100)+'%'};
- tvPalEl.style.display='block';const b=anchor.getBoundingClientRect();
- let x=b.left,y=b.bottom+4;if(x+tvPalEl.offsetWidth>innerWidth-8)x=innerWidth-tvPalEl.offsetWidth-8;if(y+tvPalEl.offsetHeight>innerHeight-8)y=Math.max(8,b.top-tvPalEl.offsetHeight-4);
- tvPalEl.style.left=Math.max(8,x)+'px';tvPalEl.style.top=y+'px';
+ tvPalEl.style.display='block';tvPos(anchor);
  if(o.onO){setP(o.op??1);const k=tvPalEl.querySelector('.tpk');
   k.onpointerdown=e=>{k.setPointerCapture(e.pointerId);const f=ev=>{const r=k.getBoundingClientRect();const v=(ev.clientX-r.left-6)/(r.width-12);setP(v);o.onO(Math.max(0,Math.min(1,v)))};f(e);k.onpointermove=f;k.onpointerup=()=>k.onpointermove=null};
   tvPalEl.querySelector('.tpi').onchange=e=>{const v=parseFloat(e.target.value)/100;if(!isNaN(v)){setP(v);o.onO(Math.max(0,Math.min(1,v)))}}}
- const px=tvPalEl.querySelector('.tvpx');tvPalEl.querySelector('.tpa').onclick=e=>{e.stopPropagation();px.click()};
- px.onchange=()=>{const c=px.value.toLowerCase();S.custC=[c,...(S.custC||[]).filter(x=>x!==c)].slice(0,9);save();o.onC(c);tvPal(anchor,{...o,c})};
+ tvPalEl.querySelector('.tpa').onclick=e=>{e.stopPropagation();tvCust(anchor,o,cur||'#2962ff')};
 }
-tvPalEl.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-tc]');if(!b||!tvPO)return;const c=b.dataset.tc;tvPO.onC(c);tvPalEl.querySelectorAll('.tps').forEach(x=>x.classList.toggle('on',x.dataset.tc===c));const g=tvPalEl.querySelector('.tpgr');if(g)g.style.background=`linear-gradient(90deg,transparent,${c})`});
+function tvPos(anchor){const b=anchor.getBoundingClientRect();
+ let x=b.left,y=b.bottom+4;if(x+tvPalEl.offsetWidth>innerWidth-8)x=innerWidth-tvPalEl.offsetWidth-8;if(y+tvPalEl.offsetHeight>innerHeight-8)y=Math.max(8,b.top-tvPalEl.offsetHeight-4);
+ tvPalEl.style.left=Math.max(8,x)+'px';tvPalEl.style.top=y+'px'}
+/* TV 自訂顏色：色塊＋#色碼＋增加，下面飽和度方塊＋直的色相條 */
+function tvCust(anchor,o,c0){const h2v=h=>{const n=parseInt(h.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let hu=0;if(d){hu=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;hu*=60;if(hu<0)hu+=360}return[hu,mx?d/mx:0,mx]};
+ const v2h=(hu,sa,va)=>{const f=k=>{const kk=(k+hu/60)%6;return va-va*sa*Math.max(0,Math.min(kk,4-kk,1))};return '#'+[f(5),f(3),f(1)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('')};
+ let [H,Sa,V]=h2v(/^#[0-9a-f]{6}$/i.test(c0)?c0:'#2962ff');
+ tvPalEl.innerHTML=`<div class="tcf"><i class="tcs"></i><label class="tcw"><span>#</span><input class="tci" maxlength="7" spellcheck="false"></label><button class="tca">增加</button></div><div class="tcb"><div class="tcsv"><div class="tcp"></div></div><div class="tchu"><div class="tchp"></div></div></div>`;
+ const q=c=>tvPalEl.querySelector(c),sv=q('.tcsv'),hu=q('.tchu'),inp=q('.tci');
+ const draw=(fromInp)=>{const c=v2h(H,Sa,V);q('.tcs').style.background=c;sv.style.backgroundColor=v2h(H,1,1);q('.tcp').style.left=(Sa*100)+'%';q('.tcp').style.top=((1-V)*100)+'%';q('.tchp').style.top=(H/360*100)+'%';if(!fromInp)inp.value=c.slice(1)};
+ const drag=(el,f)=>{el.onpointerdown=e=>{e.preventDefault();el.setPointerCapture(e.pointerId);const m=ev=>{const r=el.getBoundingClientRect();f(Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(ev.clientY-r.top)/r.height)));draw()};m(e);el.onpointermove=m;el.onpointerup=()=>el.onpointermove=null}};
+ drag(sv,(x,y)=>{Sa=x;V=1-y});drag(hu,(x,y)=>{H=Math.min(359.9,y*360)});
+ inp.oninput=()=>{const t=inp.value.replace(/[^0-9a-f]/gi,'');if(t.length===6||t.length===3){const h=t.length===3?t.split('').map(z=>z+z).join(''):t;[H,Sa,V]=h2v('#'+h);draw(1)}};
+ const add=()=>{const c=v2h(H,Sa,V).toLowerCase();S.custC=[c,...(S.custC||[]).filter(x=>x!==c)].slice(0,9);save();o.onC(c);tvPal(anchor,{...o,c})};
+ q('.tca').onclick=e=>{e.stopPropagation();add()};inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}};
+ draw();tvPos(anchor);setTimeout(()=>{inp.focus();inp.select()},0)}
+tvPalEl.addEventListener('click',e=>{e.stopPropagation();const L=e.target.closest('[data-tls]');if(L&&tvPO&&tvPO.onS){const v=+L.dataset.tls;tvPO.st=v;tvPO.onS(v);tvPalEl.querySelectorAll('[data-tls]').forEach(x=>x.classList.toggle('on',x===L));return}const b=e.target.closest('[data-tc]');if(!b||!tvPO)return;const c=b.dataset.tc;tvPO.onC(c);tvPalEl.querySelectorAll('.tps').forEach(x=>x.classList.toggle('on',x.dataset.tc===c));const g=tvPalEl.querySelector('.tpgr');if(g)g.style.background=`linear-gradient(90deg,transparent,${c})`});
 tvPalEl.addEventListener('pointerdown',e=>e.stopPropagation());
 document.addEventListener('pointerdown',e=>{if(tvPalEl.style.display==='block'&&!tvPalEl.contains(e.target)&&!e.target.closest('#dtbC'))tvPalHide()});
 /* 畫線顏色 → TV 調色盤 */
@@ -3399,7 +3445,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797237938';
+const BUILD='1797242762';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4148,7 +4194,7 @@ IC.check=IC.check||'<path d="M5 12.5l4.5 4.5L19 7.5"/>';
 const TVCT=[{"n": "AiM", "th": "dark", "cf": {"cv": {"bg": "#1a1b1d", "bgMode": "solid", "bg2": "#131722", "gridV": 0, "gridCV": "#2a2e390f", "gridH": 0, "gridCH": "#2a2e390f", "chC": "#b2b5be", "chS": 0, "chW": 1, "sepC": "#E0E3EB", "fs": 10, "txC": "#ffffff83", "lnC": "#ffffff00"}, "kc": {"u": "#d1d4dc", "d": "#434651", "ub": "#d1d4dc", "db": "#434651", "wu": "#ffffff", "wd": "#5d606b", "bOff": 0, "bdOff": 0, "wkOff": 0}, "sc": {"cd": 1, "lastLine": 1}}}, {"n": "白多紅跌", "th": "dark", "cf": {"cv": {"bg": "#131722", "bgMode": "grad", "bg2": "#000000", "gridV": 0, "gridCV": "#00000022", "gridH": 0, "gridCH": "#00000013", "chC": "#ffeb3b", "chS": 2, "chW": 1, "sepC": "#2A2E39", "fs": 12, "txC": "#B2B5BE", "lnC": "#f0f3fa00"}, "kc": {"u": "#ffffff", "d": "#F23645", "ub": "#ffffff", "db": "#f23645", "wu": "#ffffff", "wd": "#F23645", "bOff": 0, "bdOff": 0, "wkOff": 0}, "sc": {"cd": 1, "lastLine": 1}}}, {"n": "白多黑跌", "th": "light", "cf": {"cv": {"bg": "#9598a1", "bgMode": "grad", "bg2": "#9598a1", "gridV": 0, "gridH": 0, "chC": "#000000", "chS": 0, "chW": 1, "sepC": "#E0E3EB", "fs": 14, "txC": "#131722", "lnC": "#00000000"}, "kc": {"u": "#ffffff", "d": "#131722", "ub": "#000000", "db": "#000000", "wu": "#000000", "wd": "#000000", "bOff": 0, "bdOff": 0, "wkOff": 0}, "sc": {"cd": 1, "lastLine": 1}}}, {"n": "黃漲黑跌", "th": "light", "cf": {"cv": {"bg": "#9598a1", "bgMode": "grad", "bg2": "#9598a1", "gridV": 0, "gridH": 0, "chC": "#000000", "chS": 0, "chW": 1, "sepC": "#E0E3EB", "fs": 12, "txC": "#131722", "lnC": "#13172200"}, "kc": {"u": "#ffee58", "d": "#131722", "ub": "#131722", "db": "#131722", "wu": "#131722", "wd": "#131722", "bOff": 0, "bdOff": 0, "wkOff": 0}, "sc": {"cd": 1, "lastLine": 1}}}];
 S.ctpl=S.ctpl||{};if(S.tpl)for(const n of Object.keys(S.tpl)){const x=S.tpl[n];if(x&&!Array.isArray(x)&&x.cf){S.ctpl[n]=x;delete S.tpl[n]}}save();
 function ctApply(x){S.cf=mergeD(mergeD(CFD,S.cf),JSON.parse(JSON.stringify(x.cf)));if(x.th)S.th=x.th;if(x.cc)S.cc=x.cc;applyCf();try{renderSet()}catch(e){}}
-{const f=document.querySelector('#mSet .setf');const b=document.createElement('button');b.className='sec';b.id='setTpl';b.innerHTML='範本 <span style="font-size:10px">▾</span>';f.prepend(b);$('#setReset').style.display='none';
+{const f=document.querySelector('#mSet .setf');const b=document.createElement('button');b.className='sec';b.id='setTpl';b.innerHTML='<span>範本</span><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 7.5l4 4 4-4"/></svg>';f.prepend(b);$('#setReset').style.display='none';
  b.onclick=e=>{e.stopPropagation();const U=S.ctpl||{},names=[...TVCT.map(t=>t.n),...Object.keys(U).filter(n=>!TVCT.some(t=>t.n===n))];
   const items=[{t:'套用預設值',f:()=>$('#setReset').click()},{t:'另存為…',f:async()=>{let n='';try{n=await askP('範本名稱','')}catch(x){}n=(n||'').trim();if(!n)return;S.ctpl[n]={cf:JSON.parse(JSON.stringify(S.cf)),th:S.th,cc:S.cc};save();toast('已儲存範本：'+n)}},'-',
    ...names.map(n=>({t:n.replace(/[<>&]/g,''),f:()=>{ctApply(U[n]||TVCT.find(t=>t.n===n));toast('已套用範本：'+n)}}))];
@@ -4161,7 +4207,7 @@ function ltApply(){const off=!!(S.ui&&S.ui.ltOff)&&!mobile();$('#lt').style.disp
 {const _u=uiApply;uiApply=function(){_u.apply(this,arguments);const off=!!(S.ui&&S.ui.ltOff)&&!mobile();document.body.classList.toggle('ltOff',off);if(off)$('#mid').style.gridTemplateColumns=`0px minmax(0,1fr) ${S.ui.rpW||350}px`}}
 {const st=document.createElement('style');st.textContent='body.ltOff #lt{visibility:hidden;width:0!important;min-width:0!important;padding:0!important;border:0!important;overflow:hidden}';document.head.appendChild(st)}
 setTimeout(()=>{if(S.ui&&S.ui.ltOff)uiApply()},300);
-const SUMI={home:'<path d="M5 13l9-7 9 7M8 11v10h12V11"/>',help:'<circle cx="14" cy="14" r="9"/><path d="M11.5 11.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.6v.6M14 19v.5"/>',news:'<path d="M15 4l-7 11h6l-1 9 7-11h-6z"/>',moon:'<path d="M19 17.5A8 8 0 0 1 10.5 9a8 8 0 1 0 8.5 8.5z"/>',pen:'<rect x="5" y="5" width="18" height="18" rx="2"/><path d="M10 5v18"/>',lang:'<circle cx="14" cy="14" r="9"/><path d="M5 14h18M14 5c3 3 3 15 0 18M14 5c-3 3-3 15 0 18"/>',kb:'<rect x="4" y="8" width="20" height="12" rx="2"/><path d="M8 12h1M12 12h1M16 12h1M20 12h0M9 16h10"/>',pc:'<path d="M5 19l6-6 4 4 8-8"/><path d="M18 9h5v5"/>',in:'<path d="M12 9l4 5-4 5M16 14H5M14 5h8v18h-8"/>',out:'<path d="M17 9l4 5-4 5M21 14H10M12 5H5v18h7"/>'};
+const SUMI={bk:'<path d="M14 5v12M9 12l5 5 5-5M6 21h16"/>',rs:'<path d="M14 21V9M9 14l5-5 5 5M6 5h16"/>',home:'<path d="M5 13l9-7 9 7M8 11v10h12V11"/>',help:'<circle cx="14" cy="14" r="9"/><path d="M11.5 11.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.6v.6M14 19v.5"/>',news:'<path d="M15 4l-7 11h6l-1 9 7-11h-6z"/>',moon:'<path d="M19 17.5A8 8 0 0 1 10.5 9a8 8 0 1 0 8.5 8.5z"/>',pen:'<rect x="5" y="5" width="18" height="18" rx="2"/><path d="M10 5v18"/>',lang:'<circle cx="14" cy="14" r="9"/><path d="M5 14h18M14 5c3 3 3 15 0 18M14 5c-3 3-3 15 0 18"/>',kb:'<rect x="4" y="8" width="20" height="12" rx="2"/><path d="M8 12h1M12 12h1M16 12h1M20 12h0M9 16h10"/>',pc:'<path d="M5 19l6-6 4 4 8-8"/><path d="M18 9h5v5"/>',in:'<path d="M12 9l4 5-4 5M16 14H5M14 5h8v18h-8"/>',out:'<path d="M17 9l4 5-4 5M21 14H10M12 5H5v18h7"/>'};
 function suMainMenu(anchor){let m=$('#suMM');if(!m){m=document.createElement('div');m.id='suMM';document.body.appendChild(m);
   const st=document.createElement('style');st.textContent='#suMM{position:fixed;z-index:80;min-width:250px;background:var(--pn);color:var(--tx);border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.2),0 8px 24px rgba(0,0,0,.25);padding:6px 0;display:none;font-size:14px}#suMM .su-i{display:flex;align-items:center;gap:10px;width:100%;height:36px;padding:0 14px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:left}#suMM .su-i:hover{background:var(--hv,rgba(128,128,128,.15))}#suMM .su-i svg{width:22px;height:22px;flex:none}#suMM .su-i span{flex:1}#suMM .su-i em{font-style:normal;color:var(--mu);font-size:12px}#suMM .su-s{height:1px;background:var(--ln);margin:6px 0}#suMM .su-u{display:flex;align-items:center;gap:10px;padding:8px 14px 10px}#suMM .su-u img,#suMM .su-u b{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;background:#2962ff;color:#fff;font-weight:600}#suMM .su-u div{min-width:0}#suMM .su-u small{display:block;color:var(--mu);font-size:12px;overflow:hidden;text-overflow:ellipsis}#suMM .tg{width:34px;height:18px;border-radius:9px;background:#787b86;position:relative;flex:none}#suMM .tg:after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}#suMM .tg.on{background:#2962ff}#suMM .tg.on:after{left:18px}';document.head.appendChild(st);
   document.addEventListener('pointerdown',e=>{if(m.style.display==='block'&&!m.contains(e.target)&&!anchor.contains(e.target))m.style.display='none'});
@@ -4171,7 +4217,7 @@ function suMainMenu(anchor){let m=$('#suMM');if(!m){m=document.createElement('di
  const row=(v,k,t,r='')=>`<button class="su-i" data-su="${v}">${ic(k)}<span>${t}</span>${r}</button>`,tg=on=>`<i class="tg${on?' on':''}"></i>`;
  m.innerHTML=(u?`<div class="su-u">${u.photoURL?`<img src="${esc(u.photoURL)}" referrerpolicy="no-referrer">`:`<b>${esc((u.displayName||u.email||'?')[0])}</b>`}<div><div>${esc(u.displayName||'')}</div><small>${esc(u.email||'')}</small></div></div><div class="su-s"></div>`:'')+
   
-  row('home','home','首頁')+'<div class="su-s"></div>'+row('dark','moon','暗色主題',tg(S.th==='dark'))+row('lt','pen','繪圖面板',tg(!(S.ui&&S.ui.ltOff)))+row('lang','lang','語言','<em>繁體中文</em>')+row('kb','kb','鍵盤快捷鍵','<em>Ctrl + /</em>')+row('pc','pc','獲取電腦版')+'<div class="su-s"></div>'+
+  row('home','home','首頁')+'<div class="su-s"></div>'+row('dark','moon','暗色主題',tg(S.th==='dark'))+row('lt','pen','繪圖面板',tg(!(S.ui&&S.ui.ltOff)))+row('lang','lang','語言','<em>繁體中文</em>')+row('kb','kb','鍵盤快捷鍵','<em>Ctrl + /</em>')+row('pc','pc','獲取電腦版')+row('bk','bk','備份資料')+row('rs','rs','還原資料')+'<div class="su-s"></div>'+
   (u?row('out','out','登出'):row('in','in','登入'));
  const r=anchor.getBoundingClientRect();m.style.left=Math.max(4,r.left)+'px';m.style.top=(r.bottom+4)+'px';m.style.display='block';
  m.onclick=async e=>{const b=e.target.closest('[data-su]');if(!b)return;const v=b.dataset.su;
@@ -4182,6 +4228,8 @@ function suMainMenu(anchor){let m=$('#suMM');if(!m){m=document.createElement('di
   else if(v==='help'){window.open('https://tw.tradingview.com/support/','_blank','noopener')}
   else if(v==='news')suNews();
   else if(v==='lang')toast('目前介面只有繁體中文');
+  else if(v==='bk')$('#bkExp').click();
+  else if(v==='rs')$('#bkImp').click();
   else if(v==='kb')$('#mKey').classList.add('on');
   else if(v==='pc'){if(suPWA){suPWA.prompt();try{await suPWA.userChoice}catch(_){}suPWA=null}else if(matchMedia('(display-mode: standalone)').matches)toast('你已經在用電腦版 App 了');else toast('用 Chrome 或 Edge 開啟本站，網址列右邊的「安裝」圖示即可安裝成電腦版 App')}
   else if(v==='in'){try{await SUAUTH.signIn()}catch(_){}}
@@ -4274,7 +4322,7 @@ function layout(){
  <div class="h-cards">${HI.cry.map(card).join('')}</div>
  <div class="h-two" style="margin-top:28px"><div><h3>漲幅最大</h3><div class="h-lst">${movers.slice(0,6).map(mrow).join('')}</div></div><div><h3>跌幅最大</h3><div class="h-lst">${movers.slice(-6).reverse().map(mrow).join('')}</div></div></div>
  <h2>期貨和商品</h2><div class="h-cards">${HI.cmd.map(card).join('')}</div>
- <h2>外匯</h2><div class="h-cards">${HI.fx.map(card).join('')}</div></div>`;
+ <h2>外匯</h2><div class="h-cards">${HI.fx.map(card).join('')}</div></div>`;
  hero();sparks();
 }
 async function hero(){const box=$('#suhC');if(!box)return;if(ch){try{ch.remove()}catch(e){}ch=null}
