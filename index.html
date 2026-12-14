@@ -3537,7 +3537,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797257315';
+const BUILD='1797260252';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4242,7 +4242,7 @@ $('#bCard').onclick=()=>{const r=R[S.active];if(!r||!r.chart){toast('圖表尚�
  g.fillStyle='#fff';g.font='700 40px -apple-system,"PingFang TC",sans-serif';g.fillText(nm(k),48,72);g.fillStyle='#8c8c8c';g.font='22px -apple-system,"PingFang TC",sans-serif';g.fillText((meta(k).desc||'')+'・'+tfLab(S.panes[r.i].tf)+'・'+(EXN[ex(k)]||ex(k)),48,106);
  g.textAlign='right';g.fillStyle='#fff';g.font='700 44px -apple-system,sans-serif';g.fillText(fmt(p),W-48,72);g.fillStyle=col;g.font='600 26px -apple-system,sans-serif';g.fillText((up?'+':'')+(+c).toFixed(2)+'%',W-48,108);g.textAlign='left';
  const ih=H-190,iw=W-96,s=Math.min(iw/sc.width,ih/sc.height),dw=sc.width*s,dh=sc.height*s;g.save();g.beginPath();g.roundRect?g.roundRect(48,130,iw,ih,12):g.rect(48,130,iw,ih);g.clip();g.fillStyle='#0c0e12';g.fillRect(48,130,iw,ih);g.drawImage(sc,48+(iw-dw)/2,130+(ih-dh)/2,dw,dh);g.restore();
- g.fillStyle='#8c8c8c';g.font='20px -apple-system,"PingFang TC",sans-serif';g.fillText(new Date().toLocaleString('zh-TW',{hour12:false}),48,H-24);g.textAlign='right';g.fillStyle='#fff';g.font='700 22px -apple-system,sans-serif';g.fillText('Trading SU・gosu1-66.github.io/trading-su',W-48,H-24);
+ g.fillStyle='#8c8c8c';g.font='20px -apple-system,"PingFang TC",sans-serif';g.fillText(new Date().toLocaleString('zh-TW',{hour12:false}),48,H-24);g.textAlign='right';g.fillStyle='#fff';g.font='700 22px -apple-system,sans-serif';g.fillText('Trading SU',W-48,H-24);
  let m=$('#cardM');if(!m){m=document.createElement('div');m.id='cardM';m.innerHTML='<div class="bx"><img><div class="bt"><button data-c="x">關閉</button><button data-c="cp">複製圖片</button><button class="p" data-c="dl">下載</button></div></div>';document.body.appendChild(m);m.onclick=e=>{const b=e.target.closest('[data-c]');if(e.target===m||b&&b.dataset.c==='x'){m.classList.remove('on');return}if(!b)return;const u=m.querySelector('img').src;if(b.dataset.c==='dl'){const a=document.createElement('a');a.href=u;a.download='TradingSU-'+nm(S.panes[S.active].sym)+'.png';a.click()}else fetch(u).then(x=>x.blob()).then(bl=>navigator.clipboard.write([new ClipboardItem({'image/png':bl})])).then(()=>toast('已複製圖片')).catch(()=>toast('瀏覽器不支援複製圖片，請用下載'))}}
  m.querySelector('img').src=cv.toDataURL('image/png');m.classList.add('on')};
 
