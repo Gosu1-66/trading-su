@@ -1,0 +1,125 @@
+{
+ "th": "dark",
+ "logo_search": {
+  "tfs": [
+   "1h",
+   "4h",
+   "1d",
+   "1w"
+  ],
+  "out": [
+   [
+    "4h",
+    120,
+    92,
+    "BINGX|P|NCSKSPCX2USD-USDT",
+    57
+   ],
+   [
+    "1h",
+    30,
+    84,
+    "BINGX|P|OPENEDEN-USDT",
+    57
+   ],
+   [
+    "4h",
+    30,
+    72,
+    "BINGX|P|NCFXUSD2JPY-USDT",
+    57
+   ],
+   [
+    "1h",
+    60,
+    71,
+    "BINGX|P|DYDX-USDT",
+    57
+   ],
+   [
+    "4h",
+    60,
+    71,
+    "BINGX|P|LTC-USDT",
+    57
+   ],
+   [
+    "1d",
+    30,
+    67,
+    "BINGX|P|OPENEDEN-USDT",
+    57
+   ],
+   [
+    "1d",
+    120,
+    66,
+    "BINGX|P|BTW-USDT",
+    57
+   ],
+   [
+    "1h",
+    120,
+    65,
+    "BINGX|P|NCFXUSD2JPY-USDT",
+    57
+   ],
+   [
+    "1w",
+    30,
+    56,
+    "BINGX|P|BTW-USDT",
+    57
+   ],
+   [
+    "1d",
+    60,
+    50,
+    "BINGX|P|NCFXUSD2JPY-USDT",
+    57
+   ],
+   [
+    "1w",
+    60,
+    39,
+    "BINGX|P|HYPE-USDT",
+    57
+   ],
+   [
+    "1w",
+    120,
+    -900,
+    null,
+    57
+   ]
+  ]
+ },
+ "logo_best": [
+  "4h",
+  120,
+  92,
+  "BINGX|P|NCSKSPCX2USD-USDT",
+  57
+ ],
+ "tf_now": "4h",
+ "pad": {
+  "x": 696,
+  "y": 519.796875,
+  "width": 528,
+  "height": 190
+ },
+ "pat_res": [
+  "SPCXUSD.P BingX 92%",
+  "MUUSD.P BingX 84%",
+  "BTWUSDT.P BingX 81%",
+  "OPENEDENUSDT.P BingX 63%",
+  "ANTHROPICUSD.P BingX 63%",
+  "INITUSDT.P BingX 54%"
+ ],
+ "pat_box": [
+  680,
+  43.203125,
+  560,
+  993.59375
+ ]
+}
