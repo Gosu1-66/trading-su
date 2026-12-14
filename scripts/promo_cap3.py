@@ -217,27 +217,39 @@ async def desktop(b):
     await pg.evaluate("()=>{TSU.S.mag=2;TSU.setSym('BINGX|P|BTC-USDT')}")
     await pg.wait_for_timeout(5000)
 
-    # 1. 一筆畫 SU Logo 的線 → 先偷偷試 30/60/120 根，挑分數最高的再正式錄
+    # 1. 一筆畫 SU Logo 的線 → 先在頁面裡算：哪個週期 × 根數，前 100 名裡最像 Logo 的分數最高
     try:
-        best = None
         await pg.evaluate("()=>{document.querySelector('#bPat').click()}")
         await pg.wait_for_timeout(900)
         await pat_tab(pg, '傳統')
-        for L in ['30', '60', '120']:
-            await pg.evaluate("v=>{const e=document.querySelector('#pL');e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}", L)
-            await draw_logo(pg, slow=False)
-            await pg.evaluate("()=>document.querySelector('#pGo').click()")
-            await wait_found(pg)
-            await pg.wait_for_timeout(800)
-            top = await pg.evaluate("()=>[...document.querySelectorAll('#pRes .res')].slice(0,6).map(x=>x.innerText.replace(/\\s+/g,' '))")
-            sc = await pg.evaluate("()=>{const e=document.querySelector('#pRes .res .num');return e?parseFloat(e.textContent):0}")
-            info['try_' + L] = top
-            print('try', L, sc, top[:3])
-            if best is None or sc > best[1]:
-                best = (L, sc)
-        info['logo_best'] = best
+        bx = await pg.locator('#padc').bounding_box()
+        lp = logo_pts(bx['width'], bx['height'])
+        best = await pg.evaluate("""async(lp)=>{
+          const M=40,S=TSU.S,sym=S.panes[0].sym,ex=TSU.ex,mk=TSU.mk;
+          const zn=a=>{const mu=a.reduce((s,x)=>s+x,0)/a.length,sd=Math.sqrt(a.reduce((s,x)=>s+(x-mu)**2,0)/a.length)||1;return a.map(x=>(x-mu)/sd)};
+          const rs=(a,m)=>{const o=[];for(let i=0;i<m;i++){const x=i*(a.length-1)/(m-1),j=Math.floor(x),f=x-j;o.push(a[j]+(a[Math.min(j+1,a.length-1)]-a[j])*f)}return o};
+          const xs=lp.map(p=>p[0]),x0=Math.min(...xs),x1=Math.max(...xs);const B=Array.from({length:M},()=>[]);
+          for(const[x,y]of lp)B[Math.min(M-1,Math.floor((x-x0)/(x1-x0)*M))].push(-y);
+          let v=B.map(b=>b.length?b.reduce((s,x)=>s+x,0)/b.length:null);
+          for(let i=0;i<M;i++)if(v[i]==null){let a=i-1,b=i+1;while(a>=0&&v[a]==null)a--;while(b<M&&v[b]==null)b++;v[i]=a<0?v[b]:b>=M?v[a]:v[a]+(v[b]-v[a])*(i-a)/(b-a)}
+          const sh=zn(v);
+          const U=Object.keys(TSU.T).filter(k=>ex(k)===ex(sym)&&mk(k)===mk(sym)).sort((a,b)=>TSU.T[b].v-TSU.T[a].v).slice(0,100);
+          const tfs=[...new Set([...document.querySelectorAll('[data-tf]')].map(e=>e.dataset.tf))];
+          const out=[];
+          for(const tf of tfs){const q=U.slice();const got={};
+            const run=async()=>{while(q.length){const k=q.shift();try{const d=await Promise.race([TSU.kl(k,tf,120),new Promise((_,r)=>setTimeout(()=>r(0),8000))]);if(d&&d.length)got[k]=d.map(b=>b.close)}catch(e){}}};
+            await Promise.all(Array.from({length:5},run));
+            for(const L of [30,60,120]){let bs=-9,bk=null;for(const k in got){const c=got[k].slice(-L);if(c.length<L*.8)continue;const z=zn(rs(c,M));const s=z.reduce((s,x,i)=>s+x*sh[i],0)/M;if(s>bs){bs=s;bk=k}}out.push([tf,L,Math.round(bs*100),bk,Object.keys(got).length])}}
+          out.sort((a,b)=>b[2]-a[2]);return {tfs,out:out.slice(0,12)}}""", lp)
+        print('search', best)
+        info['logo_search'] = best
+        top = best['out'][0]
+        info['logo_best'] = top
+        await pg.evaluate("tf=>{const e=document.querySelector('[data-tf=\"'+tf+'\"]');e&&e.click()}", top[0])
+        await pg.wait_for_timeout(2500)
+        await pg.evaluate("v=>{const e=document.querySelector('#pL');e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}", str(top[1]))
+        info['tf_now'] = await pg.evaluate("()=>TSU.S.panes[TSU.S.active].tf")
         await pg.evaluate("()=>{document.querySelectorAll('.modal.on').forEach(x=>x.classList.remove('on'));document.querySelector('#pRes').innerHTML='';document.querySelector('#pProg').textContent=''}")
-        await pg.evaluate("v=>{const e=document.querySelector('#pL');e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}", best[0])
         await pg.wait_for_timeout(1500)
         await rec.start('d_pat')
         await click_sel(pg, '#bPat')
@@ -260,6 +272,8 @@ async def desktop(b):
     except Exception as e:
         print('pat', e); await stop(rec)
 
+    if True:
+        await c.close(); return  # 16 圖上一輪已錄好
     # 2. 16 圖：先切好、等 16 張都載入完，再錄（轉場在剪輯做）
     try:
         await pg.evaluate("()=>{document.querySelectorAll('.modal.on').forEach(x=>x.classList.remove('on'));TSU.setSym('BINGX|P|BTC-USDT')}")
