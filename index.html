@@ -3387,7 +3387,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797225274';
+const BUILD='1797225308';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -5114,7 +5114,7 @@ if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(
  /* ---- 工具 / 導覽 ---- */
  function hpTools(){
    el('#hpToChart').onclick=hfClose;
-   el('#hpSearch').onclick=()=>{hfClose();setTimeout(()=>{try{q('#bSrch')&&q('#bSrch').click()}catch(e){}},120)};
+   el('#hpSearch').onclick=()=>{hfClose();setTimeout(()=>{try{window.openSrch&&window.openSrch('','')}catch(e){}},60)};
    el('.hp-tools').onclick=e=>{
      const t=e.target.closest('[data-hp]'); if(!t)return;
      const a=t.dataset.hp;
