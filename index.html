@@ -1826,15 +1826,15 @@ function drawD(r,c,pw,ph){
     const xl=X(dd[0].time),xr=x.k==='avp'?pw:X(dd[dd.length-1].time),yt=Y(hi),yb=Y(lo);if(xl==null||yt==null||yb==null)break;c.fillStyle=x.vbg||'rgba(0,150,136,0.08)';c.fillRect(xl,yt,xr-xl,yb-yt);const wd=(xr-xl)*((x.pw||30)/100);
     for(let i=0;i<N;i++){const y1=Y(lo+i*st),y2=Y(lo+(i+1)*st);if(y1==null||y2==null)continue;const h2=Math.max(1,y1-y2-1),wu=wd*up[i]/mx,wn=wd*dn[i]/mx,inV=va.has(i);c.fillStyle=inV?(x.uva||'rgba(34,160,170,0.85)'):(x.uc||'rgba(150,150,150,0.75)');c.fillRect(xl,y2,wu,h2);c.fillStyle=inV?(x.dva||'rgba(194,54,103,0.85)'):(x.dc||'rgba(130,40,55,0.85)');c.fillRect(xl+wu,y2,wn,h2)}
     const yp=Y(lo+(poc+.5)*st);if(x.pocOn!==0){c.strokeStyle=x.pocC||'#b5aa2a';c.lineWidth=x.pocW||1;L({x:xl,y:yp},{x:xr,y:yp})}g.boxes.push([xl,yt,xr,yb]);break}
-   case 'meas':case 'drange':case 'dprange':{const dp=pb.p-pa.p,up=dp>=0,bars=Math.round((pb.t-pa.t)/B),sec=Math.abs(pb.t-pa.t),span=`${sec>=86400?Math.floor(sec/86400)+'天 ':''}${Math.floor(sec%86400/3600)}小時${sec<86400?' '+Math.floor(sec%3600/60)+'分':''}`;
+   case 'meas':case 'drange':case 'dprange':{const dp=pb.p-pa.p,up=dp>=0,bars=Math.round((pb.t-pa.t)/B),sec=Math.abs(pb.t-pa.t),span=[sec>=86400?Math.floor(sec/86400)+'日':'',sec%86400>=3600?Math.floor(sec%86400/3600)+'小時':'',sec<86400&&sec%3600>=60?Math.floor(sec%3600/60)+'分':''].filter(Boolean).join(' ')||'0分';
     const LC=x.k==='meas'&&!up?'#f23645':col,FC=x.f||al(LC,.15);const xL=Math.min(a.x,b.x),xR=Math.max(a.x,b.x),yT=Math.min(a.y,b.y),yB=Math.max(a.y,b.y),xm=(a.x+b.x)/2,ym=(a.y+b.y)/2;
     BX(xL,yT,xR,yB,FC);c.strokeStyle=LC;c.lineWidth=x.w||1;c.setLineDash([]);
     if(x.k!=='drange'){L({x:xm,y:a.y},{x:xm,y:b.y});AH({x:xm,y:a.y},{x:xm,y:b.y},8)}if(x.k!=='meas'){L({x:a.x,y:ym},{x:b.x,y:ym});AH({x:a.x,y:ym},{x:b.x,y:ym},8)}
     if(x.k==='meas'){L({x:xL,y:yT},{x:xR,y:yT});L({x:xL,y:yB},{x:xR,y:yB})}if(x.k==='drange'){L({x:xL,y:yT},{x:xL,y:yB});L({x:xR,y:yT},{x:xR,y:yB})}
     const dec=(String(fmt(pa.p)).split('.')[1]||'').length,ticks=Math.round(dp/Math.pow(10,-dec)),vol=r.data.filter(z=>z.time>=Math.min(pa.t,pb.t)&&z.time<=Math.max(pa.t,pb.t)).reduce((s,z)=>s+(z.volume||0),0);
-    const l1=`${fmt(dp,pa.p)} (${(dp/pa.p*100).toFixed(2)}%) ${ticks.toLocaleString('en-US')}`,l2=`${bars} 根K線, ${span}`,l3=vol?`成交量 ${ab(vol)}`:'';
-    const s=x.k==='meas'?l1:x.k==='drange'?[l2,l3].filter(Boolean).join('\n'):[l1,l2,l3].filter(Boolean).join('\n');const fs=x.fs||12;
-    TX(s,xm,(up&&x.k!=='drange'?yT-8-(s.split('\n').length-1)*fs*1.35:yB+fs+8),{al:'c',bg:x.lbg||(x.k==='dprange'?'#2a2e39':LC),col:x.tc||'#fff',fs});break}
+    const l1=`${fmt(dp,pa.p)} (${(dp/pa.p*100).toFixed(2)}%) ${ticks.toLocaleString('en-US')}`,l2=`${bars}根K棒, ${span}`,l3=vol?`成交量 ${ab(vol)}`:'';
+    const s=x.k==='meas'?l1:x.k==='drange'?l2:[l1,l2,l3].filter(Boolean).join('\n');const fs=x.fs||12;
+    TX(s,xm,(up&&x.k!=='drange'?yT-8-(s.split('\n').length-1)*fs*1.35:yB+fs+8),{al:'c',bg:x.lbg||(x.k==='dprange'?'#2A2E39':x.k==='drange'?'rgba(184,184,184,0.4)':'#222222'),col:x.tc||'#fff',fs});break}
    case 'brush':case 'hl':{c.lineWidth=x.k==='hl'?(x.w||14):(x.w||2);c.strokeStyle=x.k==='hl'?al(col,.35):col;PL(P);break}
    case 'arrowm':{c.lineWidth=Math.max(4,lw*2);L(a,b);AH(a,b,18);break}
    case 'arrow':lineX(a,b);if(x.re!==0)AH(a,b,12);if(x.le)AH(b,a,12);MID(a,b);LT(a,b);PLAB(a,b);STAT(a,b);break;
@@ -3491,7 +3491,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797248911';
+const BUILD='1797248972';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
