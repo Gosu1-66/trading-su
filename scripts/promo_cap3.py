@@ -234,7 +234,7 @@ async def desktop(b):
           for(let i=0;i<M;i++)if(v[i]==null){let a=i-1,b=i+1;while(a>=0&&v[a]==null)a--;while(b<M&&v[b]==null)b++;v[i]=a<0?v[b]:b>=M?v[a]:v[a]+(v[b]-v[a])*(i-a)/(b-a)}
           const sh=zn(v);
           const U=Object.keys(TSU.T).filter(k=>ex(k)===ex(sym)&&mk(k)===mk(sym)).sort((a,b)=>TSU.T[b].v-TSU.T[a].v).slice(0,100);
-          const tfs=[...new Set([...document.querySelectorAll('[data-tf]')].map(e=>e.dataset.tf))];
+          const tfs=['1h','4h','1d','1w'];
           const out=[];
           for(const tf of tfs){const q=U.slice();const got={};
             const run=async()=>{while(q.length){const k=q.shift();try{const d=await Promise.race([TSU.kl(k,tf,120),new Promise((_,r)=>setTimeout(()=>r(0),8000))]);if(d&&d.length)got[k]=d.map(b=>b.close)}catch(e){}}};
