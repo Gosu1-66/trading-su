@@ -1090,6 +1090,8 @@ try{S=JSON.parse(localStorage.getItem('tradingsu')||'null')}catch(e){}
 if(!S){S=JSON.parse(JSON.stringify(DEF));try{const o=JSON.parse(localStorage.getItem('gosu-chart')||'null');if(o){const cv=k=>/^[A-Z]+:/.test(k)?k.replace(':','|P|'):k;S.inds=o.inds||S.inds;S.watch=(o.watch||[]).map(cv);S.alerts=(o.alerts||[]).map(a=>({...a,k:cv(a.k)}));S.draws=Object.fromEntries(Object.entries(o.draws||{}).map(([k,v])=>[cv(k),v]));S.str=!!o.str;if(o.cn)S.cc='rg'}}catch(e){}}
 S=Object.assign(JSON.parse(JSON.stringify(DEF)),S);
 const save=()=>{try{localStorage.setItem('tradingsu',JSON.stringify(S))}catch(e){}};
+/* 沒有資料的商品換到有即時資料的交易所（RATS：BingX 現貨沒資料 → Gate；TON：OKX 已下架 → Binance） */
+{const M={'BINGX|S|RATS-USDT':'GATE|S|RATS_USDT','OKX|S|TON-USDT':'BINANCE|S|TONUSDT'};let ch=0;for(const n in S.wls||{})if(Array.isArray(S.wls[n]))S.wls[n]=S.wls[n].map(k=>M[k]?(ch=1,M[k]):k);(S.panes||[]).forEach(p=>{if(M[p.sym]){p.sym=M[p.sym];ch=1}});if(ch)save()}
 const dec=x=>x>=10000?1:x>=100?2:x>=10?3:x>=1?4:x>=0.1?4:x>=0.001?5:8;
 const fmt=(x,ref)=>{if(x==null||!isFinite(x))return'—';const d=dec(Math.abs(ref!=null&&isFinite(ref)?ref:x));return(+x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
 const ab=x=>!isFinite(x)||x==null?'—':x>=1e9?(x/1e9).toFixed(2)+'B':x>=1e6?(x/1e6).toFixed(2)+'M':x>=1e3?(x/1e3).toFixed(2)+'K':(+x).toFixed(2);
@@ -3390,7 +3392,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797237512';
+const BUILD='1797237589';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4361,8 +4363,6 @@ function bxTkConn(m){const h=BXTK[m];if(h.ws&&h.ws.readyState<2)return;let ws;tr
 function bxTkWant(keys){for(const m of['P','S']){const h=BXTK[m];h.want=new Set(keys.filter(k=>ex(k)==='BINGX'&&mk(k)===m).map(k=>sy(k)));
  if(h.want.size){bxTkConn(m);bxTkSync(m)}else if(h.ws){const w=h.ws;h.ws=null;try{w.close()}catch(e){}}}}
 {const _ls=liveSync;liveSync=function(){_ls.apply(this,arguments);try{bxTkWant([...S.watch.filter(k=>k[0]!=='#'),...S.panes.slice(0,S.layout).map(p=>p.sym)])}catch(e){}}}
-/* 沒有資料的商品換到有即時資料的交易所（RATS：BingX 現貨沒資料 → Gate；TON：OKX 已下架 → Binance） */
-{const M={'BINGX|S|RATS-USDT':'GATE|S|RATS_USDT','OKX|S|TON-USDT':'BINANCE|S|TONUSDT'};let ch=0;for(const n in S.wls||{})if(Array.isArray(S.wls[n]))S.wls[n]=S.wls[n].map(k=>M[k]?(ch=1,M[k]):k);(S.panes||[]).forEach(p=>{if(M[p.sym]){p.sym=M[p.sym];ch=1}});if(ch){save();try{renderLists()}catch(e){}}}
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(pollAll,15000)}
 
