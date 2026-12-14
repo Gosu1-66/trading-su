@@ -330,9 +330,52 @@ def yahoo():
         save('yh.json', {'t': int(time.time()), 'rows': rows})
 
 
+UST = (('US03M', '3 Mo', '美國 3 個月期公債殖利率'), ('US02Y', '2 Yr', '美國 2 年期公債殖利率'), ('US05Y', '5 Yr', '美國 5 年期公債殖利率'),
+       ('US10Y', '10 Yr', '美國 10 年期公債殖利率'), ('US30Y', '30 Yr', '美國 30 年期公債殖利率'))
+
+
+def treasury():
+    """美債殖利率：美國財政部每日公布（收盤後資料），存 data/ust/<代號>.json（[秒, 殖利率]）與 list.json。"""
+    t = get('https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/all/all?type=daily_treasury_yield_curve&field_tdr_date_value=all&page&_format=csv')
+    if not t or not t.startswith('Date'):
+        print('treasury: no data')
+        return
+    import csv, io
+    rd = list(csv.reader(io.StringIO(t)))
+    hdr = rd[0]
+    ser = {s: [] for s, _, _ in UST}
+    for r in rd[1:]:
+        try:
+            m, d, y = (int(x) for x in r[0].split('/'))
+            ts = int(datetime.datetime(y, m, d, tzinfo=datetime.timezone.utc).timestamp())
+        except Exception:
+            continue
+        for s, col, _ in UST:
+            if col in hdr:
+                v = num(r[hdr.index(col)]) if hdr.index(col) < len(r) else None
+                if v is not None:
+                    ser[s].append([ts, v])
+    for s in ser:
+        ser[s].sort()
+    a, b = dict(ser['US10Y']), dict(ser['US02Y'])
+    ser['US10Y2Y'] = [[ts, round(a[ts] - b[ts], 2)] for ts in sorted(set(a) & set(b))]
+    names = {s: n for s, _, n in UST}
+    names['US10Y2Y'] = '美債 10 年減 2 年利差（負的＝倒掛）'
+    os.makedirs(os.path.join(OUT, 'ust'), exist_ok=True)
+    rows = []
+    for s, v in ser.items():
+        if len(v) < 2:
+            continue
+        with open(os.path.join(OUT, 'ust', s + '.json'), 'w') as f:
+            json.dump(v, f, separators=(',', ':'))
+        rows.append({'s': s, 'n': names[s], 'p': v[-1][1], 'o24': v[-2][1], 'd': v[-1][0]})
+    if rows:
+        save('ust/list.json', {'t': int(time.time()), 'rows': rows})
+
+
 if __name__ == '__main__':
     hour = datetime.datetime.utcnow().hour
-    for fn in (news, calendar, taiwan, yahoo):
+    for fn in (news, calendar, taiwan, yahoo, treasury):
         try:
             fn()
         except Exception as e:
