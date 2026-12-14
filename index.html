@@ -2185,8 +2185,13 @@ function padSize(){const w=pad.clientWidth,hh=pad.clientHeight;if(!w)return;cons
 if(window.ResizeObserver)new ResizeObserver(()=>padSize()).observe(pad);
 function padStroke(c,p){c.beginPath();c.moveTo(p[0][0],p[0][1]);if(p.length<3)p.forEach(q=>c.lineTo(q[0],q[1]));else{for(let i=1;i<p.length-1;i++)c.quadraticCurveTo(p[i][0],p[i][1],(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2);const l=p[p.length-1];c.lineTo(l[0],l[1])}c.stroke()}
 const padSm=p=>{let a=p;for(let r=0;r<2;r++)a=a.map((q,i)=>i===0||i===a.length-1?q:[q[0],(a[i-1][1]+2*q[1]+a[i+1][1])/4]);return a};
-function padDraw(){const c=pad.getContext('2d'),k=devicePixelRatio;c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,pad.width,pad.height);if(!pts.length)return;const P=padSm(pts);c.lineJoin=c.lineCap='round';
- c.save();[[32,'rgba(0,80,255,.45)',16],[16,'rgba(0,80,255,.75)',6],[7,'#0050ff',0],[3,'#2f72ff',0]].forEach(([w,col,bl])=>{if('filter'in CanvasRenderingContext2D.prototype)c.filter=bl?`blur(${bl}px)`:'none';else if(bl){c.shadowColor=col;c.shadowBlur=bl*2}c.strokeStyle=col;c.lineWidth=w;padStroke(c,P);c.shadowBlur=0});c.restore()}
+let padRAF=0;const padFx='filter'in CanvasRenderingContext2D.prototype,padCols=[[0,51,255],[30,107,255],[89,168,255],[30,107,255],[0,51,255]];
+const padTick=()=>{padRAF=0;if(pts.length&&$('#mPat').classList.contains('on'))padDraw()};
+const padGrad=(c,W,a,t)=>{const g=c.createLinearGradient(0,0,W,0);for(let i=0;i<=10;i++){const u=((i/10-t)%1+1)%1*4,j=Math.floor(u),f=u-j,A=padCols[j],B=padCols[Math.min(4,j+1)];g.addColorStop(i/10,`rgba(${A.map((v,k)=>Math.round(v*(1-f)+B[k]*f)).join(',')},${a})`)}return g};
+function padDraw(){const c=pad.getContext('2d'),k=devicePixelRatio,W=pad.clientWidth;c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,pad.width,pad.height);if(!pts.length)return;const P=padSm(pts),t=performance.now()/4000;c.lineJoin=c.lineCap='round';c.save();
+ [[12,.45,4],[6,.85,1.5],[3,1,0]].forEach(([w,a,bl])=>{const g=padGrad(c,W,a,t);if(padFx)c.filter=bl?`blur(${bl}px)`:'none';else if(bl){c.shadowColor='rgba(0,80,255,.8)';c.shadowBlur=bl*3}c.strokeStyle=g;c.lineWidth=w;padStroke(c,P);c.shadowBlur=0});
+ if(padFx)c.filter='none';c.strokeStyle='rgba(170,205,255,.8)';c.lineWidth=1;padStroke(c,P);c.restore();
+ if(!padRAF)padRAF=requestAnimationFrame(padTick)}
 const padPos=e=>{const b=pad.getBoundingClientRect();return[Math.max(2,Math.min(pad.clientWidth-2,e.clientX-b.left-pad.clientLeft)),Math.max(2,Math.min(pad.clientHeight-2,e.clientY-b.top-pad.clientTop))]};
 const addPt=e=>{const q=padPos(e),l=pts[pts.length-1];if(l){if(q[0]<l[0]-3)return;q[0]=Math.max(q[0],l[0]);if(Math.hypot(q[0]-l[0],q[1]-l[1])<2)return}pts.push(q)};
 pad.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();dw=true;pts=[];try{pad.setPointerCapture(e.pointerId)}catch(x){}addPt(e);padDraw()});
@@ -3532,7 +3537,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797256916';
+const BUILD='1797257315';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
