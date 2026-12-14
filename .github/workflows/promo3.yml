@@ -1,0 +1,34 @@
+name: 宣傳短片補錄 v6
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/project-thread-p32v07']
+    paths: ['scripts/promo_cap3.py', '.github/workflows/promo3.yml']
+permissions:
+  contents: write
+jobs:
+  cap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y -q fonts-noto-cjk >/dev/null
+      - run: python scripts/promo_cap3.py /tmp/pc/cap 2>&1 | tee /tmp/pc-log.txt
+      - name: 推到 promo-cap3 分支
+        run: |
+          mkdir -p /tmp/pc/cap && cp /tmp/pc-log.txt /tmp/pc/cap/log.txt
+          cd /tmp/pc
+          git init -q -b promo-cap3
+          git config user.name "trading-su-bot"
+          git config user.email "trading-su-bot@users.noreply.github.com"
+          git add -A
+          git commit -qm "promo3 $(date -u +'%H:%M')"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" promo-cap3
