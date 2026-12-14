@@ -330,7 +330,8 @@ async def desktop(b):
 
     # 7. 一次看 16 張圖
     try:
-        await pg.evaluate("()=>{document.querySelectorAll('.modal.on').forEach(x=>x.classList.remove('on'))}")
+        await pg.evaluate("()=>{document.querySelectorAll('.modal.on').forEach(x=>x.classList.remove('on'));TSU.setSym('BINGX|P|BTC-USDT')}")
+        await pg.wait_for_timeout(2500)
         await rec.start('d_grid')
         await click_sel(pg, '#bLay')
         await pg.wait_for_timeout(700)
@@ -340,7 +341,11 @@ async def desktop(b):
             await click(pg, p[0], p[1])
         else:
             await pg.evaluate("()=>{const b=document.querySelector('[data-v=\"L16\"]');b&&b.click()}")
-        await pg.wait_for_timeout(9000)
+        await pg.wait_for_timeout(1200)
+        await pg.evaluate("()=>{const m=document.querySelector('#layMenu');if(m)m.style.display='none'}")
+        await pg.wait_for_timeout(3500)
+        await pg.evaluate("()=>TSU.R.forEach(r=>{try{const n=r.data.length;r.chart.timeScale().setVisibleLogicalRange({from:n-90,to:n+2})}catch(e){}})")
+        await pg.wait_for_timeout(2500)
         await rec.stop()
         await still(pg, 'd_grid16')
         await pg.evaluate("()=>{document.querySelector('#bLay').click()}")
