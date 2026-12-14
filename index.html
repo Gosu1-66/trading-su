@@ -59,7 +59,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 #det .dh{display:flex;align-items:center;gap:6px}
 .pane.act::after{content:"";position:absolute;inset:0;border:1px solid var(--ac);pointer-events:none;z-index:5}
 .cv{position:absolute;inset:0}
-.suwm{position:absolute;left:12px;bottom:38px;width:32px;height:30px;pointer-events:none;z-index:2;user-select:none}.suwm svg{display:block;width:100%;height:100%}.suwm .s{fill:#131722}.suwm.dk .s{fill:#d1d4dc}
+.suwm{position:absolute;left:12px;bottom:38px;width:33px;height:32px;pointer-events:none;z-index:2;user-select:none}.suwm svg{display:block;width:100%;height:100%}.suwm .s{fill:#131722}.suwm.dk .s{fill:#d1d4dc}
 .ov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .wm{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;z-index:2;color:var(--wm);opacity:.55}
 .wm b{font-size:clamp(28px,7vw,92px);font-weight:600;line-height:1;white-space:nowrap}
@@ -715,7 +715,7 @@ body.bp #bpw{display:block}
 </svg>
 <div id="app">
 <header id="top">
- <span class="brand" aria-label="Trading SU" title="Trading SU"><svg viewBox="0 0 64 64" width="32" height="32"><rect x="1" y="1" width="62" height="62" rx="14" fill="#0b0f0e" stroke="#2b3531" stroke-width="2"/><text x="32" y="35" text-anchor="middle" font-family="Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-weight="700" font-size="24" fill="#ffffff">SU</text><polyline points="13,53 23,47.5 29,50.5 44,42.5 46.7,41.1" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M52.5 38.2 L48.6 44.9 L44.8 37.4 Z" fill="#22c55e" stroke="#22c55e" stroke-width="1.2" stroke-linejoin="round"/></svg></span>
+ <span class="brand" aria-label="Trading SU" title="Trading SU"><svg viewBox="0 0 64 64" width="32" height="32"><rect x="1" y="1" width="62" height="62" rx="14" fill="#0b0f0e" stroke="#2b3531" stroke-width="2"/><text x="32" y="35" text-anchor="middle" font-family="Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-weight="700" font-size="24" fill="#ffffff">SU</text><polyline points="12.00,57.50 30.00,42.39 36.50,51.89 51.29,39.49" fill="none" stroke="#22c55e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M54.50,36.79 L52.11,43.89 L47.09,37.92 Z" fill="#22c55e" stroke="#22c55e" stroke-width="1.2" stroke-linejoin="round"/></svg></span>
  <button class="tb sym" id="bSym"><b id="symT">BTCUSDT</b></button>
  <button class="tb" id="bCmp" title="加入比較商品"><svg class="i"><use href="#i-cmp"/></svg></button>
  <span class="dv"></span>
@@ -3561,7 +3561,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797262068';
+const BUILD='1797262827';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4640,7 +4640,7 @@ function tabTitle(){try{const k=S.panes[S.active]?.sym;if(!k)return;const t=T[k]
 {const _sa=setActive;setActive=function(){_sa.apply(this,arguments);tabTitle()}}
 setInterval(tabTitle,500);
 /* 圖表左下角 SU Logo（同 TV 左下角浮水印；只有 SU 字和綠色箭頭，不擋點擊） */
-const SUWM_SVG='<svg viewBox="11 15 44 41" xmlns="http://www.w3.org/2000/svg"><text class="s" x="32" y="35" text-anchor="middle" font-family="Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-weight="700" font-size="24">SU</text><polyline points="13,53 23,47.5 29,50.5 44,42.5 46.7,41.1" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M52.5 38.2 L48.6 44.9 L44.8 37.4 Z" fill="#22c55e" stroke="#22c55e" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+const SUWM_SVG='<svg viewBox="10 14 48 47" xmlns="http://www.w3.org/2000/svg"><text class="s" x="32" y="35" text-anchor="middle" font-family="Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-weight="700" font-size="24">SU</text><polyline points="12.00,57.50 30.00,42.39 36.50,51.89 51.29,39.49" fill="none" stroke="#22c55e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M54.50,36.79 L52.11,43.89 L47.09,37.92 Z" fill="#22c55e" stroke="#22c55e" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 const suCx=document.createElement('canvas').getContext('2d');
 function suDark(c){if(!c||c==='transparent')return S.th==='dark';try{suCx.fillStyle='#fff';suCx.fillStyle=c;suCx.clearRect(0,0,1,1);suCx.fillRect(0,0,1,1);const d=suCx.getImageData(0,0,1,1).data;if(d[3]<40)return S.th==='dark';return(d[0]*.299+d[1]*.587+d[2]*.114)<140}catch(x){return S.th==='dark'}}
 function suWm(){try{R.forEach(r=>{if(!r.el||!r.chart)return;let e=r.suWm;if(!e||!e.isConnected){e=document.createElement('div');e.className='suwm';e.innerHTML=SUWM_SVG;r.el.insertBefore(e,r.ov||null);r.suWm=e}
