@@ -49,6 +49,17 @@ while [ "$(date +%s)" -lt "$END" ]; do
       && push /tmp/ins insider-data "insider $(date -u +'%Y-%m-%d %H:%M')" new ) &
     ipid=$!
   fi
+  # 台股 60 分 K 歷史：收盤後（UTC 6 點後）一天跑一次，在背景跑
+  if [ "$now" -ge "${ntw:-0}" ] && { [ -z "${tpid:-}" ] || ! kill -0 "$tpid" 2>/dev/null; }; then
+    ntw=$((now + 1800))
+    today=$(date -u +%Y-%m-%d)
+    stamp=$(curl -sfL "$RAW/tw-data/tw/stamp.txt" || echo none)
+    if [ "$stamp" != "$today" ] && { [ "$(date -u +%H)" -ge 6 ] || [ "$stamp" = none ]; }; then
+      ( mkdir -p /tmp/tw/tw && timeout 1700 python scripts/tw_hist.py /tmp/tw/tw \
+        && push /tmp/tw tw-data "台股 60 分 $today" new ) &
+      tpid=$!
+    fi
+  fi
   sleep 5
 done
 wait

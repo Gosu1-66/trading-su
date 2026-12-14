@@ -30,7 +30,8 @@ sw.js             Service Worker（PWA）
 icon-192/512.png  圖示
 data/yk/          Yahoo 延遲資料（GitHub Actions 產生，給台股等用）
 scripts/bingx.py  BingX 行情快照（BingX REST 不能從瀏覽器直接打，CORS）
-scripts/fetch.py  Yahoo 等資料抓取
+scripts/fetch.py  Yahoo、台股清單、美債等資料抓取
+scripts/tw_hist.py 台股 60 分 K 歷史 → tw-data 分支（live.sh 每天一次）
 .github/workflows/bingx.yml  每 5 分鐘跑 bingx.py → 推到 bingx-data 分支
 .github/workflows/data.yml   Yahoo 資料
 .github/workflows/jin10.yml  財經日曆（檔名是舊的；抓 ForexFactory → data/cal_ff.json，首頁日曆的備援）
@@ -93,6 +94,9 @@ scripts/fetch.py  Yahoo 等資料抓取
 | Binance / OKX / Bybit / Gate / Hyperliquid / Kraken | 各自商品的 K 線與即時 |
 | CoinGecko `/api/v3/global` | 加密貨幣總市值、BTC/ETH 市佔 |
 | alternative.me | 恐懼貪婪指數 |
+| **上市／上櫃**（`TWSE|S|代號`、`TPEX|S|代號`，指數 `TAIEX`、`TWOI`） | 鉅亨網 `ws.api.cnyes.com`（瀏覽器可直接連、即時）：報價、1/5 分（只有當天）、日週月 K。清單名稱來自 `data/tw.json`。60 分歷史（約 3 個月）由 `scripts/tw_hist.py`（Yahoo）在 live 迴圈收盤後每天跑一次 → `tw-data` 分支，網頁把它和當天即時拼起來。成交量統一成「股」（鉅亨網是張 ×1000）。 |
+| **美債**（`UST|D|US10Y` 等 6 檔） | 美國財政部每日殖利率（`fetch.py` 的 `treasury()` → `data/ust/`），**收盤後資料**，跟 OX 一樣標示。日 K 開盤用前一天收盤。 |
+| Pionex 派網 | **還沒做**：REST 和 WebSocket 都擋瀏覽器（CORS），Actions 一次只能打約 13 次/秒，780 個商品的 K 線沒辦法即時。要像 OX 一樣即時需要一個中繼站（OX 用 Supabase 函式）。按鈕先不放。 |
 | Yahoo（data/yk） | **延遲**，只剩台股等 BingX 沒有的商品在用 |
 
 BingX 代號顯示：`meta()` 已把 `NCSKNVDA2USD-USDT` 顯示成 `NVDAUSD.P`、`NCSINASDAQ1002USD` → `NAS100`、`NCCOGOLD2USD` → `XAUUSD` 等。
