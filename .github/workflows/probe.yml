@@ -1,0 +1,19 @@
+name: probe
+on:
+  push:
+    branches: [claude/project-thread-a09iuo]
+    paths: ['.github/workflows/probe.yml']
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          mkdir -p /tmp/tw/tw && python scripts/tw_hist.py /tmp/tw/tw
+          cd /tmp/tw && git init -q -b tw-data && git config user.name trading-su-bot && git config user.email trading-su-bot@users.noreply.github.com
+          git add -A && git commit -qm "台股 60 分 首次" && git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" tw-data
+          du -sh /tmp/tw/tw; ls /tmp/tw/tw | wc -l

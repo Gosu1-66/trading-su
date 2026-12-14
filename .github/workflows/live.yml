@@ -13,7 +13,7 @@ on:
         default: ''
   push:
     branches: [main]
-    paths: ['scripts/live.sh', 'scripts/bingx.py', 'scripts/cme.py', 'scripts/insider.py', '.github/workflows/live.yml']
+    paths: ['scripts/live.sh', 'scripts/bingx.py', 'scripts/cme.py', 'scripts/insider.py', 'scripts/tw_hist.py', '.github/workflows/live.yml']
 permissions:
   contents: write
   actions: write
