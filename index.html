@@ -2161,7 +2161,7 @@ $('#sList').addEventListener('click',e=>{const sf=e.target.closest('[data-sflag]
  if(a){const k=a.dataset.add,i=S.watch.indexOf(k);if(i>=0)S.watch.splice(i,1);else S.watch.push(k);save();liveSync();renderLists();return}
  const r=e.target.closest('.sr');if(!r)return;$('#mSrch').classList.remove('on');
  if(sMode==='cmp'){const ps=S.panes[S.active],k=r.dataset.k;if(k===ps.sym){toast('不能跟自己比較');return}ps.cmp=(ps.cmp||[]).filter(x=>x!==k).concat([k]).slice(-5);save();const rr=R[S.active];refresh(rr);loadCmp(rr);toast('已加入比較：'+nm(k));return}
- setSym(r.dataset.k);try{if(window.hpdShown&&hpdShown())hpdClose();if(window.suHomeClose)suHomeClose();if(window.hpsClose&&$('#hps')?.classList.contains('on'))hpsClose()}catch(x){}});
+ setSym(r.dataset.k);try{if(window.suHomeClose)suHomeClose();if(window.hpsClose&&$('#hps')?.classList.contains('on'))hpsClose()}catch(x){}});
 $('#grid').addEventListener('click',e=>{
  const ie=e.target.closest('[data-ie]');if(ie){const d=S.inds[+ie.dataset.ie];d.hid=!d.hid;save();refreshAll();return}
  const ix=e.target.closest('[data-ix]');if(ix){S.inds.splice(+ix.dataset.ix,1);save();refreshAll();return}
@@ -3387,7 +3387,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797225308';
+const BUILD='1797228984';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -5653,251 +5653,21 @@ function hpMQAll(){
 </script>
 
 <style>
-#hpd{position:fixed;inset:0;z-index:9002;background:var(--bg);color:var(--tx);display:none;overflow-y:auto}
-#hpd.on{display:block}
-#hpd .hpd-wrap{max-width:1580px;margin:0 auto;padding:16px 20px 56px}
-#hpd .hpd-bar{display:flex;align-items:center;gap:12px;padding:4px 2px 16px}
-#hpd .hpd-title{font-size:21px;font-weight:800;letter-spacing:-.2px}
-#hpd .hpd-live{font-size:11.5px;color:var(--mu);display:flex;align-items:center;gap:6px}
-#hpd .hpd-dot{width:6px;height:6px;border-radius:50%;background:var(--up);display:inline-block}
-#hpd .hpd-sp{flex:1}
-#hpd .hpd-x{border:1px solid var(--ln);background:var(--pn);color:var(--tx);border-radius:9px;padding:7px 13px;font-size:12.5px;font-weight:600;cursor:pointer}
-#hpd .hpd-x:hover{background:var(--hv)}
-#hpd .hpd-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:14px;align-items:start}
-#hpd .hpd-hero{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:16px 18px 10px;cursor:pointer;transition:border-color .15s}
-#hpd .hpd-hd{display:flex;align-items:center;gap:9px}
-#hpd .hpd-hd b{font-size:15px;font-weight:700}
-#hpd .hpd-tag{font-size:11px;color:var(--mu);border:1px solid var(--ln);border-radius:5px;padding:1px 5px}
-#hpd .hpd-big{font-size:30px;font-weight:700;margin:10px 0 2px;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
-#hpd .hpd-chg{font-size:13px;font-weight:600}
-#hpd .hpd-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
-#hpd .hpd-card{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:13px 14px 8px;cursor:pointer;transition:border-color .15s}
-#hpd .hpd-card:hover,#hpd .hpd-hero:hover{border-color:#787b86}
-#hpd .hpd-cn{font-size:12.5px;color:var(--mu);display:flex;align-items:center;gap:6px}
-#hpd .hpd-cp{font-size:17px;font-weight:700;margin-top:5px;font-variant-numeric:tabular-nums}
-#hpd .hpd-cc{font-size:11.5px;font-weight:600;margin-top:1px}
-#hpd canvas{display:block;width:100%}
-#hpd .hpd-panel{background:var(--pn);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
-#hpd .hpd-panel+.hpd-panel{margin-top:14px}
-#hpd .hpd-pt{font-size:13.5px;font-weight:700;padding:13px 14px 9px}
-#hpd .hpd-row{display:flex;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid var(--ln);cursor:pointer}
-#hpd .hpd-row:hover{background:var(--hv)}
-#hpd .hpd-ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:700;flex:none;overflow:hidden}
-#hpd .hpd-nm{flex:1;min-width:0}
-#hpd .hpd-nm b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#hpd .hpd-nm i{font-style:normal;font-size:10.5px;color:var(--mu)}
-#hpd .hpd-px{text-align:right;flex:none}
-#hpd .hpd-px b{display:block;font-size:13px;font-variant-numeric:tabular-nums}
-#hpd .hpd-px i{font-style:normal;font-size:11px}
-#hpd .up{color:var(--up)}
-#hpd .dn{color:var(--dn)}
-#hpd .hpd-note{padding:10px 14px;border-top:1px solid var(--ln);font-size:11px;color:var(--mu);line-height:1.6}
-@media (max-width:1200px){#hpd .hpd-grid{grid-template-columns:1fr}#hpd .hpd-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #hpBtn{display:none!important}
 #top .brand{cursor:pointer}
 #top .brand:hover{opacity:.75}
-#hpd .hpd-search{flex:0 1 320px;display:flex;align-items:center;gap:8px;background:var(--pn2);border:1px solid var(--ln);border-radius:9px;padding:0 10px}
-#hpd .hpd-search input{flex:1;border:none;background:none;outline:none;color:var(--tx);font-size:12.5px;height:34px;font-family:inherit}
-#hpd .hpd-search span{font-size:10.5px;color:var(--mu);border:1px solid var(--ln);border-radius:5px;padding:1px 5px}
-#hpd .hpd-hot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px}
-#hpd .hpd-hot .hpd-row:nth-child(1),#hpd .hpd-hot .hpd-row:nth-child(2){border-top:none}@media (max-width:900px){#hpd{display:none!important}}
 </style>
-<div id="hpd">
-  <div class="hpd-wrap">
-    <div class="hpd-bar">
-      <div class="hpd-title">市場摘要</div>
-      <div class="hpd-live"><span class="hpd-dot"></span><span id="hpdTime">—</span></div>
-      <div class="hpd-search"><input id="hpdQ" placeholder="搜尋商品或代碼，例如 BTCUSDT、2330"><span>Enter</span></div>
-      <div class="hpd-sp"></div>
-      <button class="hpd-x" id="hpdChart">回到圖表</button>
-    </div>
-    <div class="hpd-grid">
-      <div>
-        <div class="hpd-hero" data-hk="YAHOO|D|TWII">
-          <div class="hpd-hd"><span class="hpd-ico" style="background:#0b63d6">TW</span><b>台灣加權指數</b><span class="hpd-tag">TSE</span><span class="hpd-tag">1D</span></div>
-          <div class="hpd-big" id="hpdHeroP">—</div>
-          <div class="hpd-chg" id="hpdHeroC">—</div>
-          <canvas id="hpdHeroCv" height="290"></canvas>
-        </div>
-        <div class="hpd-cards" id="hpdCards"></div>
-        <div class="hpd-cards" id="hpdCards2" style="margin-top:14px"></div>
-      </div>
-      <div>
-        <div class="hpd-panel"><div class="hpd-pt">主要指標</div><div id="hpdIdx"></div></div>
-        <div class="hpd-panel"><div class="hpd-pt">商品與匯率</div><div id="hpdCmd"></div>
-          <div class="hpd-note">指數延遲報價（Yahoo）· 加密貨幣即時（Bitget）</div></div>
-      </div>
-    </div>
-  </div>
-  <div class="hpd-wrap" style="padding-top:0">
-    <div class="hpd-panel"><div class="hpd-pt">台股熱門</div><div class="hpd-hot" id="hpdHot"></div>
-      <div class="hpd-note">點一列直接在圖表開啟</div></div>
-  </div>
-</div><script>
+<script>
+/* 左上 SU：手機開手機首頁，電腦開 SU 主選單；#hpBtn 同理（舊的 #hpd 首頁包在 #hp 裡、電腦版看不到，已刪除，電腦版首頁用 #suHome） */
 (function(){
  try{
- var B=window.TSU||{};
- var $=function(id){return document.getElementById(id)};
  var MOB=function(){return window.matchMedia('(max-width:900px)').matches};
- var IT=[
-  {k:'YAHOO|D|TWII',n:'台灣加權指數',sub:'TSE',ic:'TW',bg:'#0b63d6',r:'hero'},
-  {k:'BITGET|P|BTCUSDT',n:'比特幣',sub:'BTC',ic:'BTC',bg:'#f7931a',r:'card'},
-  {k:'BITGET|P|ETHUSDT',n:'以太幣',sub:'ETH',ic:'ETH',bg:'#627eea',r:'card'},
-  {k:'BITGET|P|SOLUSDT',n:'Solana',sub:'SOL',ic:'SOL',bg:'#9945ff',r:'card'},
-  {k:'YAHOO|D|2330',n:'台積電',sub:'2330.TW',ic:'TS',bg:'#c8102e',r:'card',r2:1},
-  {k:'YAHOO|D|0050',n:'元大台灣 50',sub:'0050.TW',ic:'50',bg:'#0f766e',r:'card',r2:1},
-  {k:'YAHOO|D|MNQ',n:'微型那斯達克期貨',sub:'MNQ',ic:'NQ',bg:'#1f6feb',r:'card',r2:1},
-  {k:'YAHOO|D|2303',n:'聯電',sub:'2303.TW',ic:'UMC',bg:'#334155',r:'hot'},
-  {k:'YAHOO|D|2317',n:'鴻海',sub:'2317.TW',ic:'HN',bg:'#0ea5e9',r:'hot'},
-  {k:'YAHOO|D|2454',n:'聯發科',sub:'2454.TW',ic:'MTK',bg:'#f59e0b',r:'hot'},
-  {k:'YAHOO|D|2882',n:'國泰金',sub:'2882.TW',ic:'CB',bg:'#16a34a',r:'hot'},
-  {k:'YAHOO|D|0050',n:'元大台灣 50',sub:'0050.TW',ic:'50',bg:'#0f766e',r:'hot'},
-  {k:'YAHOO|D|0056',n:'元大高股息',sub:'0056.TW',ic:'56',bg:'#7c3aed',r:'hot'},
-  {k:'YAHOO|D|SPX',n:'S&P 500',sub:'SPX',ic:'500',bg:'#e0322f',r:'idx'},
-  {k:'YAHOO|D|NDX',n:'那斯達克 100',sub:'NDX',ic:'100',bg:'#1f6feb',r:'idx'},
-  {k:'YAHOO|D|DXY',n:'美元指數',sub:'DXY',ic:'DX',bg:'#0284c7',r:'idx'},
-  {k:'YAHOO|D|VIX',n:'VIX 恐慌指數',sub:'VIX',ic:'VIX',bg:'#8b5cf6',r:'idx'},
-  {k:'BITGET|P|BTCUSDT',n:'比特幣',sub:'BTC',ic:'BTC',bg:'#f7931a',r:'cmd'},
-  {k:'YAHOO|D|USOIL',n:'輕原油',sub:'WTI',ic:'CL',bg:'#64748b',r:'cmd'},
-  {k:'YAHOO|D|XAGUSD',n:'白銀',sub:'XAG',ic:'AG',bg:'#9ca3af',r:'cmd'},
-  {k:'YAHOO|D|MGC',n:'微型黃金期貨',sub:'MGC',ic:'AU',bg:'#b08800',r:'cmd'}
- ];
- var D={},RDY=false,OPEN=false;
- function sym(k){return k.split('|').slice(2).join('|')}
- function fp(v){if(!isFinite(v))return '—';var a=Math.abs(v),d=a>=1000?0:(a>=1?2:4);
-   return v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
- function bars(k,n){
-  var p=[];
-  if(B.kl)p.push(B.kl(k,'1d',n).then(function(a){if(a&&a.length)return a;throw 0}));
-  if(k.indexOf('YAHOO|')===0){
-    var s=encodeURIComponent(sym(k)),us=['data/yk/'+s+'_1d.json',
-      'https://raw.githubusercontent.com/Gosu1-66/trading-su/main/data/yk/'+s+'_1d.json'];
-    us.forEach(function(u){p.push(fetch(u+'?t='+Math.floor(Date.now()/3e5)).then(function(r){
-      if(!r.ok)throw 0;return r.json()}).then(function(d){if(!d||!d.length)throw 0;
-      return d.slice(-n).map(function(x){return Array.isArray(x)
-        ?{time:x[0]*1000,close:+x[4]}:{time:(x.t||x.time)*1000,close:+(x.c!=null?x.c:x.close)}})}))});
-  }
-  return new Promise(function(res,rej){
-    if(!p.length)return rej(new Error('no source'));
-    p.reduce(function(chain,cur){return chain.catch(function(){return cur})},p[0])
-     .then(res).catch(rej);
-  });
- }
- function draw(cv,pts,up){
-  if(!cv||!pts||pts.length<3)return;
-  var dpr=window.devicePixelRatio||1,w=cv.clientWidth||340,h=+cv.getAttribute('height')||90;
-  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.style.height=h+'px';
-  var g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
-  var mn=Infinity,mx=-Infinity,i;for(i=0;i<pts.length;i++){if(pts[i]<mn)mn=pts[i];if(pts[i]>mx)mx=pts[i]}
-  var rg=(mx-mn)||1,X=function(j){return 1+j/(pts.length-1)*(w-2)},Y=function(v){return h-4-(v-mn)/rg*(h-10)};
-  var c=up?'#089981':'#f23645';
-  g.beginPath();g.moveTo(X(0),Y(pts[0]));
-  for(i=1;i<pts.length;i++)g.lineTo(X(i),Y(pts[i]));
-  var gr=g.createLinearGradient(0,0,0,h);
-  gr.addColorStop(0,up?'rgba(8,153,129,.28)':'rgba(242,54,69,.28)');
-  gr.addColorStop(1,up?'rgba(8,153,129,0)':'rgba(242,54,69,0)');
-  g.lineTo(X(pts.length-1),h);g.lineTo(X(0),h);g.closePath();g.fillStyle=gr;g.fill();
-  g.beginPath();g.moveTo(X(0),Y(pts[0]));
-  for(i=1;i<pts.length;i++)g.lineTo(X(i),Y(pts[i]));
-  g.strokeStyle=c;g.lineWidth=1.6;g.lineJoin='round';g.stroke();
- }
- function rowHTML(it,st){
-  var chg=st&&isFinite(st.c)?((st.c>=0?'+':'')+st.c.toFixed(2)+'%'):'—';
-  return '<div class="hpd-row" data-hk="'+it.k+'">'+
-   '<span class="hpd-ico" style="background:'+it.bg+'">'+it.ic+'</span>'+
-   '<span class="hpd-nm"><b>'+it.n+'</b><i>'+it.sub+'</i></span>'+
-   '<span class="hpd-px"><b>'+(st?fp(st.p):'—')+'</b><i class="'+(st?(st.c>=0?'up':'dn'):'')+'">'+chg+'</i></span></div>';
- }
- function paint(){
-  var idx='',cmd='',cards='',cards2='',hot='',hero=null;
-  for(var i=0;i<IT.length;i++){
-    var it=IT[i],st=D[it.k];
-    if(it.r==='hero'){hero=st;continue}
-    if(it.r==='idx'){idx+=rowHTML(it,st)}
-    else if(it.r==='cmd'){cmd+=rowHTML(it,st)}
-    else if(it.r==='hot'){hot+=rowHTML(it,st)}
-    else{
-      var up=st?st.c>=0:true,chg=st?((st.c>=0?'+':'')+st.c.toFixed(2)+'%'):'—';
-      var cd='';
-      cd+='<div class="hpd-card" data-hk="'+it.k+'">'+
-        '<div class="hpd-cn"><span class="hpd-ico" style="background:'+it.bg+';width:18px;height:18px;font-size:8px">'+it.ic+'</span>'+it.n+'</div>'+
-        '<div class="hpd-cp">'+(st?fp(st.p):'—')+'</div>'+
-        '<div class="hpd-cc '+(st?(up?'up':'dn'):'')+'">'+chg+'</div>'+
-        '<canvas class="hpd-mini" data-k="'+it.k+'" height="86"></canvas></div>';
-      if(it.r2)cards2+=cd;else cards+=cd;
-    }
-  }
-  $('hpdIdx').innerHTML=idx;
-  $('hpdCmd').innerHTML=cmd;
-  $('hpdCards').innerHTML=cards;
-  $('hpdCards2').innerHTML=cards2;
-  $('hpdHot').innerHTML=hot;
-  if(hero){
-    $('hpdHeroP').textContent=fp(hero.p);
-    var c=$('hpdHeroC');c.textContent=(hero.c>=0?'+':'')+hero.c.toFixed(2)+'%';
-    c.className='hpd-chg '+(hero.c>=0?'up':'dn');
-  }
-  redraw();
- }
- function redraw(){
-  var h=D['YAHOO|D|TWII'];
-  draw($('hpdHeroCv'),h&&h.s?h.s:[],h?h.c>=0:true);
-  var mm=document.querySelectorAll('#hpd .hpd-mini');
-  for(var i=0;i<mm.length;i++){
-    var k=mm[i].getAttribute('data-k'),st=D[k];
-    draw(mm[i],st&&st.s?st.s:[],st?st.c>=0:true);
-  }
- }
- function load(){
-  var jobs=IT.map(function(it){
-    return bars(it.k,72).then(function(a){
-      if(!a||a.length<2)throw 0;
-      var last=+a[a.length-1].close,prev=+a[a.length-2].close;
-      D[it.k]={p:last,c:prev?((last/prev-1)*100):0,s:a.map(function(b){return +b.close})};
-    }).catch(function(){ if(!D[it.k])D[it.k]={p:NaN,c:0,s:[]} });
-  });
-  return Promise.all(jobs);
- }
- function stamp(){
-  var d=new Date(),p=function(n){return (n<10?'0':'')+n};
-  $('hpdTime').textContent='更新 '+p(d.getHours())+':'+p(d.getMinutes())+' · '+d.toLocaleDateString('zh-TW');
- }
- function open(){
-  if(MOB())return;
-  OPEN=true;
-  $('hpd').classList.add('on');
-  var b=$('hpBtn');if(b)b.classList.remove('on');
-  document.documentElement.style.overflow='hidden';
-  stamp();
-  if(!RDY){RDY=true;paint();load().then(paint)}
-  else {paint()}
- }
- function close(){
-  OPEN=false;
-  $('hpd').classList.remove('on');
-  var b=$('hpBtn');if(b)b.classList.add('on');
-  document.documentElement.style.overflow='';
-  try{window.dispatchEvent(new Event('resize'))}catch(e){}
- }
- window.hpdOpen=open;window.hpdClose=close;window.hpdShown=function(){return OPEN};
- $('hpdChart').addEventListener('click',close);
- $('hpd').addEventListener('click',function(e){
-  var t=e.target.closest('[data-hk]');if(!t)return;
-  var k=t.getAttribute('data-hk');
-  if(window.hpsOpen){close();window.hpsOpen(k,'home');return}
-  try{if(B.setSym)B.setSym(k)}catch(x){}
-  close();
- });
- var qi=$('hpdQ');
- /* 首頁搜尋框＝同一個 TV 商品搜尋（不再自己猜代號、錯配到 BITGET） */
- if(qi){var goS=function(){var v=qi.value||'';qi.value='';qi.blur();if(window.openSrch)window.openSrch('',v)};qi.addEventListener('focus',goS);qi.addEventListener('input',goS);} var br=document.querySelector('#top .brand');
- if(br){br.addEventListener('click',function(ev){ev.preventDefault();if(MOB()){if(window.hfOpen)window.hfOpen()}else if(window.suMainMenu){suMainMenu(br)}else{open()}});}window.suHomeOpen=window.suHomeOpen||open; var ob=$('hpBtn');
- if(ob){var nb=ob.cloneNode(true);ob.parentNode.replaceChild(nb,ob);
-  nb.addEventListener('click',function(){ if(MOB()){ if(window.hfOpen)window.hfOpen() } else { open() } });}
- var t0=0;
- window.addEventListener('resize',function(){ if(!OPEN)return; clearTimeout(t0); t0=setTimeout(redraw,160) });
- setInterval(function(){ if(!OPEN)return; load().then(function(){paint();stamp()}) },60000);
- }catch(e){ console.warn('hpd init',e) }
+ var home=function(){if(MOB()){if(window.hfOpen)window.hfOpen()}else if(window.suHomeOpen)window.suHomeOpen()};
+ var br=document.querySelector('#top .brand');
+ if(br){br.addEventListener('click',function(ev){ev.preventDefault();if(MOB()){if(window.hfOpen)window.hfOpen()}else if(window.suMainMenu){suMainMenu(br)}else{home()}});}
+ var ob=document.getElementById('hpBtn');
+ if(ob){var nb=ob.cloneNode(true);ob.parentNode.replaceChild(nb,ob);nb.addEventListener('click',home);}
+ }catch(e){ console.warn('brand init',e) }
 })();
 </script>
 <!-- ===== 篩選器 + 快捷鍵（TV 對照補齊） ===== -->
@@ -6299,7 +6069,7 @@ function hpMQAll(){
  }
  function close(){$('hps').classList.remove('on');document.documentElement.style.overflow='';try{window.dispatchEvent(new Event('resize'))}catch(e){}}
  window.hpsOpen=open;window.hpsClose=close;
- $('hpsBack').addEventListener('click',function(){close();if(from0==='home'&&window.hpdOpen)window.hpdOpen()});
+ $('hpsBack').addEventListener('click',function(){close()});
  $('hpsChart').addEventListener('click',function(){if(!cur)return;try{if(B.setSym)B.setSym(cur)}catch(e){}close()});
  $('hpsTabs').addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(!b)return;tab=+b.dataset.t;tabs();alt()});
  window.addEventListener('resize',function(){if($('hps').classList.contains('on'))render()});
