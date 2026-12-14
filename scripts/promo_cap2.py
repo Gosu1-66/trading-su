@@ -114,8 +114,8 @@ SWING_JS = r"""
 const a=Math.max(0,Math.ceil(rg.from)+2),b=Math.min(d.length-1,Math.floor(rg.to)-1);const cb=r.cv.getBoundingClientRect();
 const P=(i,p)=>[cb.x+ts.logicalToCoordinate(i),cb.y+r.cs.priceToCoordinate(p)];
 const s=Math.max(a,b-n);let hi=s,lo=s;for(let i=s;i<=b;i++){if(d[i].high>d[hi].high)hi=i;if(d[i].low<d[lo].low)lo=i}
-let lo2=b;for(let i=Math.max(lo,hi)+3;i<=b;i++)if(d[i].low<d[lo2].low)lo2=i;
-return {hi:P(hi,d[hi].high),lo:P(lo,d[lo].low),hiI:hi,loI:lo,last:P(b,d[b].close),lo2:P(lo2,d[lo2].low),cb:[cb.x,cb.y,cb.width,cb.height],n:d.length}}
+let lo2=b;for(let i=Math.max(lo,hi)+3;i<=b;i++)if(d[i].low<d[lo2].low)lo2=i;let hi2=Math.min(b,hi+8);for(let i=hi+8;i<=b-3;i++)if(d[i].high>d[hi2].high)hi2=i;
+return {hi:P(hi,d[hi].high),lo:P(lo,d[lo].low),hiI:hi,loI:lo,last:P(b,d[b].close),lo2:P(lo2,d[lo2].low),hi2:P(hi2,d[hi2].high),cb:[cb.x,cb.y,cb.width,cb.height],n:d.length}}
 """
 
 
@@ -130,73 +130,99 @@ async def tool(pg, k):
     await pg.wait_for_timeout(250)
 
 
+async def stop(rec):
+    if rec.dir:
+        await rec.stop()
+
+
+async def pat_tab(pg, grp):
+    p = await text_box(pg, '#mPat [data-pg]', grp)
+    if p:
+        await click(pg, p[0], p[1])
+    for i in range(5):
+        await pg.wait_for_timeout(300)
+        ok = await pg.evaluate("g=>{const b=[...document.querySelectorAll('#mPat [data-pg]')].find(x=>x.dataset.pg.startsWith(g));if(!b)return 'none';if(!b.classList.contains('on'))b.click();return b.classList.contains('on')}", grp)
+        if ok is True:
+            return
+    print('tab fail', grp)
+
+
 async def desktop(b):
-    W, H, K = 1280, 800, 2
+    W, H, K = 960, 1707, 1.5
     c = await b.new_context(viewport={'width': W, 'height': H}, device_scale_factor=K, locale='zh-TW', color_scheme='dark')
     await c.add_init_script(CURSOR_JS)
     pg = await c.new_page()
     pg.on('console', lambda m: print('console', m.text[:150]) if m.type == 'error' else None)
-    await pg.goto(URL + '?promo=5', wait_until='networkidle', timeout=90000)
+    await pg.goto(URL + '?promo=6', wait_until='networkidle', timeout=90000)
     await pg.wait_for_timeout(9000)
-    rec = Rec(pg, c, W * K, H * K)
+    rec = Rec(pg, c, round(W * K), round(H * K))
     await rec.init()
     CUR[0], CUR[1] = W / 2, H / 2
+    info['th0'] = await pg.evaluate("()=>TSU.S.th")
+    info['layout'] = await pg.evaluate("()=>{const r=e=>{const b=document.querySelector(e);if(!b)return null;const q=b.getBoundingClientRect();return [q.x,q.y,q.width,q.height]};return {cv:r('.pane .cv'),rt:r('#side')||r('aside'),top:r('#top'),lt:r('#lt')}}")
     try:
         await pg.evaluate("()=>{TSU.S.mag=2;TSU.setSym('BINGX|P|BTC-USDT')}")
-        await pg.wait_for_timeout(4000)
-        await pg.evaluate("()=>{const b=document.querySelector('#tfs [data-tf=\"4h\"]');b&&b.click()}")
-        await pg.wait_for_timeout(5000)
+        await pg.wait_for_timeout(6000)
     except Exception as e:
         print('sym', e)
-    info['keysR'] = await pg.evaluate("()=>Object.keys(TSU.R[0])")
-    await still(pg, 'd_chart')
+    await still(pg, 'd_chart_light')
 
-    # 1. 圖表：滾輪縮放、拖曳
+    # 1. 白天：淺色圖表縮放、拖曳
     try:
+        cb = info['layout']['cv'] or [50, 90, 560, 1400]
+        cx, cy = cb[0] + cb[2] * .6, cb[1] + cb[3] * .45
         await rec.start('d_chart')
-        await go(pg, 700, 420, 10)
-        for i in range(12):
+        await go(pg, cx, cy, 10)
+        for i in range(10):
             await pg.mouse.wheel(0, -120)
             await pg.wait_for_timeout(90)
-        await pg.wait_for_timeout(400)
-        await pg.mouse.down()
-        await glide(pg, 700, 420, 950, 400, 40, 16)
-        await pg.mouse.up()
-        CUR[0], CUR[1] = 950, 400
         await pg.wait_for_timeout(300)
-        for i in range(6):
-            await pg.mouse.wheel(0, 120)
-            await pg.wait_for_timeout(90)
-        await pg.wait_for_timeout(800)
+        await pg.mouse.down()
+        await glide(pg, cx, cy, cx + 160, cy - 20, 40, 16)
+        await pg.mouse.up()
+        CUR[0], CUR[1] = cx + 160, cy - 20
+        await pg.wait_for_timeout(500)
         await rec.stop()
     except Exception as e:
-        print('chart', e)
-        if rec.dir:
-            await rec.stop()
+        print('chart', e); await stop(rec)
 
-    # 2. ICT 結構
+    # 2. 天黑：點 SU 選單切暗色
+    try:
+        await rec.start('d_theme')
+        await pg.wait_for_timeout(300)
+        await click_sel(pg, '#top .brand')
+        await pg.wait_for_timeout(700)
+        await click_sel(pg, '[data-su="dark"]')
+        await pg.wait_for_timeout(1500)
+        await rec.stop()
+        info['th1'] = await pg.evaluate("()=>TSU.S.th")
+        await pg.keyboard.press('Escape')
+        await pg.evaluate("()=>{const m=document.querySelector('#suMM');if(m)m.style.display='none'}")
+        await pg.wait_for_timeout(800)
+        await still(pg, 'd_chart_dark')
+    except Exception as e:
+        print('theme', e); await stop(rec)
+
+    # 3. ICT 結構（短中長期高低點）
     try:
         await rec.start('d_ict')
         await click_sel(pg, '#bStr')
         await pg.wait_for_timeout(600)
         await click_text(pg, 'button.tmI', '兩種一起顯示')
         await pg.wait_for_timeout(2500)
-        await go(pg, 600, 380, 30)
-        await pg.wait_for_timeout(1500)
         await rec.stop()
         await still(pg, 'd_ict')
+        info['ict'] = await pg.evaluate("()=>{const r=TSU.R[0];return r._ict?JSON.stringify(r._ict).slice(0,1500):null}")
     except Exception as e:
-        print('ict', e)
-        if rec.dir:
-            await rec.stop()
+        print('ict', e); await stop(rec)
 
-    # 3. 畫線工具：費波那契、趨勢線、多單部位
+    # 4. 畫線工具：費波那契、趨勢線、多單部位
     try:
         sw = await pg.evaluate(SWING_JS, 70)
         info['swing'] = sw
         await rec.start('d_draw')
         await tool(pg, 'fib')
-        a, bb = (sw['lo'], sw['hi']) if sw['loI'] < sw['hiI'] else (sw['hi'], sw['lo'])
+        a, bb = sw['hi'], sw['lo']
         await click(pg, a[0], a[1])
         await pg.wait_for_timeout(200)
         await glide(pg, a[0], a[1], bb[0], bb[1], 40, 18)
@@ -206,40 +232,40 @@ async def desktop(b):
         await pg.keyboard.press('Escape')
         sw = await pg.evaluate(SWING_JS, 70)
         await tool(pg, 't')
-        await click(pg, sw['lo'][0], sw['lo'][1])
-        await glide(pg, sw['lo'][0], sw['lo'][1], sw['lo2'][0], sw['lo2'][1], 35, 18)
-        CUR[0], CUR[1] = sw['lo2']
+        await click(pg, sw['hi'][0], sw['hi'][1])
+        await glide(pg, sw['hi'][0], sw['hi'][1], sw['hi2'][0], sw['hi2'][1], 35, 18)
+        CUR[0], CUR[1] = sw['hi2']
         await pg.mouse.down(); await pg.wait_for_timeout(60); await pg.mouse.up()
         await pg.wait_for_timeout(800)
         await pg.keyboard.press('Escape')
         await tool(pg, 'long')
-        await click(pg, sw['last'][0] - 30, sw['last'][1])
+        await click(pg, sw['last'][0] - 20, sw['last'][1])
         await pg.wait_for_timeout(1500)
         await pg.keyboard.press('Escape')
-        await go(pg, 300, 300, 20)
+        await go(pg, 300, 500, 20)
         await pg.wait_for_timeout(700)
         await rec.stop()
         await still(pg, 'd_draw')
+        await pg.evaluate("()=>{const k=TSU.S.panes[0].sym;TSU.S.draws[k]=[];TSU.redraw(k)}")
     except Exception as e:
-        print('draw', e)
-        if rec.dir:
-            await rec.stop()
+        print('draw', e); await stop(rec)
 
-    # 4. 手畫找形態（藍色發光筆）
+    # 5. 手畫找形態：傳統（手畫雙底，藍色發光筆）
     try:
         await pg.evaluate("()=>{TSU.setSym('BINGX|P|BTC-USDT')}")
+        await pg.wait_for_timeout(1500)
         await rec.start('d_pat')
         await click_sel(pg, '#bPat')
         await pg.wait_for_timeout(900)
+        await pat_tab(pg, '傳統')
         bx = await pg.locator('#padc').bounding_box()
         info['pad'] = bx
         x0, y0, w, h = bx['x'], bx['y'], bx['width'], bx['height']
-        # W 底（雙底）
-        P = [(.06, .25), (.28, .82), (.45, .45), (.62, .80), (.94, .12)]
+        P = [(.05, .2), (.27, .85), (.47, .42), (.67, .85), (.95, .1)]
         pts = []
         for i in range(len(P) - 1):
-            for j in range(22):
-                t = j / 22
+            for j in range(26):
+                t = j / 26
                 e = t * t * (3 - 2 * t)
                 pts.append((P[i][0] + (P[i + 1][0] - P[i][0]) * t, P[i][1] + (P[i + 1][1] - P[i][1]) * e))
         pts.append(P[-1])
@@ -247,7 +273,7 @@ async def desktop(b):
         await pg.mouse.down()
         for (u, v) in pts:
             await pg.mouse.move(x0 + w * u, y0 + h * v)
-            await pg.wait_for_timeout(14)
+            await pg.wait_for_timeout(16)
         await pg.mouse.up()
         CUR[0], CUR[1] = x0 + w * pts[-1][0], y0 + h * pts[-1][1]
         await pg.wait_for_timeout(900)
@@ -257,33 +283,28 @@ async def desktop(b):
             t = await pg.locator('#pProg').inner_text()
             if t.startswith('找完了'):
                 break
-        await pg.wait_for_timeout(1500)
+        await pg.wait_for_timeout(1200)
         info['pat_res'] = await pg.evaluate("()=>[...document.querySelectorAll('#pRes .res')].slice(0,6).map(x=>x.innerText)")
-        await go(pg, 640, 600, 20)
-        await pg.mouse.wheel(0, 200)
-        await pg.wait_for_timeout(800)
+        info['pat_box'] = await pg.evaluate("()=>{const q=document.querySelector('#mPat .box').getBoundingClientRect();return [q.x,q.y,q.width,q.height]}")
         await still(pg, 'd_pat_res')
         await click_sel(pg, '#pRes .res')
-        await pg.wait_for_timeout(4500)
+        await pg.wait_for_timeout(3000)
         await rec.stop()
-        await still(pg, 'd_pat_mark')
     except Exception as e:
-        print('pat', e)
-        if rec.dir:
-            await rec.stop()
+        print('pat', e); await stop(rec)
 
-    # 4b. 諧波、SMC/ICT：選範本（畫板出現發光線）→ 自動找 → 點結果標在圖上
-    for grp, tag, want in [('諧波', 'harm', ['Gartley 加特利（多）', '蝙蝠 Bat（多）', '蝴蝶 Butterfly（多）', 'Cypher 賽福（多）']), ('SMC', 'smc', [])]:
+    # 6. 諧波、SMC/ICT：選範本 → 自動找 → 點結果標在圖上
+    for grp, tag, want in [('諧波', 'harm', ['Gartley 加特利（多）', '蝙蝠 Bat（多）', '蝴蝶 Butterfly（多）', 'Cypher 賽福（多）']), ('SMC', 'smc', ['ICT 2022 模型（多）'])]:
         try:
             await pg.evaluate("()=>{document.querySelectorAll('.modal.on').forEach(x=>x.classList.remove('on'));TSU.setSym('BINGX|P|BTC-USDT')}")
-            await pg.wait_for_timeout(2500)
+            await pg.wait_for_timeout(2000)
             await rec.start('d_' + tag)
             await click_sel(pg, '#bPat')
             await pg.wait_for_timeout(800)
-            await click_sel(pg, f'[data-pg^="{grp}"]')
-            await pg.wait_for_timeout(600)
+            await pat_tab(pg, grp)
+            await pg.wait_for_timeout(500)
             opts = await pg.evaluate("()=>[...document.querySelectorAll('#patSel option')].map(o=>[o.value,o.textContent])")
-            info[tag + '_opts'] = opts
+            info[tag + '_opts'] = opts[:8]
             v = None
             for w in want:
                 v = next((o[0] for o in opts if o[1] == w), None)
@@ -302,80 +323,43 @@ async def desktop(b):
             await still(pg, f'd_{tag}_res')
             idx = await pg.evaluate("()=>{const a=[...document.querySelectorAll('#pRes .res')];const i=a.findIndex(x=>x.innerText.includes('比例符合'));return i<0?0:i}")
             await click_sel(pg, f'#pRes .res >> nth={idx}')
-            await pg.wait_for_timeout(4500)
+            await pg.wait_for_timeout(3000)
             await rec.stop()
-            await still(pg, f'd_{tag}_mark')
         except Exception as e:
-            print('grp', tag, e)
-            if rec.dir:
-                await rec.stop()
+            print('grp', tag, e); await stop(rec)
 
-    # 4c. 天亮→天黑：淺色主題 → 點選單切暗色
+    # 7. 一次看 16 張圖
     try:
-        await pg.evaluate("()=>{document.querySelectorAll('.modal.on').forEach(x=>x.classList.remove('on'));TSU.setSym('BINGX|P|BTC-USDT')}")
-        await pg.wait_for_timeout(2500)
-        await pg.evaluate("()=>{document.querySelector('#top .brand').click()}")
-        await pg.wait_for_timeout(500)
-        await pg.evaluate("()=>{document.querySelector('[data-su=\"dark\"]').click()}")
-        await pg.wait_for_timeout(300)
-        await pg.keyboard.press('Escape')
-        await pg.mouse.click(5, 790)
-        await pg.wait_for_timeout(2500)
-        info['th1'] = await pg.evaluate("()=>TSU.S.th")
-        await still(pg, 'd_light')
-        await rec.start('d_theme')
-        await pg.wait_for_timeout(600)
-        await click_sel(pg, '#top .brand')
-        await pg.wait_for_timeout(700)
-        await click_sel(pg, '[data-su="dark"]')
-        await pg.wait_for_timeout(1500)
-        await rec.stop()
-        info['th2'] = await pg.evaluate("()=>TSU.S.th")
-        await pg.keyboard.press('Escape')
-        await pg.mouse.click(5, 790)
-        await pg.wait_for_timeout(1000)
-        await still(pg, 'd_dark')
-    except Exception as e:
-        print('theme', e)
-        if rec.dir:
-            await rec.stop()
-
-    # 4d. 一次看 16 張圖
-    try:
+        await pg.evaluate("()=>{document.querySelectorAll('.modal.on').forEach(x=>x.classList.remove('on'))}")
         await rec.start('d_grid')
         await click_sel(pg, '#bLay')
-        await pg.wait_for_timeout(600)
-        await click_sel(pg, '#tFly [data-v="L16"]')
+        await pg.wait_for_timeout(700)
+        info['lays'] = await pg.evaluate("()=>[...document.querySelectorAll('[data-v^=\"L\"]')].map(b=>b.dataset.v+':'+(b.offsetParent!==null))")
+        p = await pg.evaluate("()=>{const b=[...document.querySelectorAll('[data-v=\"L16\"]')].find(x=>x.offsetParent!==null);if(!b)return null;const q=b.getBoundingClientRect();return [q.x+q.width/2,q.y+q.height/2]}")
+        if p:
+            await click(pg, p[0], p[1])
+        else:
+            await pg.evaluate("()=>{const b=document.querySelector('[data-v=\"L16\"]');b&&b.click()}")
         await pg.wait_for_timeout(9000)
         await rec.stop()
         await still(pg, 'd_grid16')
-        await click_sel(pg, '#bLay')
+        await pg.evaluate("()=>{document.querySelector('#bLay').click()}")
         await pg.wait_for_timeout(500)
-        await click_sel(pg, '#tFly [data-v="L1"]')
+        await pg.evaluate("()=>{const b=[...document.querySelectorAll('[data-v=\"L1\"]')].find(x=>x.offsetParent!==null);b&&b.click()}")
         await pg.wait_for_timeout(4000)
     except Exception as e:
-        print('grid', e)
-        if rec.dir:
-            await rec.stop()
+        print('grid', e); await stop(rec)
 
-    # 5. 商品搜尋：台股 2330、上市／上櫃、美債
+    # 8. 商品搜尋：台股 2330、美債
     try:
-        await pg.evaluate("()=>document.querySelectorAll('.modal.on').forEach(x=>x.classList.remove('on'))")
+        await pg.evaluate("()=>{document.querySelectorAll('.modal.on').forEach(x=>x.classList.remove('on'));document.querySelector('#tFly').style.display='none'}")
         await rec.start('d_search')
         await click_sel(pg, '#bSym')
         await pg.wait_for_timeout(700)
         await pg.fill('#sq', '')
         await pg.evaluate("()=>{document.querySelector('#sq').dispatchEvent(new Event('input',{bubbles:true}))}")
         await click_sel(pg, '#sCat [data-c="tw"]')
-        await pg.wait_for_timeout(1200)
-        await click_sel(pg, '#sq')
-        for ch in '2330':
-            await pg.keyboard.type(ch)
-            await pg.wait_for_timeout(160)
-        await pg.wait_for_timeout(1200)
-        await still(pg, 'd_search_2330')
-        await pg.fill('#sq', '')
-        await pg.evaluate("()=>{document.querySelector('#sq').dispatchEvent(new Event('input',{bubbles:true}))}")
+        await pg.wait_for_timeout(1500)
         await click_sel(pg, '#sCat [data-c="bond"]')
         await pg.wait_for_timeout(1500)
         await still(pg, 'd_search_bond')
@@ -384,18 +368,16 @@ async def desktop(b):
         await click_sel(pg, '#sq')
         for ch in '2330':
             await pg.keyboard.type(ch)
-            await pg.wait_for_timeout(120)
-        await pg.wait_for_timeout(900)
+            await pg.wait_for_timeout(180)
+        await pg.wait_for_timeout(1200)
+        await still(pg, 'd_search_2330')
         await click_sel(pg, '#sList .sr')
         await pg.wait_for_timeout(5000)
         await rec.stop()
         await still(pg, 'd_2330')
     except Exception as e:
-        print('search', e)
-        if rec.dir:
-            await rec.stop()
+        print('search', e); await stop(rec)
 
-    # 6. 美債圖
     try:
         await pg.evaluate("()=>TSU.setSym('UST|D|US10Y')")
         await pg.wait_for_timeout(4000)
@@ -403,7 +385,7 @@ async def desktop(b):
     except Exception as e:
         print('ust', e)
 
-    # 7. 個人檔案（展示用帳號）
+    # 9. 個人檔案（展示用帳號）
     try:
         await pg.evaluate("()=>{TSU.setSym('BINGX|P|BTC-USDT');window.SUAUTH.user={uid:'promo',displayName:'Trading SU',email:'',photoURL:'',metadata:{creationTime:new Date().toUTCString()}};try{hpAuthRender()}catch(e){}}")
         await pg.wait_for_timeout(3000)
@@ -412,11 +394,8 @@ async def desktop(b):
         await pg.wait_for_timeout(2500)
         await rec.stop()
         await still(pg, 'd_prof')
-        await pg.evaluate("()=>{const x=document.querySelector('#suProf');x&&x.remove()}")
     except Exception as e:
-        print('prof', e)
-        if rec.dir:
-            await rec.stop()
+        print('prof', e); await stop(rec)
     await c.close()
 
 
@@ -461,7 +440,7 @@ async def mobile(b):
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        for f in (desktop, mobile):
+        for f in (desktop,):
             try:
                 await f(b)
             except Exception as e:
