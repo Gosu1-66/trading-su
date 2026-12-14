@@ -1,10 +1,7 @@
 name: BingX 行情快照
 on:
-  schedule:
-    - cron: '*/5 * * * *'
+  # 排程改由 live.yml 常駐迴圈負責；這裡只留手動執行
   workflow_dispatch:
-  push:
-    paths: ['scripts/bingx.py', '.github/workflows/bingx.yml']
 permissions:
   contents: write
 concurrency:
