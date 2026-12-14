@@ -1,0 +1,22 @@
+name: probe
+on:
+  push:
+    branches: [claude/project-thread-a09iuo]
+    paths: ['.github/workflows/probe.yml']
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in "https://api.pionex.com/api/v1/market/tickers" "https://api.pionex.com/api/v1/market/tickers?type=PERP" "https://api.pionex.com/api/v1/market/klines?symbol=BTC_USDT_PERP&interval=1M&limit=3" "https://api.pionex.com/api/v1/common/symbols" \
+            "https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=tse_2330.tw|otc_6488.tw|tse_t00.tw|otc_o00.tw&json=1" \
+            "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL" "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes" \
+            "https://query1.finance.yahoo.com/v8/finance/chart/2330.TW?range=5d&interval=1h" "https://query1.finance.yahoo.com/v8/finance/chart/6488.TWO?range=5d&interval=1d" \
+            "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/all/all?type=daily_treasury_yield_curve&field_tdr_date_value=all&page&_format=csv" \
+            "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10,DGS2,DGS3MO" ; do
+            echo "=== $u"; curl -s -m 30 -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0' -w '\nHTTP %{http_code} size %{size_download}\n' "$u" | head -c 700; echo; done
+          python3 - <<'PY'
+          import json,urllib.request
+          r=json.load(urllib.request.urlopen(urllib.request.Request("https://api.pionex.com/api/v1/common/symbols",headers={'User-Agent':'Mozilla/5.0'})))
+          s=r['data']['symbols'];print(len(s));print(s[0]);print(sum(1 for x in s if x.get('type')=='PERP'))
+          PY
