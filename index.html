@@ -594,7 +594,7 @@ body.bp #bpw{display:block}
 @media(max-width:900px){.rsz{display:none}}
 @media(min-width:901px){
  #top{padding:0 4px 0 0;gap:0}#top .tb{height:38px;padding:0 6px;border-radius:0;font-size:14px;gap:2px}#top .tb:hover{background:var(--hv)}#top .tb .i{width:28px;height:28px;stroke-width:1.15}
- #top .brand{width:52px;justify-content:center;margin:0}
+ #top .brand{width:52px;justify-content:center;margin:0}#app{grid-template-rows:46px minmax(0,1fr) auto}#top .tb{height:42px}
  #bSym{height:28px!important;border-radius:14px!important;background:var(--pn2)!important;padding:0 14px 0 10px!important;margin:0 4px}
  #tfs .tb,#tfs button{height:38px;padding:0 6px;font-size:14px;border-radius:0}
  #lt{padding:0;gap:0}#lt .tb{width:52px;height:38px;border-radius:0}#lt .tb .i{width:28px;height:28px;stroke-width:1.15}#lt .tb:hover{background:var(--hv)}#lt hr{width:36px;margin:4px 0}
@@ -696,7 +696,7 @@ body.bp #bpw{display:block}
 </svg>
 <div id="app">
 <header id="top">
- <span class="brand" aria-label="Trading SU" title="Trading SU"><svg viewBox="2 2 60 60" width="34" height="34"><rect x="1" y="1" width="62" height="62" rx="14" fill="#0b0f0e" stroke="#2b3531" stroke-width="2"/><text x="32" y="38" text-anchor="middle" font-family="Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-weight="800" font-size="31" fill="#ffffff">SU</text><polyline points="13,53 23,47.5 29,50.5 44,42.5 46.7,41.1" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M52.5 38.2 L48.6 44.9 L44.8 37.4 Z" fill="#22c55e" stroke="#22c55e" stroke-width="1.2" stroke-linejoin="round"/></svg></span>
+ <span class="brand" aria-label="Trading SU" title="Trading SU"><svg viewBox="0 0 64 64" width="32" height="32"><rect x="1" y="1" width="62" height="62" rx="14" fill="#0b0f0e" stroke="#2b3531" stroke-width="2"/><text x="32" y="35" text-anchor="middle" font-family="Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-weight="700" font-size="24" fill="#ffffff">SU</text><polyline points="13,53 23,47.5 29,50.5 44,42.5 46.7,41.1" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M52.5 38.2 L48.6 44.9 L44.8 37.4 Z" fill="#22c55e" stroke="#22c55e" stroke-width="1.2" stroke-linejoin="round"/></svg></span>
  <button class="tb sym" id="bSym"><b id="symT">BTCUSDT</b></button>
  <button class="tb" id="bCmp" title="加入比較商品"><svg class="i"><use href="#i-cmp"/></svg></button>
  <span class="dv"></span>
@@ -3489,7 +3489,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797245373';
+const BUILD='1797245702';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
