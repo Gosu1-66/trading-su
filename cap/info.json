@@ -1,0 +1,17 @@
+{
+ "th0": "light",
+ "toggle": {
+  "x": 4,
+  "y": 96,
+  "width": 250,
+  "height": 36
+ },
+ "theme_click_wall": 1797299869.8443375,
+ "th1": "dark",
+ "menu_box": [
+  4,
+  41,
+  250,
+  290
+ ]
+}

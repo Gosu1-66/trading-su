@@ -1,0 +1,6 @@
+rec d_chart
+  frames 276
+rec d_theme
+  frames 117
+rec d_ict
+  frames 229
