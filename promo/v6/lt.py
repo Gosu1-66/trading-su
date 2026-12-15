@@ -22,6 +22,7 @@ NEW4 = {'d_chart', 'd_theme', 'd_ict', 'd_chart_light', 'd_chart_dark'}
 CAP5 = os.environ.get('CAP5', '/tmp/pc/cap5/cap')
 CAP6 = '/tmp/pc/cap6/cap'; CAP8 = '/tmp/pc/cap8/cap'; CAP9 = '/tmp/pc/cap9/cap'; CAP10 = '/tmp/pc/cap10/cap'
 def cdir(n):
+    if n == 'd_s1': return '/tmp/pc/cap11/cap'
     if n in ('d_zoom', 'd_t4', 'd_s7'): return CAP10
     if n.startswith('d_g') and os.path.exists(f'{CAP9}/{n}'): return CAP9
     if n.startswith('d_b') and os.path.exists(f'{CAP8}/{n}'): return CAP8
@@ -359,7 +360,7 @@ def S_tabs(f, a, b, n=3):
 
 def S_mark(f, a, b, nm, t0, sub=None):
     fr = bg_dark(); src = cat(nm, t0, .6, f, a)
-    show(fr, f, a, b, crop(src, (36, 84, 1570, 1060) if nm in ('d_harm', 'd_b1', 'd_g4', 'd_t4', 'd_s7') else CHART), BW, BCX, H / 2, ry=-8, rx=4)
+    show(fr, f, a, b, crop(src, (36, 84, 1570, 1060) if nm in ('d_harm', 'd_b1', 'd_g4', 'd_t4', 'd_s7', 'd_s1') else CHART), BW, BCX, H / 2, ry=-8, rx=4)
     title(fr, f, a, '標在圖上', sub, y=H / 2)
     flash(fr, f, a); return fr
 
@@ -396,7 +397,7 @@ if which == 'ig':
           (47, 53, S_tabs),
           (53, 56.5, lambda f, a, b: S_mark(f, a, b, 'd_t4', TM['mark_t4'], '傳統型態・頭肩頂')),
           (56.5, 60, lambda f, a, b: S_mark(f, a, b, 'd_g4', TM['mark_g4'], '諧波型態・蝴蝶')),
-          (60, 63.5, lambda f, a, b: S_mark(f, a, b, 'd_s7', TM['mark_s7'], 'SMC・ICT 2022 模型')),
+          (60, 63.5, lambda f, a, b: S_mark(f, a, b, 'd_s1', TM['mark_s1'], 'SMC・AMD 三段式')),
           (63.5, 65.5, lambda f, a, b: S_still(f, a, b, 'd_2330', CHART, 0, '台股 2330')),
           (65.5, 67.5, lambda f, a, b: S_still(f, a, b, 'd_us10y', CHART, 0, '美債殖利率')),
           (67.5, 77, S_end)]
@@ -416,7 +417,7 @@ else:
           (35, 39, S_tabs),
           (39, 42, lambda f, a, b: S_mark(f, a, b, 'd_t4', TM['mark_t4'], '傳統型態・頭肩頂')),
           (42, 45, lambda f, a, b: S_mark(f, a, b, 'd_g4', TM['mark_g4'], '諧波型態・蝴蝶')),
-          (45, 48, lambda f, a, b: S_mark(f, a, b, 'd_s7', TM['mark_s7'], 'SMC・ICT 2022 模型')),
+          (45, 48, lambda f, a, b: S_mark(f, a, b, 'd_s1', TM['mark_s1'], 'SMC・AMD 三段式')),
           (48, 56, S_end)]
 
 def frame(f):
