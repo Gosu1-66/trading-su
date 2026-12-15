@@ -16,8 +16,14 @@ WHITE = (255, 255, 255); GREY = (205, 212, 205)
 
 # ---------- 素材 ----------
 CAP3 = os.environ.get('CAP3', '/tmp/pc/cap3/cap')
+CAP4 = os.environ.get('CAP4', '/tmp/pc/cap4/cap')
 NEW = {'d_pat', 'd_grid', 'd_grid16', 'd_pat_res', 'd_pat_mark'}
-def cdir(n): return CAP3 if n in NEW and (os.path.exists(f'{CAP3}/{n}') or os.path.exists(f'{CAP3}/{n}.jpg')) else CAP
+NEW4 = {'d_chart', 'd_theme', 'd_ict', 'd_chart_light', 'd_chart_dark'}
+CAP5 = os.environ.get('CAP5', '/tmp/pc/cap5/cap')
+def cdir(n):
+    if n in NEW4: return CAP4
+    if n not in ('d_grid', 'd_grid16', 'd_2330', 'd_us10y') and (os.path.exists(f'{CAP5}/{n}') or os.path.exists(f'{CAP5}/{n}.jpg')): return CAP5
+    return CAP3 if n in NEW and (os.path.exists(f'{CAP3}/{n}') or os.path.exists(f'{CAP3}/{n}.jpg')) else CAP
 class Clip:
     def __init__(self, n):
         self.d = f'{cdir(n)}/{n}'; m = json.load(open(self.d + '/meta.json')); t0 = m[0][1]
@@ -138,7 +144,7 @@ def sky(p):
 def ease_(t): t = cl(t); return t * t * (3 - 2 * t)
 
 BW, BCX = 1200, W - 60 - 600   # 大圖卡片：靠右，左邊留給字
-def show(fr, f, a, b, img, w, cx, cy, ry=0, rx=0, rz=0, drift=.04, sc=1.0):
+def show(fr, f, a, b, img, w, cx, cy, ry=0, rx=0, rz=0, drift=.07, sc=1.0):
     t = seg(f, a, b)
     im, m = mk(img, w)
     quad(fr, im, m, cx, cy, sc * punch(f, a) * (1 + drift * eio(t)), ry=ry * (1 - .4 * eio(t)), rx=rx * (1 - .4 * eio(t)), rz=rz)
@@ -159,7 +165,7 @@ def S_intro(f, a, b, logo_at):
     return fr
 
 def S_kline(f, a, b):
-    fr = bg_day(); src = cat('d_chart', TM['chart'], 1.0, f, a)
+    fr = bg_day(); src = cat('d_chart', TM['chart'], 1.7, f, a)
     im, m = mk(crop(src, CHART), 1380)
     rev = eo(seg(f, a, a + (b - a) * .45)); m2 = m.copy(); cut = int(m.shape[1] * rev); m2[:, cut:] = 0
     tt = eio(seg(f, a, b))
@@ -170,7 +176,7 @@ def S_kline(f, a, b):
 def S_watch(f, a, b):
     fr = bg_day()
     show(fr, f, a, b, crop(still('d_chart_light'), WATCH), 470, W / 2 + 330, H / 2, ry=-14)
-    title(fr, f, a, '觀察清單', '上市・上櫃・美股・加密貨幣', y=H / 2, dark=True)
+    title(fr, f, a, '觀察清單', '超過一萬種商品', y=H / 2, dark=True)
     flash(fr, f, a); return fr
 
 def S_menu(f, a, b):
@@ -180,29 +186,63 @@ def S_menu(f, a, b):
     title(fr, f, a, '暗色主題', None, y=H / 2, dark=True)
     flash(fr, f, a); return fr
 
-def S_sky(f, a, b, flip):
-    """白天→黑夜：前段淺色圖表卡片上天空變暗，flip 那一拍閃白變暗色圖表。"""
+def sky2(p, sx=380):
+    """左邊太陽落下、月亮升起。p=1 月亮剛好升到頂。"""
+    y = np.linspace(0, 1, H)[:, None]
+    stops = [(0, [255, 200, 120], [255, 240, 215]), (.5, [130, 70, 140], [90, 150, 255]), (1, [40, 18, 10], [60, 36, 18])]
+    if p < .5: A, B, q = stops[0], stops[1], ease_(p / .5)
+    else: A, B, q = stops[1], stops[2], ease_((p - .5) / .5)
+    top = np.array(A[1]) * (1 - q) + np.array(B[1]) * q; bot = np.array(A[2]) * (1 - q) + np.array(B[2]) * q
+    img = (top[None, :] * (1 - y) + bot[None, :] * y)[:, None, :].repeat(W, 1).astype(np.float32)
+    if p > .45:
+        rnd = np.random.RandomState(4); al = ease_((p - .45) / .5)
+        for _ in range(220):
+            x_, y_, b_ = rnd.randint(0, W), rnd.randint(0, int(H * .8)), rnd.rand()
+            if b_ * al > .3: cv2.circle(img, (x_, y_), 1 + int(b_ * 2), (255, 245, 235), -1, cv2.LINE_AA)
+    sy = 330 + ease_(min(1, p * 1.25)) * 1000
+    g = np.zeros((H, W, 3), np.float32); cv2.circle(g, (sx, int(sy)), 190, (40, 170, 255), -1); g = cv2.GaussianBlur(g, (0, 0), 70)
+    img += g * (1 - p) * 1.2
+    cv2.circle(img, (sx, int(sy)), 95, (120, 225, 255), -1, cv2.LINE_AA)
+    my = 1330 - ease_(cl((p - .2) / .8)) * 1000
+    mo = np.zeros((H, W, 3), np.float32); cv2.circle(mo, (sx, int(my)), 130, (255, 230, 200), -1); mo = cv2.GaussianBlur(mo, (0, 0), 55)
+    img += mo * .6 * p
+    cv2.circle(img, (sx, int(my)), 82, (235, 245, 250), -1, cv2.LINE_AA)
+    cv2.circle(img, (sx + 34, int(my) - 24), 76, tuple(float(v) for v in top * .65 + bot * .35), -1, cv2.LINE_AA)
+    return np.clip(img, 0, 255).astype(np.uint8)
+
+def S_theme(f, a, b, flip):
+    """不寫字：鏡頭推到 SU 選單的暗色開關，太陽落下、月亮升起，月亮到頂那一拍按下去變暗。"""
+    tc0, tcl, tce = TM['th0'], TM['th_click'], TM['th_end']
     if f < flip:
-        p = seg(f, a, flip) * .62
-        fr = sky(p)
-        im, m = mk(crop(still('d_chart_light'), FULL), BW)
-        quad(fr, im, m, BCX, H / 2, lerp(.95, 1.0, seg(f, a, flip)), ry=-6, rx=4, op=lerp(1, .55, seg(f, a, flip)))
-        return fr
-    p = .62 + .38 * eo(seg(f, flip, b))
-    fr = cv2.addWeighted(sky(min(1, p)), 1 - eo(seg(f, flip, b)) * .8, bg_dark(), eo(seg(f, flip, b)) * .8, 0)
-    im, m = mk(crop(still('d_chart_dark'), FULL), BW)
-    quad(fr, im, m, BCX, H / 2, lerp(1.08, 1.0, eo(seg(f, flip, flip + 10))), ry=-6, rx=4)
-    title(fr, f, flip + 2, '暗色主題', '白天、黑夜都能用', y=H / 2)
-    flash(fr, f, flip, .9)
-    if f - flip < 8:
-        sh = (1 - (f - flip) / 8) * 18; M = np.float32([[1, 0, (np.random.rand() - .5) * sh], [0, 1, (np.random.rand() - .5) * sh]])
-        fr = cv2.warpAffine(fr, M, (W, H), borderMode=cv2.BORDER_REFLECT)
+        tc = lerp(tc0, tcl, (f - a) / (flip - a))
+        p = (f - a) / (flip - a)
+        z = eio(seg(f, a + (flip - a) * .2, a + (flip - a) * .7))
+    else:
+        tc = min(tce, tcl + (f - flip) / FPS)
+        p = 1.0
+        z = 1 - eio(seg(f, flip + 6, b))
+    fr = sky2(p)
+    if f >= flip:
+        k = eo(seg(f, flip + 4, b)) * .75
+        fr = cv2.addWeighted(fr, 1 - k, bg_dark(), k, 0)
+    bx = [lerp(u, v, z) for u, v in zip(FULL, TM['th_box'])]
+    src = clip('d_theme').at(tc)
+    im, m = mk(crop(src, bx), 1180)
+    quad(fr, im, m, W - 80 - 590, H / 2, punch(f, a), ry=-7, rx=3)
+    if f >= flip:
+        flash(fr, f, flip, .8)
+        if f - flip < 8:
+            sh = (1 - (f - flip) / 8) * 16; M = np.float32([[1, 0, (np.random.rand() - .5) * sh], [0, 1, (np.random.rand() - .5) * sh]])
+            fr = cv2.warpAffine(fr, M, (W, H), borderMode=cv2.BORDER_REFLECT)
     return fr
 
 def S_ict(f, a, b):
-    fr = bg_dark(); src = cat('d_ict', TM['ict'], .8, f, a)
-    show(fr, f, a, b, crop(src, ICT), BW, BCX, H / 2, ry=-10, rx=4)
-    title(fr, f, a, 'ICT 中期高點', '短、中、長期高低點自動標記', y=H / 2)
+    """ICT 市場結構：拉近看。"""
+    fr = bg_dark(); t = seg(f, a, b)
+    src = clip('d_ict').at(lerp(TM['ict'], TM['ict1'], t))
+    bx = [lerp(p, q, eio(t)) for p, q in zip(TM['ict_box0'], TM['ict_box1'])]
+    show(fr, f, a, b, crop(src, bx), BW, BCX, H / 2, ry=-8, rx=3, drift=.06)
+    title(fr, f, a, 'ICT 市場結構', '高低點、結構自動標記', y=H / 2)
     flash(fr, f, a); return fr
 
 def S_draw(f, a, b, t0, speed, sub):
@@ -213,24 +253,64 @@ def S_draw(f, a, b, t0, speed, sub):
 
 _YY, _XX = np.mgrid[0:H, 0:W].astype(np.float32)
 _DG = (_XX / W + (H - _YY) / H) / 2   # 左下 0 → 右上 1
+GX0, GY0, GX1, GY1 = 50, 45, 1571, 1042   # 16 格圖表區（CSS）
+def _cam_H(C, yaw, pitch, fo, s):
+    d = np.array([np.cos(pitch) * np.cos(yaw), np.cos(pitch) * np.sin(yaw), -np.sin(pitch)])
+    r = np.cross(d, [0, 0, 1.]); r /= np.linalg.norm(r)
+    dn = np.cross(d, r)
+    r = -r                      # 平面座標是左手系，左右翻回來
+    R = np.stack([r, dn, d])
+    M = np.stack([R[:, 0], R[:, 1], -R @ C], 1)
+    K = np.array([[fo, 0, W / 2], [0, fo, H / 2], [0, 0, 1.]])
+    return K @ M @ np.diag([1 / s, 1 / s, 1]), r, dn, d
+
+def _pose(u):
+    """u 0→1 的鏡頭位置（世界座標：圖表平面 z=0，單位 CSS px）。"""
+    bl = np.array([GX0 + 60., GY1 - 30.]); tr = np.array([GX1 - 120., GY0 + 80.])
+    diag = np.arctan2(tr[1] - bl[1], tr[0] - bl[0])
+    if u < .15:      # 貼近左下，很低
+        q = u / .15; p = bl + (tr - bl) * .03 * q; z = 34; pit = .42; yaw = diag; fo = 900
+    elif u < .6:     # 貼著表面斜斜飛到右上
+        q = eio((u - .15) / .45); p = bl + (tr - bl) * lerp(.03, .92, q); z = lerp(34, 60, q); pit = .42; yaw = diag; fo = 900
+    elif u < .8:     # 往上升、拉遠
+        q = eio((u - .6) / .2)
+        p0 = bl + (tr - bl) * .92; p1 = np.array([960., 1500.])
+        p = p0 + (p1 - p0) * q; z = lerp(60, 1150, q); pit = lerp(.42, .95, q); yaw = lerp(diag, -np.pi / 2, q); fo = lerp(900, 1250, q)
+    else:            # 斜斜看全部，慢慢推一點
+        q = eo((u - .8) / .2)
+        p = np.array([960., lerp(1500, 1420, q)]); z = lerp(1150, 1100, q); pit = .95; yaw = -np.pi / 2; fo = 1250
+    return np.array([p[0], p[1], z]), yaw, pit, fo
+
+_XX2, _YY2 = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
 def S_grid(f, a, b):
-    """16 圖：全畫面，從左下刷到右上出現。"""
-    fr = bg_dark(True); t = seg(f, a, b)
-    src = clip('d_grid').at(TM['grid0'] + (f - a) / FPS)
-    gw = 1720; gh = int(gw * 1080 / 1920)
-    im = cv2.resize(crop(src, FULL), (gw, gh), interpolation=cv2.INTER_AREA)
-    cv2.rectangle(im, (0, 0), (gw - 1, gh - 1), (60, 70, 60), 2, cv2.LINE_AA)
-    x0 = (W - gw) // 2; y0 = H - gh - 22
-    can = fr.copy(); can[y0:y0 + gh, x0:x0 + gw] = im
-    p = eio(seg(f, a, a + (b - a) * .45)) * 1.12
-    m = np.clip((p - _DG) / .04, 0, 1)[..., None]
-    fr = (can * m + fr * (1 - m)).astype(np.uint8)
-    if 0 < p < 1.1:
-        e = np.exp(-((_DG - p) / .012) ** 2)[..., None] * 1.0
-        glow = np.array([150, 255, 170], np.float32)
-        fr = np.clip(fr + e * glow, 0, 255).astype(np.uint8)
-    ctitle(fr, f, a + 2, '16 圖同屏', None, y=52)
-    return fr
+    """16 圖：鏡頭幾乎貼著圖表，從左下斜斜飛到右上，升起來斜看全部，再一道光掃過。"""
+    fr = bg_dark(True).astype(np.float32)
+    tex = clip('d_grid').at(TM['grid0'] + (f - a) / FPS)
+    s = tex.shape[1] / 1920
+    n = b - a; u0 = (f - a) / n
+    if u0 > .8:      # 光從左下掃到右上
+        q = (u0 - .8) / .2
+        th, tw = tex.shape[:2]
+        yy, xx = np.mgrid[0:th:8, 0:tw:8].astype(np.float32)
+        dg = (xx / tw + (th - yy) / th) / 2
+        band = np.exp(-((dg - lerp(-.1, 1.1, q)) / .06) ** 2)
+        band = cv2.resize(band, (tw, th))[..., None]
+        tex = np.clip(tex + band * np.array([60, 110, 40.]), 0, 255).astype(np.uint8)
+    subs = np.linspace(-.3, .3, 5) if .15 < u0 < .8 else [0]
+    acc = np.zeros((H, W, 3), np.float32); aacc = np.zeros((H, W, 1), np.float32)
+    for dd in subs:
+        C, yaw, pit, fo = _pose(cl((f - a + dd) / n))
+        Hm, r, dn, d = _cam_H(C, yaw, pit, fo, s)
+        im = cv2.warpPerspective(tex, Hm, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        dz = r[2] * (_XX2 - W / 2) / fo + dn[2] * (_YY2 - H / 2) / fo + d[2]
+        al = cv2.warpPerspective(np.full(tex.shape[:2], 255, np.uint8), Hm, (W, H))[..., None] / 255.0
+        al = al * (dz < -1e-3)[..., None]
+        acc += im * al; aacc += al
+    al = aacc / len(subs)
+    img = acc / np.maximum(aacc, 1e-6)
+    out = (img * al + fr * (1 - al)).astype(np.uint8)
+    if u0 > .8: ctitle(out, f, int(a + n * .8), '16 圖同屏', None, y=52)
+    return out
 
 def S_search(f, a, b, t0, speed):
     fr = bg_dark(); src = cat('d_search', t0, speed, f, a)
@@ -246,9 +326,9 @@ def S_pat(f, a, b, t0, speed, box, w=820, sub='畫一筆，找出相似走勢', 
 
 def S_pick(f, a, b):
     fr = bg_dark(); h = (a + b) // 2
-    if f < h: src = clip('d_pick').at(TM['pick0'] + (f - a) / FPS * 1.2); s = a
-    else: src = clip('d_pick').at(TM['tab_trad'] + (f - h) / FPS * 1.0); s = h
-    show(fr, f, s, b, crop(src, TM['box_pick']), 820, W / 2 + 330, H / 2, ry=-12, rx=3)
+    if f < h: src = clip('d_pick').at(TM['pick0'] + (f - a) / FPS * 1.2); s = a; bx = TM['box_pick0']
+    else: src = clip('d_pick').at(TM['pick1'] + (f - h) / FPS * 1.0); s = h; bx = TM['box_pick']
+    show(fr, f, s, b, crop(src, bx), 820, W / 2 + 330, H / 2, ry=-12, rx=3)
     label(fr, f, a, '不用畫也可以', '直接選型態', y=H / 2)
     flash(fr, f, s); return fr
 
@@ -259,7 +339,7 @@ def S_tabs(f, a, b, n=3):
     nm, t0, big, box = L[i]
     src = clip(nm).at(t0 + (f - s) / FPS * .5)
     im, m = mk(crop(src, box), 820)
-    quad(fr, im, m, W / 2 + 330, H / 2, punch(f, s), ry=-12, rx=3)
+    quad(fr, im, m, W / 2 + 330, H / 2, punch(f, s) * (1 + .07 * eio(seg(f, s, s + seglen))), ry=-12 * (1 - .3 * seg(f, s, s + seglen)), rx=3)
     label(fr, f, s, '三種型態庫', big, y=H / 2)
     flash(fr, f, s); return fr
 
@@ -289,38 +369,36 @@ def S_end(f, a, b):
 
 if which == 'ig':
     SC = [(0, 4, lambda f, a, b: S_intro(f, a, b, bf(2))),
-          (4, 8, S_kline), (8, 12, S_watch), (12, 14.6, S_menu),
-          (14.6, 18, lambda f, a, b: S_sky(f, a, b, bf(16))),
-          (18, 22, S_ict),
-          (22, 24, lambda f, a, b: S_draw(f, a, b, TM['fib0'], TM['fibv'], '費波那契・趨勢線')),
-          (24, 26, lambda f, a, b: S_draw(f, a, b, TM['long0'], TM['longv'], '多空部位')),
-          (26, 30, S_grid),
-          (30, 32, lambda f, a, b: S_search(f, a, b, TM['srch0'], TM['srchv'])),
-          (32, 36, lambda f, a, b: S_pat(f, a, b, TM['draw0'], TM['drawv_ig'], TM['box_draw'])),
-          (36, 39, lambda f, a, b: S_pat(f, a, b, TM['res0'], .8, TM['box_res'], 760, '依相似度排序')),
-          (39, 42, S_pick),
-          (42, 46, S_tabs),
-          (46, 48, lambda f, a, b: S_mark(f, a, b, 'd_harm', TM['mark_harm'])),
-          (48, 50, lambda f, a, b: S_mark(f, a, b, 'd_pat', TM['mark_pat'])),
-          (50, 52, lambda f, a, b: S_still(f, a, b, 'd_2330', CHART, 0, '台股 2330')),
-          (52, 54, lambda f, a, b: S_still(f, a, b, 'd_us10y', CHART, 0, '美債殖利率')),
-          (54, 60, S_end)]
+          (4, 7, S_kline), (7, 10, S_watch),
+          (10, 18, lambda f, a, b: S_theme(f, a, b, bf(16))),
+          (18, 21, S_ict),
+          (21, 22.25, lambda f, a, b: S_draw(f, a, b, TM['fib0'], TM['fibv'] * 1.4, '費波那契・趨勢線')),
+          (22.25, 23.5, lambda f, a, b: S_draw(f, a, b, TM['long0'], TM['longv'] * 1.4, '多空部位')),
+          (23.5, 31.5, S_grid),
+          (31.5, 33, lambda f, a, b: S_search(f, a, b, TM['srch0'], TM['srchv'] * 1.3)),
+          (33, 36.5, lambda f, a, b: S_pat(f, a, b, TM['draw0'], TM['drawv_ig'] * 1.15, TM['box_draw'])),
+          (36.5, 38.5, lambda f, a, b: S_pat(f, a, b, TM['res0'], .8, TM['box_res'], 760, '依相似度排序')),
+          (38.5, 41, S_pick),
+          (41, 45, S_tabs),
+          (45, 48, lambda f, a, b: S_mark(f, a, b, 'd_pick', TM['mark_pick'])),
+          (48, 50, lambda f, a, b: S_still(f, a, b, 'd_2330', CHART, 0, '台股 2330')),
+          (50, 52, lambda f, a, b: S_still(f, a, b, 'd_us10y', CHART, 0, '美債殖利率')),
+          (52, 60, S_end)]
 else:
     SC = [(0, 4, lambda f, a, b: S_intro(f, a, b, bf(2))),
-          (4, 7, S_kline), (7, 9, S_watch), (9, 11, S_menu),
-          (11, 15, lambda f, a, b: S_sky(f, a, b, bf(13))),
-          (15, 18, S_ict),
-          (18, 19.5, lambda f, a, b: S_draw(f, a, b, TM['fib0'], TM['fibv'] * 1.3, '費波那契・趨勢線')),
-          (19.5, 21, lambda f, a, b: S_draw(f, a, b, TM['long0'], TM['longv'] * 1.3, '多空部位')),
-          (21, 24, S_grid),
-          (24, 26, lambda f, a, b: S_search(f, a, b, TM['srch0'], TM['srchv'] * 1.4)),
-          (26, 29, lambda f, a, b: S_pat(f, a, b, TM['draw0'], TM['drawv_dy'], TM['box_draw'])),
-          (29, 31, lambda f, a, b: S_pat(f, a, b, TM['res0'], .8, TM['box_res'], 760, '依相似度排序')),
-          (31, 33, S_pick),
-          (33, 36, S_tabs),
-          (36, 37.5, lambda f, a, b: S_mark(f, a, b, 'd_harm', TM['mark_harm'])),
-          (37.5, 39, lambda f, a, b: S_mark(f, a, b, 'd_pat', TM['mark_pat'])),
-          (39, 44, S_end)]
+          (4, 7, S_kline), (7, 9, S_watch),
+          (9, 15, lambda f, a, b: S_theme(f, a, b, bf(13))),
+          (15, 17, S_ict),
+          (17, 18, lambda f, a, b: S_draw(f, a, b, TM['fib0'], TM['fibv'] * 1.6, '費波那契・趨勢線')),
+          (18, 19, lambda f, a, b: S_draw(f, a, b, TM['long0'], TM['longv'] * 1.6, '多空部位')),
+          (19, 25, S_grid),
+          (25, 26.5, lambda f, a, b: S_search(f, a, b, TM['srch0'], TM['srchv'] * 1.4)),
+          (26.5, 29, lambda f, a, b: S_pat(f, a, b, TM['draw0'], TM['drawv_dy'] * 1.2, TM['box_draw'])),
+          (29, 30.5, lambda f, a, b: S_pat(f, a, b, TM['res0'], .8, TM['box_res'], 760, '依相似度排序')),
+          (30.5, 32.5, S_pick),
+          (32.5, 35.5, S_tabs),
+          (35.5, 37.5, lambda f, a, b: S_mark(f, a, b, 'd_pick', TM['mark_pick'])),
+          (37.5, 44, S_end)]
 
 def frame(f):
     np.random.seed(f)
@@ -334,6 +412,14 @@ if __name__ == '__main__':
         for x in sys.argv[3:]:
             cv2.imwrite(f'/tmp/pc/L{which}_{x}.jpg', cv2.resize(frame(bf(float(x))), (960, 540)))
         sys.exit()
+    if len(sys.argv) > 3 and sys.argv[2] == 'sample':
+        n0 = bf(float(sys.argv[4])) if len(sys.argv) > 4 else 0
+        n1 = bf(float(sys.argv[3])); dst = f'{out}/sample-{which}.mp4'
+        p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                              '-ss', f'{n0 / FPS:.3f}', '-i', AUD, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p',
+                              '-c:a', 'aac', '-b:a', '256k', '-af', f'afade=t=out:st={(n1 - n0) / FPS - 0.4:.2f}:d=0.4', '-shortest', '-movflags', '+faststart', dst], stdin=subprocess.PIPE)
+        for i in range(n0, n1): p.stdin.write(frame(i).tobytes())
+        p.stdin.close(); p.wait(); print(dst); sys.exit()
     if len(sys.argv) > 2 and sys.argv[2] == 'check':
         bad = []; CHK[0] = True
         for i in range(0, NF, 4):
