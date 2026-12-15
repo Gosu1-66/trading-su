@@ -1,0 +1,839 @@
+{
+ "zoom": [
+  268,
+  509,
+  401.78,
+  503,
+  500
+ ],
+ "found": [
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "2h",
+   "L": 30,
+   "k": "OKX|P|MON-USDT-SWAP",
+   "n": "杯柄",
+   "s": 0.939,
+   "brk": 0.14,
+   "grp": "傳統",
+   "idx": 0,
+   "nm": "MONUSDT.P"
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "2h",
+   "L": 30,
+   "k": "BINANCE|S|MONUSDT",
+   "n": "杯柄",
+   "s": 0.939,
+   "brk": 0.14,
+   "grp": "傳統",
+   "idx": 0,
+   "nm": "MONUSDT"
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "1h",
+   "L": 60,
+   "k": "OKX|P|MON-USDT-SWAP",
+   "n": "杯柄",
+   "s": 0.9,
+   "brk": 0.15
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "1h",
+   "L": 60,
+   "k": "BINANCE|S|MONUSDT",
+   "n": "杯柄",
+   "s": 0.9,
+   "brk": 0.14
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "1d",
+   "L": 30,
+   "k": "BINGX|P|NCFXUSD2JPY-USDT",
+   "n": "杯柄",
+   "s": 0.878,
+   "brk": 0.12
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "4h",
+   "L": 30,
+   "k": "OKX|P|BNB-USDT-SWAP",
+   "n": "ICT 2022 模型（空）",
+   "s": 0.864,
+   "brk": 0.34,
+   "grp": "SMC",
+   "idx": 0,
+   "nm": "BNBUSDT.P"
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "4h",
+   "L": 30,
+   "k": "BINANCE|S|BNBUSDT",
+   "n": "ICT 2022 模型（空）",
+   "s": 0.863,
+   "brk": 0.35,
+   "grp": "SMC",
+   "idx": 0,
+   "nm": "BNBUSDT"
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "4h",
+   "L": 30,
+   "k": "BITGET|P|BNBUSDT",
+   "n": "ICT 2022 模型（空）",
+   "s": 0.862,
+   "brk": 0.35,
+   "grp": "SMC",
+   "idx": 0,
+   "nm": "BNBUSDT.P"
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "4h",
+   "L": 30,
+   "k": "BINGX|P|BNB-USDT",
+   "n": "ICT 2022 模型（空）",
+   "s": 0.861,
+   "brk": 0.36,
+   "grp": "SMC",
+   "idx": 0,
+   "nm": "BNBUSDT.P"
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "2h",
+   "L": 60,
+   "k": "OKX|P|BNB-USDT-SWAP",
+   "n": "ICT 2022 模型（空）",
+   "s": 0.849,
+   "brk": 0.34
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "2h",
+   "L": 60,
+   "k": "OKX|P|GRAM-USDT-SWAP",
+   "n": "ICT 2022 模型（空）",
+   "s": 0.848,
+   "brk": 0.1
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "2h",
+   "L": 60,
+   "k": "BINANCE|S|GRAMUSDT",
+   "n": "ICT 2022 模型（空）",
+   "s": 0.848,
+   "brk": 0.15
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "2h",
+   "L": 60,
+   "k": "BINGX|P|BNB-USDT",
+   "n": "ICT 2022 模型（空）",
+   "s": 0.847,
+   "brk": 0.36
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "2h",
+   "L": 60,
+   "k": "BITGET|P|BNBUSDT",
+   "n": "ICT 2022 模型（空）",
+   "s": 0.847,
+   "brk": 0.35
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "2h",
+   "L": 60,
+   "k": "BINANCE|S|BNBUSDT",
+   "n": "ICT 2022 模型（空）",
+   "s": 0.847,
+   "brk": 0.35
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "4h",
+   "L": 60,
+   "k": "BINANCE|S|RENDERUSDT",
+   "n": "頭肩頂",
+   "s": 0.846,
+   "brk": 0.34,
+   "grp": "傳統",
+   "idx": 0,
+   "nm": "RENDERUSDT"
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "4h",
+   "L": 60,
+   "k": "BINANCE|S|MSTRBUSDT",
+   "n": "頭肩頂",
+   "s": 0.841,
+   "brk": 0.2
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "4h",
+   "L": 60,
+   "k": "BITGET|P|MSTRUSDT",
+   "n": "頭肩頂",
+   "s": 0.838,
+   "brk": 0.21
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "1h",
+   "L": 120,
+   "k": "OKX|P|GRAM-USDT-SWAP",
+   "n": "ICT 2022 模型（空）",
+   "s": 0.836,
+   "brk": 0.1
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "4h",
+   "L": 30,
+   "k": "OKX|P|GRAM-USDT-SWAP",
+   "n": "ICT 2022 模型（空）",
+   "s": 0.836,
+   "brk": 0.1
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "1h",
+   "L": 120,
+   "k": "BINANCE|S|GRAMUSDT",
+   "n": "ICT 2022 模型（空）",
+   "s": 0.836,
+   "brk": 0.15
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "4h",
+   "L": 30,
+   "k": "BINANCE|S|GRAMUSDT",
+   "n": "ICT 2022 模型（空）",
+   "s": 0.836,
+   "brk": 0.15
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "12h",
+   "L": 30,
+   "k": "BITGET|P|SAPIENUSDT",
+   "n": "杯柄",
+   "s": 0.834,
+   "brk": 0.1
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "2h",
+   "L": 30,
+   "k": "OKX|P|LIT-USDT-SWAP",
+   "n": "雙頂 M頭",
+   "s": 0.833,
+   "brk": 0.63,
+   "grp": "傳統",
+   "idx": -1,
+   "nm": "LITUSDT.P"
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "2h",
+   "L": 120,
+   "k": "BINANCE|S|MSTRBUSDT",
+   "n": "頭肩頂",
+   "s": 0.832,
+   "brk": 0.2
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "1h",
+   "L": 120,
+   "k": "BITGET|P|ACTUSDT",
+   "n": "獨角獸模型（空）",
+   "s": 0.83,
+   "brk": 0.15
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "2h",
+   "L": 120,
+   "k": "BITGET|P|MSTRUSDT",
+   "n": "頭肩頂",
+   "s": 0.83,
+   "brk": 0.21
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "1h",
+   "L": 120,
+   "k": "OKX|P|ACT-USDT-SWAP",
+   "n": "獨角獸模型（空）",
+   "s": 0.83,
+   "brk": 0.15
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "1h",
+   "L": 120,
+   "k": "BINANCE|S|ACTUSDT",
+   "n": "獨角獸模型（空）",
+   "s": 0.83,
+   "brk": 0.16
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "4h",
+   "L": 60,
+   "k": "BINANCE|S|ASTERUSDT",
+   "n": "三重頂",
+   "s": 0.83,
+   "brk": 0.15
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "2h",
+   "L": 120,
+   "k": "OKX|P|MSTR-USDT-SWAP",
+   "n": "頭肩頂",
+   "s": 0.829,
+   "brk": 0.2
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "2h",
+   "L": 30,
+   "k": "BITGET|P|HYPEUSDT",
+   "n": "雙頂 M頭",
+   "s": 0.827,
+   "brk": 0.22
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "2h",
+   "L": 60,
+   "k": "OKX|P|ACT-USDT-SWAP",
+   "n": "獨角獸模型（空）",
+   "s": 0.826,
+   "brk": 0.15
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "2h",
+   "L": 60,
+   "k": "BINANCE|S|ACTUSDT",
+   "n": "獨角獸模型（空）",
+   "s": 0.826,
+   "brk": 0.16
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "2h",
+   "L": 60,
+   "k": "BITGET|P|ACTUSDT",
+   "n": "獨角獸模型（空）",
+   "s": 0.825,
+   "brk": 0.15
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "2h",
+   "L": 30,
+   "k": "OKX|P|HYPE-USDT-SWAP",
+   "n": "雙頂 M頭",
+   "s": 0.825,
+   "brk": 0.22
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "4h",
+   "L": 60,
+   "k": "BITGET|P|ONDOUSDT",
+   "n": "獨角獸模型（空）",
+   "s": 0.824,
+   "brk": 0.29
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "4h",
+   "L": 60,
+   "k": "OKX|P|ONDO-USDT-SWAP",
+   "n": "獨角獸模型（空）",
+   "s": 0.824,
+   "brk": 0.29
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "4h",
+   "L": 60,
+   "k": "BINANCE|S|ONDOUSDT",
+   "n": "獨角獸模型（空）",
+   "s": 0.824,
+   "brk": 0.29
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "4h",
+   "L": 60,
+   "k": "BINGX|P|ONDO-USDT",
+   "n": "獨角獸模型（空）",
+   "s": 0.822,
+   "brk": 0.28
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "4h",
+   "L": 60,
+   "k": "BITGET|P|SUIUSDT",
+   "n": "三重頂",
+   "s": 0.822,
+   "brk": 0.23
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "2h",
+   "L": 30,
+   "k": "BINANCE|S|HYPEUSDT",
+   "n": "雙頂 M頭",
+   "s": 0.822,
+   "brk": 0.22
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "2h",
+   "L": 30,
+   "k": "BINGX|P|HYPE-USDT",
+   "n": "雙頂 M頭",
+   "s": 0.821,
+   "brk": 0.21
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "2h",
+   "L": 30,
+   "k": "BINGX|P|UNI-USDT",
+   "n": "雙頂 M頭",
+   "s": 0.821,
+   "brk": 0.42
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "4h",
+   "L": 60,
+   "k": "BINGX|P|SUI-USDT",
+   "n": "三重頂",
+   "s": 0.821,
+   "brk": 0.23
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "4h",
+   "L": 60,
+   "k": "BINANCE|S|SUIUSDT",
+   "n": "三重頂",
+   "s": 0.821,
+   "brk": 0.23
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "1h",
+   "L": 60,
+   "k": "BINGX|P|UNI-USDT",
+   "n": "雙頂 M頭",
+   "s": 0.818,
+   "brk": 0.42
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "4h",
+   "L": 30,
+   "k": "BINGX|P|NCFXUSD2JPY-USDT",
+   "n": "上升三角",
+   "s": 0.818,
+   "brk": 0.11
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "2h",
+   "L": 120,
+   "k": "BINANCE|S|ASTERUSDT",
+   "n": "三重頂",
+   "s": 0.818,
+   "brk": 0.15
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "1d",
+   "L": 30,
+   "k": "BINANCE|S|JOEUSDT",
+   "n": "雙底 W底",
+   "s": 0.818,
+   "brk": 0.25
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "1h",
+   "L": 120,
+   "k": "OKX|P|BNB-USDT-SWAP",
+   "n": "ICT 2022 模型（空）",
+   "s": 0.816,
+   "brk": 0.34
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "2h",
+   "L": 120,
+   "k": "BINANCE|S|RENDERUSDT",
+   "n": "頭肩頂",
+   "s": 0.816,
+   "brk": 0.34
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "2h",
+   "L": 120,
+   "k": "BITGET|P|CRCLUSDT",
+   "n": "頭肩頂",
+   "s": 0.815,
+   "brk": 0.16
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "4h",
+   "L": 60,
+   "k": "BITGET|P|MSTUUSDT",
+   "n": "頭肩頂",
+   "s": 0.815,
+   "brk": 0.19
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "1d",
+   "L": 30,
+   "k": "OKX|P|SPCX-USDT-SWAP",
+   "n": "雙底 W底",
+   "s": 0.815,
+   "brk": 0.16
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "1d",
+   "L": 30,
+   "k": "BINANCE|S|SPCXBUSDT",
+   "n": "雙底 W底",
+   "s": 0.815,
+   "brk": 0.16
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "1h",
+   "L": 120,
+   "k": "BINGX|P|BNB-USDT",
+   "n": "ICT 2022 模型（空）",
+   "s": 0.814,
+   "brk": 0.36
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "1d",
+   "L": 120,
+   "k": "BINGX|P|NCCO1OILWTI2USD-USDT",
+   "n": "Breaker 破壞塊（空）",
+   "s": 0.814,
+   "brk": 0.11
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "1h",
+   "L": 120,
+   "k": "BITGET|P|BNBUSDT",
+   "n": "ICT 2022 模型（空）",
+   "s": 0.814,
+   "brk": 0.35
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "2h",
+   "L": 120,
+   "k": "OKX|P|CRCL-USDT-SWAP",
+   "n": "頭肩頂",
+   "s": 0.814,
+   "brk": 0.16
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "1d",
+   "L": 120,
+   "k": "OKX|P|CL-USDT-SWAP",
+   "n": "Breaker 破壞塊（空）",
+   "s": 0.814,
+   "brk": 0.11
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "1h",
+   "L": 120,
+   "k": "BINANCE|S|BNBUSDT",
+   "n": "ICT 2022 模型（空）",
+   "s": 0.814,
+   "brk": 0.35
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "2h",
+   "L": 120,
+   "k": "BINANCE|S|CRCLBUSDT",
+   "n": "頭肩頂",
+   "s": 0.814,
+   "brk": 0.16
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "1d",
+   "L": 30,
+   "k": "BINGX|P|NCSKSPCX2USD-USDT",
+   "n": "雙底 W底",
+   "s": 0.813,
+   "brk": 0.15
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "4h",
+   "L": 30,
+   "k": "BITGET|P|ACTUSDT",
+   "n": "獨角獸模型（空）",
+   "s": 0.812,
+   "brk": 0.15
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "12h",
+   "L": 30,
+   "k": "BITGET|P|SPCXUSDT",
+   "n": "杯柄",
+   "s": 0.812,
+   "brk": 0.16
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "4h",
+   "L": 30,
+   "k": "OKX|P|ACT-USDT-SWAP",
+   "n": "獨角獸模型（空）",
+   "s": 0.812,
+   "brk": 0.15
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "4h",
+   "L": 30,
+   "k": "BINANCE|S|ACTUSDT",
+   "n": "獨角獸模型（空）",
+   "s": 0.812,
+   "brk": 0.16
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "4h",
+   "L": 30,
+   "k": "BINANCE|S|EDENUSDT",
+   "n": "杯柄",
+   "s": 0.811,
+   "brk": 0.17
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "4h",
+   "L": 60,
+   "k": "BINGX|P|TURBO-USDT",
+   "n": "雙頂 M頭",
+   "s": 0.809,
+   "brk": 0.41
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "2h",
+   "L": 120,
+   "k": "BITGET|P|MSTUUSDT",
+   "n": "頭肩頂",
+   "s": 0.809,
+   "brk": 0.19
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "2h",
+   "L": 120,
+   "k": "OKX|P|ONDO-USDT-SWAP",
+   "n": "獨角獸模型（空）",
+   "s": 0.809,
+   "brk": 0.29
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "2h",
+   "L": 120,
+   "k": "BINANCE|S|ONDOUSDT",
+   "n": "獨角獸模型（空）",
+   "s": 0.809,
+   "brk": 0.29
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "2h",
+   "L": 120,
+   "k": "BINGX|P|ONDO-USDT",
+   "n": "獨角獸模型（空）",
+   "s": 0.808,
+   "brk": 0.28
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "4h",
+   "L": 30,
+   "k": "BINGX|P|OPENEDEN-USDT",
+   "n": "杯柄",
+   "s": 0.808,
+   "brk": 0.14
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "2h",
+   "L": 120,
+   "k": "BITGET|P|ONDOUSDT",
+   "n": "獨角獸模型（空）",
+   "s": 0.808,
+   "brk": 0.29
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "2h",
+   "L": 120,
+   "k": "BINGX|P|TURBO-USDT",
+   "n": "雙頂 M頭",
+   "s": 0.807,
+   "brk": 0.41
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "4h",
+   "L": 60,
+   "k": "BINGX|P|NCFXUSD2JPY-USDT",
+   "n": "杯柄",
+   "s": 0.807,
+   "brk": 0.1
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "1h",
+   "L": 60,
+   "k": "BITGET|P|HYPEUSDT",
+   "n": "雙頂 M頭",
+   "s": 0.807,
+   "brk": 0.22
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "4h",
+   "L": 30,
+   "k": "OKX|P|EDEN-USDT-SWAP",
+   "n": "杯柄",
+   "s": 0.807,
+   "brk": 0.15
+  }
+ ],
+ "t1": {
+  "base": "OKX|P|BTC-USDT-SWAP",
+  "tf": "2h",
+  "L": 30,
+  "k": "OKX|P|MON-USDT-SWAP",
+  "n": "杯柄",
+  "s": 0.939,
+  "brk": 0.14,
+  "grp": "傳統",
+  "idx": 0,
+  "nm": "MONUSDT.P"
+ },
+ "t2": {
+  "base": "BINANCE|S|BTCUSDT",
+  "tf": "2h",
+  "L": 30,
+  "k": "BINANCE|S|MONUSDT",
+  "n": "杯柄",
+  "s": 0.939,
+  "brk": 0.14,
+  "grp": "傳統",
+  "idx": 0,
+  "nm": "MONUSDT"
+ },
+ "t4": {
+  "base": "BINANCE|S|BTCUSDT",
+  "tf": "4h",
+  "L": 60,
+  "k": "BINANCE|S|RENDERUSDT",
+  "n": "頭肩頂",
+  "s": 0.846,
+  "brk": 0.34,
+  "grp": "傳統",
+  "idx": 0,
+  "nm": "RENDERUSDT"
+ },
+ "s5": {
+  "base": "BINGX|P|BTC-USDT",
+  "tf": "4h",
+  "L": 30,
+  "k": "BINGX|P|BNB-USDT",
+  "n": "ICT 2022 模型（空）",
+  "s": 0.861,
+  "brk": 0.36,
+  "grp": "SMC",
+  "idx": 0,
+  "nm": "BNBUSDT.P"
+ },
+ "s6": {
+  "base": "BINANCE|S|BTCUSDT",
+  "tf": "4h",
+  "L": 30,
+  "k": "BINANCE|S|BNBUSDT",
+  "n": "ICT 2022 模型（空）",
+  "s": 0.863,
+  "brk": 0.35,
+  "grp": "SMC",
+  "idx": 0,
+  "nm": "BNBUSDT"
+ },
+ "s7": {
+  "base": "BITGET|P|BTCUSDT",
+  "tf": "4h",
+  "L": 30,
+  "k": "BITGET|P|BNBUSDT",
+  "n": "ICT 2022 模型（空）",
+  "s": 0.862,
+  "brk": 0.35,
+  "grp": "SMC",
+  "idx": 0,
+  "nm": "BNBUSDT.P"
+ },
+ "s8": {
+  "base": "OKX|P|BTC-USDT-SWAP",
+  "tf": "4h",
+  "L": 30,
+  "k": "OKX|P|BNB-USDT-SWAP",
+  "n": "ICT 2022 模型（空）",
+  "s": 0.864,
+  "brk": 0.34,
+  "grp": "SMC",
+  "idx": 0,
+  "nm": "BNBUSDT.P"
+ }
+}
