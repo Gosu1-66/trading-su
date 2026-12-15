@@ -1,0 +1,20 @@
+name: 數商品數量
+on:
+  push:
+    branches: ['claude/project-thread-p32v07']
+    paths: ['scripts/promo_count.py']
+jobs:
+  cnt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium
+      - run: python scripts/promo_count.py
