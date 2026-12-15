@@ -1,0 +1,54 @@
+rec d_h01
+h01 Gartley 加特利（多） ['GBPUSD.P BingX 比例不符 46%', 'TRXUSDT.P BingX 比例不符 45%']
+  frames 273
+rec d_h02
+h02 Gartley 加特利（空） ['BTWUSDT.P BingX 比例不符 49%', 'USDJPY.P BingX 比例不符 43%']
+  frames 206
+rec d_h03
+h03 蝙蝠 Bat（多） ['GBPUSD.P BingX 比例不符 65%', 'TRXUSDT.P BingX 比例不符 57%']
+  frames 207
+rec d_h04
+h04 蝙蝠 Bat（空） ['BTWUSDT.P BingX 比例不符 67%', 'USDJPY.P BingX 比例不符 57%']
+  frames 199
+rec d_h05
+h05 蝴蝶 Butterfly（多） ['TRXUSDT.P BingX 比例不符 77%', 'EURUSD.P BingX 比例不符 70%']
+  frames 200
+rec d_h06
+h06 蝴蝶 Butterfly（空） ['USDJPY.P BingX 比例不符 70%', 'BTWUSDT.P BingX 比例不符 63%']
+  frames 221
+rec d_h07
+h07 螃蟹 Crab（多） ['GBPUSD.P BingX 比例不符 83%', 'TRXUSDT.P BingX 比例不符 82%']
+  frames 203
+rec d_h08
+h08 螃蟹 Crab（空） ['USDJPY.P BingX 比例不符 78%', 'BTWUSDT.P BingX 比例不符 76%']
+  frames 210
+rec d_h09
+h09 深海螃蟹 Deep Crab（多） ['TRXUSDT.P BingX 比例不符 84%', 'EURUSD.P BingX 比例不符 78%']
+  frames 202
+rec d_h10
+h10 深海螃蟹 Deep Crab（空） ['USDJPY.P BingX 比例不符 76%', 'BTWUSDT.P BingX 比例不符 66%']
+  frames 203
+rec d_h11
+h11 鯊魚 Shark（多） ['TRXUSDT.P BingX 78%', 'NOTUSDT.P BingX 69%']
+  frames 215
+rec d_h12
+h12 鯊魚 Shark（空） ['BTWUSDT.P BingX 67%', 'USDJPY.P BingX 64%']
+  frames 201
+rec d_h13
+h13 Cypher 賽福（多） ['GBPUSD.P BingX 比例不符 22%', 'TRXUSDT.P BingX 比例不符 20%']
+  frames 210
+rec d_h14
+h14 Cypher 賽福（空） ['STRKUSDT.P BingX 比例不符 64%', 'BTWUSDT.P BingX 比例不符 59%']
+  frames 207
+rec d_h15
+h15 三驅 Three Drives（多） ['LTCUSDT.P BingX 91%', 'CFXUSDT.P BingX 90%']
+  frames 204
+rec d_h16
+h16 三驅 Three Drives（空） ['USDJPY.P BingX 75%', 'TSLAUSD.P BingX 26%']
+  frames 217
+rec d_h17
+h17 ABCD（多） ['SOXLUSD.P BingX ✓比例符合 67%', 'NAS100USD.P BingX ✓比例符合 59%']
+  frames 203
+rec d_h18
+h18 ABCD（空） ['USDJPY.P BingX 比例不符 51%', 'TSLAUSD.P BingX 比例不符 41%']
+  frames 212

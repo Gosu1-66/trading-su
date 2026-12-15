@@ -1,0 +1,297 @@
+{
+ "th": "dark",
+ "opts": [
+  [
+   "",
+   "選擇型態…"
+  ],
+  [
+   "0",
+   "Gartley 加特利（多）"
+  ],
+  [
+   "1",
+   "Gartley 加特利（空）"
+  ],
+  [
+   "2",
+   "蝙蝠 Bat（多）"
+  ],
+  [
+   "3",
+   "蝙蝠 Bat（空）"
+  ],
+  [
+   "4",
+   "蝴蝶 Butterfly（多）"
+  ],
+  [
+   "5",
+   "蝴蝶 Butterfly（空）"
+  ],
+  [
+   "6",
+   "螃蟹 Crab（多）"
+  ],
+  [
+   "7",
+   "螃蟹 Crab（空）"
+  ],
+  [
+   "8",
+   "深海螃蟹 Deep Crab（多）"
+  ],
+  [
+   "9",
+   "深海螃蟹 Deep Crab（空）"
+  ],
+  [
+   "10",
+   "鯊魚 Shark（多）"
+  ],
+  [
+   "11",
+   "鯊魚 Shark（空）"
+  ],
+  [
+   "12",
+   "Cypher 賽福（多）"
+  ],
+  [
+   "13",
+   "Cypher 賽福（空）"
+  ],
+  [
+   "14",
+   "三驅 Three Drives（多）"
+  ],
+  [
+   "15",
+   "三驅 Three Drives（空）"
+  ],
+  [
+   "16",
+   "ABCD（多）"
+  ],
+  [
+   "17",
+   "ABCD（空）"
+  ]
+ ],
+ "h01": {
+  "v": "0",
+  "name": "Gartley 加特利（多）",
+  "res": [
+   "GBPUSD.P BingX 比例不符 46%",
+   "TRXUSDT.P BingX 比例不符 45%",
+   "HYPEUSDT.P BingX 比例不符 43%",
+   "1000PEPEUSDT.P BingX 比例不符 39%",
+   "EURUSD.P BingX 比例不符 39%",
+   "BNBUSDT.P BingX 比例不符 37%"
+  ]
+ },
+ "h02": {
+  "v": "1",
+  "name": "Gartley 加特利（空）",
+  "res": [
+   "BTWUSDT.P BingX 比例不符 49%",
+   "USDJPY.P BingX 比例不符 43%",
+   "STRKUSDT.P BingX 比例不符 30%",
+   "OPENEDENUSDT.P BingX 比例不符 11%",
+   "SPCXUSD.P BingX 比例不符 10%",
+   "ANTHROPICUSD.P BingX 比例不符 7%"
+  ]
+ },
+ "h03": {
+  "v": "2",
+  "name": "蝙蝠 Bat（多）",
+  "res": [
+   "GBPUSD.P BingX 比例不符 65%",
+   "TRXUSDT.P BingX 比例不符 57%",
+   "EURUSD.P BingX 比例不符 55%",
+   "1000PEPEUSDT.P BingX 比例不符 52%",
+   "BNBUSDT.P BingX 比例不符 49%",
+   "BTCUSDT.P BingX 比例不符 48%"
+  ]
+ },
+ "h04": {
+  "v": "3",
+  "name": "蝙蝠 Bat（空）",
+  "res": [
+   "BTWUSDT.P BingX 比例不符 67%",
+   "USDJPY.P BingX 比例不符 57%",
+   "STRKUSDT.P BingX 比例不符 34%",
+   "OPENEDENUSDT.P BingX 比例不符 25%",
+   "ANTHROPICUSD.P BingX 比例不符 18%",
+   "SPCXUSD.P BingX 比例不符 12%"
+  ]
+ },
+ "h05": {
+  "v": "4",
+  "name": "蝴蝶 Butterfly（多）",
+  "res": [
+   "TRXUSDT.P BingX 比例不符 77%",
+   "EURUSD.P BingX 比例不符 70%",
+   "GBPUSD.P BingX 比例不符 69%",
+   "BTCUSDT.P BingX 比例不符 69%",
+   "BNBUSDT.P BingX 比例不符 69%",
+   "XRPUSDT.P BingX 比例不符 67%"
+  ]
+ },
+ "h06": {
+  "v": "5",
+  "name": "蝴蝶 Butterfly（空）",
+  "res": [
+   "USDJPY.P BingX 比例不符 70%",
+   "BTWUSDT.P BingX 比例不符 63%",
+   "OPENEDENUSDT.P BingX 比例不符 27%",
+   "STRKUSDT.P BingX 比例不符 8%",
+   "TSLAUSD.P BingX 比例不符 0%",
+   "ANTHROPICUSD.P BingX 比例不符 0%"
+  ]
+ },
+ "h07": {
+  "v": "6",
+  "name": "螃蟹 Crab（多）",
+  "res": [
+   "GBPUSD.P BingX 比例不符 83%",
+   "TRXUSDT.P BingX 比例不符 82%",
+   "EURUSD.P BingX 比例不符 80%",
+   "BTCUSDT.P BingX 比例不符 75%",
+   "BNBUSDT.P BingX 比例不符 75%",
+   "NOTUSDT.P BingX 比例不符 71%"
+  ]
+ },
+ "h08": {
+  "v": "7",
+  "name": "螃蟹 Crab（空）",
+  "res": [
+   "USDJPY.P BingX 比例不符 78%",
+   "BTWUSDT.P BingX 比例不符 76%",
+   "OPENEDENUSDT.P BingX 比例不符 38%",
+   "STRKUSDT.P BingX 比例不符 11%",
+   "ANTHROPICUSD.P BingX 比例不符 5%",
+   "TSLAUSD.P BingX 比例不符 0%"
+  ]
+ },
+ "h09": {
+  "v": "8",
+  "name": "深海螃蟹 Deep Crab（多）",
+  "res": [
+   "TRXUSDT.P BingX 比例不符 84%",
+   "EURUSD.P BingX 比例不符 78%",
+   "BTCUSDT.P BingX 比例不符 77%",
+   "BNBUSDT.P BingX 比例不符 77%",
+   "NOTUSDT.P BingX 比例不符 76%",
+   "XRPUSDT.P BingX 比例不符 75%"
+  ]
+ },
+ "h10": {
+  "v": "9",
+  "name": "深海螃蟹 Deep Crab（空）",
+  "res": [
+   "USDJPY.P BingX 比例不符 76%",
+   "BTWUSDT.P BingX 比例不符 66%",
+   "OPENEDENUSDT.P BingX 比例不符 32%",
+   "STRKUSDT.P BingX 比例不符 0%",
+   "TSLAUSD.P BingX 比例不符 0%",
+   "ANTHROPICUSD.P BingX 比例不符 0%"
+  ]
+ },
+ "h11": {
+  "v": "10",
+  "name": "鯊魚 Shark（多）",
+  "res": [
+   "TRXUSDT.P BingX 78%",
+   "NOTUSDT.P BingX 69%",
+   "BTCUSDT.P BingX 66%",
+   "EURUSD.P BingX 65%",
+   "ATOMUSDT.P BingX 65%",
+   "PENDLEUSDT.P BingX 65%"
+  ]
+ },
+ "h12": {
+  "v": "11",
+  "name": "鯊魚 Shark（空）",
+  "res": [
+   "BTWUSDT.P BingX 67%",
+   "USDJPY.P BingX 64%",
+   "OPENEDENUSDT.P BingX 35%",
+   "STRKUSDT.P BingX 7%",
+   "TSLAUSD.P BingX 4%",
+   "ANTHROPICUSD.P BingX 3%"
+  ]
+ },
+ "h13": {
+  "v": "12",
+  "name": "Cypher 賽福（多）",
+  "res": [
+   "GBPUSD.P BingX 比例不符 22%",
+   "TRXUSDT.P BingX 比例不符 20%",
+   "EURUSD.P BingX 比例不符 9%",
+   "TSLAUSD.P BingX 比例不符 7%",
+   "BTCUSDT.P BingX 比例不符 3%",
+   "BNBUSDT.P BingX 比例不符 3%"
+  ]
+ },
+ "h14": {
+  "v": "13",
+  "name": "Cypher 賽福（空）",
+  "res": [
+   "STRKUSDT.P BingX 比例不符 64%",
+   "BTWUSDT.P BingX 比例不符 59%",
+   "ANTHROPICUSD.P BingX 比例不符 55%",
+   "XAUUSD.P BingX 比例不符 45%",
+   "XAGUSD.P BingX 比例不符 43%",
+   "SPCXUSD.P BingX 比例不符 38%"
+  ]
+ },
+ "h15": {
+  "v": "14",
+  "name": "三驅 Three Drives（多）",
+  "res": [
+   "LTCUSDT.P BingX 91%",
+   "CFXUSDT.P BingX 90%",
+   "AAVEUSDT.P BingX 90%",
+   "DOTUSDT.P BingX 90%",
+   "ETHUSDT.P BingX 89%",
+   "AVAXUSDT.P BingX 89%"
+  ]
+ },
+ "h16": {
+  "v": "15",
+  "name": "三驅 Three Drives（空）",
+  "res": [
+   "USDJPY.P BingX 75%",
+   "TSLAUSD.P BingX 26%",
+   "BTWUSDT.P BingX 20%",
+   "OPENEDENUSDT.P BingX 4%",
+   "STRKUSDT.P BingX 0%",
+   "ANTHROPICUSD.P BingX 0%"
+  ]
+ },
+ "h17": {
+  "v": "16",
+  "name": "ABCD（多）",
+  "res": [
+   "SOXLUSD.P BingX ✓比例符合 67%",
+   "NAS100USD.P BingX ✓比例符合 59%",
+   "SPCXUSD.P BingX ✓比例符合 58%",
+   "MUUSD.P BingX ✓比例符合 51%",
+   "AAVEUSDT.P BingX 比例不符 77%",
+   "1INCHUSDT.P BingX 比例不符 77%"
+  ]
+ },
+ "h18": {
+  "v": "17",
+  "name": "ABCD（空）",
+  "res": [
+   "USDJPY.P BingX 比例不符 51%",
+   "TSLAUSD.P BingX 比例不符 41%",
+   "BTWUSDT.P BingX 比例不符 28%",
+   "OPENEDENUSDT.P BingX 比例不符 4%",
+   "ANTHROPICUSD.P BingX 比例不符 0%",
+   "STRKUSDT.P BingX 比例不符 0%"
+  ]
+ }
+}
