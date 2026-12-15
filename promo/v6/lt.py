@@ -6,10 +6,10 @@ from lhelp import *  # noqa  W,H=1920x1080, text/over/textl/textc/card/quad/radi
 CAP = os.environ.get('CAP', '/tmp/pc/capd/cap')
 which = sys.argv[1]
 if which == 'ig':
-    T = 60 / 143; AUD = '/tmp/aud/ig25.wav'
+    T = 60 / 143; AUD = '/tmp/aud/ig30.wav'
 else:
-    T = 60 / 102.85; AUD = '/tmp/aud/dy25.wav'
-DUR = 25.0; NB = DUR / T
+    T = 60 / 102.85; AUD = '/tmp/aud/dy30.wav'
+DUR = 30.0; NB = DUR / T
 NF = int(round(DUR * FPS))
 def bf(k): return int(round(k * T * FPS))
 WHITE = (255, 255, 255); GREY = (205, 212, 205)
@@ -20,7 +20,11 @@ CAP4 = os.environ.get('CAP4', '/tmp/pc/cap4/cap')
 NEW = {'d_pat', 'd_grid', 'd_grid16', 'd_pat_res', 'd_pat_mark'}
 NEW4 = {'d_chart', 'd_theme', 'd_ict', 'd_chart_light', 'd_chart_dark'}
 CAP5 = os.environ.get('CAP5', '/tmp/pc/cap5/cap')
+CAP6 = '/tmp/pc/cap6/cap'; CAP8 = '/tmp/pc/cap8/cap'; CAP9 = '/tmp/pc/cap9/cap'
 def cdir(n):
+    if n.startswith('d_g') and os.path.exists(f'{CAP9}/{n}'): return CAP9
+    if n.startswith('d_b') and os.path.exists(f'{CAP8}/{n}'): return CAP8
+    if n.startswith('d_h') and (os.path.exists(f'{CAP6}/{n}') or os.path.exists(f'{CAP6}/{n}.jpg')): return CAP6
     if n in NEW4: return CAP4
     if n not in ('d_grid', 'd_grid16', 'd_2330', 'd_us10y') and (os.path.exists(f'{CAP5}/{n}') or os.path.exists(f'{CAP5}/{n}.jpg')): return CAP5
     return CAP3 if n in NEW and (os.path.exists(f'{CAP3}/{n}') or os.path.exists(f'{CAP3}/{n}.jpg')) else CAP
@@ -82,19 +86,28 @@ def flash(fr, f, a, k0=.55):
     if 0 <= t < 3:
         k = [k0, k0 * .45, k0 * .15][t]
         fr[:] = cv2.addWeighted(fr, 1 - k, np.full_like(fr, 255), k, 0)
-def title(fr, f, a, t1, t2=None, x=110, y=930, big=62, dark=False):
+TXW = 540   # 左邊字區最大寬度
+def fit(s, size, font=FB, maxw=TXW):
+    while size > 30 and text(s, size, font=font)[1].shape[1] > maxw: size -= 2
+    return size
+def _lines(fr, t2, x, y0, op, c2, size=50):
+    for k, ln in enumerate(t2.split('\n')):
+        textl(fr, ln, fit(ln, size, FM), x + 2, y0 + k * size * 1.3, op, font=FM, color=c2)
+def title(fr, f, a, t1, t2=None, x=90, y=930, big=112, dark=False):
     op = eo(seg(f, a, a + 8))
     c1 = (30, 30, 30) if dark else WHITE; c2 = (70, 70, 70) if dark else GREY
-    textl(fr, t1, big, x, y - 36 + (1 - op) * 24, op, color=c1)
-    if t2: textl(fr, t2, 30, x + 2, y + 32 + (1 - op) * 24, op * .85, font=FM, color=c2)
-def label(fr, f, a, small, big, x=110, y=H / 2):
+    nl = t2.count('\n') + 1 if t2 else 0
+    y = y - nl * 30
+    textl(fr, t1, fit(t1, big), x, y - 40 + (1 - op) * 24, op, color=c1)
+    if t2: _lines(fr, t2, x, y + 62 + (1 - op) * 24, op * .9, c2)
+def label(fr, f, a, small, big, x=90, y=H / 2):
     op = eo(seg(f, a, a + 6))
-    textl(fr, small, 34, x, y - 70 + (1 - op) * 20, op * .85, font=FM, color=GREY)
-    textl(fr, big, 76, x, y + 6 + (1 - op) * 20, op, color=WHITE)
+    textl(fr, small, fit(small, 50, FM), x, y - 82 + (1 - op) * 20, op * .9, font=FM, color=GREY)
+    textl(fr, big, fit(big, 120), x, y + 14 + (1 - op) * 20, op, color=WHITE)
 def ctitle(fr, f, a, t1, t2=None, y=120):
     op = eo(seg(f, a, a + 8))
-    textc(fr, t1, 64, W / 2, y + (1 - op) * 20, op, color=WHITE)
-    if t2: textc(fr, t2, 30, W / 2, y + 66 + (1 - op) * 20, op * .85, font=FM, color=GREY)
+    textc(fr, t1, 100, W / 2, y + (1 - op) * 20, op, color=WHITE)
+    if t2: textc(fr, t2, 50, W / 2, y + 90 + (1 - op) * 20, op * .85, font=FM, color=GREY)
 
 BG_DAY = np.zeros((H, W, 3), np.float32)
 _y = np.linspace(0, 1, H)[:, None, None]
@@ -143,7 +156,7 @@ def sky(p):
     return np.clip(img, 0, 255).astype(np.uint8)
 def ease_(t): t = cl(t); return t * t * (3 - 2 * t)
 
-BW, BCX = 1200, W - 60 - 600   # 大圖卡片：靠右，左邊留給字
+BW, BCX = 1160, W - 30 - 580   # 大圖卡片：靠右，左邊留給字
 def show(fr, f, a, b, img, w, cx, cy, ry=0, rx=0, rz=0, drift=.07, sc=1.0):
     t = seg(f, a, b)
     im, m = mk(img, w)
@@ -161,7 +174,7 @@ def S_intro(f, a, b, logo_at):
     streak(fr, f, 1540, 120, 520, 300, 160, 40, GREEN, p, 7, 80)
     streak(fr, f, 360, 990, 520, 300, -20, -150, RED, p, 7, 80)
     if f >= logo_at:
-        logo(fr, W / 2, H / 2, 1, punch(f, logo_at)); flash(fr, f, logo_at)
+        logo(fr, W / 2, H / 2, 1, 1.25 * punch(f, logo_at)); flash(fr, f, logo_at)
     return fr
 
 def S_kline(f, a, b):
@@ -170,12 +183,12 @@ def S_kline(f, a, b):
     rev = eo(seg(f, a, a + (b - a) * .45)); m2 = m.copy(); cut = int(m.shape[1] * rev); m2[:, cut:] = 0
     tt = eio(seg(f, a, b))
     quad(fr, im, m2, BCX, H / 2, lerp(.92, .99, tt) * punch(f, a) * BW / 1380, ry=lerp(-12, -3, tt), rx=lerp(7, 2, tt))
-    title(fr, f, a + 4, '即時 K 線', '加密貨幣・美股・台股・期貨・外匯', y=H / 2, dark=True)
+    title(fr, f, a + 4, '即時 K 線', '加密貨幣・美股・台股\n期貨・外匯', y=H / 2, dark=True)
     flash(fr, f, a); return fr
 
 def S_watch(f, a, b):
     fr = bg_day()
-    show(fr, f, a, b, crop(still('d_chart_light'), WATCH), 470, W / 2 + 330, H / 2, ry=-14)
+    show(fr, f, a, b, crop(still('d_chart_light'), WATCH), 540, W / 2 + 340, H / 2, ry=-14)
     title(fr, f, a, '觀察清單', '超過一萬種商品', y=H / 2, dark=True)
     flash(fr, f, a); return fr
 
@@ -309,18 +322,18 @@ def S_grid(f, a, b):
     al = aacc / len(subs)
     img = acc / np.maximum(aacc, 1e-6)
     out = (img * al + fr * (1 - al)).astype(np.uint8)
-    if u0 > .8: ctitle(out, f, int(a + n * .8), '16 圖同屏', None, y=52)
+    if u0 > .8: ctitle(out, f, int(a + n * .8), '16 圖同屏', None, y=78)
     return out
 
 def S_search(f, a, b, t0, speed):
     fr = bg_dark(); src = cat('d_search', t0, speed, f, a)
-    show(fr, f, a, b, crop(src, SRCH), 1150, W / 2 + 280, H / 2 - 20, ry=-10, rx=4)
+    show(fr, f, a, b, crop(src, SRCH), 1150, W / 2 + 340, H / 2 - 20, ry=-10, rx=4)
     title(fr, f, a, '商品搜尋', '上市・上櫃・美債', y=H / 2 + 20, x=110)
     flash(fr, f, a); return fr
 
-def S_pat(f, a, b, t0, speed, box, w=820, sub='畫一筆，找出相似走勢', big='一筆找形態', nm='d_pat'):
+def S_pat(f, a, b, t0, speed, box, w=900, sub='畫一筆，找出相似走勢', big='一筆找形態', nm='d_pat'):
     fr = bg_dark(); src = cat(nm, t0, speed, f, a)
-    show(fr, f, a, b, crop(src, box), w, W / 2 + 330, H / 2, ry=-12, rx=3)
+    show(fr, f, a, b, crop(src, box), w, W / 2 + 350, H / 2, ry=-12, rx=3)
     label(fr, f, a, sub, big, y=H / 2)
     flash(fr, f, a); return fr
 
@@ -328,25 +341,25 @@ def S_pick(f, a, b):
     fr = bg_dark(); h = (a + b) // 2
     if f < h: src = clip('d_pick').at(TM['pick0'] + (f - a) / FPS * 1.2); s = a; bx = TM['box_pick0']
     else: src = clip('d_pick').at(TM['pick1'] + (f - h) / FPS * 1.0); s = h; bx = TM['box_pick']
-    show(fr, f, s, b, crop(src, bx), 820, W / 2 + 330, H / 2, ry=-12, rx=3)
+    show(fr, f, s, b, crop(src, bx), 900, W / 2 + 350, H / 2, ry=-12, rx=3)
     label(fr, f, a, '不用畫也可以', '直接選型態', y=H / 2)
     flash(fr, f, s); return fr
 
 def S_tabs(f, a, b, n=3):
     fr = bg_dark(True)
-    L = [('d_pick', TM['tab_trad'], '傳統型態', TM['box_trad']), ('d_harm', TM['tab_harm'], '諧波型態', TM['box_tpl']), ('d_smc', TM['tab_smc'], 'SMC・ICT', TM['box_tpl'])]
+    L = [('d_pick', TM['tab_trad'], '傳統型態', TM['box_trad']), ('d_h05', TM['tab_h05'], '諧波型態', TM['box_tpl']), ('d_smc', TM['tab_smc'], 'SMC・ICT', TM['box_tpl'])]
     seglen = (b - a) / n; i = min(n - 1, int((f - a) / seglen)); s = int(a + i * seglen)
     nm, t0, big, box = L[i]
     src = clip(nm).at(t0 + (f - s) / FPS * .5)
-    im, m = mk(crop(src, box), 820)
-    quad(fr, im, m, W / 2 + 330, H / 2, punch(f, s) * (1 + .07 * eio(seg(f, s, s + seglen))), ry=-12 * (1 - .3 * seg(f, s, s + seglen)), rx=3)
+    im, m = mk(crop(src, box), 900)
+    quad(fr, im, m, W / 2 + 350, H / 2, punch(f, s) * (1 + .07 * eio(seg(f, s, s + seglen))), ry=-12 * (1 - .3 * seg(f, s, s + seglen)), rx=3)
     label(fr, f, s, '三種型態庫', big, y=H / 2)
     flash(fr, f, s); return fr
 
 def S_mark(f, a, b, nm, t0):
     fr = bg_dark(); src = cat(nm, t0, .6, f, a)
-    show(fr, f, a, b, crop(src, (36, 84, 1570, 1060) if nm == 'd_harm' else CHART), BW, BCX, H / 2, ry=-8, rx=4)
-    title(fr, f, a, '標在圖上', None, y=H / 2)
+    show(fr, f, a, b, crop(src, (36, 84, 1570, 1060) if nm in ('d_harm', 'd_b1', 'd_g4') else CHART), BW, BCX, H / 2, ry=-8, rx=4)
+    title(fr, f, a, '標在圖上', '蝴蝶型態（多）' if nm == 'd_g4' else None, y=H / 2)
     flash(fr, f, a); return fr
 
 def S_still(f, a, b, n, box, w, t1=None, t2=None):
@@ -360,45 +373,46 @@ def S_end(f, a, b):
     p = eio(seg(f, a, a + (b - a) * .6))
     streak(fr, f, 1500, 980, 560, 300, 200, 330, GREEN, p, 7, 90)
     streak(fr, f, 420, 100, 560, 300, 20, 150, RED, p, 6, 70)
-    logo(fr, W / 2, H / 2 - 40, 1, punch(f, a))
+    logo(fr, W / 2, H / 2 - 50, 1, 1.25 * punch(f, a))
     e2 = eo(seg(f, a + 8, a + 18))
-    textc(fr, '看盤・畫線・找形態', 44, W / 2, H / 2 + 100 + (1 - e2) * 20, e2, font=FM, color=GREY)
+    textc(fr, '看盤・畫線・找形態', 64, W / 2, H / 2 + 130 + (1 - e2) * 20, e2, font=FM, color=GREY)
     flash(fr, f, a)
     if f > NF - 10: fr = (fr * (1 - seg(f, NF - 10, NF))).astype(np.uint8)
     return fr
 
 if which == 'ig':
-    SC = [(0, 4, lambda f, a, b: S_intro(f, a, b, bf(2))),
-          (4, 7, S_kline), (7, 10, S_watch),
-          (10, 18, lambda f, a, b: S_theme(f, a, b, bf(16))),
-          (18, 21, S_ict),
-          (21, 22.25, lambda f, a, b: S_draw(f, a, b, TM['fib0'], TM['fibv'] * 1.4, '費波那契・趨勢線')),
-          (22.25, 23.5, lambda f, a, b: S_draw(f, a, b, TM['long0'], TM['longv'] * 1.4, '多空部位')),
-          (23.5, 31.5, S_grid),
-          (31.5, 33, lambda f, a, b: S_search(f, a, b, TM['srch0'], TM['srchv'] * 1.3)),
-          (33, 36.5, lambda f, a, b: S_pat(f, a, b, TM['draw0'], TM['drawv_ig'] * 1.15, TM['box_draw'])),
-          (36.5, 38.5, lambda f, a, b: S_pat(f, a, b, TM['res0'], .8, TM['box_res'], 760, '依相似度排序')),
-          (38.5, 41, S_pick),
-          (41, 45, S_tabs),
-          (45, 48, lambda f, a, b: S_mark(f, a, b, 'd_pick', TM['mark_pick'])),
-          (48, 50, lambda f, a, b: S_still(f, a, b, 'd_2330', CHART, 0, '台股 2330')),
-          (50, 52, lambda f, a, b: S_still(f, a, b, 'd_us10y', CHART, 0, '美債殖利率')),
-          (52, 60, S_end)]
+    SC = [(0, 6, lambda f, a, b: S_intro(f, a, b, bf(4))),
+          (6, 10, S_kline), (10, 13, S_watch),
+          (13, 22, lambda f, a, b: S_theme(f, a, b, bf(20))),
+          (22, 26, S_ict),
+          (26, 27.5, lambda f, a, b: S_draw(f, a, b, TM['fib0'], TM['fibv'] * 1.2, '費波那契・趨勢線')),
+          (27.5, 29, lambda f, a, b: S_draw(f, a, b, TM['long0'], TM['longv'] * 1.2, '多空部位')),
+          (29, 38, S_grid),
+          (38, 40, lambda f, a, b: S_search(f, a, b, TM['srch0'], TM['srchv'] * 1.0)),
+          (40, 44, lambda f, a, b: S_pat(f, a, b, TM['draw0'], TM['drawv_ig'] * 1.0, TM['box_draw'])),
+          (44, 46.5, lambda f, a, b: S_pat(f, a, b, TM['res0'], .7, TM['box_res'], 840, '依相似度排序')),
+          (46.5, 50, S_pick),
+          (50, 56, S_tabs),
+          (56, 59, lambda f, a, b: S_mark(f, a, b, 'd_g4', TM['mark_g4'])),
+          (59, 61.5, lambda f, a, b: S_still(f, a, b, 'd_2330', CHART, 0, '台股 2330')),
+          (61.5, 64, lambda f, a, b: S_still(f, a, b, 'd_us10y', CHART, 0, '美債殖利率')),
+          (64, 72, S_end)]
 else:
     SC = [(0, 4, lambda f, a, b: S_intro(f, a, b, bf(2))),
-          (4, 7, S_kline), (7, 9, S_watch),
-          (9, 15, lambda f, a, b: S_theme(f, a, b, bf(13))),
-          (15, 17, S_ict),
-          (17, 18, lambda f, a, b: S_draw(f, a, b, TM['fib0'], TM['fibv'] * 1.6, '費波那契・趨勢線')),
-          (18, 19, lambda f, a, b: S_draw(f, a, b, TM['long0'], TM['longv'] * 1.6, '多空部位')),
-          (19, 25, S_grid),
-          (25, 26.5, lambda f, a, b: S_search(f, a, b, TM['srch0'], TM['srchv'] * 1.4)),
-          (26.5, 29, lambda f, a, b: S_pat(f, a, b, TM['draw0'], TM['drawv_dy'] * 1.2, TM['box_draw'])),
-          (29, 30.5, lambda f, a, b: S_pat(f, a, b, TM['res0'], .8, TM['box_res'], 760, '依相似度排序')),
-          (30.5, 32.5, S_pick),
-          (32.5, 35.5, S_tabs),
-          (35.5, 37.5, lambda f, a, b: S_mark(f, a, b, 'd_pick', TM['mark_pick'])),
-          (37.5, 44, S_end)]
+          (4, 7, S_kline), (7, 9.5, S_watch),
+          (9.5, 15, lambda f, a, b: S_theme(f, a, b, bf(13))),
+          (15, 17.5, S_ict),
+          (17.5, 18.5, lambda f, a, b: S_draw(f, a, b, TM['fib0'], TM['fibv'] * 1.6, '費波那契・趨勢線')),
+          (18.5, 19.5, lambda f, a, b: S_draw(f, a, b, TM['long0'], TM['longv'] * 1.6, '多空部位')),
+          (19.5, 26, S_grid),
+          (26, 27.5, lambda f, a, b: S_search(f, a, b, TM['srch0'], TM['srchv'] * 1.4)),
+          (27.5, 29, lambda f, a, b: S_still(f, a, b, 'd_2330', CHART, 0, '台股 2330')),
+          (29, 32, lambda f, a, b: S_pat(f, a, b, TM['draw0'], TM['drawv_dy'] * 1.0, TM['box_draw'])),
+          (32, 34, lambda f, a, b: S_pat(f, a, b, TM['res0'], .8, TM['box_res'], 840, '依相似度排序')),
+          (34, 36.5, S_pick),
+          (36.5, 40.5, S_tabs),
+          (40.5, 43.5, lambda f, a, b: S_mark(f, a, b, 'd_g4', TM['mark_g4'])),
+          (43.5, 52, S_end)]
 
 def frame(f):
     np.random.seed(f)
