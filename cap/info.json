@@ -1,0 +1,814 @@
+{
+ "found": [
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "1h",
+   "L": 120,
+   "k": "BITGET|P|OUSDT",
+   "n": "AMD 三段式（多）",
+   "s": 0.893,
+   "brk": 0.65,
+   "grp": "SMC",
+   "idx": 0,
+   "nm": "OUSDT.P"
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "1h",
+   "L": 120,
+   "k": "OKX|P|O-USDT-SWAP",
+   "n": "AMD 三段式（多）",
+   "s": 0.893,
+   "brk": 0.64,
+   "grp": "SMC",
+   "idx": 0,
+   "nm": "OUSDT.P"
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "4h",
+   "L": 30,
+   "k": "OKX|P|WLD-USDT-SWAP",
+   "n": "AMD 三段式（空）",
+   "s": 0.888,
+   "brk": 0.1
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "4h",
+   "L": 30,
+   "k": "BITGET|P|WLDUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.887,
+   "brk": 0.11
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "4h",
+   "L": 30,
+   "k": "BINANCE|S|WLDUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.887,
+   "brk": 0.1
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "1d",
+   "L": 30,
+   "k": "BINANCE|S|JOEUSDT",
+   "n": "AMD 三段式（多）",
+   "s": 0.878,
+   "brk": 0.12
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "4h",
+   "L": 30,
+   "k": "BINANCE|S|DOGEUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.864,
+   "brk": 0.14
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "4h",
+   "L": 30,
+   "k": "BITGET|P|DOGEUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.863,
+   "brk": 0.14
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "2h",
+   "L": 60,
+   "k": "OKX|P|O-USDT-SWAP",
+   "n": "AMD 三段式（多）",
+   "s": 0.863,
+   "brk": 0.64
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "4h",
+   "L": 30,
+   "k": "OKX|P|DOGE-USDT-SWAP",
+   "n": "AMD 三段式（空）",
+   "s": 0.863,
+   "brk": 0.13
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "2h",
+   "L": 60,
+   "k": "BITGET|P|OUSDT",
+   "n": "AMD 三段式（多）",
+   "s": 0.862,
+   "brk": 0.64
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "12h",
+   "L": 60,
+   "k": "BINANCE|S|SHELLUSDT",
+   "n": "AMD 三段式（多）",
+   "s": 0.854,
+   "brk": 0.28
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "1d",
+   "L": 30,
+   "k": "BINANCE|S|SHELLUSDT",
+   "n": "AMD 三段式（多）",
+   "s": 0.847,
+   "brk": 0.28
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "2h",
+   "L": 60,
+   "k": "OKX|P|WLD-USDT-SWAP",
+   "n": "AMD 三段式（空）",
+   "s": 0.846,
+   "brk": 0.16
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "2h",
+   "L": 60,
+   "k": "BINANCE|S|WLDUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.844,
+   "brk": 0.16
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "2h",
+   "L": 60,
+   "k": "BITGET|P|WLDUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.843,
+   "brk": 0.17
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "1d",
+   "L": 60,
+   "k": "OKX|P|EDEN-USDT-SWAP",
+   "n": "AMD 三段式（多）",
+   "s": 0.842,
+   "brk": 0.51,
+   "grp": "SMC",
+   "idx": 0,
+   "nm": "EDENUSDT.P"
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "1d",
+   "L": 60,
+   "k": "BINGX|P|OPENEDEN-USDT",
+   "n": "AMD 三段式（多）",
+   "s": 0.841,
+   "brk": 0.48,
+   "grp": "SMC",
+   "idx": 0,
+   "nm": "OPENEDENUSDT.P"
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "1d",
+   "L": 60,
+   "k": "BINANCE|S|EDENUSDT",
+   "n": "AMD 三段式（多）",
+   "s": 0.841,
+   "brk": 0.5,
+   "grp": "SMC",
+   "idx": 0,
+   "nm": "EDENUSDT"
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "1d",
+   "L": 120,
+   "k": "BITGET|P|FIGHTUSDT",
+   "n": "AMD 三段式（多）",
+   "s": 0.838,
+   "brk": 0.87,
+   "grp": "SMC",
+   "idx": 1,
+   "nm": "FIGHTUSDT.P"
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "4h",
+   "L": 30,
+   "k": "BINGX|P|DOGE-USDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.835,
+   "brk": 0.13
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "2h",
+   "L": 60,
+   "k": "OKX|P|DOGE-USDT-SWAP",
+   "n": "AMD 三段式（空）",
+   "s": 0.834,
+   "brk": 0.13
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "1h",
+   "L": 120,
+   "k": "BINANCE|S|FILUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.834,
+   "brk": 0.12
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "12h",
+   "L": 120,
+   "k": "BINGX|P|OPENEDEN-USDT",
+   "n": "AMD 三段式（多）",
+   "s": 0.833,
+   "brk": 0.48
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "2h",
+   "L": 60,
+   "k": "BITGET|P|DOGEUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.833,
+   "brk": 0.14
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "1h",
+   "L": 120,
+   "k": "OKX|P|FIL-USDT-SWAP",
+   "n": "AMD 三段式（空）",
+   "s": 0.833,
+   "brk": 0.12
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "1h",
+   "L": 120,
+   "k": "BINANCE|S|DOGEUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.833,
+   "brk": 0.14
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "2h",
+   "L": 60,
+   "k": "BINANCE|S|DOGEUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.833,
+   "brk": 0.14
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "12h",
+   "L": 120,
+   "k": "BINANCE|S|EDENUSDT",
+   "n": "AMD 三段式（多）",
+   "s": 0.833,
+   "brk": 0.5
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "1h",
+   "L": 120,
+   "k": "OKX|P|DOGE-USDT-SWAP",
+   "n": "AMD 三段式（空）",
+   "s": 0.832,
+   "brk": 0.13
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "12h",
+   "L": 120,
+   "k": "OKX|P|EDEN-USDT-SWAP",
+   "n": "AMD 三段式（多）",
+   "s": 0.832,
+   "brk": 0.51
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "1h",
+   "L": 120,
+   "k": "BITGET|P|DOGEUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.831,
+   "brk": 0.13
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "12h",
+   "L": 120,
+   "k": "BINANCE|S|KITEUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.825,
+   "brk": 0.31
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "4h",
+   "L": 30,
+   "k": "BITGET|P|OUSDT",
+   "n": "AMD 三段式（多）",
+   "s": 0.822,
+   "brk": 0.65
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "4h",
+   "L": 30,
+   "k": "OKX|P|O-USDT-SWAP",
+   "n": "AMD 三段式（多）",
+   "s": 0.821,
+   "brk": 0.64
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "1h",
+   "L": 120,
+   "k": "BITGET|P|WLDUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.82,
+   "brk": 0.23
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "1h",
+   "L": 120,
+   "k": "OKX|P|WLD-USDT-SWAP",
+   "n": "AMD 三段式（空）",
+   "s": 0.819,
+   "brk": 0.23
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "12h",
+   "L": 60,
+   "k": "BINANCE|S|JOEUSDT",
+   "n": "AMD 三段式（多）",
+   "s": 0.819,
+   "brk": 0.12
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "1h",
+   "L": 120,
+   "k": "BINANCE|S|WLDUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.818,
+   "brk": 0.22
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "12h",
+   "L": 120,
+   "k": "BITGET|P|SNXXUSDT",
+   "n": "AMD 三段式（多）",
+   "s": 0.817,
+   "brk": 0.27
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "1d",
+   "L": 60,
+   "k": "BITGET|P|SNXXUSDT",
+   "n": "AMD 三段式（多）",
+   "s": 0.816,
+   "brk": 0.27
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "1d",
+   "L": 60,
+   "k": "OKX|P|SNXX-USDT-SWAP",
+   "n": "AMD 三段式（多）",
+   "s": 0.815,
+   "brk": 0.27
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "1d",
+   "L": 60,
+   "k": "BINANCE|S|SNXXBUSDT",
+   "n": "AMD 三段式（多）",
+   "s": 0.815,
+   "brk": 0.27
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "1h",
+   "L": 120,
+   "k": "BINGX|P|DOGE-USDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.813,
+   "brk": 0.13
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "2h",
+   "L": 60,
+   "k": "BINGX|P|DOGE-USDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.812,
+   "brk": 0.13
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "4h",
+   "L": 120,
+   "k": "BINANCE|S|JOEUSDT",
+   "n": "AMD 三段式（多）",
+   "s": 0.811,
+   "brk": 0.18
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "4h",
+   "L": 30,
+   "k": "BITGET|P|BTCUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.805,
+   "brk": 0.18
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "4h",
+   "L": 30,
+   "k": "OKX|P|SUI-USDT-SWAP",
+   "n": "AMD 三段式（空）",
+   "s": 0.805,
+   "brk": 0.08
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "4h",
+   "L": 30,
+   "k": "BINANCE|S|BTCUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.805,
+   "brk": 0.18
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "4h",
+   "L": 30,
+   "k": "OKX|P|BTC-USDT-SWAP",
+   "n": "AMD 三段式（空）",
+   "s": 0.804,
+   "brk": 0.18
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "1d",
+   "L": 60,
+   "k": "BINANCE|S|KITEUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.804,
+   "brk": 0.31
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "2h",
+   "L": 30,
+   "k": "BINANCE|S|CFGUSDT",
+   "n": "AMD 三段式（多）",
+   "s": 0.801,
+   "brk": 0.21
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "2h",
+   "L": 30,
+   "k": "BINGX|P|WLD-USDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.795,
+   "brk": 0.09
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "1h",
+   "L": 120,
+   "k": "BITGET|P|BTCUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.794,
+   "brk": 0.18
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "1h",
+   "L": 120,
+   "k": "BINANCE|S|BTCUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.794,
+   "brk": 0.18
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "1h",
+   "L": 120,
+   "k": "OKX|P|BTC-USDT-SWAP",
+   "n": "AMD 三段式（空）",
+   "s": 0.793,
+   "brk": 0.17
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "1h",
+   "L": 60,
+   "k": "BINGX|P|WLD-USDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.791,
+   "brk": 0.09
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "12h",
+   "L": 120,
+   "k": "OKX|P|SNXX-USDT-SWAP",
+   "n": "AMD 三段式（多）",
+   "s": 0.79,
+   "brk": 0.27
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "1h",
+   "L": 120,
+   "k": "BINANCE|S|GRAMUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.79,
+   "brk": 0.14
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "12h",
+   "L": 120,
+   "k": "BINANCE|S|FFUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.79,
+   "brk": 0.08
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "4h",
+   "L": 30,
+   "k": "BITGET|P|BNBUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.789,
+   "brk": 0.21
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "12h",
+   "L": 120,
+   "k": "BINANCE|S|SNXXBUSDT",
+   "n": "AMD 三段式（多）",
+   "s": 0.789,
+   "brk": 0.27
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "1h",
+   "L": 120,
+   "k": "BITGET|P|BNBUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.788,
+   "brk": 0.21
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "1h",
+   "L": 120,
+   "k": "OKX|P|BNB-USDT-SWAP",
+   "n": "AMD 三段式（空）",
+   "s": 0.788,
+   "brk": 0.21
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "4h",
+   "L": 30,
+   "k": "OKX|P|BNB-USDT-SWAP",
+   "n": "AMD 三段式（空）",
+   "s": 0.788,
+   "brk": 0.21
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "1h",
+   "L": 120,
+   "k": "BINANCE|S|BNBUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.788,
+   "brk": 0.22
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "4h",
+   "L": 30,
+   "k": "BINANCE|S|BNBUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.788,
+   "brk": 0.22
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "2h",
+   "L": 60,
+   "k": "BITGET|P|BTCUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.787,
+   "brk": 0.18
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "2h",
+   "L": 60,
+   "k": "BINANCE|S|BTCUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.787,
+   "brk": 0.18
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "1h",
+   "L": 120,
+   "k": "BINGX|P|BTC-USDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.784,
+   "brk": 0.17
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "4h",
+   "L": 30,
+   "k": "BINGX|P|WLD-USDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.784,
+   "brk": 0.21
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "12h",
+   "L": 60,
+   "k": "BINANCE|S|WOOUSDT",
+   "n": "AMD 三段式（多）",
+   "s": 0.784,
+   "brk": 0.29
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "2h",
+   "L": 60,
+   "k": "BINGX|P|WLD-USDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.783,
+   "brk": 0.21
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "4h",
+   "L": 30,
+   "k": "BINGX|P|BTC-USDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.783,
+   "brk": 0.17
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "2h",
+   "L": 60,
+   "k": "BINANCE|S|PEPEUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.783,
+   "brk": 0.11
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "2h",
+   "L": 30,
+   "k": "BITGET|P|CFGUSDT",
+   "n": "AMD 三段式（多）",
+   "s": 0.78,
+   "brk": 0.2
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "2h",
+   "L": 60,
+   "k": "BITGET|P|PEPEUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.779,
+   "brk": 0.11
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "2h",
+   "L": 60,
+   "k": "BITGET|P|BNBUSDT",
+   "n": "AMD 三段式（空）",
+   "s": 0.779,
+   "brk": 0.21
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "2h",
+   "L": 60,
+   "k": "OKX|P|PEPE-USDT-SWAP",
+   "n": "AMD 三段式（空）",
+   "s": 0.779,
+   "brk": 0.11
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "2h",
+   "L": 60,
+   "k": "OKX|P|BNB-USDT-SWAP",
+   "n": "AMD 三段式（空）",
+   "s": 0.778,
+   "brk": 0.21
+  }
+ ],
+ "s1": {
+  "base": "BITGET|P|BTCUSDT",
+  "tf": "1h",
+  "L": 120,
+  "k": "BITGET|P|OUSDT",
+  "n": "AMD 三段式（多）",
+  "s": 0.893,
+  "brk": 0.65,
+  "grp": "SMC",
+  "idx": 0,
+  "nm": "OUSDT.P"
+ },
+ "s2": {
+  "base": "OKX|P|BTC-USDT-SWAP",
+  "tf": "1h",
+  "L": 120,
+  "k": "OKX|P|O-USDT-SWAP",
+  "n": "AMD 三段式（多）",
+  "s": 0.893,
+  "brk": 0.64,
+  "grp": "SMC",
+  "idx": 0,
+  "nm": "OUSDT.P"
+ },
+ "s3": {
+  "base": "OKX|P|BTC-USDT-SWAP",
+  "tf": "1d",
+  "L": 60,
+  "k": "OKX|P|EDEN-USDT-SWAP",
+  "n": "AMD 三段式（多）",
+  "s": 0.842,
+  "brk": 0.51,
+  "grp": "SMC",
+  "idx": 0,
+  "nm": "EDENUSDT.P"
+ },
+ "s4": {
+  "base": "BINANCE|S|BTCUSDT",
+  "tf": "1d",
+  "L": 60,
+  "k": "BINANCE|S|EDENUSDT",
+  "n": "AMD 三段式（多）",
+  "s": 0.841,
+  "brk": 0.5,
+  "grp": "SMC",
+  "idx": 0,
+  "nm": "EDENUSDT"
+ },
+ "s5": {
+  "base": "BITGET|P|BTCUSDT",
+  "tf": "1d",
+  "L": 120,
+  "k": "BITGET|P|FIGHTUSDT",
+  "n": "AMD 三段式（多）",
+  "s": 0.838,
+  "brk": 0.87,
+  "grp": "SMC",
+  "idx": 1,
+  "nm": "FIGHTUSDT.P"
+ },
+ "s6": {
+  "base": "BINGX|P|BTC-USDT",
+  "tf": "1d",
+  "L": 60,
+  "k": "BINGX|P|OPENEDEN-USDT",
+  "n": "AMD 三段式（多）",
+  "s": 0.841,
+  "brk": 0.48,
+  "grp": "SMC",
+  "idx": 0,
+  "nm": "OPENEDENUSDT.P"
+ }
+}

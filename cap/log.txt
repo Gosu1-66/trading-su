@@ -1,0 +1,19 @@
+templates 2
+BINGX|P|BTC-USDT 57
+BITGET|P|BTCUSDT 62
+OKX|P|BTC-USDT-SWAP 42
+BINANCE|S|BTCUSDT 51
+傳統 []
+SMC [{"base": "BITGET|P|BTCUSDT", "tf": "1h", "L": 120, "k": "BITGET|P|OUSDT", "n": "AMD 三段式（多）", "s": 0.893, "brk": 0.65}, {"base": "OKX|P|BTC-USDT-SWAP", "tf": "1h", "L": 120, "k": "OKX|P|O-USDT-SWAP", "n": "AMD 三段式（多）", "s": 0.893, "brk": 0.64}, {"base": "OKX|P|BTC-USDT-SWAP", "tf": "1d", "L": 60, "k": "OKX|P|EDEN-USDT-SWAP", "n": "AMD 三段式（多）", "s": 0.842, "brk": 0.51}, {"base": "BINANCE|S|BTCUSDT", "tf": "1d", "L": 60, "k": "BINANCE|S|EDENUSDT", "n": "AMD 三段式（多）", "s": 0.841, "brk": 0.5}, {"base": "BITGET|P|BTCUSDT", "tf": "1d", "L": 120, "k": "BITGET|P|FIGHTUSDT", "n": "AMD 三段式（多）", "s": 0.838, "brk": 0.87}, {"base": "BINGX|P|BTC-USDT", "tf": "1d", "L": 60, "k": "BINGX|P|OPENEDEN-USDT", "n": "AMD 三段式（多）", "s": 0.841, "brk": 0.48}, {"base": "BINANCE|S|BTCUSDT", "tf": "12h", "L": 60, "k": "BINANCE|S|SHELLUSDT", "n": "AMD 三段式（多）", "s": 0.854, "brk": 0.28}, {"base": "BITGET|P|BTCUSDT", "tf": "4h", "L": 30, "k": "BITGET|P|WLDUSDT", "n": "AMD 三段式（空）", "s": 0.887, "brk": 0.11}]
+rec d_s1
+  frames 276
+rec d_s2
+  frames 222
+rec d_s3
+  frames 215
+rec d_s4
+  frames 183
+rec d_s5
+  frames 327
+rec d_s6
+  frames 181
