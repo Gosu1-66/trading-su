@@ -6,10 +6,10 @@ from lhelp import *  # noqa  W,H=1920x1080, text/over/textl/textc/card/quad/radi
 CAP = os.environ.get('CAP', '/tmp/pc/capd/cap')
 which = sys.argv[1]
 if which == 'ig':
-    T = 60 / 143; AUD = '/tmp/aud/ig30.wav'
+    T = 60 / 143; AUD = '/tmp/aud/ig32.wav'
 else:
-    T = 60 / 102.85; AUD = '/tmp/aud/dy30.wav'
-DUR = 30.0; NB = DUR / T
+    T = 60 / 102.85; AUD = '/tmp/aud/dy32.wav'
+DUR = 32.0; NB = DUR / T
 NF = int(round(DUR * FPS))
 def bf(k): return int(round(k * T * FPS))
 WHITE = (255, 255, 255); GREY = (205, 212, 205)
@@ -20,8 +20,9 @@ CAP4 = os.environ.get('CAP4', '/tmp/pc/cap4/cap')
 NEW = {'d_pat', 'd_grid', 'd_grid16', 'd_pat_res', 'd_pat_mark'}
 NEW4 = {'d_chart', 'd_theme', 'd_ict', 'd_chart_light', 'd_chart_dark'}
 CAP5 = os.environ.get('CAP5', '/tmp/pc/cap5/cap')
-CAP6 = '/tmp/pc/cap6/cap'; CAP8 = '/tmp/pc/cap8/cap'; CAP9 = '/tmp/pc/cap9/cap'
+CAP6 = '/tmp/pc/cap6/cap'; CAP8 = '/tmp/pc/cap8/cap'; CAP9 = '/tmp/pc/cap9/cap'; CAP10 = '/tmp/pc/cap10/cap'
 def cdir(n):
+    if n in ('d_zoom', 'd_t4', 'd_s7'): return CAP10
     if n.startswith('d_g') and os.path.exists(f'{CAP9}/{n}'): return CAP9
     if n.startswith('d_b') and os.path.exists(f'{CAP8}/{n}'): return CAP8
     if n.startswith('d_h') and (os.path.exists(f'{CAP6}/{n}') or os.path.exists(f'{CAP6}/{n}.jpg')): return CAP6
@@ -178,7 +179,7 @@ def S_intro(f, a, b, logo_at):
     return fr
 
 def S_kline(f, a, b):
-    fr = bg_day(); src = cat('d_chart', TM['chart'], 1.7, f, a)
+    fr = bg_day(); src = cat('d_zoom', TM['zoom0'], TM['zoomv_' + which], f, a)
     im, m = mk(crop(src, CHART), 1380)
     rev = eo(seg(f, a, a + (b - a) * .45)); m2 = m.copy(); cut = int(m.shape[1] * rev); m2[:, cut:] = 0
     tt = eio(seg(f, a, b))
@@ -356,10 +357,10 @@ def S_tabs(f, a, b, n=3):
     label(fr, f, s, '三種型態庫', big, y=H / 2)
     flash(fr, f, s); return fr
 
-def S_mark(f, a, b, nm, t0):
+def S_mark(f, a, b, nm, t0, sub=None):
     fr = bg_dark(); src = cat(nm, t0, .6, f, a)
-    show(fr, f, a, b, crop(src, (36, 84, 1570, 1060) if nm in ('d_harm', 'd_b1', 'd_g4') else CHART), BW, BCX, H / 2, ry=-8, rx=4)
-    title(fr, f, a, '標在圖上', '蝴蝶型態（多）' if nm == 'd_g4' else None, y=H / 2)
+    show(fr, f, a, b, crop(src, (36, 84, 1570, 1060) if nm in ('d_harm', 'd_b1', 'd_g4', 'd_t4', 'd_s7') else CHART), BW, BCX, H / 2, ry=-8, rx=4)
+    title(fr, f, a, '標在圖上', sub, y=H / 2)
     flash(fr, f, a); return fr
 
 def S_still(f, a, b, n, box, w, t1=None, t2=None):
@@ -383,36 +384,40 @@ def S_end(f, a, b):
 if which == 'ig':
     SC = [(0, 6, lambda f, a, b: S_intro(f, a, b, bf(4))),
           (6, 10, S_kline), (10, 13, S_watch),
-          (13, 22, lambda f, a, b: S_theme(f, a, b, bf(20))),
-          (22, 26, S_ict),
-          (26, 27.5, lambda f, a, b: S_draw(f, a, b, TM['fib0'], TM['fibv'] * 1.2, '費波那契・趨勢線')),
-          (27.5, 29, lambda f, a, b: S_draw(f, a, b, TM['long0'], TM['longv'] * 1.2, '多空部位')),
-          (29, 38, S_grid),
-          (38, 40, lambda f, a, b: S_search(f, a, b, TM['srch0'], TM['srchv'] * 1.0)),
-          (40, 44, lambda f, a, b: S_pat(f, a, b, TM['draw0'], TM['drawv_ig'] * 1.0, TM['box_draw'])),
-          (44, 46.5, lambda f, a, b: S_pat(f, a, b, TM['res0'], .7, TM['box_res'], 840, '依相似度排序')),
-          (46.5, 50, S_pick),
-          (50, 56, S_tabs),
-          (56, 59, lambda f, a, b: S_mark(f, a, b, 'd_g4', TM['mark_g4'])),
-          (59, 61.5, lambda f, a, b: S_still(f, a, b, 'd_2330', CHART, 0, '台股 2330')),
-          (61.5, 64, lambda f, a, b: S_still(f, a, b, 'd_us10y', CHART, 0, '美債殖利率')),
-          (64, 72, S_end)]
+          (13, 19, lambda f, a, b: S_theme(f, a, b, bf(17))),
+          (19, 23, S_ict),
+          (23, 24.5, lambda f, a, b: S_draw(f, a, b, TM['fib0'], TM['fibv'] * 1.2, '費波那契・趨勢線')),
+          (24.5, 26, lambda f, a, b: S_draw(f, a, b, TM['long0'], TM['longv'] * 1.2, '多空部位')),
+          (26, 35, S_grid),
+          (35, 37, lambda f, a, b: S_search(f, a, b, TM['srch0'], TM['srchv'] * 1.0)),
+          (37, 41, lambda f, a, b: S_pat(f, a, b, TM['draw0'], TM['drawv_ig'] * 1.0, TM['box_draw'])),
+          (41, 43.5, lambda f, a, b: S_pat(f, a, b, TM['res0'], .7, TM['box_res'], 840, '依相似度排序')),
+          (43.5, 47, S_pick),
+          (47, 53, S_tabs),
+          (53, 56.5, lambda f, a, b: S_mark(f, a, b, 'd_t4', TM['mark_t4'], '傳統型態・頭肩頂')),
+          (56.5, 60, lambda f, a, b: S_mark(f, a, b, 'd_g4', TM['mark_g4'], '諧波型態・蝴蝶')),
+          (60, 63.5, lambda f, a, b: S_mark(f, a, b, 'd_s7', TM['mark_s7'], 'SMC・ICT 2022 模型')),
+          (63.5, 65.5, lambda f, a, b: S_still(f, a, b, 'd_2330', CHART, 0, '台股 2330')),
+          (65.5, 67.5, lambda f, a, b: S_still(f, a, b, 'd_us10y', CHART, 0, '美債殖利率')),
+          (67.5, 77, S_end)]
 else:
     SC = [(0, 4, lambda f, a, b: S_intro(f, a, b, bf(2))),
-          (4, 7, S_kline), (7, 9.5, S_watch),
-          (9.5, 15, lambda f, a, b: S_theme(f, a, b, bf(13))),
-          (15, 17.5, S_ict),
-          (17.5, 18.5, lambda f, a, b: S_draw(f, a, b, TM['fib0'], TM['fibv'] * 1.6, '費波那契・趨勢線')),
-          (18.5, 19.5, lambda f, a, b: S_draw(f, a, b, TM['long0'], TM['longv'] * 1.6, '多空部位')),
-          (19.5, 26, S_grid),
-          (26, 27.5, lambda f, a, b: S_search(f, a, b, TM['srch0'], TM['srchv'] * 1.4)),
-          (27.5, 29, lambda f, a, b: S_still(f, a, b, 'd_2330', CHART, 0, '台股 2330')),
-          (29, 32, lambda f, a, b: S_pat(f, a, b, TM['draw0'], TM['drawv_dy'] * 1.0, TM['box_draw'])),
-          (32, 34, lambda f, a, b: S_pat(f, a, b, TM['res0'], .8, TM['box_res'], 840, '依相似度排序')),
-          (34, 36.5, S_pick),
-          (36.5, 40.5, S_tabs),
-          (40.5, 43.5, lambda f, a, b: S_mark(f, a, b, 'd_g4', TM['mark_g4'])),
-          (43.5, 52, S_end)]
+          (4, 7.5, S_kline), (7.5, 10, S_watch),
+          (10, 15, lambda f, a, b: S_theme(f, a, b, bf(13))),
+          (15, 17, S_ict),
+          (17, 18, lambda f, a, b: S_draw(f, a, b, TM['fib0'], TM['fibv'] * 1.6, '費波那契・趨勢線')),
+          (18, 19, lambda f, a, b: S_draw(f, a, b, TM['long0'], TM['longv'] * 1.6, '多空部位')),
+          (19, 25.5, S_grid),
+          (25.5, 27, lambda f, a, b: S_search(f, a, b, TM['srch0'], TM['srchv'] * 1.4)),
+          (27, 29, lambda f, a, b: S_still(f, a, b, 'd_2330', CHART, 0, '台股 2330')),
+          (29, 31.5, lambda f, a, b: S_pat(f, a, b, TM['draw0'], TM['drawv_dy'] * 1.0, TM['box_draw'])),
+          (31.5, 33, lambda f, a, b: S_pat(f, a, b, TM['res0'], .8, TM['box_res'], 840, '依相似度排序')),
+          (33, 35, S_pick),
+          (35, 39, S_tabs),
+          (39, 42, lambda f, a, b: S_mark(f, a, b, 'd_t4', TM['mark_t4'], '傳統型態・頭肩頂')),
+          (42, 45, lambda f, a, b: S_mark(f, a, b, 'd_g4', TM['mark_g4'], '諧波型態・蝴蝶')),
+          (45, 48, lambda f, a, b: S_mark(f, a, b, 'd_s7', TM['mark_s7'], 'SMC・ICT 2022 模型')),
+          (48, 56, S_end)]
 
 def frame(f):
     np.random.seed(f)
