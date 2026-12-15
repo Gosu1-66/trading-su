@@ -1,0 +1,14 @@
+BINGX|P|BTC-USDT 4
+BITGET|P|BTCUSDT 6
+OKX|P|BTC-USDT-SWAP 3
+BINANCE|S|BTCUSDT 3
+GATE|S|BTC_USDT 0
+good [{"base": "BINGX|P|BTC-USDT", "tf": "4h", "L": 30, "k": "BINGX|P|HYPE-USDT", "n": "蝙蝠 Bat（空）", "s": 0.809, "mv": 0.81, "lastmv": 0.8, "viol": -0.1, "na": 4, "items": ["B:0.442", "C:0.518", ":2.747", "D:0.842"]}, {"base": "BINGX|P|BTC-USDT", "tf": "2h", "L": 60, "k": "BINGX|P|HYPE-USDT", "n": "蝙蝠 Bat（空）", "s": 0.785, "mv": 0.81, "lastmv": 0.8, "viol": -0.1, "na": 8, "items": ["B:0.442", "C:0.518", ":2.747", "D:0.842"]}, {"base": "BINGX|P|BTC-USDT", "tf": "1h", "L": 120, "k": "BINGX|P|HYPE-USDT", "n": "蝙蝠 Bat（空）", "s": 0.781, "mv": 0.81, "lastmv": 0.8, "viol": -0.1, "na": 15, "items": ["B:0.442", "C:0.518", ":2.747", "D:0.842"]}, {"base": "BITGET|P|BTCUSDT", "tf": "12h", "L": 120, "k": "BITGET|P|BRUSDT", "n": "蝴蝶 Butterfly（多）", "s": 0.723, "mv": 0.72, "lastmv": 0.68, "viol": -0.03, "na": 19, "items": ["B:0.732", "C:0.465", ":3.634", "D:1.628"]}]
+rec d_g1
+  frames 194
+rec d_g2
+  frames 191
+rec d_g3
+  frames 179
+rec d_g4
+  frames 277

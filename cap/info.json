@@ -1,0 +1,462 @@
+{
+ "found": [
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "1h",
+   "L": 30,
+   "k": "OKX|P|PONS-USDT-SWAP",
+   "n": "蝴蝶 Butterfly（多）",
+   "s": 0.837,
+   "mv": 0.42,
+   "lastmv": -0.02,
+   "viol": 0.21,
+   "na": 7,
+   "items": [
+    "B:0.726",
+    "C:0.482",
+    ":2.682",
+    "D:1.313"
+   ]
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "1d",
+   "L": 120,
+   "k": "BITGET|P|MSTUUSDT",
+   "n": "蝙蝠 Bat（多）",
+   "s": 0.814,
+   "mv": 0.12,
+   "lastmv": -0.09,
+   "viol": 0.1,
+   "na": 20,
+   "items": [
+    "B:0.411",
+    "C:0.449",
+    ":3.586",
+    "D:0.887"
+   ]
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "4h",
+   "L": 30,
+   "k": "BINGX|P|HYPE-USDT",
+   "n": "蝙蝠 Bat（空）",
+   "s": 0.809,
+   "mv": 0.81,
+   "lastmv": 0.8,
+   "viol": -0.1,
+   "na": 4,
+   "items": [
+    "B:0.442",
+    "C:0.518",
+    ":2.747",
+    "D:0.842"
+   ],
+   "idx": 0,
+   "nm": "HYPEUSDT.P"
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "1d",
+   "L": 120,
+   "k": "BINGX|P|ZEC-USDT",
+   "n": "蝙蝠 Bat（多）",
+   "s": 0.79,
+   "mv": 0.44,
+   "lastmv": -0.05,
+   "viol": 0.07,
+   "na": 19,
+   "items": [
+    "B:0.500",
+    "C:0.564",
+    ":2.272",
+    "D:0.858"
+   ]
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "2h",
+   "L": 60,
+   "k": "BINGX|P|HYPE-USDT",
+   "n": "蝙蝠 Bat（空）",
+   "s": 0.785,
+   "mv": 0.81,
+   "lastmv": 0.8,
+   "viol": -0.1,
+   "na": 8,
+   "items": [
+    "B:0.442",
+    "C:0.518",
+    ":2.747",
+    "D:0.842"
+   ],
+   "idx": 0,
+   "nm": "HYPEUSDT.P"
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "1h",
+   "L": 120,
+   "k": "BINGX|P|HYPE-USDT",
+   "n": "蝙蝠 Bat（空）",
+   "s": 0.781,
+   "mv": 0.81,
+   "lastmv": 0.8,
+   "viol": -0.1,
+   "na": 15,
+   "items": [
+    "B:0.442",
+    "C:0.518",
+    ":2.747",
+    "D:0.842"
+   ],
+   "idx": 0,
+   "nm": "HYPEUSDT.P"
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "1d",
+   "L": 120,
+   "k": "BITGET|P|ZECUSDT",
+   "n": "蝙蝠 Bat（多）",
+   "s": 0.78,
+   "mv": 0.44,
+   "lastmv": -0.05,
+   "viol": 0.08,
+   "na": 19,
+   "items": [
+    "B:0.472",
+    "C:0.620",
+    ":2.255",
+    "D:0.840"
+   ]
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "12h",
+   "L": 60,
+   "k": "BITGET|P|ZHIPUUSDT",
+   "n": "蝴蝶 Butterfly（空）",
+   "s": 0.766,
+   "mv": 0.3,
+   "lastmv": -0.07,
+   "viol": 0.35,
+   "na": 8,
+   "items": [
+    "B:0.776",
+    "C:0.539",
+    ":2.226",
+    "D:1.288"
+   ]
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "1d",
+   "L": 30,
+   "k": "OKX|P|ZHIPU-USDT-SWAP",
+   "n": "蝴蝶 Butterfly（空）",
+   "s": 0.762,
+   "mv": 0.3,
+   "lastmv": -0.07,
+   "viol": 0.34,
+   "na": 4,
+   "items": [
+    "B:0.779",
+    "C:0.540",
+    ":2.211",
+    "D:1.289"
+   ]
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "1d",
+   "L": 30,
+   "k": "BITGET|P|ZHIPUUSDT",
+   "n": "蝴蝶 Butterfly（空）",
+   "s": 0.741,
+   "mv": 0.3,
+   "lastmv": -0.07,
+   "viol": 0.35,
+   "na": 4,
+   "items": [
+    "B:0.776",
+    "C:0.539",
+    ":2.226",
+    "D:1.288"
+   ]
+  },
+  {
+   "base": "OKX|P|BTC-USDT-SWAP",
+   "tf": "12h",
+   "L": 60,
+   "k": "OKX|P|ZHIPU-USDT-SWAP",
+   "n": "蝴蝶 Butterfly（空）",
+   "s": 0.737,
+   "mv": 0.3,
+   "lastmv": -0.07,
+   "viol": 0.34,
+   "na": 8,
+   "items": [
+    "B:0.779",
+    "C:0.540",
+    ":2.211",
+    "D:1.289"
+   ]
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "12h",
+   "L": 120,
+   "k": "BITGET|P|BRUSDT",
+   "n": "蝴蝶 Butterfly（多）",
+   "s": 0.723,
+   "mv": 0.72,
+   "lastmv": 0.68,
+   "viol": -0.03,
+   "na": 19,
+   "items": [
+    "B:0.732",
+    "C:0.465",
+    ":3.634",
+    "D:1.628"
+   ],
+   "idx": 0,
+   "nm": "BRUSDT.P"
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "1d",
+   "L": 60,
+   "k": "BINANCE|S|ERAUSDT",
+   "n": "蝴蝶 Butterfly（多）",
+   "s": 0.704,
+   "mv": 0.6,
+   "lastmv": 0.18,
+   "viol": -0.03,
+   "na": 10,
+   "items": [
+    "B:0.850",
+    "C:0.384",
+    ":2.824",
+    "D:1.446"
+   ]
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "1d",
+   "L": 120,
+   "k": "BINANCE|S|PENGUUSDT",
+   "n": "蝴蝶 Butterfly（多）",
+   "s": 0.662,
+   "mv": 0.14,
+   "lastmv": -0.24,
+   "viol": 0.24,
+   "na": 20,
+   "items": [
+    "B:0.741",
+    "C:0.383",
+    ":3.389",
+    "D:1.421"
+   ]
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "2h",
+   "L": 30,
+   "k": "BITGET|P|PUMPUSDT",
+   "n": "蝴蝶 Butterfly（多）",
+   "s": 0.629,
+   "mv": 0.2,
+   "lastmv": -0.13,
+   "viol": 0.28,
+   "na": 4,
+   "items": [
+    "B:0.774",
+    "C:0.755",
+    ":1.937",
+    "D:1.321"
+   ]
+  },
+  {
+   "base": "BINANCE|S|BTCUSDT",
+   "tf": "2h",
+   "L": 30,
+   "k": "BINANCE|S|PUMPUSDT",
+   "n": "蝴蝶 Butterfly（多）",
+   "s": 0.626,
+   "mv": 0.2,
+   "lastmv": -0.15,
+   "viol": 0.28,
+   "na": 4,
+   "items": [
+    "B:0.776",
+    "C:0.765",
+    ":1.904",
+    "D:1.313"
+   ]
+  }
+ ],
+ "good": [
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "4h",
+   "L": 30,
+   "k": "BINGX|P|HYPE-USDT",
+   "n": "蝙蝠 Bat（空）",
+   "s": 0.809,
+   "mv": 0.81,
+   "lastmv": 0.8,
+   "viol": -0.1,
+   "na": 4,
+   "items": [
+    "B:0.442",
+    "C:0.518",
+    ":2.747",
+    "D:0.842"
+   ],
+   "idx": 0,
+   "nm": "HYPEUSDT.P"
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "2h",
+   "L": 60,
+   "k": "BINGX|P|HYPE-USDT",
+   "n": "蝙蝠 Bat（空）",
+   "s": 0.785,
+   "mv": 0.81,
+   "lastmv": 0.8,
+   "viol": -0.1,
+   "na": 8,
+   "items": [
+    "B:0.442",
+    "C:0.518",
+    ":2.747",
+    "D:0.842"
+   ],
+   "idx": 0,
+   "nm": "HYPEUSDT.P"
+  },
+  {
+   "base": "BINGX|P|BTC-USDT",
+   "tf": "1h",
+   "L": 120,
+   "k": "BINGX|P|HYPE-USDT",
+   "n": "蝙蝠 Bat（空）",
+   "s": 0.781,
+   "mv": 0.81,
+   "lastmv": 0.8,
+   "viol": -0.1,
+   "na": 15,
+   "items": [
+    "B:0.442",
+    "C:0.518",
+    ":2.747",
+    "D:0.842"
+   ],
+   "idx": 0,
+   "nm": "HYPEUSDT.P"
+  },
+  {
+   "base": "BITGET|P|BTCUSDT",
+   "tf": "12h",
+   "L": 120,
+   "k": "BITGET|P|BRUSDT",
+   "n": "蝴蝶 Butterfly（多）",
+   "s": 0.723,
+   "mv": 0.72,
+   "lastmv": 0.68,
+   "viol": -0.03,
+   "na": 19,
+   "items": [
+    "B:0.732",
+    "C:0.465",
+    ":3.634",
+    "D:1.628"
+   ],
+   "idx": 0,
+   "nm": "BRUSDT.P"
+  }
+ ],
+ "g1": {
+  "base": "BINGX|P|BTC-USDT",
+  "tf": "4h",
+  "L": 30,
+  "k": "BINGX|P|HYPE-USDT",
+  "n": "蝙蝠 Bat（空）",
+  "s": 0.809,
+  "mv": 0.81,
+  "lastmv": 0.8,
+  "viol": -0.1,
+  "na": 4,
+  "items": [
+   "B:0.442",
+   "C:0.518",
+   ":2.747",
+   "D:0.842"
+  ],
+  "idx": 0,
+  "nm": "HYPEUSDT.P"
+ },
+ "g2": {
+  "base": "BINGX|P|BTC-USDT",
+  "tf": "2h",
+  "L": 60,
+  "k": "BINGX|P|HYPE-USDT",
+  "n": "蝙蝠 Bat（空）",
+  "s": 0.785,
+  "mv": 0.81,
+  "lastmv": 0.8,
+  "viol": -0.1,
+  "na": 8,
+  "items": [
+   "B:0.442",
+   "C:0.518",
+   ":2.747",
+   "D:0.842"
+  ],
+  "idx": 0,
+  "nm": "HYPEUSDT.P"
+ },
+ "g3": {
+  "base": "BINGX|P|BTC-USDT",
+  "tf": "1h",
+  "L": 120,
+  "k": "BINGX|P|HYPE-USDT",
+  "n": "蝙蝠 Bat（空）",
+  "s": 0.781,
+  "mv": 0.81,
+  "lastmv": 0.8,
+  "viol": -0.1,
+  "na": 15,
+  "items": [
+   "B:0.442",
+   "C:0.518",
+   ":2.747",
+   "D:0.842"
+  ],
+  "idx": 0,
+  "nm": "HYPEUSDT.P"
+ },
+ "g4": {
+  "base": "BITGET|P|BTCUSDT",
+  "tf": "12h",
+  "L": 120,
+  "k": "BITGET|P|BRUSDT",
+  "n": "蝴蝶 Butterfly（多）",
+  "s": 0.723,
+  "mv": 0.72,
+  "lastmv": 0.68,
+  "viol": -0.03,
+  "na": 19,
+  "items": [
+   "B:0.732",
+   "C:0.465",
+   ":3.634",
+   "D:1.628"
+  ],
+  "idx": 0,
+  "nm": "BRUSDT.P"
+ }
+}
