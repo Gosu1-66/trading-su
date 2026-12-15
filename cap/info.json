@@ -1,0 +1,53 @@
+{
+ "v": "5",
+ "cands": [
+  [
+   "BITGET|P|BTCUSDT",
+   "12h",
+   60,
+   0,
+   "ZHIPUUSDT.P Bitget ✓比例符合 79%",
+   79
+  ],
+  [
+   "OKX|P|BTC-USDT-SWAP",
+   "12h",
+   60,
+   0,
+   "ZHIPUUSDT.P OKX ✓比例符合 75%",
+   75
+  ],
+  [
+   "BINANCE|S|BTCUSDT",
+   "2h",
+   60,
+   0,
+   "SHELLUSDT Binance ✓比例符合 47%",
+   47
+  ]
+ ],
+ "b1": [
+  "BITGET|P|BTCUSDT",
+  "12h",
+  60,
+  0,
+  "ZHIPUUSDT.P Bitget ✓比例符合 79%",
+  79
+ ],
+ "b2": [
+  "OKX|P|BTC-USDT-SWAP",
+  "12h",
+  60,
+  0,
+  "ZHIPUUSDT.P OKX ✓比例符合 75%",
+  75
+ ],
+ "b3": [
+  "BINANCE|S|BTCUSDT",
+  "2h",
+  60,
+  0,
+  "SHELLUSDT Binance ✓比例符合 47%",
+  47
+ ]
+}
