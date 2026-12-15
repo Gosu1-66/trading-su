@@ -1,0 +1,18 @@
+15m 30 ['USOILUSD.P BingX 比例不符 76%', 'INJUSDT.P BingX 比例不符 72%', 'TIAUSDT.P BingX 比例不符 55%', 'XAGUSD.P BingX 比例不符 53%']
+15m 60 ['XAUUSD.P BingX 比例不符 78%', 'XAGUSD.P BingX 比例不符 74%', 'CFXUSDT.P BingX 比例不符 74%', 'INJUSDT.P BingX 比例不符 19%']
+15m 120 ['TSLAUSD.P BingX 比例不符 42%', 'ANTHROPICUSD.P BingX 比例不符 41%', 'USDJPY.P BingX 比例不符 33%', 'OPENEDENUSDT.P BingX 比例不符 33%']
+1h 30 ['ANTHROPICUSD.P BingX 比例不符 42%', 'TSLAUSD.P BingX 比例不符 41%', 'OPENEDENUSDT.P BingX 比例不符 30%', 'STRKUSDT.P BingX 比例不符 23%']
+1h 60 ['TSLAUSD.P BingX 比例不符 75%', 'ANTHROPICUSD.P BingX 比例不符 73%', 'USDJPY.P BingX 比例不符 73%', 'OPENEDENUSDT.P BingX 比例不符 71%']
+1h 120 ['TSLAUSD.P BingX 比例不符 78%', 'OPENEDENUSDT.P BingX 比例不符 75%', 'TRXUSDT.P BingX 比例不符 74%', 'SPCXUSD.P BingX 比例不符 61%']
+4h 30 ['OPENEDENUSDT.P BingX 比例不符 81%', 'TSLAUSD.P BingX 比例不符 78%', 'TRXUSDT.P BingX 比例不符 73%', 'HYPEUSDT.P BingX 比例不符 73%']
+4h 60 ['SPCXUSD.P BingX 比例不符 70%', 'BTWUSDT.P BingX 比例不符 65%', 'LTCUSDT.P BingX 比例不符 63%', 'MUUSD.P BingX 比例不符 60%']
+4h 120 ['OPENEDENUSDT.P BingX 比例不符 71%', 'BTWUSDT.P BingX 比例不符 68%', 'USDJPY.P BingX 比例不符 66%', 'SPCXUSD.P BingX 比例不符 58%']
+1d 30 ['OPENEDENUSDT.P BingX 比例不符 73%', 'USDJPY.P BingX 比例不符 66%', 'BTWUSDT.P BingX 比例不符 61%', 'SPCXUSD.P BingX 比例不符 58%']
+1d 60 ['USDJPY.P BingX 比例不符 70%', 'BTWUSDT.P BingX 比例不符 63%', 'OPENEDENUSDT.P BingX 比例不符 27%', 'STRKUSDT.P BingX 比例不符 8%']
+1d 120 ['USDJPY.P BingX 比例不符 42%', 'BTWUSDT.P BingX 比例不符 34%', 'TSLAUSD.P BingX 比例不符 26%', 'OPENEDENUSDT.P BingX 比例不符 1%']
+1w 30 ['ONDOUSDT.P BingX ✓比例符合 0%', '1000PEPEUSDT.P BingX 比例不符 51%', 'BTWUSDT.P BingX 比例不符 46%', 'USOILUSD.P BingX 比例不符 34%']
+1w 60 ['ZECUSDT.P BingX 比例不符 76%', 'NEARUSDT.P BingX 比例不符 76%', 'HYPEUSDT.P BingX 比例不符 74%', 'INJUSDT.P BingX 比例不符 61%']
+1w 120 []
+cands [['1w', 30, 0, 'ONDOUSDT.P BingX ✓比例符合 0%', 0]]
+rec d_b1
+  frames 167
