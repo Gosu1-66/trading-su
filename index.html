@@ -1614,7 +1614,7 @@ function calcOv(r){
 function xOf(r,t){const d=r.data,n=d.length,B=TFS[S.panes[r.i].tf];let idx;
  if(t>=d[n-1].time)idx=n-1+(t-d[n-1].time)/B;else if(t<=d[0].time)idx=(t-d[0].time)/B;
  else{let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;if(d[m].time<=t)lo=m;else hi=m}idx=lo+(t-d[lo].time)/(d[hi].time-d[lo].time)}
- return r.chart.timeScale().logicalToCoordinate(idx)}
+ /* 小數位置（畫線時間不在K棒上，例如4小時畫的線放到日線）要自己內插，否則 lightweight-charts 回傳 0 */const ts=r.chart.timeScale(),i0=Math.floor(idx),fr=idx-i0,xa=ts.logicalToCoordinate(i0);if(!fr||xa==null)return xa;const xb=ts.logicalToCoordinate(i0+1);return xb==null?xa:xa+(xb-xa)*fr}
 function sched(r){if(r.rq)return;r.rq=requestAnimationFrame(()=>{r.rq=0;ovDraw(r)})}
 function ovDraw(r){
  const cv=r.ov;if(!cv||!r.chart)return;try{updCd(r)}catch(e){}
@@ -3600,7 +3600,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797412805';
+const BUILD='1797413857';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
