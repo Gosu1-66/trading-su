@@ -1178,13 +1178,15 @@ const FILL=['BTC','ETH','SOL','NDX100','XAU','XRP','DOGE','BNB','SUI','ADA','LIN
 const FACW=['TWSE|S|TAIEX','BINGX|P|NCSISP5002USD-USDT','BINGX|P|NCSINASDAQ1002USD-USDT','#股票','TWSE|S|2330','TWSE|S|0050','BINGX|P|NCSKAAPL2USD-USDT','BINGX|P|NCSKTSLA2USD-USDT','#期貨','BINGX|P|NCCO1OILWTI2USD-USDT','BINGX|P|NCCOGOLD2USD-USDT','#外匯','BINGX|P|NCFXEUR2USD-USDT','BINGX|P|NCFXGBP2USD-USDT','BINGX|P|NCFXUSD2JPY-USDT','#加密貨幣','BINANCE|S|BTCUSDT','BINANCE|S|ETHUSDT'];
 const DEF={layout:1,active:0,panes:FILL.map((s,i)=>({sym:i?'BITGET|P|'+s+'USDT':'BINGX|P|NCSKAAPL2USD-USDT',tf:'1d'})),inds:[{t:'VOL',p:[]}],draws:{},alerts:[],log:[],watch:FACW.slice(),str:false,th:'light',cc:'tv',sc:0};
 /* 新訪客：直接用原廠設定，之前為擁有者 TV 帳號做的一次性匯入都不跑 */
-const FACFLAGS=['twMig1','tvImp','tvImp2','tvImp3','tvImp4','tvImp5','tvImp6','tvImp7','tvImp8','tvImp9','tvImp10','tvImpMag2','favOrd1','gbFix1','cmeMig1','bxMig1','tdefMig1','gridOff1'];
+const FACFLAGS=['twMig1','tvImp','tvImp2','tvImp3','tvImp4','tvImp5','tvImp6','tvImp7','tvImp8','tvImp9','tvImp10','tvImpMag2','favOrd1','gbFix1','cmeMig1','bxMig1','tdefMig1','gridOff1','facReset1'];
 function facInit(o){o.fac=1;for(const f of FACFLAGS)o[f]=1;o.wls={'觀察清單':FACW.slice()};o.wl='觀察清單';o.watch=o.wls[o.wl];o.favT=[];o.mag=0;o.ftf=[];o.flags={};return o}
 let S;
 try{S=JSON.parse(localStorage.getItem('tradingsu')||'null')}catch(e){}
 if(!S){S=facInit(JSON.parse(JSON.stringify(DEF)));try{const o=JSON.parse(localStorage.getItem('gosu-chart')||'null');if(o){const cv=k=>/^[A-Z]+:/.test(k)?k.replace(':','|P|'):k;S.inds=o.inds||S.inds;S.watch=(o.watch||[]).map(cv);S.alerts=(o.alerts||[]).map(a=>({...a,k:cv(a.k)}));S.draws=Object.fromEntries(Object.entries(o.draws||{}).map(([k,v])=>[cv(k),v]));S.str=!!o.str;if(o.cn)S.cc='rg'}}catch(e){}}
 S=Object.assign(JSON.parse(JSON.stringify(DEF)),S);
 const save=()=>{try{localStorage.setItem('tradingsu',JSON.stringify(S))}catch(e){}};
+/* 2026-12-16 擁有者：沒登入過的舊存檔一律換成 TV 原廠設定一次（登入帳號的設定是帳號自己的，不動）；畫線、快訊、鬧鐘、版面保留，原本設定在這台裝置存一份 tradingsu_prefac */
+if(!S.facReset1){if(!S.fac&&!localStorage.getItem('tradingsu_uid')){try{localStorage.setItem('tradingsu_prefac',JSON.stringify(S))}catch(e){}const N=facInit(JSON.parse(JSON.stringify(DEF)));for(const q of ['draws','alerts','clocks','log','lname','lays','ui'])if(S[q]!==undefined)N[q]=S[q];S=N}S.facReset1=1;save()}
 /* 沒有資料的商品換到有即時資料的交易所（RATS：BingX 現貨沒資料 → Gate；TON：OKX 已下架 → Binance） */
 /* 台股從 Yahoo 延遲報價換成上市即時（鉅亨網），畫線、旗標一起搬 */
 if(!S.twMig1){const M={'YAHOO|D|TWII':'TWSE|S|TAIEX'};for(const c of['2330','2317','2303','2327','2454','2308','2882','2881','0050','00878','00631L','0056','00919'])M['YAHOO|D|'+c]='TWSE|S|'+c;for(const n in S.wls||{})if(Array.isArray(S.wls[n]))S.wls[n]=S.wls[n].map(k=>M[k]||k);if(Array.isArray(S.watch))S.watch=S.watch.map(k=>M[k]||k);(S.panes||[]).forEach(p=>{if(M[p.sym])p.sym=M[p.sym]});for(const o of[S.draws,S.flags])if(o)for(const k in M)if(o[k]!=null&&o[M[k]]==null){o[M[k]]=o[k];delete o[k]}S.twMig1=1;save()}
@@ -1612,7 +1614,7 @@ function calcOv(r){
 function xOf(r,t){const d=r.data,n=d.length,B=TFS[S.panes[r.i].tf];let idx;
  if(t>=d[n-1].time)idx=n-1+(t-d[n-1].time)/B;else if(t<=d[0].time)idx=(t-d[0].time)/B;
  else{let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;if(d[m].time<=t)lo=m;else hi=m}idx=lo+(t-d[lo].time)/(d[hi].time-d[lo].time)}
- return r.chart.timeScale().logicalToCoordinate(idx)}
+ /* 小數位置（畫線時間不在K棒上，例如4小時畫的線放到日線）要自己內插，否則 lightweight-charts 回傳 0 */const ts=r.chart.timeScale(),i0=Math.floor(idx),fr=idx-i0,xa=ts.logicalToCoordinate(i0);if(!fr||xa==null)return xa;const xb=ts.logicalToCoordinate(i0+1);return xb==null?xa:xa+(xb-xa)*fr}
 function sched(r){if(r.rq)return;r.rq=requestAnimationFrame(()=>{r.rq=0;ovDraw(r)})}
 function ovDraw(r){
  const cv=r.ov;if(!cv||!r.chart)return;try{updCd(r)}catch(e){}
@@ -3598,7 +3600,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797266815';
+const BUILD='1797413857';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4464,7 +4466,7 @@ function suMainMenu(anchor){let m=$('#suMM');if(!m){m=document.createElement('di
   else if(v==='kb')$('#mKey').classList.add('on');
   else if(v==='pc'){if(suPWA){suPWA.prompt();try{await suPWA.userChoice}catch(_){}suPWA=null}else if(matchMedia('(display-mode: standalone)').matches)toast('你已經在用電腦版 App 了');else toast('用 Chrome 或 Edge 開啟本站，網址列右邊的「安裝」圖示即可安裝成電腦版 App')}
   else if(v==='in'){try{await SUAUTH.signIn()}catch(_){}}
-  else if(v==='out'){try{await SUAUTH.signOut()}catch(_){}toast('已登出')}}}
+  else if(v==='out'){try{await SUAUTH.signOut()}catch(_){}/* 登出＝回到 TV 原廠設定（帳號設定還在雲端，再登入就回來） */try{for(const k of ['tradingsu','tradingsu_uid','tradingsu_prefac'])localStorage.removeItem(k);for(const k of Object.keys(localStorage))if(/^tradingsu_sync/.test(k))localStorage.removeItem(k)}catch(_){}toast('已登出');setTimeout(()=>location.reload(),300)}}}
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')){e.preventDefault();$('#mKey').classList.toggle('on')}});
 /* 最新消息：網站真實更新紀錄（GitHub） */
 async function suNews(){let w=$('#suNews');if(!w){w=document.createElement('div');w.id='suNews';w.className='askW';document.body.appendChild(w);w.onclick=e=>{if(e.target===w)w.remove()}}
