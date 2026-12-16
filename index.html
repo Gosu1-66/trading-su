@@ -1178,13 +1178,15 @@ const FILL=['BTC','ETH','SOL','NDX100','XAU','XRP','DOGE','BNB','SUI','ADA','LIN
 const FACW=['TWSE|S|TAIEX','BINGX|P|NCSISP5002USD-USDT','BINGX|P|NCSINASDAQ1002USD-USDT','#股票','TWSE|S|2330','TWSE|S|0050','BINGX|P|NCSKAAPL2USD-USDT','BINGX|P|NCSKTSLA2USD-USDT','#期貨','BINGX|P|NCCO1OILWTI2USD-USDT','BINGX|P|NCCOGOLD2USD-USDT','#外匯','BINGX|P|NCFXEUR2USD-USDT','BINGX|P|NCFXGBP2USD-USDT','BINGX|P|NCFXUSD2JPY-USDT','#加密貨幣','BINANCE|S|BTCUSDT','BINANCE|S|ETHUSDT'];
 const DEF={layout:1,active:0,panes:FILL.map((s,i)=>({sym:i?'BITGET|P|'+s+'USDT':'BINGX|P|NCSKAAPL2USD-USDT',tf:'1d'})),inds:[{t:'VOL',p:[]}],draws:{},alerts:[],log:[],watch:FACW.slice(),str:false,th:'light',cc:'tv',sc:0};
 /* 新訪客：直接用原廠設定，之前為擁有者 TV 帳號做的一次性匯入都不跑 */
-const FACFLAGS=['twMig1','tvImp','tvImp2','tvImp3','tvImp4','tvImp5','tvImp6','tvImp7','tvImp8','tvImp9','tvImp10','tvImpMag2','favOrd1','gbFix1','cmeMig1','bxMig1','tdefMig1','gridOff1'];
+const FACFLAGS=['twMig1','tvImp','tvImp2','tvImp3','tvImp4','tvImp5','tvImp6','tvImp7','tvImp8','tvImp9','tvImp10','tvImpMag2','favOrd1','gbFix1','cmeMig1','bxMig1','tdefMig1','gridOff1','facReset1'];
 function facInit(o){o.fac=1;for(const f of FACFLAGS)o[f]=1;o.wls={'觀察清單':FACW.slice()};o.wl='觀察清單';o.watch=o.wls[o.wl];o.favT=[];o.mag=0;o.ftf=[];o.flags={};return o}
 let S;
 try{S=JSON.parse(localStorage.getItem('tradingsu')||'null')}catch(e){}
 if(!S){S=facInit(JSON.parse(JSON.stringify(DEF)));try{const o=JSON.parse(localStorage.getItem('gosu-chart')||'null');if(o){const cv=k=>/^[A-Z]+:/.test(k)?k.replace(':','|P|'):k;S.inds=o.inds||S.inds;S.watch=(o.watch||[]).map(cv);S.alerts=(o.alerts||[]).map(a=>({...a,k:cv(a.k)}));S.draws=Object.fromEntries(Object.entries(o.draws||{}).map(([k,v])=>[cv(k),v]));S.str=!!o.str;if(o.cn)S.cc='rg'}}catch(e){}}
 S=Object.assign(JSON.parse(JSON.stringify(DEF)),S);
 const save=()=>{try{localStorage.setItem('tradingsu',JSON.stringify(S))}catch(e){}};
+/* 2026-12-16 擁有者：所有人（含舊存檔、已登入帳號）一律換成 TV 原廠設定一次；畫線、快訊、鬧鐘、版面保留，原本設定在這台裝置存一份 tradingsu_prefac */
+if(!S.facReset1){if(!S.fac){try{localStorage.setItem('tradingsu_prefac',JSON.stringify(S))}catch(e){}const N=facInit(JSON.parse(JSON.stringify(DEF)));for(const q of ['draws','alerts','clocks','log','lname','lays','ui'])if(S[q]!==undefined)N[q]=S[q];S=N}S.facReset1=1;save()}
 /* 沒有資料的商品換到有即時資料的交易所（RATS：BingX 現貨沒資料 → Gate；TON：OKX 已下架 → Binance） */
 /* 台股從 Yahoo 延遲報價換成上市即時（鉅亨網），畫線、旗標一起搬 */
 if(!S.twMig1){const M={'YAHOO|D|TWII':'TWSE|S|TAIEX'};for(const c of['2330','2317','2303','2327','2454','2308','2882','2881','0050','00878','00631L','0056','00919'])M['YAHOO|D|'+c]='TWSE|S|'+c;for(const n in S.wls||{})if(Array.isArray(S.wls[n]))S.wls[n]=S.wls[n].map(k=>M[k]||k);if(Array.isArray(S.watch))S.watch=S.watch.map(k=>M[k]||k);(S.panes||[]).forEach(p=>{if(M[p.sym])p.sym=M[p.sym]});for(const o of[S.draws,S.flags])if(o)for(const k in M)if(o[k]!=null&&o[M[k]]==null){o[M[k]]=o[k];delete o[k]}S.twMig1=1;save()}
@@ -3598,7 +3600,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797266815';
+const BUILD='1797383006';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
