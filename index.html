@@ -1475,11 +1475,14 @@ async function load(r){
  const ps=S.panes[r.i],g=++r.lg;
  if(r.unsub){r.unsub();r.unsub=null}
  stopRp(r,true);
- r.err='';r.data=[];r.noMore=0;r.ml=0;r.cs.setData([]);r.objs=[];sched(r);legend(r);
+ r.err='';r.data=[];r.noMore=0;r.ml=0;r.cs.setData([]);r.objs=[];sched(r);legend(r);try{updCd(r)}catch(e){}
  try{
   const d=await kl(ps.sym,ps.tf,1000);if(g!==r.lg)return;
   if(!d.length)throw 0;
-  r.data=d;r.fails=0;applyData(r);
+  r.data=d;r.fails=0;
+  /* 照 TV：切換商品一載入就顯示最新價。歷史資料可能慢幾十秒，有即時報價（30 秒內）就先補到最後一根 */
+  {const t=T[ps.sym],L=d[d.length-1],B=TFS[ps.tf]||60;if(t&&t._lt>Date.now()-3e4&&isFinite(t.p)&&t.p>0&&L.time+B>Date.now()/1000+TZ)d[d.length-1]={...L,close:t.p,high:Math.max(L.high,t.p),low:Math.min(L.low,t.p)}}
+  applyData(r);
   /* 照 TV：換商品／週期後價格坐標回到自動縮放（之前手動拖過價格軸也一樣），K 線才不會跑到畫面外 */
   for(const sd of ['right','left'])try{r.chart.priceScale(sd).applyOptions({autoScale:true})}catch(x){}
   if(r.rng){setRange(r,r.rng);r.rng=0}else r.chart.timeScale().scrollToRealTime();
@@ -1576,11 +1579,11 @@ function updCd(r){if(!r.cdEl)return;const d=r.data,L=d[d.length-1],sc=CF().sc;co
  try{const sm=lblSample(r,y,w);if(sm&&sm.c)bg=sm.c}catch(e){}
  const mc=(updCd._m=updCd._m||document.createElement('canvas').getContext('2d'));mc.font=fs+'px '+ff;const need=Math.ceil(Math.max(...ln.map(t=>mc.measureText(t).width)));
  const mw=need+18;if(mw>w&&r.chart._cdMW!==mw){r.chart._cdMW=mw;try{r.chart.priceScale(PS()).applyOptions({minimumWidth:mw})}catch(e){}}
- const lf=PS()==='left',bw=Math.max(need+10,w-7);
+ const lf=PS()==='left',bw=Math.max(need+11,w-6);
  st.display='block';st.fontFamily=ff;st.fontSize=fs+'px';st.lineHeight=lh+'px';st.whiteSpace='pre';st.textAlign='left';st.boxSizing='border-box';
  st.top=(Math.round(y)-Math.round(lh/2)-1)+'px';st.width=bw+'px';
- if(lf){st.left=(w-1-bw)+'px';st.right='auto';st.padding='2px 7px 1px 0';st.textAlign='right';st.borderRadius='2px 0 0 2px'}
- else{st.right=(w-1-bw)+'px';st.left='auto';st.padding='2px 0 1px 7px';st.borderRadius='0 2px 2px 0'}
+ if(lf){st.left=(w-bw)+'px';st.right='auto';st.padding='2px 8px 1px 0';st.textAlign='right';st.borderRadius='2px 0 0 2px'}
+ else{st.right=(w-bw)+'px';st.left='auto';st.padding='2px 0 1px 8px';st.borderRadius='0 2px 2px 0'}
  st.background=bg;st.color=lblFg(bg);try{cdMask(r,Math.round(y)-Math.round(lh/2)-1,lh*ln.length+3,w)}catch(e){}}
 /* TV 會把被價格標籤壓到一半的刻度數字整個藏起來；這裡找出露出半截的刻度數字，用刻度底色蓋掉 */
 function cdMask(r,top,h,w){if(!r.cdM){r.cdM=[0,1].map(()=>{const m=document.createElement('div');m.style.cssText='position:absolute;z-index:4;pointer-events:none;display:none';r.cdEl.parentNode.appendChild(m);return m})}
@@ -3664,7 +3667,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797522067';
+const BUILD='1797522158';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
