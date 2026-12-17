@@ -65,7 +65,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .wm b{font-size:clamp(28px,7vw,92px);font-weight:600;line-height:1;white-space:nowrap}
 .wm span{font-size:clamp(11px,1.4vw,18px);margin-top:10px}.wm[data-p=top]{align-content:start;padding-top:9%}.wm[data-p=bottom]{align-content:end;padding-bottom:9%}.grpT.sec{cursor:pointer;user-select:none}.grpT.sec .cv2{display:inline-block;transition:transform .15s;margin-right:6px;font-size:9px}.grpT.sec.col .cv2{transform:rotate(-90deg)}
 .lg{position:absolute;left:10px;top:8px;right:80px;z-index:3;pointer-events:none;font-size:13px;line-height:1.7}
-.lg .l1{display:flex;flex-wrap:wrap;gap:0 10px;align-items:center}
+.lg .l1{display:flex;flex-wrap:wrap;gap:0 10px;align-items:center}.lg .ohg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 6px}.lg .ir2>span[style]{margin-left:6px}
 .lg .t{font-size:14px}
 .lg .dot{width:7px;height:7px;border-radius:50%;background:var(--up);display:inline-block}
 .lg i{font-style:normal;color:var(--mu);margin-right:2px}.lg .ts,.lg .cp{display:none}
@@ -1444,12 +1444,12 @@ function legend(r,q){
  const ttl=sl.title==='none'||sl.titleOn===0?'':`<u class="lsym">${sl.title==='ticker'?m.d:sl.title==='name'?(m.desc||m.d):m.d+' · '+m.desc}</u> · <u class="ltf">${tfLab(ps.tf)}</u> · ${EXN[ex(k)]}${sl.name&&sl.title==='ticker'?' · '+m.desc:''}`;
  let h=`<div class="l1">${sl.logo?coin(k):''}<span class="t">${ttl}</span>${ttl?`<button class="lfl${S.flags?.[k]?' on':''}" data-flag="${k}" title="旗標" style="color:${S.flags?.[k]||'#8c8c8c'}"><svg viewBox="0 0 12 14" width="12" height="14"><path d="M1 1h10l-3 4.5L11 10H1z" fill="${S.flags?.[k]?'currentColor':'none'}" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></button>`:''}<span class="ts">${m.d} · ${TF[ps.tf][2]} · ${EXN[ex(k)]}</span><span class="lst" data-lst="${r.i}"${sl.mkt===0?' style="display:none"':''} title="${mktOpen(k)?'開市':'休市'}"><span class="dot" style="background:${r.err?'var(--dn)':r.rp?'#f7a600':mktOpen(k)?'var(--up)':'#9598a1'}"></span>${ex(k)==='YAHOO'?'<b class="dly">D</b>':'<b class="rt">≈</b>'}</span>`;
  if(r.err)h+=`<span class="dn">${r.err}</span>`;
- else if(b&&b.open!=null){const cl=b.close>=b.open?'up':'dn',ch=b.close-b.open;
+ else if(b&&b.open!=null){const cl=b.close>=b.open?'up':'dn',ch=b.close-b.open;h+='<span class="ohg">';
   if(sl.ohlc)h+=`<span class="o"><i>開</i><b class="${cl}">${fmt(b.open)}</b></span><span class="o"><i>高</i><b class="${cl}">${fmt(b.high)}</b></span><span class="o"><i>低</i><b class="${cl}">${fmt(b.low)}</b></span><span class="o"><i>收</i><b class="${cl}">${fmt(b.close)}</b></span>`;
   h+=`<b class="cp ${cl}">${fmt(b.close)}</b>`;
   if(sl.chg)h+=`<span class="${cl}">${ch>=0?'+':''}${fmt(ch,b.close)} (${ch>=0?'+':''}${(ch/b.open*100).toFixed(2)}%)</span>`;
   if(sl.dchg){const dc=dayChg(r);if(dc){const c2=dc.c>=0?'up':'dn';h+=`<span class="${c2}" title="最後一天變化值">${dc.c>=0?'+':''}${fmt(dc.c,L.close)} (${dc.c>=0?'+':''}${dc.p.toFixed(2)}%)</span>`}}
-  if(sl.vol&&b.volume!=null){const v=+b.volume,vs=v>=1e9?(v/1e9).toFixed(2)+'B':v>=1e6?(v/1e6).toFixed(2)+'M':v>=1e3?(v/1e3).toFixed(2)+'K':v.toFixed(v<10?2:0);h+=`<span class="o"><i>量</i><b class="${cl}">${vs}</b></span>`}}
+  if(sl.vol&&b.volume!=null){const v=+b.volume,vs=v>=1e9?(v/1e9).toFixed(2)+'B':v>=1e6?(v/1e6).toFixed(2)+'M':v>=1e3?(v/1e3).toFixed(2)+'K':v.toFixed(v<10?2:0);h+=`<span class="o"><i>量</i><b class="${cl}">${vs}</b></span>`}h+='</span>'}
  else h+='<span class="mu">載入中…</span>';
  h+='</div>';
  if(0&&cf.tr.btn&&!r.rp&&L){const p=T[k]?.p||L.close;h+=`<div class="bsb"><button class="bsS" data-qb="${r.i}|-1">賣出<b>${fmt(p)}</b></button><button class="bsB" data-qb="${r.i}|1">買入<b>${fmt(p)}</b></button></div>`}
@@ -2100,11 +2100,12 @@ function fillRow(el,t){
  const nv=t?fmt(t.p):'—',ov=p.textContent;
  if(t&&ov&&ov!==nv&&ov!=='—'){let i=0;while(i<nv.length&&nv[i]===ov[i])i++;const u=t.p>=(p._v??t.p);p.innerHTML=nv.slice(0,i)+`<span class="${u?'up':'dn'}">${nv.slice(i)}</span>`}else if(ov!==nv)p.textContent=nv;p._v=t?.p;
  const up=t&&t.c>=0,cl=t?(up?'up':'dn'):'';
- c[2].textContent=t?fmt(t.ch,t.p):'—';c[2].className='ch '+cl;
- c[3].textContent=t?t.c.toFixed(2)+'%':'—';c[3].className='ch '+cl;
+ c[2].textContent=t?nzs(fmt(t.ch,t.p)):'—';c[2].className='ch '+cl;
+ c[3].textContent=t?nzs(t.c.toFixed(2)+'%'):'—';c[3].className='ch '+cl;
  const vc=el.querySelector('.vc');if(vc){try{vc.textContent=fmtV(t?.v)}catch(e){}}}
+const nzs=s=>/^-[0.,]+%?$/.test(s)?s.slice(1):s;
 function row(k){const t=T[k],cur=k===S.panes[S.active]?.sym,up=t&&t.c>=0,cl=t?(up?'up':'dn'):'';
- return `<div class="row${cur?' cur':''}" data-k="${k}"><span class="s"><button class="flg" data-flag="${k}" style="color:${S.flags?.[k]||'transparent'}" title="旗標"><svg viewBox="0 0 12 14" width="10" height="12"><path d="M1 1h10l-3 4.5L11 10H1z" fill="currentColor"/></svg></button>${coin(k)}<em>${nm(k)}</em>${ex(k)==='YAHOO'?'<sup class="dly" title="延遲報價">D</sup>':''}</span><span class="p">${t?fmt(t.p):'—'}</span><span class="ch ${cl}">${t?fmt(t.ch,t.p):'—'}</span><span class="ch ${cl}">${t?t.c.toFixed(2)+'%':'—'}</span></div>`}
+ return `<div class="row${cur?' cur':''}" data-k="${k}"><span class="s"><button class="flg" data-flag="${k}" style="color:${S.flags?.[k]||'transparent'}" title="旗標"><svg viewBox="0 0 12 14" width="10" height="12"><path d="M1 1h10l-3 4.5L11 10H1z" fill="currentColor"/></svg></button>${coin(k)}<em>${nm(k)}</em>${ex(k)==='YAHOO'?'<sup class="dly" title="延遲報價">D</sup>':''}</span><span class="p">${t?fmt(t.p):'—'}</span><span class="ch ${cl}">${t?nzs(fmt(t.ch,t.p)):'—'}</span><span class="ch ${cl}">${t?nzs(t.c.toFixed(2)+'%'):'—'}</span></div>`}
 function regVis(root){for(const el of root.querySelectorAll('.row[data-k]')){const k=el.dataset.k;if(!VIS.has(k))VIS.set(k,[]);VIS.get(k).push(el)}}
 function renderLists(){
  VIS.clear();
@@ -3633,7 +3634,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797520283';
+const BUILD='1797520431';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4717,7 +4718,7 @@ function bxTkWant(keys){for(const m of['P','S']){const h=BXTK[m];h.want=new Set(
 {const _ls=liveSync;liveSync=function(){_ls.apply(this,arguments);try{bxTkWant([...S.watch.filter(k=>k[0]!=='#'),...S.panes.slice(0,S.layout).map(p=>p.sym)])}catch(e){}}}
 /* 分頁標題：目前商品 即時價 ▲/▼ 漲跌%（同 TV） */
 function tabTitle(){try{const k=S.panes[S.active]?.sym;if(!k)return;const t=T[k],n=nm(k);let s=n+' · Trading SU';
- if(t&&isFinite(t.p)){s=n+' '+fmt(t.p);if(isFinite(t.c))s+=' '+(t.c>=0?'▲ +':'▼ ')+t.c.toFixed(2)+'%'}
+ if(t&&isFinite(t.p)){s=n+' '+fmt(t.p);if(isFinite(t.c)){const cv=+t.c.toFixed(2);s+=cv===0?' 0%':' '+(cv>0?'▲ +':'▼ ')+cv.toFixed(2)+'%'}}
  if(document.title!==s)document.title=s}catch(e){}}
 {const _sa=setActive;setActive=function(){_sa.apply(this,arguments);tabTitle()}}
 setInterval(tabTitle,500);
