@@ -1361,7 +1361,7 @@ function toS(r,d){const t=ctOf(r);if(t==='line'||t==='area'||t==='base'||t==='lm
  if(t==='renko')return renkoOf(d);if(t==='lb')return lbOf(d);if(t==='kagi')return kagiOf(d);if(t==='pnf')return pnfOf(d);if(CF().prevC&&(t==='candle'||t==='hollow'||t==='bar')){const k=K();return d.map((b,i)=>{const up=i?b.close>=d[i-1].close:b.close>=b.open;return{...b,color:up?(t==='hollow'?'rgba(0,0,0,0)':t==='bar'?k.ub:k.u):(t==='bar'?k.db:k.d),borderColor:up?k.ub:k.db,wickColor:up?k.wu:k.wd}})}return d}
 function ptS(r){const d=vd(r),t=ctOf(r),b=d[d.length-1];if(XFORM.has(t)||t==='vcandle'||t==='col')return null;if(t==='line'||t==='area'||t==='base'||t==='lmark'||t==='step'||t==='hlc')return{time:b.time,value:b.close};if(t==='hilo')return{time:b.time,open:b.low,high:b.high,low:b.low,close:b.high};if(t==='ha'){const h=haOf(d.slice(-60));return h[h.length-1]}return b}
 function mkMain(r){
- const k=K(),t=ctOf(r),c=C(),o={priceScaleId:PS(),lastValueVisible:!!CF().sc.lastLbl,priceLineVisible:!!CF().sc.lastLine};const A=(T2,x)=>r.chart.addSeries(T2,{...x,...o});
+ const k=K(),t=ctOf(r),c=C(),sc0=CF().sc,o={priceScaleId:PS(),lastValueVisible:!!sc0.lastLbl,priceLineVisible:!!sc0.lastLine,priceLineWidth:+sc0.plW||1,...(sc0.plC?{priceLineColor:sc0.plC}:{}),title:sc0.nameLbl?nm(S.panes[r.i].sym):'',autoscaleInfoProvider:f=>lockAS(r,f)};const A=(T2,x)=>r.chart.addSeries(T2,{...x,...o});
  if(t==='line')return A(LW.LineSeries,{color:'#2962ff',lineWidth:2});
  if(t==='lmark')return A(LW.LineSeries,{color:'#2962ff',lineWidth:2,pointMarkersVisible:true,pointMarkersRadius:2.5});
  if(t==='step')return A(LW.LineSeries,{color:'#2962ff',lineWidth:2,lineType:1});
@@ -1393,8 +1393,8 @@ function build(r){
  r.chart=LW.createChart(r.cv,{autoSize:false,
   layout:{background:(cv.bgMode==='grad'||cv.bg2&&cv.bgMode!=='solid')?{type:'gradient',topColor:bg,bottomColor:cv.bg2||bg}:{type:'solid',color:bg},textColor:tx,fontSize:+cv.fs||11,fontFamily:'-apple-system, sans-serif',attributionLogo:false,panes:{separatorColor:cv.sepC||(lt?'#EBEBEB':ln),separatorHoverColor:cv.sepC||(lt?'#EBEBEB':ln),enableResize:true}},
   grid:{vertLines:{color:gdv,visible:+cv.gridV!==0,style:+cv.gridSV||0},horzLines:{color:gdh,visible:+cv.gridH!==0,style:+cv.gridSH||0}},crosshair:{mode:0,vertLine:ch,horzLine:ch},
-  rightPriceScale:{borderColor:ln,visible:side==='right',invertScale:!!cf.sc.inv,scaleMargins:sm},leftPriceScale:{borderColor:ln,visible:side==='left',invertScale:!!cf.sc.inv,scaleMargins:sm},
-  localization:{timeFormatter:t=>{const d=new Date((t)*1000),p2=x=>String(x).padStart(2,'0');let h=d.getUTCHours(),ap='';if(!cf.sc.h24){ap=h<12?' 上午':' 下午';h=h%12||12}return `${cf.sc.dow?'週'+DW[d.getUTCDay()]+' ':''}${d.getUTCFullYear()}-${p2(d.getUTCMonth()+1)}-${p2(d.getUTCDate())}${S.panes[r.i].tf==='1d'||S.panes[r.i].tf==='1w'?'':ap+' '+p2(h)+':'+p2(d.getUTCMinutes())}`},priceFormatter:cf.prec==='auto'?undefined:p=>(+p).toFixed(+cf.prec)},
+  rightPriceScale:{borderColor:ln,visible:side==='right',invertScale:!!cf.sc.inv,scaleMargins:sm,alignLabels:cf.sc.noOv!==0},leftPriceScale:{borderColor:ln,visible:side==='left',invertScale:!!cf.sc.inv,scaleMargins:sm,alignLabels:cf.sc.noOv!==0},
+  localization:{timeFormatter:t=>{const d=new Date((t)*1000),p2=x=>String(x).padStart(2,'0');let h=d.getUTCHours(),ap='';if(!cf.sc.h24){ap=h<12?' 上午':' 下午';h=h%12||12}return `${cf.sc.dow?'週'+DW[d.getUTCDay()]+' ':''}${dfmt(d)}${S.panes[r.i].tf==='1d'||S.panes[r.i].tf==='1w'?'':ap+' '+p2(h)+':'+p2(d.getUTCMinutes())}`},priceFormatter:cf.prec==='auto'?undefined:/^f/.test(cf.prec)?p=>fracF(p,+cf.prec.slice(1)):p=>(+p).toFixed(+cf.prec)},
   timeScale:{borderColor:ln,timeVisible:true,secondsVisible:false,rightOffset:+cv.ro||0},
   handleScroll:{mouseWheel:false,pressedMouseMove:true,horzTouchDrag:true,vertTouchDrag:false}});
  r.cs=mkMain(r);
@@ -1441,13 +1441,14 @@ function indVals(r,q,j){const e=r.is.find(x=>x.j===j);if(!e)return'';const out=[
 function legend(r,q){
  const ps=S.panes[r.i],k=ps.sym,d=vd(r),L=d[d.length-1],m=meta(k),cf=CF(),sl=cf.sl;
  let b=q&&q.time!=null?d.find(x=>x.time===q.time):null;if(!b)b=L;
- const ttl=sl.title==='none'?'':`<u class="lsym">${sl.title==='ticker'?m.d:m.d+' · '+m.desc}</u> · <u class="ltf">${tfLab(ps.tf)}</u> · ${EXN[ex(k)]}${sl.name&&sl.title==='ticker'?' · '+m.desc:''}`;
- let h=`<div class="l1">${sl.logo?coin(k):''}<span class="t">${ttl}</span>${ttl?`<button class="lfl${S.flags?.[k]?' on':''}" data-flag="${k}" title="旗標" style="color:${S.flags?.[k]||'#8c8c8c'}"><svg viewBox="0 0 12 14" width="12" height="14"><path d="M1 1h10l-3 4.5L11 10H1z" fill="${S.flags?.[k]?'currentColor':'none'}" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></button>`:''}<span class="ts">${m.d} · ${TF[ps.tf][2]} · ${EXN[ex(k)]}</span><span class="lst" data-lst="${r.i}"><span class="dot" style="background:${r.err?'var(--dn)':r.rp?'#f7a600':'var(--up)'}"></span>${ex(k)==='YAHOO'?'<b class="dly">D</b>':'<b class="rt">≈</b>'}</span>`;
+ const ttl=sl.title==='none'||sl.titleOn===0?'':`<u class="lsym">${sl.title==='ticker'?m.d:sl.title==='name'?(m.desc||m.d):m.d+' · '+m.desc}</u> · <u class="ltf">${tfLab(ps.tf)}</u> · ${EXN[ex(k)]}${sl.name&&sl.title==='ticker'?' · '+m.desc:''}`;
+ let h=`<div class="l1">${sl.logo?coin(k):''}<span class="t">${ttl}</span>${ttl?`<button class="lfl${S.flags?.[k]?' on':''}" data-flag="${k}" title="旗標" style="color:${S.flags?.[k]||'#8c8c8c'}"><svg viewBox="0 0 12 14" width="12" height="14"><path d="M1 1h10l-3 4.5L11 10H1z" fill="${S.flags?.[k]?'currentColor':'none'}" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></button>`:''}<span class="ts">${m.d} · ${TF[ps.tf][2]} · ${EXN[ex(k)]}</span><span class="lst" data-lst="${r.i}"${sl.mkt===0?' style="display:none"':''} title="${mktOpen(k)?'開市':'休市'}"><span class="dot" style="background:${r.err?'var(--dn)':r.rp?'#f7a600':mktOpen(k)?'var(--up)':'#9598a1'}"></span>${ex(k)==='YAHOO'?'<b class="dly">D</b>':'<b class="rt">≈</b>'}</span>`;
  if(r.err)h+=`<span class="dn">${r.err}</span>`;
  else if(b&&b.open!=null){const cl=b.close>=b.open?'up':'dn',ch=b.close-b.open;
   if(sl.ohlc)h+=`<span class="o"><i>開</i><b class="${cl}">${fmt(b.open)}</b></span><span class="o"><i>高</i><b class="${cl}">${fmt(b.high)}</b></span><span class="o"><i>低</i><b class="${cl}">${fmt(b.low)}</b></span><span class="o"><i>收</i><b class="${cl}">${fmt(b.close)}</b></span>`;
   h+=`<b class="cp ${cl}">${fmt(b.close)}</b>`;
   if(sl.chg)h+=`<span class="${cl}">${ch>=0?'+':''}${fmt(ch,b.close)} (${ch>=0?'+':''}${(ch/b.open*100).toFixed(2)}%)</span>`;
+  if(sl.dchg){const dc=dayChg(r);if(dc){const c2=dc.c>=0?'up':'dn';h+=`<span class="${c2}" title="最後一天變化值">${dc.c>=0?'+':''}${fmt(dc.c,L.close)} (${dc.c>=0?'+':''}${dc.p.toFixed(2)}%)</span>`}}
   if(sl.vol&&b.volume!=null){const v=+b.volume,vs=v>=1e9?(v/1e9).toFixed(2)+'B':v>=1e6?(v/1e6).toFixed(2)+'M':v>=1e3?(v/1e3).toFixed(2)+'K':v.toFixed(v<10?2:0);h+=`<span class="o"><i>量</i><b class="${cl}">${vs}</b></span>`}}
  else h+='<span class="mu">載入中…</span>';
  h+='</div>';
@@ -1459,9 +1460,9 @@ function legend(r,q){
  for(const c of r.cmps||[])h+=`<div class="cmpl"><i class="xd" style="background:${c.col}"></i>${nm(c.k)} <span class="mu">${EXN[ex(c.k)]}</span><button class="cmpx" data-cx="${r.i}|${c.k}" title="移除比較">✕</button></div>`;
  if(r.rp)h+=`<div class="vl" style="color:#f7a600">重播中 · ${new Date((L.time-TZ)*1000).toLocaleString('zh-TW',{hour12:false})}</div>`;
  if(r._lgh!==h){r._lgh=h;r.lgEl.innerHTML=h}r.lgEl.classList.toggle('lbg',!!sl.bg);
- {const wi=S.inds.find(d=>d.t==='WM');r.wmEl.style.display=(wi?!wi.hid&&!S.hideI&&tvVisOK(wi,S.panes[r.i].tf):cf.cv.wm)?'':'none'}
+ const wmOn=!!(+cf.cv.wmSym||+cf.cv.wmTf||+cf.cv.wmDesc||(r.rp&&+cf.cv.wmRp));{const wi=S.inds.find(d=>d.t==='WM');r.wmEl.style.display=(wi?!wi.hid&&!S.hideI&&tvVisOK(wi,S.panes[r.i].tf):wmOn)?'':'none'}
  {const wi=S.inds.find(d=>d.t==='WM');if(wi){const O=tvO(wi),pos=(v,hh)=>`${v==='top'?'top:6px':v==='bottom'?'bottom:28px':'top:50%;transform:translateY(-50%)'};${hh==='left'?'left:8px':hh==='right'?'right:70px':'left:0;right:0'};text-align:${hh}`,ft=(c,s,a)=>`color:${c};font-size:${TSZ[s]||14}px;text-align:${a};font-weight:600;line-height:1.15`,esc=s=>String(s).replace(/[<>&]/g,'');r.wmEl.dataset.p='tv';r.wmEl.style.color='';r.wmEl.innerHTML=`<div class="wmb" style="${pos(O.vp,O.hp)};background:${O.bg}"><div style="${ft(O.tC,O.tS,O.tA)}">${esc(O.title)}</div>${O.sub?`<div style="${ft(O.sC,O.sS,O.sA)}">${esc(O.sub)}</div>`:''}</div>${O.sym?`<div class="wmb" style="${pos(O.svp,O.shp)}"><div style="${ft(O.yC,O.yS,O.yA)}">${m.d}, ${TF[ps.tf][2]}</div></div>`:''}`;r.wmEl.style.display=(!wi.hid&&!S.hideI&&tvVisOK(wi,ps.tf))?'':'none';return}}
- const wt=cf.cv.wmT;r.wmEl.dataset.p=cf.cv.wmP||'center';r.wmEl.style.color=cf.cv.wmC||'';r.wmEl.innerHTML=wt?`<b>${String(wt).replace(/[<>&]/g,'')}</b><span>${m.d} · ${TF[ps.tf][2]} · ${m.desc}</span>`:`<b>${m.d}, ${TF[ps.tf][2]}</b><span>${m.desc}</span>`;
+ const wt=cf.cv.wmT;r.wmEl.dataset.p=cf.cv.wmP||'center';r.wmEl.style.color=cf.cv.wmC||'';{const v=cf.cv,any=+v.wmSym||+v.wmTf||+v.wmDesc,a=[(any?+v.wmSym:1)?m.d:'',(any?+v.wmTf:1)?TF[ps.tf][2]:''].filter(Boolean).join(', ');r.wmEl.innerHTML=wt?`<b>${String(wt).replace(/[<>&]/g,'')}</b><span>${m.d} · ${TF[ps.tf][2]} · ${m.desc}</span>`:`${a?`<b>${a}</b>`:''}${(any?+v.wmDesc:1)?`<span>${m.desc}</span>`:''}`}
 }
 async function load(r){
  const ps=S.panes[r.i],g=++r.lg;
@@ -1493,7 +1494,7 @@ function tick(r,b){
 function applyData(r){
  const d=vd(r);if(!d.length)return;
  const pr=dec(r.data[r.data.length-1].close);
- const pp=CF().prec==='auto'?pr:+CF().prec;r.cs.applyOptions({priceFormat:{type:'price',precision:pp,minMove:10**-pp}});
+ const pq=CF().prec;if(/^f/.test(pq)){const dn=+pq.slice(1);r.cs.applyOptions({priceFormat:{type:'custom',minMove:1/dn,formatter:p=>fracF(p,dn)}})}else{const pp=pq==='auto'?pr:+pq;r.cs.applyOptions({priceFormat:{type:'price',precision:pp,minMove:10**-pp}})}
  r.cs.setData(toS(r,d));
  if(ctOf(r)==='base')r.cs.applyOptions({baseValue:{type:'price',price:d[Math.max(0,d.length-100)].close}});
  drawInd(r);drawMarks(r);legend(r);drawCmp(r);
@@ -1551,13 +1552,19 @@ function rpTrade(s){const r=R[S.active];if(!r||!r.rp)return;const rp=r.rp,px=r.d
  if(s&&!rp.pos)rp.pos={s,e:px};rpUI()}
 
 /* ---------- 收盤倒數 ---------- */
-function updCd(r){if(!r.cdEl)return;const d=r.data,L=d[d.length-1];if(!L||r.rp||!r.chart||!CF().sc.cd){r.cdEl.style.display='none';return}
+function updCd(r){if(!r.cdEl)return;const d=r.data,L=d[d.length-1],sc=CF().sc;const pct=sc.lblMode==='pct';
+ if(!L||r.rp||!r.chart||(!sc.cd&&!pct)||!sc.lastLbl){r.cdEl.style.display='none';return}
  const B=TFS[S.panes[r.i].tf],now=Date.now()/1000+TZ,left=Math.max(0,Math.floor(L.time+B-now));
  const y=r.cs.priceToCoordinate(L.close);let w=0;try{w=r.chart.priceScale(PS()).width()}catch(e){}
- if(y==null||!w||left>B){r.cdEl.style.display='none';return}
+ if(y==null||!w){r.cdEl.style.display='none';return}
  const hh=Math.floor(left/3600),mm=Math.floor(left%3600/60),ss=left%60,p2=x=>String(x).padStart(2,'0');
- {const tx=(hh?p2(hh)+':':'')+p2(mm)+':'+p2(ss);if(r.cdEl.textContent!==tx)r.cdEl.textContent=tx}r.cdEl.style.display='block';r.cdEl.style.top=(y+10)+'px';r.cdEl.style.width=w+'px';r.cdEl.style.left=PS()==='left'?'0':'auto';r.cdEl.style.right=PS()==='left'?'auto':'0';
- r.cdEl.style.background=L.close>=L.open?(S.cc==='mono'?'#131722':C().u):(S.cc==='mono'?'#131722':C().d)}
+ const ln=[];if(pct){const dc=dayChg(r);if(dc)ln.push((dc.c>=0?'+':'')+dc.p.toFixed(2)+'%')}
+ if(sc.cd&&left<=B)ln.push((hh?p2(hh)+':':'')+p2(mm)+':'+p2(ss));
+ if(!ln.length){r.cdEl.style.display='none';return}
+ const tx=ln.join('\n');if(r.cdEl.textContent!==tx)r.cdEl.textContent=tx;
+ const fs=+CF().cv.fs||11,bg=lblColor(r,L),st=r.cdEl.style;
+ st.display='block';st.fontSize=fs+'px';st.lineHeight=Math.round(fs*1.25)+'px';st.whiteSpace='pre';st.top=(y+Math.round(fs/2+4.5))+'px';st.width=w+'px';st.left=PS()==='left'?'0':'auto';st.right=PS()==='left'?'auto':'0';
+ st.background=bg;st.color=lblFg(bg);st.padding='0 0 2px';st.borderRadius='0 0 2px 2px'}
 
 /* ---------- ICT 指標（自己實作）：時區、Silver Bullet、NWOG/NDOG、EHPDA、時段 ---------- */
 const NY='America/New_York',OFF=new Map();
@@ -1646,8 +1653,13 @@ function ovDraw(r){
 
 function hlcBand(r,c,pw,ph){if(ctOf(r)!=='hlc')return;const d=vd(r),ts=r.chart.timeScale(),lr=ts.getVisibleLogicalRange();if(!lr)return;const i0=Math.max(0,Math.floor(lr.from)),i1=Math.min(d.length-1,Math.ceil(lr.to));if(i1<=i0)return;
  c.fillStyle='rgba(41,98,255,.12)';c.beginPath();for(let i=i0;i<=i1;i++){const x=ts.logicalToCoordinate(i),y=r.cs.priceToCoordinate(d[i].high);i===i0?c.moveTo(x,y):c.lineTo(x,y)}for(let i=i1;i>=i0;i--){c.lineTo(ts.logicalToCoordinate(i),r.cs.priceToCoordinate(d[i].low))}c.closePath();c.fill()}
-function hiLo(r,c,pw,ph){if(!CF().sc.hl||XFORM.has(ctOf(r)))return;const d=vd(r),ts=r.chart.timeScale(),lr=ts.getVisibleLogicalRange();if(!lr)return;const i0=Math.max(0,Math.floor(lr.from)),i1=Math.min(d.length-1,Math.ceil(lr.to));if(i1<i0)return;let hi=i0,lo=i0;for(let i=i0;i<=i1;i++){if(d[i].high>d[hi].high)hi=i;if(d[i].low<d[lo].low)lo=i}
- c.font='11px -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,sans-serif';c.fillStyle=cssv('--tx');for(const[i,v,up]of[[hi,d[hi].high,1],[lo,d[lo].low,0]]){const x=ts.logicalToCoordinate(i),y=r.cs.priceToCoordinate(v);if(x==null||y==null)continue;const s='— '+fmt(v);c.fillText(s,Math.min(x+2,pw-c.measureText(s).width-4),up?y-4:y+12)}}
+function hiLo(r,c,pw,ph){const sc=CF().sc,on=(sc.hl||sc.hlL)&&!XFORM.has(ctOf(r));
+ if(r._hlS!==r.cs){r._hlS=r.cs;r._hlP=null}
+ if(!on){if(r._hlP){try{r._hlP.forEach(x=>r.cs.removePriceLine(x))}catch(e){}r._hlP=null}return}
+ const d=vd(r),ts=r.chart.timeScale(),lr=ts.getVisibleLogicalRange();if(!lr)return;const i0=Math.max(0,Math.floor(lr.from)),i1=Math.min(d.length-1,Math.ceil(lr.to));if(i1<i0)return;let hi=i0,lo=i0;for(let i=i0;i<=i1;i++){if(d[i].high>d[hi].high)hi=i;if(d[i].low<d[lo].low)lo=i}
+ const k=K(),cH=sc.hlC||k.u,cL=sc.hlC||k.d,o=(p,c)=>({price:p,color:c,lineWidth:1,lineStyle:+sc.hlS||0,lineVisible:!!sc.hlL,axisLabelVisible:!!sc.hl,title:''});
+ const key=[d[hi].high,d[lo].low,sc.hl,sc.hlL,sc.hlC,sc.hlS].join('|');if(r._hlK===key&&r._hlP)return;r._hlK=key;
+ if(r._hlP){r._hlP[0].applyOptions(o(d[hi].high,cH));r._hlP[1].applyOptions(o(d[lo].low,cL))}else r._hlP=[r.cs.createPriceLine(o(d[hi].high,cH)),r.cs.createPriceLine(o(d[lo].low,cL))]}
 
 /* ---------- 市場結構 / 快訊線 ---------- */
 function pivots(d,n=5){
@@ -1681,7 +1693,7 @@ function drawMarks(r){
  for(const s of r.ex)try{r.chart.removeSeries(s)}catch(e){}
  r.pl=[];r.ex=[];
  const k=S.panes[r.i].sym,d=vd(r);
- for(const a of S.alerts)if(a.k===k&&(a.on||!CF().al.active))r.pl.push(r.cs.createPriceLine({price:a.p,color:a.on?CF().al.col:'#9598a1',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:a.on?'快訊':'已觸發'}));
+ for(const a of S.alerts)if(a.k===k&&CF().al.line!==0&&(a.on||!CF().al.active))r.pl.push(r.cs.createPriceLine({price:a.p,color:a.on?CF().al.col:'#9598a1',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:a.on?'快訊':'已觸發'}));
  try{ptLines(r)}catch(e){}
  if(S.str&&d.length>20&&!XFORM.has(ctOf(r))){
   const Z=pivots(d),cl=strM()!=='ict';let lh=null,lo=null;const M=[];r._ict=null;
@@ -2032,7 +2044,7 @@ function sndChk(){const b=document.getElementById('sndOn');if(b)b.hidden=!!(AC&&
 ['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,acInit,{capture:true}));try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}setTimeout(sndChk,1500);
 const SNDS=[['alarm','鬧鐘（鈴鈴鈴）'],['beep','嗶嗶聲'],['chime','叮咚'],['bell','鐘聲'],['siren','警笛'],['cash','收銀機'],['rise','上升音'],['fall','下降音'],['fired','觸發'],['clock','鬧鐘時鐘'],['bb','嗶-嗶'],['calling','呼叫'],['chirpy','啁啾'],['hbell','手搖鈴'],['hint','提示'],['popup','彈出'],['notif','通知'],['whistle','哨聲'],['notes3','三音迴響'],['thin','清脆'],['drop','水滴'],['marimba','木琴'],['coin','金幣'],['radar','雷達']];
 const DURS=[[0,'響一次'],[5,'響 5 秒'],[15,'響 15 秒'],[60,'響 1 分鐘'],[-1,'一直響到我按停止']];
-function tone(f,t,d,type='sine',v=1,f2){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);o.connect(g);g.connect(AC.destination);const vol=.25*v*Math.max(0,Math.min(100,+(S.cf?.al?.vol??60)))/60;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(vol,.0002),t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.02)}
+function tone(f,t,d,type='sine',v=1,f2){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);o.connect(g);g.connect(AC.destination);const vol=.25*v*Math.max(0,Math.min(100,(S.cf?.al?.volOn===0?0:+(S.cf?.al?.vol??60))))/60;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(vol,.0002),t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.02)}
 function sndOnce(k='beep'){if(!AC)return 1;const t=AC.currentTime+.02;
  if(k==='alarm'){for(let i=0;i<8;i++){tone(1250,t+i*.11,.09,'square',.5);tone(1450,t+i*.11+.055,.05,'square',.4)}return 1.2}
  if(k==='chime'){tone(988,t,.6,'sine');tone(784,t+.35,.9,'sine');return 1.4}
@@ -2065,7 +2077,7 @@ function ring(k,dur,msg){if(AC&&AC.state==='suspended')AC.resume().catch(()=>{})
 function stopRing(){clearTimeout(ringTm);ringTm=null;const r=document.getElementById('ring');if(r)r.hidden=true}
 $('#ringX').onclick=stopRing;$('#sndOn').onclick=()=>{acInit();sndOnce('chime')};
 function beep(k,dur,msg){if(k||dur){ring(k||'beep',dur||0,msg);return}
- if(1){sndOnce('beep');return}if(!AC)return;try{[0,.2,.4].forEach(d=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+d;o.frequency.value=880;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.2*Math.max(0,Math.min(100,+(S.cf?.al?.vol??60)))/60,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.start(t);o.stop(t+.17)})}catch(e){}}
+ if(1){sndOnce('beep');return}if(!AC)return;try{[0,.2,.4].forEach(d=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+d;o.frequency.value=880;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.2*Math.max(0,Math.min(100,(S.cf?.al?.volOn===0?0:+(S.cf?.al?.vol??60))))/60,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.start(t);o.stop(t+.17)})}catch(e){}}
 function addAlert(k,p,d0){
  const cur=T[k]?.p??p,dir=d0||(p>=cur?'up':'dn');
  S.alerts.push({id:Date.now()+''+Math.random(),k,p,dir,on:true});save();renderAlerts();redrawSym(k);
@@ -2401,14 +2413,16 @@ matchMedia('(max-width:900px)').addEventListener('change',layoutGrid);
 
 /* ---------- 圖表設定（照 TradingView 七大類） ---------- */
 const CFD={prec:'auto',tz:'local',kc:{},prevC:0,
- sl:{logo:1,title:'desc',ohlc:1,chg:1,vol:0,indT:1,indA:1,indV:1,bg:1},
- sc:{mode:0,side:'right',inv:0,lastLbl:1,lastLine:1,cd:1,plus:1,indLbl:1,hl:0,dow:1,h24:1},
- cv:{bg:'',bgMode:'solid',bg2:'',gridV:0,gridH:0,gridCV:'',gridCH:'',sepC:'',chC:'',chS:2,chW:1,wm:0,wmC:'',fs:12,txC:'',lnC:'',navB:'move',paneB:'move',mt:10,mb:8,ro:10},
+ sl:{logo:1,titleOn:1,title:'name',mkt:1,ohlc:1,chg:1,vol:0,dchg:0,indT:1,indA:1,indV:1,bg:1},
+ sc:{mode:0,side:'auto',inv:0,lastLbl:1,lastLine:1,nameLbl:0,cd:1,plus:1,indLbl:1,indNm:0,hl:0,hlL:0,hlC:'',hlS:2,dow:1,h24:1,df:'iso',cur:'move',alBtn:'move',lockR:0,ratio:'',noOv:1,lblMode:'scale',plC:'',plW:1,keepL:0},
+ cv:{bg:'',bgMode:'solid',bg2:'',gridV:0,gridH:0,gridCV:'',gridCH:'',sepC:'',chC:'',chS:2,chW:1,wm:0,wmSym:0,wmTf:0,wmDesc:0,wmRp:1,wmC:'',fs:12,txC:'',lnC:'',navB:'move',paneB:'move',mt:10,mb:8,ro:10},
  tr:{btn:1,instant:0,snd:1,noti:'all',pnl:'pct',ord:1,exe:1,ext:1},
- al:{col:'#ff6d00',active:1,vol:60,hide:1},
+ al:{line:1,col:'#ff6d00',active:1,volOn:1,vol:60,hide:1},
  ev:{eco:1,news:1}};
 const mergeD=(d,o)=>{const r=Array.isArray(d)?d.slice():{...d};for(const k in o||{})r[k]=d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])?mergeD(d[k],o[k]):o[k];return r};
 S.cf=mergeD(CFD,S.cf);
+/* 遷移：狀態列標題『隱藏』→ 標題勾選框；浮水印舊的『顯示』→ 商品代碼＋週期＋描述 */
+try{const c=S.cf;if(c.sl.title==='none'){c.sl.titleOn=0;c.sl.title='desc'}if(!c.cv._wm2){if(+c.cv.wm){c.cv.wmSym=1;c.cv.wmTf=1;c.cv.wmDesc=1}c.cv._wm2=1}}catch(e){}
 /* 遷移：舊版單一「網格線」下拉 → 垂直/水平兩開關 */
 try{const v=S.cf.cv;if(v.grid!=null){if(v.gridV==null)v.gridV=(v.grid==='both'||v.grid==='vert')?1:0;if(v.gridH==null)v.gridH=(v.grid==='both'||v.grid==='horz')?1:0;delete v.grid}
  if(v.gridC){if(!v.gridCV)v.gridCV=v.gridC;if(!v.gridCH)v.gridCH=v.gridC;delete v.gridC}
@@ -2416,44 +2430,55 @@ try{const v=S.cf.cv;if(v.grid!=null){if(v.gridV==null)v.gridV=(v.grid==='both'||
 /* 擁有者 2026-12-14：原廠設定不要網格線（已用原廠設定的人也關掉一次） */
 if(S.fac&&!S.gridOff1){S.cf.cv.gridV=0;S.cf.cv.gridH=0;S.gridOff1=1;save()}
 const CF=()=>S.cf;
-if(S.cf.tz&&S.cf.tz!=='local'){try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:S.cf.tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));TZ=Math.round((Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)-Math.floor(Date.now()/6e4)*6e4)/6e4)*60}catch(e){}}
-const TZL=[['local','電腦時間'],['UTC','UTC'],['Asia/Taipei','台北 (UTC+8)'],['America/New_York','紐約'],['Europe/London','倫敦'],['Asia/Tokyo','東京'],['Asia/Hong_Kong','香港'],['Asia/Singapore','新加坡'],['Asia/Bangkok','曼谷'],['Australia/Sydney','雪梨']];
+if(S.cf.tz&&S.cf.tz!=='local'){try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:S.cf.tz==='exchange'?exTz(S.panes?.[S.active||0]?.sym):S.cf.tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));TZ=Math.round((Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)-Math.floor(Date.now()/6e4)*6e4)/6e4)*60}catch(e){}}
+const TZB=[['UTC','世界統一時間'],['exchange','交易所'],['Pacific/Honolulu','檀香山'],['America/Anchorage','錨地'],['America/Juneau','Juneau'],['America/Los_Angeles','洛杉磯'],['America/Phoenix','菲尼克斯'],['America/Vancouver','溫哥華'],['America/Denver','Denver'],['America/Chicago','芝加哥'],['America/El_Salvador','聖撒爾瓦多'],['America/Mexico_City','墨西哥城'],['America/Toronto','多倫多'],['America/Lima','利馬'],['America/Bogota','波哥大'],['America/New_York','紐約'],['America/Caracas','卡拉卡斯'],['America/Halifax','Halifax'],['America/Argentina/Buenos_Aires','布宜諾斯艾利斯'],['America/Santiago','聖地亞哥'],['America/Sao_Paulo','聖保羅'],['Atlantic/Azores','亞速爾群島'],['Africa/Casablanca','卡薩布蘭加'],['Europe/Lisbon','里斯本'],['Europe/London','倫敦'],['Europe/Dublin','都柏林'],['Atlantic/Reykjavik','雷克雅維克'],['Europe/Paris','巴黎'],['Europe/Bratislava','布拉迪斯拉發'],['Europe/Prague','布拉格'],['Europe/Budapest','布達佩斯'],['Europe/Brussels','布魯塞爾'],['Europe/Belgrade','貝爾格萊德'],['Africa/Lagos','拉哥斯'],['Europe/Amsterdam','阿姆斯特丹'],['Europe/Berlin','柏林'],['Africa/Tunis','突尼斯'],['Europe/Copenhagen','哥本哈根'],['Europe/Malta','馬爾他'],['Europe/Madrid','馬德里'],['Europe/Stockholm','斯德哥爾摩'],['Europe/Warsaw','華沙'],['Europe/Oslo','奧斯陸'],['Europe/Vienna','維也納'],['Europe/Luxembourg','盧森堡'],['Europe/Zagreb','薩格勒布'],['Europe/Rome','羅馬'],['Europe/Zurich','蘇黎世'],['Europe/Ljubljana','Ljubljana'],['Asia/Nicosia','尼克西亞'],['Europe/Bucharest','布加勒斯特'],['Europe/Riga','里加'],['Asia/Jerusalem','耶路撒冷'],['Africa/Cairo','開羅'],['Europe/Tallinn','塔林'],['Europe/Vilnius','維爾紐斯'],['Europe/Helsinki','赫爾辛基'],['Europe/Athens','Athens'],['Africa/Johannesburg','Johannesburg'],['Europe/Sofia','Sofia'],['Asia/Bahrain','巴林'],['Asia/Qatar','卡達'],['Europe/Istanbul','伊斯坦堡'],['Asia/Riyadh','利雅得'],['Africa/Nairobi','奈羅比'],['Asia/Kuwait','科威特'],['Europe/Moscow','莫斯科'],['Asia/Tehran','德黑蘭'],['Asia/Dubai','杜拜'],['Asia/Muscat','馬斯喀特'],['Asia/Kabul','Kabul'],['Asia/Karachi','克拉嗤'],['Asia/Ashgabat','阿什哈巴德'],['Asia/Almaty','Astana'],['Asia/Kolkata','加爾各答'],['Asia/Colombo','可倫坡'],['Asia/Kathmandu','加德滿都'],['Asia/Dhaka','達卡'],['Asia/Yangon','仰光'],['Asia/Ho_Chi_Minh','胡志明市'],['Asia/Bangkok','曼谷'],['Asia/Jakarta','雅加達'],['Asia/Shanghai','上海'],['Asia/Taipei','台北'],['Asia/Kuala_Lumpur','吉隆坡'],['Australia/Perth','伯斯'],['Asia/Chongqing','重慶'],['Asia/Hong_Kong','香港'],['Asia/Singapore','新加坡'],['Asia/Manila','Manila'],['Asia/Tokyo','東京'],['Asia/Seoul','首爾'],['Australia/Brisbane','布里斯班'],['Australia/Adelaide','阿德萊德'],['Australia/Sydney','雪梨'],['Pacific/Norfolk','諾福克島'],['Pacific/Fakaofo','托克勞群島'],['Pacific/Auckland','紐西蘭'],['Pacific/Chatham','查塔姆群島']];
+const tzOffM=z=>{try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return Math.round((Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)-Math.floor(Date.now()/6e4)*6e4)/6e4)}catch(e){return 0}};
+const tzLab=m=>'(UTC'+(m?(m>0?'+':'-')+Math.floor(Math.abs(m)/60)+(Math.abs(m)%60?':'+String(Math.abs(m)%60).padStart(2,'0'):''):'')+')';
+const LTZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}catch(e){return 'UTC'}})();
+const TZL=(()=>{const a=TZB.slice(2).map(([z,n])=>({z,n,o:tzOffM(z)}));if(!TZB.some(x=>x[0]===LTZ))a.push({z:LTZ,n:LTZ.split('/').pop().replace(/_/g,' '),o:tzOffM(LTZ)});a.sort((x,y)=>x.o-y.o);return [TZB[0],TZB[1],...a.map(x=>[x.z,tzLab(x.o)+' '+x.n])]})();
 const PS=()=>CF().sc.side==='left'?'left':'right';
+const VIS3=[['move','滑鼠移動時可見'],['show','總是顯示'],['hide','總是隱藏']];
+const DFL=[['Qyy',"Q3 '97"],['Qyyyy','Q3 1997'],['dMyy',"29 九月 '97"],['Myy',"九月 '97"],['Mdyyyy','九月 29, 1997'],['Mdyyyy2','九月 29, 1997'],['Myyyy','九月 1997'],['Md','九月 29'],['dM','29 九月'],['iso','1997-09-29'],['yy-mm-dd','97-09-29'],['yy/mm/dd','97/09/29'],['yyyy/mm/dd','1997/09/29'],['dd-mm-yyyy','29-09-1997'],['dd-mm-yy','29-09-97'],['dd/mm/yy','29/09/97'],['dd/mm/yyyy','29/09/1997'],['mm/dd/yy','09/29/97'],['mm/dd/yyyy','09/29/1997']].map(([a,b])=>[a,'週一 '+b]);
+const PRECL=[['auto','系統預設'],['0','整數'],...Array.from({length:15},(_,i)=>[String(i+1),(i+1)+'小數']),...[2,4,8,16,32,64,128,320].map(n=>['f'+n,'1/'+n])];
 const SETT=[
  ['商品','st-sym',[
   ['h','K線'],['b','prevC','K線顏色基於前一收盤價'],
   ['cc','kc.u|kc.d','主體','kc.bOff'],['cc','kc.ub|kc.db','邊框','kc.bdOff'],['cc','kc.wu|kc.wd','燭芯','kc.wkOff'],
   ['h','數據修改'],
-  ['s','prec','精確度',[['auto','系統預設'],['0','1'],['1','0.1'],['2','0.01'],['3','0.001'],['4','0.0001'],['5','0.00001'],['6','0.000001'],['8','0.00000001']]],
+  ['s','prec','精確度',PRECL],
   ['s','tz','時區',TZL]]],
  ['狀態列','st-sl',[
-  ['h','商品'],['b','sl.logo','Logo'],['s','sl.title','標題',[['desc','商品和名稱'],['ticker','商品'],['none','隱藏']]],
-  ['b','sl.ohlc','圖表值'],['b','sl.chg','K棒漲跌值'],['b','sl.vol','成交量'],
+  ['h','商品'],['b','sl.logo','Logo'],['cbs','sl.titleOn','標題','sl.title',[['name','名稱'],['ticker','商品'],['desc','商品和名稱']]],['b','sl.mkt','開市狀態'],
+  ['b','sl.ohlc','圖表值'],['b','sl.chg','K棒漲跌值'],['b','sl.vol','成交量'],['b','sl.dchg','最後一天變化值'],
   ['h','技術指標'],['b','sl.indT','標題'],['b','sl.indA','輸入'],['b','sl.indV','數值'],['b','sl.bg','背景']]],
  ['比例和線條','st-sc',[
-  ['h','價格刻度'],['s','sc.mode','坐標模式',[[0,'常規'],[2,'百分比'],[3,'基準100'],[1,'對數']]],['s','sc.side','刻度放置',[['right','右'],['left','左']]],['b','sc.inv','翻轉刻度'],
-  ['h','價格標籤和價格線'],['b','sc.plus','加號按鈕'],['b','sc.cd','K棒關閉倒數計時'],['b','sc.lastLbl','商品價格標籤'],['b','sc.lastLine','商品價格線'],['b','sc.indLbl','指標和財務數據'],['b','sc.hl','高價和低價'],
-  ['h','時間刻度'],['b','sc.dow','標籤上的星期幾'],['b','sc.h24','24小時制']]],
+  ['h','價格刻度'],['s','sc.cur','貨幣和單位',VIS3],['s','sc.alBtn','坐標模式（A和L）',VIS3],['lk','sc.lockR','鎖定價格對K線比例','sc.ratio'],['s','sc.side','刻度放置',[['left','左邊'],['right','右邊'],['auto','自動']]],
+  ['h','價格標籤和價格線'],['b','sc.noOv','無重疊標籤'],['b','sc.plus','加號按鈕'],['b','sc.cd','K棒關閉倒數計時'],
+  ['ms','商品',[['sc.nameLbl','名稱'],['sc.lastLbl','價格'],['sc.lastLine','線形圖']],{sw:'sc.plC',w:'sc.plW',split:1}],
+  ['s','sc.lblMode','',[['pct','價格和百分比值'],['scale','根據坐標值']]],
+  ['ms','指標和財務數據',[['sc.indNm','名稱'],['sc.indLbl','價格']]],
+  ['ms','高價和低價',[['sc.hl','價格'],['sc.hlL','線形圖']],{sw:'sc.hlC',ls:'sc.hlS',split:1}],
+  ['h','時間刻度'],['b','sc.dow','標籤上的星期幾'],['s','sc.df','日期格式',DFL],['s','sc.h24','時間小時格式',[[1,'24小時'],[0,'12小時']]],['b','sc.keepL','更改週期時，儲存圖表左邊緣位置']]],
  ['版面','st-cv',[
   ['h','圖表基本樣式'],
   ['bg','cv.bgMode','背景',[['solid','純色'],['grad','漸層']]],
   ['cb','cv.gridV','垂直網格線','cv.gridCV'],
   ['cb','cv.gridH','水平網格線','cv.gridCH'],
   ['ch','cv.chC','游標線'],
-  ['wm','cv.wm','浮水印'],
+  ['ms','浮水印',[['cv.wmSym','商品代碼'],['cv.wmTf','週期'],['cv.wmDesc','描述'],['cv.wmRp','重播模式']],{sw:'cv.wmC',def:'#c9a227'}],
   ['h','刻度'],
   ['cs','cv.txC','文字','cv.fs'],
   ['c','cv.lnC','線條'],
   ['h','按鈕'],
-  ['s','cv.navB','導航',[['move','滑鼠移動時可見'],['show','一直顯示'],['hide','隱藏']]],
-  ['s','cv.paneB','窗格',[['move','滑鼠移動時可見'],['show','一直顯示'],['hide','隱藏']]],
-  ['h','利潤率'],
+  ['s','cv.navB','導航',VIS3],
+  ['s','cv.paneB','窗格',VIS3],
+  ['h','利益率'],
   ['nu','cv.mt','頂部','%'],['nu','cv.mb','底部','%'],['nu','cv.ro','右','根K棒']]],
  ['交易','i-long',[
   ['h','一般'],['b','tr.btn','買入/賣出按鈕'],['b','tr.instant','一鍵交易（無需確認即可下單）'],['b','tr.snd','執行音效'],['s','tr.noti','通知',[['all','全部'],['rej','僅顯示拒絕通知']]],
   ['h','外觀'],['s','tr.pnl','獲利和虧損值',[['pct','百分比'],['money','資金']]],['b','tr.ord','持倉和訂單'],['b','tr.exe','執行標記']]],
- ['快訊','st-al',[['h','圖表線可見性'],['c','al.col','快訊線'],['b','al.active','僅有效快訊'],['h','通知'],['rg','al.vol','快訊成交量'],['b','al.hide','自動隱藏提示']]],
- ['事件','st-ev',[['h','事件'],['b','ev.eco','經濟事件'],['note','股息、分割、財報、投資想法只適用於個股，加密貨幣和合約沒有這些資料。']]]];
+ ['快訊','st-al',[['h','圖表線可見性'],['cbc','al.line','快訊線','al.col','#ff6d00'],['b','al.active','僅有效快訊'],['h','通知'],['cbr','al.volOn','快訊成交量','al.vol'],['b','al.hide','自動隱藏提示']]],
+ ['事件','st-ev',[['h','事件'],['b','ev.eco','經濟事件'],['note','股息、分割、收益、盈餘突破、最新消息、投資想法：目前的資料來源（BingX、鉅亨網）沒有這些資料，所以先不放假的開關。']]]];
 let cfTab=0,cfBak=null;
 const gp=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
 const sp=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();const t=ks.reduce((a,k)=>a[k]=a[k]||{},o);if(v===''||v==null)delete t[l];else t[l]=v};
@@ -2461,12 +2486,17 @@ function renderSet(){
  $('#setNav').innerHTML=SETT.map(([n,ic],i)=>`<button class="sn${i===cfTab?' on':''}" data-st="${i}"><svg class="i"><use href="#${ic}"/></svg>${n}</button>`).join('');
  if(cfTab===9){const T2=S.tpl||{};$('#setBody').innerHTML=`<p class="mu">把目前所有設定存成範本，之後一鍵切換。</p><div style="display:flex;gap:6px"><input class="in" id="tplN" placeholder="範本名稱"><button class="pri" id="tplS">儲存</button></div>`+Object.keys(T2).map(n=>`<div class="al"><span class="grow">${n.replace(/[<>&]/g,'')}</span><button class="sec" data-tl="${n.replace(/"/g,'')}">套用</button><button class="xb" data-td="${n.replace(/"/g,'')}">✕</button></div>`).join('');return}
  const cf=CF();
- const swc=(p,d,ls)=>{const v=gp(cf,p)||d,st=ls?(+gp(cf,ls)||0):0;return `<button type="button" class="tsw${ls?' tswl':''}" data-sw="${p}" data-def="${d}"${ls?` data-ls="${ls}"`:''}><i style="background:${v}"></i>${ls?`<b class="tls ls${st}"></b>`:''}</button>`};
- $('#setBody').innerHTML=SETT[cfTab][2].map(([ty,p,l,opts])=>{
+ const swc=(p,d,ls,wp,split)=>{const v0=gp(cf,p),v=v0||d,st=ls?(+gp(cf,ls)||0):0,wv=wp?(+gp(cf,wp)||1):0,kk=K();const bgx=!v0&&split?`linear-gradient(135deg,${kk.u} 50%,${kk.d} 50%)`:v;return `<button type="button" class="tsw${ls||wp?' tswl':''}" data-sw="${p}" data-def="${d}"${ls?` data-ls="${ls}"`:''}${wp?` data-w="${wp}"`:''}><i style="background:${bgx}"></i>${ls?`<b class="tls ls${st}"></b>`:''}${wp?`<b class="tls" style="border-top-width:${wv}px"></b>`:''}</button>`};
+ $('#setBody').innerHTML=SETT[cfTab][2].map(([ty,p,l,opts,o5],ri)=>{
+  if(ty==='ms'){const on=l.filter(([q])=>gp(cf,q)&&gp(cf,q)!=='0');const x=opts||{};return `<div class="srow"><span>${p}</span><span class="ctl"><button type="button" class="sec msb" data-ms="${ri}"><span>${on.length?on.map(z=>z[1]).join(', '):'隱藏'}</span><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 7.5l4 4 4-4"/></svg></button>${x.sw?swc(x.sw,x.def||K().u,x.ls,x.w,x.split):''}</span></div>`}
+  if(ty==='cbs'){const v=gp(cf,p);return `<div class="srow"><label class="ccl"><input type="checkbox" data-p="${p}" ${v!==0&&v!=='0'?'checked':''}><span>${l}</span></label><span class="ctl"><select class="sec" data-p="${opts}">${o5.map(([a,b])=>`<option value="${a}" ${String(gp(cf,opts))===String(a)?'selected':''}>${b}</option>`).join('')}</select></span></div>`}
+  if(ty==='lk'){const v=+gp(cf,p);let rv=gp(cf,opts);if(!v||!rv)rv=curRatio();return `<div class="srow"><label class="ccl"><input type="checkbox" data-p="${p}" ${v?'checked':''}><span>${l}</span></label><span class="ctl"><input class="in" style="width:130px" data-p="${opts}" value="${rv}" ${v?'':'disabled'}></span></div>`}
+  if(ty==='cbc'){const v=gp(cf,p);return `<div class="srow"><label class="ccl"><input type="checkbox" data-p="${p}" ${v!==0?'checked':''}><span>${l}</span></label><span class="ctl">${swc(opts,o5)}</span></div>`}
+  if(ty==='cbr'){const v=gp(cf,p);return `<div class="srow"><label class="ccl"><input type="checkbox" data-p="${p}" ${v!==0?'checked':''}><span>${l}</span></label><span class="srg"><input type="range" min="0" max="100" data-p="${opts}" value="${+gp(cf,opts)||0}" ${v!==0?'':'disabled'}></span></div>`}
   if(ty==='h')return `<h4 class="sh4">${p}</h4>`;if(ty==='note')return `<p class="mu">${p}</p>`;
   const v=gp(cf,p);
   if(ty==='b')return `<label class="srow sb"><input type="checkbox" data-p="${p}" ${v?'checked':''}><span>${l}</span></label>`;
-  if(ty==='s')return `<label class="srow"><span>${l}</span><select class="sec" data-p="${p}">${opts.map(([a,b])=>`<option value="${a}" ${String(v)===String(a)?'selected':''}>${b}</option>`).join('')}</select></label>`;
+  if(ty==='s'){const v2=p==='tz'&&(v==null||v==='local')?LTZ:p==='sc.side'&&v==null?'auto':v;return `<label class="srow"><span>${l}</span><select class="sec" data-p="${p}">${opts.map(([a,b])=>`<option value="${a}" ${String(v2)===String(a)?'selected':''}>${b}</option>`).join('')}</select></label>`}
   if(ty==='x')return `<label class="srow"><span>${l}</span><input class="in" style="width:140px" data-p="${p}" value="${String(v??'').replace(/"/g,'&quot;')}"></label>`;
   if(ty==='n')return `<label class="srow"><span>${l}</span><input class="in" style="width:90px" type="number" data-p="${p}" value="${v}"></label>`;
   if(ty==='nu')return `<label class="srow"><span>${l}</span><span class="nunit"><input class="in" type="number" data-p="${p}" value="${v}"><i>${opts||''}</i></span></label>`;
@@ -2474,7 +2504,7 @@ function renderSet(){
   if(ty==='wm')return `<label class="srow"><span>${l}</span><span class="ctl"><select class="sec" data-p="${p}"><option value="0" ${+v?'':'selected'}>隱藏</option><option value="1" ${+v?'selected':''}>顯示</option></select>${swc('cv.wmC','#c9a227')}</span></label>`;
   if(ty==='bg'){const g=(v||'solid')==='grad';return `<label class="srow"><span>${l}</span><span class="ctl"><select class="sec" data-p="${p}">${opts.map(([a,b])=>`<option value="${a}" ${String(v||'solid')===String(a)?'selected':''}>${b}</option>`).join('')}</select>${swc('cv.bg',S.th==='light'?'#ffffff':'#131722')}${g?swc('cv.bg2',S.th==='light'?'#ffffff':'#1e222d'):''}</span></label>`}
   if(ty==='cb')return `<label class="srow sb"><input type="checkbox" data-p="${p}" ${v?'checked':''}><span style="width:92px">${l}</span>${swc(opts,S.th==='light'?'#f3f4f7':'#1b2029',opts==='cv.gridCV'?'cv.gridSV':'cv.gridSH')}</label>`;
-  if(ty==='cs')return `<label class="srow"><span>${l}</span><span class="ctl">${swc(p,S.th==='light'?'#131722':'#9598a1')}<select class="sec" style="min-width:74px" data-p="${opts}">${[[10,'10'],[11,'11'],[12,'12'],[13,'13'],[14,'14'],[16,'16']].map(([a,b])=>`<option value="${a}" ${String(+gp(cf,opts)||11)===String(a)?'selected':''}>${b}</option>`).join('')}</select></span></label>`;
+  if(ty==='cs')return `<label class="srow"><span>${l}</span><span class="ctl">${swc(p,S.th==='light'?'#131722':'#9598a1')}<select class="sec" style="min-width:74px" data-p="${opts}">${[8,10,11,12,14,16,18,20,22,24,28,32,40].map(a=>[a,String(a)]).map(([a,b])=>`<option value="${a}" ${String(+gp(cf,opts)||11)===String(a)?'selected':''}>${b}</option>`).join('')}</select></span></label>`;
   if(ty==='ch')return `<label class="srow"><span>${l}</span><span class="ctl">${swc(p,S.th==='light'?'#9598a1':'#758696','cv.chS')}</span></label>`;
   if(ty==='cc'){const[p1,p2]=p.split('|'),bp=opts,k0=K();return `<div class="srow ccr"><label class="ccl">${bp?`<input type="checkbox" data-pn="${bp}" ${gp(cf,bp)?'':'checked'}>`:''}<span>${l}</span></label><span class="ctl">${swc(p1,k0[p1.slice(3)]||'#888888')}${swc(p2,k0[p2.slice(3)]||'#888888')}</span></div>`}
   if(ty==='c')return `<label class="srow"><span>${l}</span><span class="ctl">${swc(p,p==='al.col'?'#ff6d00':(S.th==='light'?'#e0e3eb':'#2a2e39'))}</span></label>`;
@@ -2488,13 +2518,14 @@ $('#setBody').addEventListener('change',e=>{const t=e.target;
  if(t.dataset.pn){sp(S.cf,t.dataset.pn,t.checked?0:1);applyCf();return}
  const p=t.dataset.p;if(!p)return;let v=t.type==='checkbox'?(t.checked?1:0):t.type==='number'?+t.value:t.value;
  if(t.tagName==='SELECT'&&/^-?\d+$/.test(v)&&p!=='prec')v=+v;
- const oldTz=CF().tz;sp(S.cf,p,v);if(p==='tz'&&v!==oldTz){save();toast('時區已更換，重新整理中…');setTimeout(()=>location.reload(),600);return}applyCf()});
+ if(p==='sc.lockR'&&v&&!CF().sc.ratio)sp(S.cf,'sc.ratio',String(curRatio()));
+ const oldTz=CF().tz;sp(S.cf,p,v);if(p==='sc.lockR'||p==='al.volOn'||p==='sl.titleOn'){applyCf();renderSet();return}if(p==='tz'&&v!==oldTz){save();toast('時區已更換，重新整理中…');setTimeout(()=>location.reload(),600);return}applyCf()});
 $('#setBody').addEventListener('input',e=>{const t=e.target;if(t.type==='range'&&t.dataset.p){sp(S.cf,t.dataset.p,+t.value);save()}});
 let swWas=null;$('#setBody').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-sw]');swWas=b&&tvPalEl.style.display==='block'&&tvPO&&tvPO._a===b?b:null});
 $('#setBody').addEventListener('click',e=>{const sw=e.target.closest('[data-sw]');if(sw){e.preventDefault();if(swWas===sw){swWas=null;tvPalHide();return}
   const p=sw.dataset.sw,ls=sw.dataset.ls,cv=c2a(gp(CF(),p)||sw.dataset.def);let h=cv.h,a=cv.a,raf=0;
   const put=()=>{const val=a>=.999?h:a2c(h,a);sp(S.cf,p,val);sw.querySelector('i').style.background=val;save();cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>applyCf())};
-  tvPalHide();sw.classList.add('on');tvPal(sw,{_a:sw,c:h,op:a,onC:c=>{h=c;put()},onO:v=>{a=v;put()},st:ls?(+gp(CF(),ls)||0):null,onS:ls?v=>{sp(S.cf,ls,v);sw.querySelector('.tls').className='tls ls'+v;applyCf()}:null});return}
+  tvPalHide();sw.classList.add('on');tvPal(sw,{_a:sw,c:h,op:a,onC:c=>{h=c;put()},onO:v=>{a=v;put()},st:ls?(+gp(CF(),ls)||0):null,onS:ls?v=>{sp(S.cf,ls,v);sw.querySelector('.tls').className='tls ls'+v;applyCf()}:null,w:sw.dataset.w?(+gp(CF(),sw.dataset.w)||1):null,onW:sw.dataset.w?v=>{sp(S.cf,sw.dataset.w,v);const b=sw.querySelector('.tls');if(b)b.style.borderTopWidth=v+'px';applyCf()}:null});return}
  const c=e.target.closest('[data-clr]');if(c){sp(S.cf,c.dataset.clr,'');renderSet();applyCf()}
  if(e.target.id==='tplS'){const n=$('#tplN').value.trim();if(!n)return;S.tpl=S.tpl||{};S.tpl[n]={cf:JSON.parse(JSON.stringify(S.cf)),th:S.th,cc:S.cc};save();renderSet();toast('已儲存範本：'+n)}
  const tl=e.target.closest('[data-tl]');if(tl){const x=S.tpl[tl.dataset.tl];S.cf=mergeD(CFD,x.cf);S.th=x.th;S.cc=x.cc;applyCf();renderSet();toast('已套用範本')}
@@ -3552,7 +3583,7 @@ function tvPal(anchor,o){tvPO=o;S.custC=S.custC||[];const cur=String(o.c||'').to
  const rw=r=>`<div class="tpr">${r.map(sw).join('')}</div>`;
  tvPalEl.innerHTML=`<div class="tpg">${TVPAL.slice(0,2).map(rw).join('')}</div><div class="tpg">${TVPAL.slice(2).map(rw).join('')}</div><div class="tpl"></div>
  <div class="tpr">${S.custC.slice(0,9).map(sw).join('')}<button class="tpa" title="自訂顏色">${SV('<path d="M12 6v12M6 12h12"/>')}</button></div>
- ${o.onO?`<div class="tpt">不透明度</div><div class="tpo"><div class="tpk"><div class="tpgr" style="background:linear-gradient(90deg,transparent,${cur||'#d1d4dc'})"></div><div class="tpp"></div></div><input class="tpi" value="${Math.round((o.op??1)*100)}%"></div>`:''}${o.onS?`<div class="tpt">線條樣式</div><div class="tpls">${[0,2,1].map(v=>`<button data-tls="${v}" class="${v===o.st?'on':''}"><b class="tls ls${v}"></b></button>`).join('')}</div>`:''}`;
+ ${o.onO?`<div class="tpt">不透明度</div><div class="tpo"><div class="tpk"><div class="tpgr" style="background:linear-gradient(90deg,transparent,${cur||'#d1d4dc'})"></div><div class="tpp"></div></div><input class="tpi" value="${Math.round((o.op??1)*100)}%"></div>`:''}${o.onS?`<div class="tpt">線條樣式</div><div class="tpls">${[0,2,1].map(v=>`<button data-tls="${v}" class="${v===o.st?'on':''}"><b class="tls ls${v}"></b></button>`).join('')}</div>`:''}${o.onW?`<div class="tpt">厚度</div><div class="tpls">${[1,2,3,4].map(v=>`<button data-tlw="${v}" class="${v===o.w?'on':''}"><b class="tls" style="border-top-width:${v}px;border-top-style:solid"></b></button>`).join('')}</div>`:''}`;
  const setP=v=>{v=Math.max(0,Math.min(1,v));const k=tvPalEl.querySelector('.tpk');if(!k)return;tvPalEl.querySelector('.tpp').style.left=(v*(k.offsetWidth-12))+'px';tvPalEl.querySelector('.tpi').value=Math.round(v*100)+'%'};
  tvPalEl.style.display='block';tvPos(anchor);
  if(o.onO){setP(o.op??1);const k=tvPalEl.querySelector('.tpk');
@@ -3576,7 +3607,7 @@ function tvCust(anchor,o,c0){const h2v=h=>{const n=parseInt(h.slice(1),16),r=(n>
  const add=()=>{const c=v2h(H,Sa,V).toLowerCase();S.custC=[c,...(S.custC||[]).filter(x=>x!==c)].slice(0,9);save();o.onC(c);tvPal(anchor,{...o,c})};
  q('.tca').onclick=e=>{e.stopPropagation();add()};inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}};
  draw();tvPos(anchor);setTimeout(()=>{inp.focus();inp.select()},0)}
-tvPalEl.addEventListener('click',e=>{e.stopPropagation();const L=e.target.closest('[data-tls]');if(L&&tvPO&&tvPO.onS){const v=+L.dataset.tls;tvPO.st=v;tvPO.onS(v);tvPalEl.querySelectorAll('[data-tls]').forEach(x=>x.classList.toggle('on',x===L));return}const b=e.target.closest('[data-tc]');if(!b||!tvPO)return;const c=b.dataset.tc;tvPO.c=c;tvPO.onC(c);tvPalEl.querySelectorAll('.tps').forEach(x=>x.classList.toggle('on',x.dataset.tc===c));const g=tvPalEl.querySelector('.tpgr');if(g)g.style.background=`linear-gradient(90deg,transparent,${c})`});
+tvPalEl.addEventListener('click',e=>{e.stopPropagation();const LW2=e.target.closest('[data-tlw]');if(LW2&&tvPO&&tvPO.onW){const v=+LW2.dataset.tlw;tvPO.w=v;tvPO.onW(v);tvPalEl.querySelectorAll('[data-tlw]').forEach(x=>x.classList.toggle('on',x===LW2));return}const L=e.target.closest('[data-tls]');if(L&&tvPO&&tvPO.onS){const v=+L.dataset.tls;tvPO.st=v;tvPO.onS(v);tvPalEl.querySelectorAll('[data-tls]').forEach(x=>x.classList.toggle('on',x===L));return}const b=e.target.closest('[data-tc]');if(!b||!tvPO)return;const c=b.dataset.tc;tvPO.c=c;tvPO.onC(c);tvPalEl.querySelectorAll('.tps').forEach(x=>x.classList.toggle('on',x.dataset.tc===c));const g=tvPalEl.querySelector('.tpgr');if(g)g.style.background=`linear-gradient(90deg,transparent,${c})`});
 tvPalEl.addEventListener('pointerdown',e=>e.stopPropagation());
 document.addEventListener('pointerdown',e=>{if(tvPalEl.style.display==='block'&&!tvPalEl.contains(e.target)&&!e.target.closest('#dtbC'))tvPalHide()});
 /* 畫線顏色 → TV 調色盤 */
@@ -3602,7 +3633,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797518849';
+const BUILD='1797520086';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3731,7 +3762,7 @@ function tplList(k){return [...(TVTPL[k]||[]),...((S.tpl||{})[k]||[])]}
 {const b=document.createElement('button');b.className='dtb-b';b.id='dtbTp';b.title='模板';b.innerHTML='<svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)"><rect x="6.5" y="6.5" width="6" height="6" rx="1"/><rect x="15.5" y="6.5" width="6" height="6" rx="1"/><rect x="6.5" y="15.5" width="6" height="6" rx="1"/><path d="M18.5 15v7M15 18.5h7"/></g></svg>';$('#dtbG').after(b);
  b.onclick=e=>{e.stopPropagation();const d=curD();if(!d)return;if(tvMenuEl.style.display==='block'&&tvMenuEl._a===b){tvMenuHide();return}
   const KEYS=['rows','va','pw','uc','dc','uva','dva','pocOn','pocC','pocW','vbg','c','f','w','st','txt','tc','fs','b','i','ext','pf','sf','lv','op','ta','va','ml','pct','rev','fill','hl','vl','lL','rL','tL','bL','fh','ht','fv','vt','fan'];
-  const items=[{t:'儲存繪圖模板為…',f:async()=>{let n='';try{n=await askP('模板名稱','')}catch(x){}if(!n)return;const s={};for(const q of KEYS)if(d[q]!=null)s[q]=d[q];S.tpl=S.tpl||{};S.tpl[d.k]=[...(S.tpl[d.k]||[]).filter(z=>z.n!==n),{n,s}];save();toast('已儲存模板「'+n+'」')}},
+  const items=[{t:'儲存繪圖模板為…',f:async()=>{const n=await tplSaveAs('將繪圖模板儲存為','模板名稱:',tplList(d.k).map(z=>z.n));if(!n)return;const s={};for(const q of KEYS)if(d[q]!=null)s[q]=d[q];S.tpl=S.tpl||{};S.tpl[d.k]=[...(S.tpl[d.k]||[]).filter(z=>z.n!==n),{n,s}];save();toast('已儲存模板「'+n+'」')}},
    {t:'套用預設繪圖範本',f:()=>editD(z=>{for(const q of KEYS)delete z[q];Object.assign(z,{c:'#2962ff',w:2},JSON.parse(JSON.stringify(TVDEF[z.k]||{})))})}];
   const L=tplList(d.k);if(L.length)items.push('-',...L.map(tp=>({t:tp.n,f:()=>editD(z=>{for(const q of KEYS)delete z[q];Object.assign(z,toolDef(z.k),JSON.parse(JSON.stringify(tp.s)))})})));
   tvMenu(b,items,'l');tvMenuEl.style.maxHeight=(innerHeight-tvMenuEl.getBoundingClientRect().top-10)+'px';tvMenuEl.style.overflowY='auto'}}
@@ -4383,7 +4414,7 @@ S.ctpl=S.ctpl||{};if(S.tpl)for(const n of Object.keys(S.tpl)){const x=S.tpl[n];i
 function ctApply(x){S.cf=mergeD(mergeD(CFD,S.cf),JSON.parse(JSON.stringify(x.cf)));if(x.th)S.th=x.th;if(x.cc)S.cc=x.cc;applyCf();try{renderSet()}catch(e){}}
 {const f=document.querySelector('#mSet .setf');const b=document.createElement('button');b.className='sec';b.id='setTpl';b.innerHTML='<span>範本</span><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 7.5l4 4 4-4"/></svg>';f.prepend(b);$('#setReset').style.display='none';
  b.onclick=e=>{e.stopPropagation();const U=S.ctpl||{},names=[...TVCT.map(t=>t.n),...Object.keys(U).filter(n=>!TVCT.some(t=>t.n===n))];
-  const items=[{t:'套用預設值',f:()=>$('#setReset').click()},{t:'另存為…',f:async()=>{let n='';try{n=await askP('範本名稱','')}catch(x){}n=(n||'').trim();if(!n)return;S.ctpl[n]={cf:JSON.parse(JSON.stringify(S.cf)),th:S.th,cc:S.cc};save();toast('已儲存範本：'+n)}},'-',
+  const items=[{t:'套用預設值',f:()=>$('#setReset').click()},{t:'另存為…',f:async()=>{let n=await tplSaveAs('將模板另存為','範本名稱:',names);if(!n)return;S.ctpl[n]={cf:JSON.parse(JSON.stringify(S.cf)),th:S.th,cc:S.cc};save();toast('已儲存範本：'+n)}},'-',
    ...names.map(n=>({t:n.replace(/[<>&]/g,''),f:()=>{ctApply(U[n]||TVCT.find(t=>t.n===n));toast('已套用範本：'+n)}}))];
   const mine=Object.keys(U);if(mine.length)items.push('-',...mine.map(n=>({t:'刪除「'+n.replace(/[<>&]/g,'')+'」',f:()=>{delete S.ctpl[n];save();toast('已刪除範本：'+n)}})));
   tvMenu(b,items,'l');tvMenuEl.style.zIndex=300;try{const r=b.getBoundingClientRect();tvMenuEl.style.top=Math.max(8,r.top-tvMenuEl.offsetHeight-6)+'px';tvMenuEl.style.left=r.left+'px'}catch(x){}}}
@@ -4700,6 +4731,75 @@ function suWm(){try{R.forEach(r=>{if(!r.el||!r.chart)return;let e=r.suWm;if(!e||
  if(bg!==r.suBg){r.suBg=bg;e.classList.toggle('dk',suDark(bg))}
  const L=(lw+12)+'px',B=(th+10)+'px';if(e.style.left!==L)e.style.left=L;if(e.style.bottom!==B)e.style.bottom=B})}catch(e){}}
 setInterval(suWm,700);addEventListener('resize',()=>setTimeout(suWm,50));
+
+/* ===== TV 圖表設定補齊（2026-12-17）：多選下拉、A/L 按鈕、貨幣、鎖定比例、日期格式、最後一天變化、開市狀態、範本另存為（可覆蓋） ===== */
+function exTz(k){k=k||'';const e=k.split('|')[0];return e==='TWSE'||e==='TPEX'?'Asia/Taipei':e==='CME'?'America/Chicago':(e==='UST'||/NCSK|NCSI/.test(k))?'America/New_York':'UTC'}
+function fracF(p,dn){const sg=p<0?'-':'',a=Math.abs(+p),ip=Math.floor(a+1e-9);let n=Math.round((a-ip)*dn),I=ip;if(n>=dn){n-=dn;I++}return sg+I+"'"+String(n).padStart(String(dn-1).length,'0')}
+const MZH=['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+function dfmt(d){const f=(CF().sc&&CF().sc.df)||'iso',Y=d.getUTCFullYear(),M=d.getUTCMonth()+1,D=d.getUTCDate(),p2=x=>String(x).padStart(2,'0'),yy=p2(Y%100),mn=MZH[M-1],q='Q'+Math.ceil(M/3);
+ switch(f){case 'Qyy':return q+" '"+yy;case 'Qyyyy':return q+' '+Y;case 'dMyy':return D+' '+mn+" '"+yy;case 'Myy':return mn+" '"+yy;case 'Mdyyyy':case 'Mdyyyy2':return mn+' '+D+', '+Y;case 'Myyyy':return mn+' '+Y;case 'Md':return mn+' '+D;case 'dM':return D+' '+mn;
+ case 'yy-mm-dd':return yy+'-'+p2(M)+'-'+p2(D);case 'yy/mm/dd':return yy+'/'+p2(M)+'/'+p2(D);case 'yyyy/mm/dd':return Y+'/'+p2(M)+'/'+p2(D);case 'dd-mm-yyyy':return p2(D)+'-'+p2(M)+'-'+Y;case 'dd-mm-yy':return p2(D)+'-'+p2(M)+'-'+yy;case 'dd/mm/yy':return p2(D)+'/'+p2(M)+'/'+yy;case 'dd/mm/yyyy':return p2(D)+'/'+p2(M)+'/'+Y;case 'mm/dd/yy':return p2(M)+'/'+p2(D)+'/'+yy;case 'mm/dd/yyyy':return p2(M)+'/'+p2(D)+'/'+Y;
+ default:return Y+'-'+p2(M)+'-'+p2(D)}}
+/* 價格標籤底色（跟圖表右邊的價格標籤同色）與文字顏色（照圖表元件的對比規則） */
+function lblColor(r,L){const sc=CF().sc;if(sc.plC)return sc.plC;const t=ctOf(r),k=K(),c=C(),up=L.close>=L.open;
+ if(['line','lmark','step','hlc','col','hilo','kagi','area'].includes(t))return '#2962ff';if(t==='base')return up?c.u:c.d;
+ if(t==='bar')return S.cc==='mono'?(up?k.ub:k.db):(up?k.u:k.d);if(t==='hollow')return up?k.ub:k.d;return k.bOff?(up?k.ub:k.db):(up?k.u:k.d)}
+function lblFg(bg){const a=c2a(bg),n=parseInt((a.h||'#000000').slice(1),16),R0=n>>16&255,G=n>>8&255,B=n&255;return (0.199*R0+0.687*G+0.114*B)>160?'#000000':'#ffffff'}
+/* 最後一天變化值：最新價對前一天收盤 */
+function dayChg(r){const d=r.data;if(!d||d.length<2)return null;const L=d[d.length-1],tf=S.panes[r.i].tf,B=TFS[tf]||60;let pc=null;
+ if(B>=86400)pc=d[d.length-2].close;else{const day=Math.floor(L.time/86400);for(let i=d.length-2;i>=0;i--)if(Math.floor(d[i].time/86400)<day){pc=d[i].close;break}}
+ if(pc==null||!pc)return null;const c=L.close-pc;return{c,p:c/pc*100}}
+/* 開市狀態：加密貨幣、BingX 永續 24 小時；台股 09:00–13:30（台北）；美債／CME 平日 */
+function mktOpen(k){k=k||'';const e=k.split('|')[0],now=new Date();const tw=new Date(now.getTime()+8*3600e3),wd=tw.getUTCDay(),m=tw.getUTCHours()*60+tw.getUTCMinutes();
+ if(e==='TWSE'||e==='TPEX')return wd>0&&wd<6&&m>=540&&m<=810;if(e==='UST'||e==='CME'||e==='YAHOO'){const u=now.getUTCDay();return u>0&&u<6}return true}
+/* 鎖定價格對K線比例：價格範圍＝比例 × 圖高 ÷ K棒間距 */
+function curRatio(){try{const r=R[S.active];const h=r.chart.panes()[0].getHeight(),bs=r.chart.timeScale().options().barSpacing,p0=r.cs.coordinateToPrice(0),p1=r.cs.coordinateToPrice(h);return +((Math.abs(p0-p1)/h)*bs).toPrecision(7)}catch(e){return 1}}
+function lockAS(r,f){const a=f();const sc=CF().sc;if(!a||!a.priceRange||!+sc.lockR||!(+sc.ratio>0))return a;try{const h=r.chart.panes()[0].getHeight(),bs=r.chart.timeScale().options().barSpacing,mid=(a.priceRange.minValue+a.priceRange.maxValue)/2,half=(+sc.ratio)*h/bs/2;return{...a,priceRange:{minValue:mid-half,maxValue:mid+half}}}catch(e){return a}}
+/* 多選下拉（照 TV：商品／指標／高低價／浮水印） */
+{const pop=document.createElement('div');pop.id='msPop';pop.style.cssText='position:fixed;z-index:400;display:none;background:#1e1e1e;border:1px solid #3a3a3a;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.5);padding:6px 0;min-width:140px';document.body.appendChild(pop);
+ const st=document.createElement('style');st.textContent='#msPop label{display:flex;align-items:center;gap:10px;padding:7px 14px;font-size:14px;color:#dbdbdb;cursor:pointer}#msPop label:hover{background:#2e2e2e}#msPop input{width:18px;height:18px;accent-color:#dbdbdb;margin:0}#setBody .msb{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:140px;height:34px;border:1px solid #3a3a3a;border-radius:8px;background:#131313;color:#dbdbdb;padding:0 6px 0 8px;cursor:pointer;font-size:14px}#setBody .msb.on{border-color:#2962ff}[data-th=light] #msPop{background:#fff;border-color:#e0e3eb}[data-th=light] #msPop label{color:#131722}[data-th=light] #msPop label:hover{background:#f0f3fa}'+
+ '.psb{position:absolute;bottom:30px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none}.psb>*{pointer-events:auto}.psb .pcu{font-size:11px;color:var(--mu);padding:1px 4px}.psb button{width:22px;height:20px;border-radius:4px;border:0;background:transparent;color:var(--mu);font-size:12px;font-weight:600;cursor:pointer;padding:0}.psb button:hover{background:var(--hv)}.psb button.on{color:#2962ff}.psb.mv{opacity:0;transition:opacity .15s}.pane:hover .psb.mv{opacity:1}.psb.hd{display:none}.psb .psab{display:flex;gap:2px}';document.head.appendChild(st);
+ let cur=null;const hide=()=>{pop.style.display='none';if(cur)cur.classList.remove('on');cur=null};
+ $('#setBody').addEventListener('click',e=>{const b=e.target.closest('[data-ms]');if(!b)return;e.preventDefault();e.stopPropagation();if(cur===b){hide();return}hide();cur=b;b.classList.add('on');
+  const row=SETT[cfTab][2][+b.dataset.ms],items=row[2];pop.innerHTML=items.map(([q,t])=>`<label><input type="checkbox" data-mp="${q}" ${gp(CF(),q)&&gp(CF(),q)!=='0'?'checked':''}>${t}</label>`).join('');
+  pop.style.display='block';const rc=b.getBoundingClientRect();pop.style.minWidth=rc.width+'px';pop.style.left=rc.left+'px';let y=rc.bottom+4;if(y+pop.offsetHeight>innerHeight-8)y=rc.top-pop.offsetHeight-4;pop.style.top=y+'px'},true);
+ pop.addEventListener('change',e=>{const q=e.target.dataset.mp;if(!q)return;sp(S.cf,q,e.target.checked?1:0);const row=cur&&SETT[cfTab][2][+cur.dataset.ms];if(row){const on=row[2].filter(([z])=>gp(CF(),z)&&gp(CF(),z)!=='0');cur.querySelector('span').textContent=on.length?on.map(z=>z[1]).join(', '):'隱藏'}applyCf()});
+ pop.addEventListener('pointerdown',e=>e.stopPropagation());
+ addEventListener('pointerdown',e=>{if(pop.style.display==='block'&&!pop.contains(e.target)&&!e.target.closest('[data-ms]'))hide()},true);
+ {const _r=renderSet;renderSet=function(){hide();_r.apply(this,arguments)}}}
+/* 價格刻度底部：貨幣和單位、A（自動）／L（對數）按鈕 */
+function quoteCur(k){const p=(k||'').split('|'),e=p[0],c=p[2]||'';if(e==='TWSE'||e==='TPEX')return 'TWD';if(e==='UST')return '%';const m=c.match(/(USDT|USDC|USD|BTC|ETH|EUR|JPY|TWD)$/);if(c.includes('-'))return c.split('-').pop().replace(/\d.*$/,'');return m?m[1]:'USD'}
+function psbApply(){const sc=CF().sc,pk=v=>v==='hide'?'hd':v==='show'?'sh':'mv';R.forEach(r=>{if(!r.el)return;let b=r.el.querySelector('.psb');if(!b){b=document.createElement('div');b.className='psb';b.innerHTML='<span class="pcu"></span><span class="psab"><button data-psa="a" title="自動調整刻度">A</button><button data-psa="l" title="對數刻度">L</button></span>';r.el.appendChild(b);
+   b.addEventListener('pointerdown',e=>e.stopPropagation(),true);b.addEventListener('click',e=>{const x=e.target.closest('[data-psa]');if(!x)return;e.stopPropagation();if(x.dataset.psa==='a'){const ps=r.chart.priceScale(PS());ps.applyOptions({autoScale:!ps.options().autoScale})}else{CF().sc.mode=+CF().sc.mode===1?0:1;applyCf()}psbApply()})}
+  let w=0;try{w=r.chart.priceScale(PS()).width()}catch(e){}b.style.width=w+'px';b.style.right=PS()==='left'?'auto':'0';b.style.left=PS()==='left'?'0':'auto';
+  const cu=b.querySelector('.pcu'),ab=b.querySelector('.psab');cu.textContent=quoteCur(S.panes[r.i]?.sym);cu.style.display=sc.cur==='hide'?'none':'';ab.style.display=sc.alBtn==='hide'?'none':'';
+  const vis=[sc.cur||'move',sc.alBtn||'move'];b.className='psb '+(vis.includes('show')?'sh':vis.every(v=>v==='hide')?'hd':'mv');
+  let au=true;try{au=!!r.chart.priceScale(PS()).options().autoScale}catch(e){}b.querySelector('[data-psa=a]').classList.toggle('on',au);b.querySelector('[data-psa=l]').classList.toggle('on',+sc.mode===1)})}
+{const _a=applyCf;applyCf=function(){_a.apply(this,arguments);try{psbApply()}catch(e){}}}
+{const _d=applyData;applyData=function(r){_d.apply(this,arguments);try{psbApply()}catch(e){}
+  if(r._keepT){const t=r._keepT;r._keepT=0;setTimeout(()=>{try{const d=vd(r),ts=r.chart.timeScale(),i=d.findIndex(b=>b.time>=t);if(i>=0){const lr=ts.getVisibleLogicalRange(),w=lr?lr.to-lr.from:100;ts.setVisibleLogicalRange({from:i,to:i+w})}}catch(e){}},60)}}}
+/* 更改週期時，儲存圖表左邊緣位置 */
+{const _s=setTF;setTF=function(){try{if(CF().sc.keepL){const tg=S.sy?.i?R:[R[S.active]];tg.forEach(r=>{try{const vr=r.chart.timeScale().getVisibleRange();if(vr)r._keepT=+vr.from}catch(e){}})}}catch(e){}return _s.apply(this,arguments)}}
+/* 指標和財務數據：名稱標籤 */
+{const _si=setupInd;setupInd=function(r){_si.apply(this,arguments);try{const on=!!CF().sc.indNm;for(const x of r.is||[]){const I=IND[x.d.t];const n=on?(LGN[x.d.t]||(I&&I.l||'').replace(/（.*?）/,'')):'';if(x.s&&x.s[0])x.s[0].applyOptions({title:n})}}catch(e){}}}
+setInterval(()=>{try{psbApply()}catch(e){}},5000);
+/* 範本另存為：照 TV（輸入名稱，或從下拉選既有的範本覆蓋，覆蓋前先確認） */
+function tplSaveAs(title,lab,names){return new Promise(res=>{names=[...new Set((names||[]).filter(Boolean))];const w=document.createElement('div');w.className='askW tsaW';
+ w.innerHTML=`<div class="askB tsaB"><div class="tsaH"><b></b><button class="tsaX" title="關閉">✕</button></div><div class="tsaL"></div><div class="tsaC"><input class="askI tsaI" autocomplete="off" spellcheck="false"><button class="tsaA" type="button" tabindex="-1"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 7.5l4 4 4-4"/></svg></button><div class="tsaD"></div></div><div class="tsaQ"></div><div class="askF"><button class="askC">取消</button><button class="askO">儲存</button></div></div>`;
+ w.querySelector('.tsaH b').textContent=title;w.querySelector('.tsaL').textContent=lab;document.body.appendChild(w);
+ const i=w.querySelector('.tsaI'),D=w.querySelector('.tsaD'),Q=w.querySelector('.tsaQ'),O=w.querySelector('.askO');let ask=false;
+ const esc=t=>String(t).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+ const list=(all)=>{const q=i.value.trim().toLowerCase(),L=all?names:names.filter(n=>n.toLowerCase().includes(q));D.innerHTML=L.map(n=>`<div class="tsaO" data-n="${esc(n)}">${esc(n)}</div>`).join('');D.style.display=L.length?'block':'none';w.querySelector('.tsaC').classList.toggle('op',!!L.length)};
+ const done=v=>{w.remove();res(v)};const reset=()=>{ask=false;Q.textContent='';Q.style.display='none';O.textContent='儲存'};
+ const go=()=>{const n=i.value.trim();if(!n){i.focus();return}if(names.includes(n)&&!ask){ask=true;D.style.display='none';Q.textContent=`範本「${n}」已經存在。您真的要替換它嗎？`;Q.style.display='block';O.textContent='是，替換';return}done(n)};
+ i.oninput=()=>{reset();list(false)};i.onfocus=()=>list(!i.value);w.querySelector('.tsaA').onclick=e=>{e.stopPropagation();if(D.style.display==='block'){D.style.display='none';w.querySelector('.tsaC').classList.remove('op')}else list(true);i.focus()};
+ D.onclick=e=>{const o=e.target.closest('[data-n]');if(!o)return;e.stopPropagation();i.value=o.dataset.n;D.style.display='none';w.querySelector('.tsaC').classList.remove('op');reset();i.focus()};
+ w.querySelector('.askC').onclick=e=>{e.stopPropagation();done(null)};w.querySelector('.tsaX').onclick=e=>{e.stopPropagation();done(null)};O.onclick=e=>{e.stopPropagation();go()};
+ w.onclick=e=>{e.stopPropagation();if(e.target===w)done(null);else if(!e.target.closest('.tsaC')){D.style.display='none';w.querySelector('.tsaC').classList.remove('op')}};w.onpointerdown=e=>e.stopPropagation();
+ i.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape'){if(D.style.display==='block'){D.style.display='none';return}done(null)}if(e.key==='Enter'){e.preventDefault();go()}};
+ setTimeout(()=>{i.focus();list(true)},30)})}
+{const st=document.createElement('style');st.textContent='.tsaB{width:min(460px,92vw)!important;padding:20px 22px!important;background:#1e1e1e!important;color:#dbdbdb!important;border-radius:12px!important}.tsaH{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.tsaH b{font-size:20px;font-weight:600}.tsaX{border:0;background:none;color:#b8b8b8;font-size:18px;cursor:pointer}.tsaL{font-size:14px;color:#b8b8b8;margin-bottom:6px}.tsaC{position:relative;display:flex}.tsaI{padding-right:36px!important;height:36px;background:#131313!important;border-color:#3a3a3a!important;border-radius:8px!important}.tsaC.op .tsaI,.tsaI:focus{border-color:#2962ff!important}.tsaA{position:absolute;right:4px;top:4px;width:28px;height:28px;border:0;background:none;color:#b8b8b8;cursor:pointer;display:grid;place-items:center}.tsaC.op .tsaA svg{transform:rotate(180deg)}.tsaD{display:none;position:absolute;left:0;right:0;top:40px;z-index:2;background:#1e1e1e;border:1px solid #3a3a3a;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.5);max-height:240px;overflow:auto;padding:6px 0}.tsaO{padding:10px 14px;font-size:14px;cursor:pointer;color:#dbdbdb}.tsaO:hover{background:#2e2e2e}.tsaQ{display:none;margin-top:12px;font-size:14px;color:#dbdbdb;line-height:1.5}.tsaB .askF .askO{background:#fff!important;border-color:#fff!important;color:#000!important}.tsaB .askF .askC{border-color:#fff!important;color:#fff!important}[data-th=light] .tsaB{background:#fff!important;color:#131722!important}[data-th=light] .tsaI{background:#fff!important;border-color:#d1d4dc!important}[data-th=light] .tsaD{background:#fff;border-color:#e0e3eb}[data-th=light] .tsaO{color:#131722}[data-th=light] .tsaO:hover{background:#f0f3fa}[data-th=light] .tsaQ{color:#131722}[data-th=light] .tsaB .askF .askO{background:#000!important;border-color:#000!important;color:#fff!important}[data-th=light] .tsaB .askF .askC{border-color:#000!important;color:#000!important}';document.head.appendChild(st)}
+
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(()=>{if(!document.hidden)pollAll()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollAll()})}
 
