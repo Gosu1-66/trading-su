@@ -1565,7 +1565,7 @@ function updCd(r){if(!r.cdEl)return;const d=r.data,L=d[d.length-1],sc=CF().sc;co
  const fs=+CF().cv.fs||11,st=r.cdEl.style;let bg=lblColor(r,L),top=Math.round(y)+Math.ceil((fs+5)/2);
  /* 直接讀圖表右邊價格標籤的實際顏色和下緣，倒數接在正下方、同一個顏色（照 TV） */
  let lw=w,tx0=0;try{const sm=lblSample(r,y,w);if(sm){bg=sm.c;top=sm.b-2;if(sm.w)lw=sm.w;tx0=sm.x}}catch(e){}
- st.display='block';st.fontFamily='-apple-system, sans-serif';st.fontSize=fs+'px';st.lineHeight=fs+'px';st.whiteSpace='pre';st.textAlign=tx0?'left':'center';st.boxSizing='border-box';st.top=top+'px';st.width=lw+'px';st.left=PS()==='left'?'0':'auto';st.right=PS()==='left'?'auto':Math.max(0,w-lw)+'px';
+ st.display='block';st.fontFamily='-apple-system, sans-serif';st.fontSize=fs+'px';st.lineHeight=fs+'px';st.whiteSpace='pre';st.textAlign=tx0?'left':'center';st.boxSizing='border-box';st.top=top+'px';st.width=lw+'px';st.left=PS()==='left'?Math.max(0,w-lw)+'px':'auto';st.right=PS()==='left'?'auto':Math.max(0,w-lw)+'px';
  st.background=bg;st.color=lblFg(bg);st.padding=`${Math.round(fs*.2)}px 0 ${Math.round(fs*.3)}px ${tx0?Math.max(0,tx0-1):0}px`;st.borderRadius=PS()==='left'?'0 0 0 3px':'0 0 3px 0'}
 
 /* ---------- ICT 指標（自己實作）：時區、Silver Bullet、NWOG/NDOG、EHPDA、時段 ---------- */
@@ -3636,7 +3636,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797521106';
+const BUILD='1797521113';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
