@@ -3634,7 +3634,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797520651';
+const BUILD='1797520689';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4793,7 +4793,7 @@ function mfDownPos(){const b=document.getElementById('mfDown');if(!b)return;if(!
 [data-th=light] #mSet h3,[data-th=light] #mSet h3 .sx{color:#0f0f0f}[data-th=light] #mSet h3 .sx:hover{background:#f2f2f2;color:#0f0f0f}
 [data-th=light] #setNav .sn{color:#0f0f0f!important}[data-th=light] #setNav .sn.on{background:#f2f2f2!important;color:#0f0f0f!important}[data-th=light] #setNav .sn:hover{background:#f2f2f2}
 [data-th=light] #setBody .srow,[data-th=light] #setBody .srow>span,[data-th=light] #setBody .ccl{color:#0f0f0f!important}[data-th=light] #setBody .sh4{color:#6a6d78!important}[data-th=light] #setBody .mu{color:#6a6d78}
-[data-th=light] #setBody select,[data-th=light] #setBody .in,[data-th=light] #setBody .msb,[data-th=light] #setBody .tsw{background:#fff!important;border-color:#d1d4dc!important;color:#0f0f0f!important}
+[data-th=light] #setBody .in,[data-th=light] #setBody .msb,[data-th=light] #setBody .tsw{background:#fff!important;border-color:#d1d4dc!important;color:#0f0f0f!important}
 [data-th=light] #setBody .tsw:hover,[data-th=light] #setBody select:hover,[data-th=light] #setBody .msb:hover{border-color:#a3a6af!important}[data-th=light] #setBody .tsw.on,[data-th=light] #setBody .msb.on{border-color:#2962ff!important}
 [data-th=light] #setBody input[type=checkbox],[data-th=light] #setBody .srg input{accent-color:#000}[data-th=light] #setBody .nunit i{color:#6a6d78}
 [data-th=light] #mSet .setf{border-color:#e0e3eb!important}[data-th=light] #mSet #setTpl{border-color:#d1d4dc!important;color:#0f0f0f!important}[data-th=light] #mSet #setTpl:hover{border-color:#a3a6af!important}
@@ -4802,6 +4802,9 @@ function mfDownPos(){const b=document.getElementById('mfDown');if(!b)return;if(!
 [data-th=light] #msPop{background:#fff!important;border-color:#e0e3eb!important;box-shadow:0 6px 24px rgba(0,0,0,.15)!important}[data-th=light] #msPop label{color:#0f0f0f}[data-th=light] #msPop label:hover{background:#f2f2f2}[data-th=light] #msPop input{accent-color:#000}
 [data-th=light] .tsaB{background:#fff!important;color:#0f0f0f!important}[data-th=light] .tsaL,[data-th=light] .tsaX{color:#6a6d78}[data-th=light] .tsaI{background:#fff!important;border-color:#d1d4dc!important;color:#0f0f0f!important}[data-th=light] .tsaD{background:#fff;border-color:#e0e3eb}[data-th=light] .tsaO{color:#0f0f0f}[data-th=light] .tsaO:hover{background:#f2f2f2}[data-th=light] .tsaQ{color:#0f0f0f}
 [data-th=light] .tsaB .askF .askO{background:#0f0f0f!important;border-color:#0f0f0f!important;color:#fff!important}[data-th=light] .tsaB .askF .askC{border-color:#0f0f0f!important;color:#0f0f0f!important;background:#fff!important}
+[data-th=light] #setBody select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%230f0f0f' stroke-width='1.2'%3E%3Cpath d='M5 7l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 8px center/18px!important;border-color:#d1d4dc!important;color:#0f0f0f!important}
+[data-th=light] #mSet input[type=checkbox],[data-th=light] #msPop input[type=checkbox]{-webkit-appearance:none;appearance:none;width:18px;height:18px;margin:0;border:1px solid #6a6d78;border-radius:4px;background:#fff;display:inline-grid;place-items:center;cursor:pointer}
+[data-th=light] #mSet input[type=checkbox]:checked,[data-th=light] #msPop input[type=checkbox]:checked{background:#0f0f0f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23ffffff' stroke-width='1.6'%3E%3Cpath d='M4.5 9.5l3 3 6-7'/%3E%3C/svg%3E") no-repeat center/16px;border-color:#0f0f0f}
 .qsH{font-size:18px;font-weight:600;padding:16px 18px 4px}`;document.head.appendChild(st)}
 /* 範本另存為：照 TV（輸入名稱，或從下拉選既有的範本覆蓋，覆蓋前先確認） */
 function tplSaveAs(title,lab,names){return new Promise(res=>{names=[...new Set((names||[]).filter(Boolean))];const w=document.createElement('div');w.className='askW tsaW';
