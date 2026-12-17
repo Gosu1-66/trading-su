@@ -3634,7 +3634,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797520689';
+const BUILD='1797520734';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4787,6 +4787,7 @@ setInterval(()=>{try{psbApply()}catch(e){}},5000);
 /* 手機：右上角『回到商品頁』按鈕移到價格刻度左邊，不蓋住價格數字 */
 function mfDownPos(){const b=document.getElementById('mfDown');if(!b)return;if(!mobile()){b.style.right='';return}let w=0;try{const r=R[S.active];w=r.chart.priceScale(PS()).width()}catch(e){}b.style.right=(PS()==='left'?8:(w?w+6:8))+'px'}
 {const _p=psbApply;psbApply=function(){_p.apply(this,arguments);try{mfDownPos()}catch(e){}}}
+addEventListener('resize',()=>{try{mfDownPos()}catch(e){}});[300,1200,3000].forEach(t=>setTimeout(()=>{try{psbApply()}catch(e){}},t));
 /* 白色主題：設定視窗、範本另存為、多選下拉都改白色（照 TV） */
 {const st=document.createElement('style');st.textContent=`
 [data-th=light] #mSet .box{background:#fff!important;color:#0f0f0f;box-shadow:0 2px 16px rgba(0,0,0,.18)!important}
