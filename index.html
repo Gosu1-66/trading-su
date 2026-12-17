@@ -1487,7 +1487,7 @@ function legend(r,q){
  h+='</div>';
  if(0&&cf.tr.btn&&!r.rp&&L){const p=T[k]?.p||L.close;h+=`<div class="bsb"><button class="bsS" data-qb="${r.i}|-1">賣出<b>${fmt(p)}</b></button><button class="bsB" data-qb="${r.i}|1">買入<b>${fmt(p)}</b></button></div>`}
  if(!S.lgc){S.inds.forEach((x,j)=>{const I=IND[x.t];if(!I)return;
-  const nmx=sl.indT?(LGN[x.t]||I.l.replace(/（.*?）/,'')):'',arg=sl.indA&&x.p.length&&(!TVIN[x.t]||tvO(x).sin)?' '+x.p.join(' '):'',val=sl.indV&&!x.hid?indVals(r,q,j):'';
+  const nmx=sl.indT?(LGN[x.t]||I.l.replace(/（.*?）/,''))+(x.t==='VOL'&&m.b?' · '+m.b:''):'',arg=sl.indA&&x.p.length&&(!TVIN[x.t]||tvO(x).sin)?' '+x.p.join(' '):'',val=sl.indV&&!x.hid?indVals(r,q,j):'';
   const tfh=!x.hid&&!tvVisOK(x,ps.tf);h+=`<div class="ir2${x.hid?' hid':''}${tfh?' tfh':''}" data-ir="${j}"><span class="in2">${nmx}${arg}</span><span class="ib"><button data-ie="${j}" class="ie" title="${x.hid?'顯示':tfh?'此時間週期不顯示':'隱藏'}">${LGI.eye(x.hid||tfh)}</button><button data-ig="${j}" class="ig" title="設定">${LGI.gear}</button><button data-ix="${j}" class="ix" title="移除">${LGI.del}</button><button data-im="${j}" class="im" title="更多選項">${LGI.more}</button></span>${val}</div>`})}
  if(S.inds.length)h+=`<button class="lgc" data-lgc title="${S.lgc?'展開':'收合'}指標"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="${S.lgc?'M4.5 7l4.5 4.5L13.5 7':'M4.5 11L9 6.5l4.5 4.5'}"/></svg>${S.lgc?'<b>'+S.inds.length+'</b>':''}</button>`;
  for(const c of r.cmps||[])h+=`<div class="cmpl"><i class="xd" style="background:${c.col}"></i>${nm(c.k)} <span class="mu">${EXN[ex(c.k)]}</span><button class="cmpx" data-cx="${r.i}|${c.k}" title="移除比較">✕</button></div>`;
@@ -3693,7 +3693,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797550374';
+const BUILD='1797550480';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
