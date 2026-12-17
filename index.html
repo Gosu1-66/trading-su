@@ -3633,7 +3633,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797520202';
+const BUILD='1797520266';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4754,7 +4754,7 @@ function mktOpen(k){k=k||'';const e=k.split('|')[0],now=new Date();const tw=new 
  if(e==='TWSE'||e==='TPEX')return wd>0&&wd<6&&m>=540&&m<=810;if(e==='UST'||e==='CME'||e==='YAHOO'){const u=now.getUTCDay();return u>0&&u<6}return true}
 /* 鎖定價格對K線比例：價格範圍＝比例 × 圖高 ÷ K棒間距 */
 function curRatio(){try{const r=R[S.active];const h=r.chart.panes()[0].getHeight(),bs=r.chart.timeScale().options().barSpacing,p0=r.cs.coordinateToPrice(0),p1=r.cs.coordinateToPrice(h);return +((Math.abs(p0-p1)/h)*bs).toPrecision(7)}catch(e){return 1}}
-function lockAS(r,f){const a=f();const sc=CF().sc;if(!a||!a.priceRange||!+sc.lockR||!(+sc.ratio>0))return a;try{const h=r.chart.panes()[0].getHeight(),bs=r.chart.timeScale().options().barSpacing,mid=(a.priceRange.minValue+a.priceRange.maxValue)/2,half=(+sc.ratio)*h/bs/2;return{...a,priceRange:{minValue:mid-half,maxValue:mid+half}}}catch(e){return a}}
+function lockAS(r,f){const a=f();const sc=CF().sc;if(!a||!a.priceRange||!+sc.lockR||!(+sc.ratio>0))return a;try{const h=r.chart.panes()[0].getHeight(),bs=r.chart.timeScale().options().barSpacing,mid=(a.priceRange.minValue+a.priceRange.maxValue)/2,cv=CF().cv,half=(+sc.ratio)*h/bs/2*Math.max(.1,1-(+cv.mt||0)/100-(+cv.mb||0)/100);return{...a,priceRange:{minValue:mid-half,maxValue:mid+half}}}catch(e){return a}}
 /* 多選下拉（照 TV：商品／指標／高低價／浮水印） */
 {const pop=document.createElement('div');pop.id='msPop';pop.style.cssText='position:fixed;z-index:400;display:none;background:#1e1e1e;border:1px solid #3a3a3a;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.5);padding:6px 0;min-width:140px';document.body.appendChild(pop);
  const st=document.createElement('style');st.textContent='#msPop label{display:flex;align-items:center;gap:10px;padding:7px 14px;font-size:14px;color:#dbdbdb;cursor:pointer}#msPop label:hover{background:#2e2e2e}#msPop input{width:18px;height:18px;accent-color:#dbdbdb;margin:0}#setBody .msb{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:140px;height:34px;border:1px solid #3a3a3a;border-radius:8px;background:#131313;color:#dbdbdb;padding:0 6px 0 8px;cursor:pointer;font-size:14px}#setBody .msb.on{border-color:#2962ff}#setBody input.in:disabled{opacity:.45;cursor:default}#setBody .srg input:disabled{opacity:.4}'+
