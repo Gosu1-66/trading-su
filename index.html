@@ -677,7 +677,7 @@ body.bp #bpw{display:block}
 .su-i[data-su="out"]{color:#f23645}.su-i[data-su="out"] svg{color:#f23645}
 
 /* 2026-12-17 TV 比對第 2 批 */
-.ir2.tfh .ie{color:#f7a600!important;opacity:1!important}.ir2.tfh .in2{opacity:.5}
+.ir2.tfh .ie,[data-th] .lg .ir2.tfh .ib button.ie{color:#f7a600!important;opacity:1!important}.ir2.tfh .in2{opacity:.5}
 .tsg{position:absolute;bottom:0;z-index:6;border:0;background:none;color:var(--mu);display:grid;place-items:center;cursor:pointer;padding:0}
 .tsg:hover{color:var(--tx)}
 #ctMenu{width:252px!important}#ctMenu .cti{height:40px!important}
@@ -3688,7 +3688,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797550062';
+const BUILD='1797550180';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
