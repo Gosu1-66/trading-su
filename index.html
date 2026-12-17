@@ -1562,8 +1562,10 @@ function updCd(r){if(!r.cdEl)return;const d=r.data,L=d[d.length-1],sc=CF().sc;co
  if(sc.cd&&left<=B)ln.push((hh?p2(hh)+':':'')+p2(mm)+':'+p2(ss));
  if(!ln.length){r.cdEl.style.display='none';return}
  const tx=ln.join('\n');if(r.cdEl.textContent!==tx)r.cdEl.textContent=tx;
- const fs=+CF().cv.fs||11,bg=lblColor(r,L),st=r.cdEl.style;
- st.display='block';st.fontSize=fs+'px';st.lineHeight=Math.round(fs*1.25)+'px';st.whiteSpace='pre';st.top=(Math.round(y)+Math.ceil((fs+5)/2))+'px';st.width=w+'px';st.left=PS()==='left'?'0':'auto';st.right=PS()==='left'?'auto':'0';
+ const fs=+CF().cv.fs||11,st=r.cdEl.style;let bg=lblColor(r,L),top=Math.round(y)+Math.ceil((fs+5)/2);
+ /* 直接讀圖表右邊價格標籤的實際顏色和下緣，倒數接在正下方、同一個顏色（照 TV） */
+ try{const sm=lblSample(r,y,w);if(sm){bg=sm.c;top=sm.b}}catch(e){}
+ st.display='block';st.fontSize=fs+'px';st.lineHeight=Math.round(fs*1.25)+'px';st.whiteSpace='pre';st.top=top+'px';st.width=w+'px';st.left=PS()==='left'?'0':'auto';st.right=PS()==='left'?'auto':'0';
  st.background=bg;st.color=lblFg(bg);st.padding='0 0 2px';st.borderRadius='0 0 2px 2px'}
 
 /* ---------- ICT 指標（自己實作）：時區、Silver Bullet、NWOG/NDOG、EHPDA、時段 ---------- */
@@ -3634,7 +3636,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797520735';
+const BUILD='1797521002';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4745,6 +4747,14 @@ function dfmt(d){const f=(CF().sc&&CF().sc.df)||'iso',Y=d.getUTCFullYear(),M=d.g
 function lblColor(r,L){const sc=CF().sc;if(sc.plC)return sc.plC;const t=ctOf(r),k=K(),c=C(),up=L.close>=L.open;
  if(['line','lmark','step','hlc','col','hilo','kagi','area'].includes(t))return '#2962ff';if(t==='base')return up?c.u:c.d;
  if(t==='bar')return S.cc==='mono'?(up?k.ub:k.db):(up?k.u:k.d);if(t==='hollow')return up?k.ub:k.d;return k.bOff?(up?k.ub:k.db):(up?k.u:k.d)}
+function lblSample(r,y,w){let cv=r._psCv;const pr=r.el.getBoundingClientRect();
+ if(!cv||!cv.isConnected){cv=null;for(const c of r.el.querySelectorAll('canvas')){const b=c.getBoundingClientRect();if(b.height>50&&Math.abs(b.width-w)<2&&(PS()==='left'?Math.abs(b.left-pr.left)<3:Math.abs(b.right-pr.right)<3)){cv=c;break}}r._psCv=cv}
+ if(!cv)return null;const b=cv.getBoundingClientRect(),k=cv.width/b.width,ctx=cv.getContext('2d',{willReadFrequently:true});if(!ctx)return null;
+ const x=Math.round((PS()==='left'?b.width-4:4)*k),oy=b.top-pr.top,yy=Math.round((y)*k);
+ const px=yy2=>{const d=ctx.getImageData(x,yy2,1,1).data;return d};const c0=px(yy);if(c0[3]<250)return null;
+ const same=d=>Math.abs(d[0]-c0[0])+Math.abs(d[1]-c0[1])+Math.abs(d[2]-c0[2])<12&&d[3]>240;
+ let yb=yy;for(let i=0;i<60*k&&yb<cv.height-1;i++){if(!same(px(yb+1)))break;yb++}
+ const hx=v=>v.toString(16).padStart(2,'0');return{c:'#'+hx(c0[0])+hx(c0[1])+hx(c0[2]),b:Math.round(oy+(yb+1)/k)}}
 function lblFg(bg){const a=c2a(bg),n=parseInt((a.h||'#000000').slice(1),16),R0=n>>16&255,G=n>>8&255,B=n&255;return (0.199*R0+0.687*G+0.114*B)>160?'#000000':'#ffffff'}
 /* 最後一天變化值：最新價對前一天收盤 */
 function dayChg(r){const d=r.data;if(!d||d.length<2)return null;const L=d[d.length-1],tf=S.panes[r.i].tf,B=TFS[tf]||60;let pc=null;
