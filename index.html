@@ -3676,7 +3676,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797549545';
+const BUILD='1797549590';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4903,7 +4903,6 @@ function symMenu(r,e,x,y){const k=S.panes[r.i].sym,p=r.cs.coordinateToPrice(y);i
   {i:mi('gear'),t:'設定…',f:()=>openSet()}])}
 Object.assign(MIC,{gear:'<path d="M14 6.5l6.5 3.75v7.5L14 21.5l-6.5-3.75v-7.5z" stroke-linejoin="round"/><circle cx="14" cy="14" r="2.5"/>',ind:'<path d="M5 20l5-6 4 3 6-8"/><path d="M19 15v6M16 18h6"/>',info:'<circle cx="14" cy="14" r="8"/><path d="M14 13v5M14 10v.5"/>',wl:'<path d="M6 8h12M6 13h12M6 18h7M19 15v6M16 18h6"/>'});
 /* 時間軸：TV 用「三月」「2026」「13」，不是「3月」「13日」 */
-const MZH=['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
 function tvTick(t,tp){const d=new Date(t*1000),p2=v=>String(v).padStart(2,'0');return tp===0?String(d.getUTCFullYear()):tp===1?MZH[d.getUTCMonth()]:tp===2?String(d.getUTCDate()):tp===4?`${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}:${p2(d.getUTCSeconds())}`:`${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}`}
 {const _a=applyCf;applyCf=function(){_a.apply(this,arguments);try{R.forEach(r=>r.chart&&r.chart.applyOptions({timeScale:{tickMarkFormatter:tvTick}}))}catch(e){}}}
 {const _d=applyData;applyData=function(r){_d.apply(this,arguments);try{if(!r._tvt){r._tvt=1;r.chart.applyOptions({timeScale:{tickMarkFormatter:tvTick}})}}catch(e){}}}
