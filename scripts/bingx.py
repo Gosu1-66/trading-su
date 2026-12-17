@@ -80,7 +80,7 @@ def main():
             d = get(f'/openApi/swap/v3/quote/klines?symbol={s}&interval={tf}&limit={lim}')
             bars = [[int(x['time']) // 1000, num(x['open']), num(x['high']), num(x['low']), num(x['close']), num(x['volume'])] for x in d or []]
         else:
-            d = get(f'/openApi/spot/v2/market/kline?symbol={s}&interval={tf}&limit={lim}&timestamp={int(time.time()*1000)}')
+            d = get(f'/openApi/spot/v2/market/kline?symbol={s}&interval={tf}&limit={lim}&timeZone=0&timestamp={int(time.time()*1000)}')
             bars = [[int(x[0]) // 1000, num(x[1]), num(x[2]), num(x[3]), num(x[4]), num(x[5])] for x in d or []]
         bars.sort(key=lambda b: b[0])
         if bars and not TAILMODE:
