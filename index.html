@@ -1468,7 +1468,7 @@ async function load(r){
  const ps=S.panes[r.i],g=++r.lg;
  if(r.unsub){r.unsub();r.unsub=null}
  stopRp(r,true);
- r.err='';r.data=[];r.noMore=0;r.ml=0;r.cs.setData([]);r.objs=[];sched(r);legend(r);
+ r.err='';r.data=[];r.noMore=0;r.ml=0;r.cs.setData([]);r.objs=[];sched(r);legend(r);try{updCd(r)}catch(e){}
  try{
   const d=await kl(ps.sym,ps.tf,1000);if(g!==r.lg)return;
   if(!d.length)throw 0;
@@ -3660,7 +3660,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797521926';
+const BUILD='1797521961';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
