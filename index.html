@@ -684,6 +684,14 @@ body.bp #bpw{display:block}
 #dP{color:var(--tx)!important}
 #mSrch .sm b em,#mSrch .sd em{color:inherit}
 @media(min-width:901px){#mSrch .sh .xb{display:none}}
+
+/* 2026-12-17 TV 比對第 3 批 */
+.lg .ir2.tfh .ib{display:inline-flex!important}.lg .ir2.tfh:not(:hover) .ib button:not(.ie){display:none!important}
+#ctFavs{display:flex;flex:none;gap:2px}
+#ctFavs .ctf{width:34px;padding:0;justify-content:center}
+#ctFavs .ctf.cur{background:#2e2e2e;color:#fff}
+[data-th=light] #ctFavs .ctf.cur{background:#ebebeb;color:#000}
+#bCt.ctdd{width:20px;padding:0;justify-content:center}
 </style>
 </head>
 <body>
@@ -1030,7 +1038,7 @@ const HLP=b=>J('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'conte
 const inv=o=>Object.fromEntries(Object.entries(o).map(([a,b])=>[b,a]));
 
 const G_BG={'1m':'1m','3m':'3m','5m':'5m','15m':'15m','30m':'30m','1h':'1H','2h':'2H','4h':'4H','6h':'6Hutc','12h':'12Hutc','1d':'1Dutc','3d':'3Dutc','1w':'1Wutc','1M':'1Mutc'},
- G_BGS={'1m':'1min','3m':'3min','5m':'5min','15m':'15min','30m':'30min','1h':'1h','4h':'4h','6h':'6h','12h':'12h','1d':'1day','3d':'3day','1w':'1week','1M':'1M'},
+ G_BGS={'1m':'1min','3m':'3min','5m':'5min','15m':'15min','30m':'30min','1h':'1h','4h':'4h','6h':'6Hutc','12h':'12Hutc','1d':'1Dutc','3d':'3Dutc','1w':'1Wutc','1M':'1Mutc'},
  G_BN={'1m':'1m','3m':'3m','5m':'5m','15m':'15m','30m':'30m','1h':'1h','2h':'2h','4h':'4h','6h':'6h','8h':'8h','12h':'12h','1d':'1d','3d':'3d','1w':'1w','1M':'1M'},
  G_OK={'1m':'1m','3m':'3m','5m':'5m','15m':'15m','30m':'30m','1h':'1H','2h':'2H','4h':'4H','6h':'6Hutc','12h':'12Hutc','1d':'1Dutc','1w':'1Wutc','1M':'1Mutc'},
  G_BY={'1m':'1','3m':'3','5m':'5','15m':'15','30m':'30','1h':'60','2h':'120','4h':'240','6h':'360','12h':'720','1d':'D','1w':'W','1M':'M'},
@@ -3676,7 +3684,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797549590';
+const BUILD='1797549801';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4910,6 +4918,14 @@ function tvTick(t,tp){const d=new Date(t*1000),p2=v=>String(v).padStart(2,'0');r
 setInterval(()=>{try{R.forEach(r=>{if(!r.el||!r.chart)return;let g=r.el.querySelector('.tsg');if(!g){g=document.createElement('button');g.className='tsg';g.title='設定';g.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"><use href="#i-gear"/></svg>';g.addEventListener('pointerdown',e=>e.stopPropagation(),true);g.onclick=e=>{e.stopPropagation();openSet()};r.el.appendChild(g)}let w=0,h=0;try{w=r.chart.priceScale(PS()).width();h=r.chart.timeScale().height()}catch(e){}g.style.display=w&&h&&!mobile()?'':'none';g.style.width=w+'px';g.style.height=h+'px';g.style.right=PS()==='left'?'auto':'0';g.style.left=PS()==='left'?'0':'auto'})}catch(e){}},1000);
 /* 帳號跟 TV 帳號一樣：浮水印指標是隱藏的、TV 的浮水印設定全關；ICT 時段和時區指標沒有被隱藏（只是日線不顯示） */
 if(!S.fac&&S.tvImp&&!S.tvWm7){for(const d of S.inds||[]){if(d.t==='WM')d.hid=1;if(d.t==='SB'||d.t==='GOSU')d.hid=0}if(S.cf&&S.cf.cv){S.cf.cv.wmSym=0;S.cf.cv.wmTf=0;S.cf.cv.wmDesc=0}S.tvWm7=1;save();setTimeout(()=>{try{refreshAll()}catch(e){}},0)}
+/* ===== 2026-12-17 照 TV 逐項比對（第 3 批） ===== */
+/* 上方工具列：收藏的圖表樣式直接放成按鈕（TV：線形圖、K線），旁邊 ⌄ 開完整清單 */
+function ctFavUI(){try{let w=$('#ctFavs');const b=$('#bCt');if(!b)return;if(!w){w=document.createElement('span');w.id='ctFavs';b.before(w);w.onclick=e=>{const x=e.target.closest('[data-ctf]');if(!x)return;e.stopPropagation();S.panes[S.active].ct=x.dataset.ctf;save();refresh(R[S.active]);setActive(S.active)};
+  b.innerHTML='<svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 7.5l4 4 4-4"/></svg><span id="ctT" class="ctT-hide"></span>';b.classList.add('ctdd')}
+ const fav=((S.ui&&S.ui.ctFav)||['candle','line']).filter(v=>CTI[v]),cur=S.panes[S.active].ct||'candle';
+ const h=fav.map(v=>`<button class="tb ctf${cur===v?' cur':''}" data-ctf="${v}" title="${(CT.find(c=>c[0]===v)||[])[1]||v}"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)">${CTI[v]||''}</g></svg></button>`).join('');if(w._h!==h){w._h=h;w.innerHTML=h}}catch(e){}}
+{const _sa=setActive;setActive=function(){_sa.apply(this,arguments);ctFavUI()}}
+$('#ctMenu').addEventListener('click',()=>setTimeout(ctFavUI,0));setTimeout(ctFavUI,0);
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(()=>{if(!document.hidden)pollAll()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollAll()})}
 
