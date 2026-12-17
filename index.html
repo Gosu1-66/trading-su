@@ -696,6 +696,11 @@ body.bp #bpw{display:block}
 .tmH .wfc{display:flex;gap:10px;padding:6px 12px 6px 44px}
 .tmH .wfc button{width:14px;height:14px;border-radius:50%;border:0;padding:0;background:var(--c);cursor:pointer;box-shadow:0 0 0 2px transparent}
 .tmH .wfc button.on,.tmH .wfc button:hover{box-shadow:0 0 0 2px #131313,0 0 0 3px var(--c)}
+
+#favBar button.on{background:#f2f2f2!important;color:#000!important;border-radius:4px}
+#bFavT{margin-top:auto}
+#bFavT.fon{background:#f2f2f2!important;color:#000!important;border-radius:6px}
+[data-th=light] #bFavT.fon{background:#000!important;color:#fff!important}
 </style>
 </head>
 <body>
@@ -3688,7 +3693,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797550180';
+const BUILD='1797550374';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4546,7 +4551,7 @@ function suMainMenu(anchor){let m=$('#suMM');if(!m){m=document.createElement('di
   
   row('home','home','首頁')+'<div class="su-s"></div>'+row('dark','moon','暗色主題',tg(S.th==='dark'))+row('lt','pen','繪圖面板',tg(!(S.ui&&S.ui.ltOff)))+row('lang','lang','語言','<em>繁體中文</em>')+row('kb','kb','鍵盤快捷鍵','<em>Ctrl + /</em>')+row('pc','pc','獲取電腦版')+'<div class="su-s"></div>'+
   (u?row('out','out','登出'):row('in','in','登入'));
- const r=anchor.getBoundingClientRect();m.style.left=Math.max(4,r.left)+'px';m.style.top=(r.bottom+4)+'px';m.style.display='block';
+ const r=anchor.getBoundingClientRect();m.style.left=(mobile()?Math.max(4,r.left):r.right+4)+'px';m.style.top=(mobile()?r.bottom+4:4)+'px';m.style.display='block';
  m.onclick=async e=>{const b=e.target.closest('[data-su]');if(!b)return;const v=b.dataset.su;
   if(v==='dark'){S.th=S.th==='dark'?'light':'dark';save();applyCf();b.querySelector('.tg').classList.toggle('on',S.th==='dark');return}
   if(v==='lt'){S.ui=S.ui||{};S.ui.ltOff=!S.ui.ltOff;save();uiApply();try{refreshAll()}catch(_){}b.querySelector('.tg').classList.toggle('on',!S.ui.ltOff);return}
@@ -4940,6 +4945,13 @@ function ctFavUI(){try{let w=$('#ctFavs');const b=$('#bCt');if(!b)return;if(!w){
 $('#ctMenu').addEventListener('click',()=>setTimeout(ctFavUI,0));setTimeout(ctFavUI,0);
 /* 帳號的時間週期可見性照 Gosu 的 TV：ICT Silver Bullet 只在 1~5 分顯示、Gosu時區指標只在分鐘和 1 小時顯示（日線上顯示橘色眼睛） */
 if(!S.fac&&S.tvImp&&!S.tvVis8){for(const d of S.inds||[]){if(d.t==='SB'){tvO(d);d.tvv=Object.assign({},TVVIS0,{tk:1,s:[1,1,59],m:[1,1,5],h:[0,1,24],d:[0,1,366],w:[0,1,52],M:[0,1,12]})}if(d.t==='GOSU'){tvO(d);d.tvv=Object.assign({},TVVIS0,{tk:1,s:[1,1,59],m:[1,1,59],h:[1,1,1],d:[0,1,366],w:[0,1,52],M:[0,1,12]})}}S.tvVis8=1;save();setTimeout(()=>{try{refreshAll()}catch(e){}},0)}
+/* 左側工具列最下面的 ☆：開關收藏工具列（TV 一樣） */
+{const lt=$('#lt');if(lt&&!$('#bFavT')){const b=document.createElement('button');b.className='tb';b.id='bFavT';b.title='顯示收藏工具列';b.innerHTML='<svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor"><path d="M14 5.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L14 18.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" stroke-linejoin="round"/></svg>';lt.appendChild(b);
+ const ui=()=>{const on=!(S.ui&&S.ui.fbOff)&&(S.favT||[]).length;b.classList.toggle('fon',!!on);b.style.display=(S.favT||[]).length?'':'none'};
+ b.onclick=()=>{S.ui=S.ui||{};S.ui.fbOff=S.ui.fbOff?0:1;save();try{renderFav()}catch(e){}ui()};ui();setInterval(ui,1500)}}
+/* 版面名稱：Gosu 的 TV 版面叫 GOSU */
+if(!S.fac&&S.tvImp&&!S.lname&&!S.lnMig9){S.lname='GOSU';S.lnMig9=1;save()}
+try{if(S.lname)$('#lnT').textContent=S.lname}catch(e){}
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(()=>{if(!document.hidden)pollAll()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollAll()})}
 
