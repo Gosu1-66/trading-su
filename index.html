@@ -675,6 +675,15 @@ body.bp #bpw{display:block}
 .su-i .tg.on{background:#fff}.su-i .tg.on:after{background:#131313}
 [data-th=light] .su-i .tg.on{background:#000}[data-th=light] .su-i .tg.on:after{background:#fff}
 .su-i[data-su="out"]{color:#f23645}.su-i[data-su="out"] svg{color:#f23645}
+
+/* 2026-12-17 TV 比對第 2 批 */
+.ir2.tfh .ie{color:#f7a600!important;opacity:1!important}.ir2.tfh .in2{opacity:.5}
+.tsg{position:absolute;bottom:0;z-index:6;border:0;background:none;color:var(--mu);display:grid;place-items:center;cursor:pointer;padding:0}
+.tsg:hover{color:var(--tx)}
+#ctMenu{width:252px!important}#ctMenu .cti{height:40px!important}
+#dP{color:var(--tx)!important}
+#mSrch .sm b em,#mSrch .sd em{color:inherit}
+@media(min-width:901px){#mSrch .sh .xb{display:none}}
 </style>
 </head>
 <body>
@@ -686,7 +695,7 @@ body.bp #bpw{display:block}
  <symbol id="st-sym" viewBox="0 0 24 24"><path d="M8 3v18M16 3v18"/><rect x="6" y="7" width="4" height="10" rx="1"/><rect x="14" y="6" width="4" height="7" rx="1"/></symbol><symbol id="st-sl" viewBox="0 0 24 24"><path d="M4 5h16M4 9h11M4 13h16M4 17h8M4 21h13"/></symbol><symbol id="st-sc" viewBox="0 0 24 24"><path d="M5 3v16h16"/><path d="M3 5l2-2 2 2M19 17l2 2-2 2"/><path d="M9 15l9-9"/></symbol><symbol id="st-cv" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></symbol><symbol id="st-al" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M4 6l3-3M20 6l-3-3M7 19l-2 2M17 19l2 2"/></symbol><symbol id="st-ev" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
  <symbol id="i-clock" viewBox="0 0 24 24"><g transform="translate(.5 .5)"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></g></symbol>
  <symbol id="i-undo" viewBox="0 0 24 24"><g transform="translate(.5 .5)"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></g></symbol>
- <symbol id="i-gear" viewBox="0 0 24 24"><g transform="translate(.5 .5)"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></g></symbol>
+ <symbol id="i-gear" viewBox="0 0 24 24"><g transform="translate(.5 .5)"><path d="M12 3.5l7.4 4.25v8.5L12 20.5l-7.4-4.25v-8.5z" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8"/></g></symbol>
  <symbol id="i-cross" viewBox="0 0 24 24"><g transform="translate(.5 .5)"><path d="M12 4v16M4 12h16"/></g></symbol>
  <symbol id="i-trend" viewBox="0 0 24 24"><g transform="translate(.5 .5)"><path d="M5 19L19 5"/><circle cx="5" cy="19" r="1.8"/><circle cx="19" cy="5" r="1.8"/></g></symbol>
  <symbol id="i-hline" viewBox="0 0 24 24"><g transform="translate(.5 .5)"><path d="M3 12h18"/><circle cx="12" cy="12" r="1.8"/></g></symbol>
@@ -1449,7 +1458,7 @@ function legend(r,q){
  const ps=S.panes[r.i],k=ps.sym,fmt=(x,ref)=>fmtK(k,x,ref),d=vd(r),L=d[d.length-1],m=meta(k),cf=CF(),sl=cf.sl;
  let b=q&&q.time!=null?d.find(x=>x.time===q.time):null;if(!b)b=L;
  const ttl=sl.title==='none'||sl.titleOn===0?'':`<u class="lsym">${sl.title==='ticker'?m.d:sl.title==='name'?(m.desc||m.d):m.d+' · '+m.desc}</u> · <u class="ltf">${tfLeg(ps.tf)}</u> · ${EXN[ex(k)]}${sl.name&&sl.title==='ticker'?' · '+m.desc:''}`;
- let h=`<div class="l1">${sl.logo?coin(k):''}<span class="t">${ttl}</span>${ttl?`<button class="lfl${S.flags?.[k]?' on':''}" data-flag="${k}" title="旗標" style="color:${S.flags?.[k]||'#8c8c8c'}"><svg viewBox="0 0 12 14" width="12" height="14"><path d="M1 1h10l-3 4.5L11 10H1z" fill="${S.flags?.[k]?'currentColor':'none'}" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></button>`:''}<span class="ts">${m.d} · ${TF[ps.tf][2]} · ${EXN[ex(k)]}</span><span class="lst" data-lst="${r.i}"${sl.mkt===0?' style="display:none"':''} title="${mktOpen(k)?'開市':'休市'}"><span class="dot" style="background:${r.err?'var(--dn)':r.rp?'#f7a600':mktOpen(k)?'var(--up)':'#9598a1'}"></span>${ex(k)==='YAHOO'?'<b class="dly">D</b>':'<b class="rt">≈</b>'}</span>`;
+ let h=`<div class="l1">${sl.logo?coin(k):''}<span class="t">${ttl}</span>${ttl?`<button class="lfl${S.flags?.[k]?' on':''}" data-flag="${k}" title="旗標" style="color:${S.flags?.[k]||'#8c8c8c'}"><svg viewBox="0 0 12 14" width="12" height="14"><path d="M1 1h10l-3 4.5L11 10H1z" fill="${S.flags?.[k]?'currentColor':'none'}" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></button>`:''}<span class="ts">${m.d} · ${TF[ps.tf][2]} · ${EXN[ex(k)]}</span><span class="lst" data-lst="${r.i}"${sl.mkt===0||(!r.err&&!r.rp&&CRYX.has(ex(k)))?' style="display:none"':''} title="${mktOpen(k)?'開市':'休市'}"><span class="dot" style="background:${r.err?'var(--dn)':r.rp?'#f7a600':mktOpen(k)?'var(--up)':'#9598a1'}"></span>${ex(k)==='YAHOO'?'<b class="dly">D</b>':'<b class="rt">≈</b>'}</span>`;
  if(r.err)h+=`<span class="dn">${r.err}</span>`;
  else if(b&&b.open!=null){const cl=b.close>=b.open?'up':'dn',ch=b.close-b.open;h+='<span class="ohg">';
   if(sl.ohlc)h+=`<span class="o"><i>開</i><b class="${cl}">${fmt(b.open)}</b></span><span class="o"><i>高</i><b class="${cl}">${fmt(b.high)}</b></span><span class="o"><i>低</i><b class="${cl}">${fmt(b.low)}</b></span><span class="o"><i>收</i><b class="${cl}">${fmt(b.close)}</b></span>`;
@@ -1462,7 +1471,7 @@ function legend(r,q){
  if(0&&cf.tr.btn&&!r.rp&&L){const p=T[k]?.p||L.close;h+=`<div class="bsb"><button class="bsS" data-qb="${r.i}|-1">賣出<b>${fmt(p)}</b></button><button class="bsB" data-qb="${r.i}|1">買入<b>${fmt(p)}</b></button></div>`}
  if(!S.lgc){S.inds.forEach((x,j)=>{const I=IND[x.t];if(!I)return;
   const nmx=sl.indT?(LGN[x.t]||I.l.replace(/（.*?）/,'')):'',arg=sl.indA&&x.p.length&&(!TVIN[x.t]||tvO(x).sin)?' '+x.p.join(' '):'',val=sl.indV&&!x.hid?indVals(r,q,j):'';
-  h+=`<div class="ir2${x.hid?' hid':''}" data-ir="${j}"><span class="in2">${nmx}${arg}</span><span class="ib"><button data-ie="${j}" class="ie" title="${x.hid?'顯示':'隱藏'}">${LGI.eye(x.hid)}</button><button data-ig="${j}" class="ig" title="設定">${LGI.gear}</button><button data-ix="${j}" class="ix" title="移除">${LGI.del}</button><button data-im="${j}" class="im" title="更多選項">${LGI.more}</button></span>${val}</div>`})}
+  const tfh=!x.hid&&!tvVisOK(x,ps.tf);h+=`<div class="ir2${x.hid?' hid':''}${tfh?' tfh':''}" data-ir="${j}"><span class="in2">${nmx}${arg}</span><span class="ib"><button data-ie="${j}" class="ie" title="${x.hid?'顯示':tfh?'此時間週期不顯示':'隱藏'}">${LGI.eye(x.hid||tfh)}</button><button data-ig="${j}" class="ig" title="設定">${LGI.gear}</button><button data-ix="${j}" class="ix" title="移除">${LGI.del}</button><button data-im="${j}" class="im" title="更多選項">${LGI.more}</button></span>${val}</div>`})}
  if(S.inds.length)h+=`<button class="lgc" data-lgc title="${S.lgc?'展開':'收合'}指標"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="${S.lgc?'M4.5 7l4.5 4.5L13.5 7':'M4.5 11L9 6.5l4.5 4.5'}"/></svg>${S.lgc?'<b>'+S.inds.length+'</b>':''}</button>`;
  for(const c of r.cmps||[])h+=`<div class="cmpl"><i class="xd" style="background:${c.col}"></i>${nm(c.k)} <span class="mu">${EXN[ex(c.k)]}</span><button class="cmpx" data-cx="${r.i}|${c.k}" title="移除比較">✕</button></div>`;
  if(r.rp)h+=`<div class="vl" style="color:#f7a600">重播中 · ${new Date((L.time-TZ)*1000).toLocaleString('zh-TW',{hour12:false})}</div>`;
@@ -2247,7 +2256,7 @@ function setSym(k){sel=null;selUI();const targets=S.sy?.s?R:[R[S.active]];for(co
 function setTF(tf,rng){const tg=S.sy?.i?R:[R[S.active]];for(const r of tg){S.panes[r.i].tf=tf;r.rng=rng||0;load(r)}save();setActive(S.active);renderTfs()}
 
 /* ---------- 指標視窗 ---------- */
-const INDG=['ICT','趨勢','震盪','波動','量能'];let indG='已加入',indC='全部';
+const INDG=['ICT','趨勢','震盪','波動','量能'];let indG='收藏',indC='全部';
 const INDNAV=[['個人的',[['收藏','<path d="M10 2.5l2.3 4.7 5.2.8-3.8 3.6.9 5.2-4.6-2.4-4.6 2.4.9-5.2L2.5 8l5.2-.8z" fill="none" stroke="currentColor"/>'],['已加入','<path d="M4 5h12M4 10h12M4 15h8" stroke="currentColor" fill="none"/>']]],['內建',[['技術分析','<path d="M3 16l4-5 3 3 4-6 3 4" stroke="currentColor" fill="none"/>']]]];
 function renderInd(){
  const q=($('#indQ').value||'').trim().toUpperCase();S.ui=S.ui||{};const fav=S.ui.indFav||(S.ui.indFav=[]);
@@ -2338,7 +2347,7 @@ $('#pRes').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if
 
 /* ---------- 事件 ---------- */
 $('#tfs').addEventListener('click',e=>{const b=e.target.closest('[data-tf]');if(b)setTF(b.dataset.tf)});
-const RG=[['1天',86400,'1m'],['5天',432000,'5m'],['1月',2592000,'30m'],['3月',7776000,'1h'],['6月',15552000,'2h'],['YTD','ytd','1d'],['1年',31536000,'1d'],['5年',157680000,'1w'],['全部','all','1M']];
+const RG=[['1天',86400,'1m'],['5天',432000,'5m'],['1月',2592000,'30m'],['3月',7776000,'1h'],['6月',15552000,'2h'],['YTD','ytd','1d'],['1年',31536000,'1d'],['全部','all','1M']];
 $('#rngs').innerHTML=RG.map((x,i)=>`<button class="tb" data-r="${i}" title="${tfLong(x[2])}時間週期內的${x[0]}">${x[0]}</button>`).join('');{const g=$('#bGo');if(g){const sp=document.createElement('span');sp.className='rdv';sp.style.margin='0 4px';$('#rngs').after(sp);sp.after(g)}}
 $('#rngs').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const[,sec,tf]=RG[+b.dataset.r];if(S.panes[S.active].tf===tf)setRange(R[S.active],sec);else setTF(tf,sec)});
 $$('#lt [data-m]').forEach(b=>b.onclick=()=>{setMode(mode===b.dataset.m?null:b.dataset.m);if(mobile())document.body.classList.remove('tools')});
@@ -3667,7 +3676,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797522158';
+const BUILD='1797549590';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3967,11 +3976,11 @@ document.addEventListener('pointerdown',e=>{if(tvMenu2.style.display==='block'&&
 const MIC={reset:'<path d="M7 9.5A8 8 0 1 1 6 15"/><path d="M6 5v5h5"/>',copy:'<rect x="10" y="10" width="12" height="12" rx="1"/><path d="M7 18H6V6h12v1"/>',paste:'<rect x="7" y="6" width="14" height="17" rx="1"/><path d="M11 6V4h6v2"/>',alert:'<circle cx="14" cy="15" r="7"/><path d="M14 11v4l2.5 2M8 6l-3 3M20 6l3 3"/>',sell:'<path d="M6 10l8 8 8-8"/>',buy:'<path d="M6 18l8-8 8 8"/>',order:'<path d="M8 14h12M14 8v12"/>',lock:'<rect x="8" y="13" width="12" height="9" rx="1"/><path d="M10.5 13v-3a3.5 3.5 0 0 1 7 0v3"/>',table:'<rect x="6" y="7" width="16" height="14"/><path d="M6 12h16M6 16.5h16M11 7v14"/>',tree:'<path d="M7 7h6M10 7v14M10 12h7M10 18h7"/>',tpl:'<rect x="6.5" y="6.5" width="6" height="6" rx="1"/><rect x="15.5" y="6.5" width="6" height="6" rx="1"/><rect x="6.5" y="15.5" width="6" height="6" rx="1"/><path d="M18.5 15v7M15 18.5h7"/>',trash:'<path d="M8 9h12M11 9V7h6v2M9.5 9l1 13h7l1-13"/>',gear:'<path d="M14 8.5l4.8 2.75v5.5L14 19.5l-4.8-2.75v-5.5z"/><circle cx="14" cy="14" r="2.3"/>',eye:'<path d="M4 14s3.5-6 10-6 10 6 10 6-3.5 6-10 6S4 14 4 14z"/><circle cx="14" cy="14" r="2.5"/>',order2:'<path d="M9 9h10M9 14h10M9 19h10"/>'};
 const mi=(k)=>`<g transform="translate(.5 .5)">${MIC[k]}</g>`;
 function chartMenu(r,e,x,y){const k=S.panes[r.i].sym,p=r.cs.coordinateToPrice(y);if(p==null)return;const cur=T[k]?.p||r.data.at(-1)?.close,below=p<cur,f=fmt(p),q=qtyDef(k),nd=(S.draws[k]||[]).length;
- tvMenuAt(e.clientX,e.clientY,[{i:mi('reset'),t:'重設圖表視圖',k:'Alt + R',f:()=>{r.chart.timeScale().resetTimeScale();r.chart.priceScale('right').applyOptions({autoScale:true})}},{i:mi('copy'),t:`複製價格 ${f}`,f:()=>{try{navigator.clipboard.writeText(String(+p.toFixed(dec(p))));toast('已複製 '+f)}catch(x){}}},{i:mi('paste'),t:'貼上',k:'Ctrl + V',dis:!window._clipD,f:()=>document.dispatchEvent(new KeyboardEvent('keydown',{key:'v',ctrlKey:true}))},'-',
+ tvMenuAt(e.clientX,e.clientY,[{i:mi('reset'),t:'重設圖表視圖',k:'Alt + R',f:()=>{r.chart.timeScale().resetTimeScale();r.chart.priceScale('right').applyOptions({autoScale:true})}},{ck:false,t:`複製價格 ${f}`,f:()=>{try{navigator.clipboard.writeText(String(+p.toFixed(dec(p))));toast('已複製 '+f)}catch(x){}}},{ck:false,t:'貼上',k:'Ctrl + V',f:()=>document.dispatchEvent(new KeyboardEvent('keydown',{key:'v',ctrlKey:true}))},'-',
   {i:mi('alert'),t:`在${f}增加關於${nm(k)}的快訊…`,k:'Alt + A',f:()=>openAlert(k,p)},'-',
-  {i:mi('lock'),t:r.lockV?'解除鎖定垂直游標線':'按時間鎖定垂直游標線',f:()=>{r.lockV=r.lockV?null:tOf(r,x);sched(r)}},'-',
-  {i:mi('table'),t:'表格視圖',f:()=>{try{bpTab('st')}catch(x){}}},{i:mi('tree'),t:'物件樹',f:()=>{mobile()?setView('tree'):setTab('tree')}},{i:mi('tpl'),t:'圖表模板',f:()=>$('#bLn').click()},'-',
-  {i:mi('trash'),t:`移除${nd}繪圖`,dis:!nd,f:()=>{snap(k);S.draws[k]=[];save();redrawSym(k)}},{i:mi('trash'),t:`移除${S.inds.length}指標`,dis:!S.inds.length,f:()=>{S.inds=[];save();refreshAll()}},'-',{i:mi('gear'),t:'設定…',f:()=>openSet()}])}
+  {ck:false,t:r.lockV?'解除鎖定垂直游標線':'按時間鎖定垂直游標線',f:()=>{r.lockV=r.lockV?null:tOf(r,x);sched(r)}},'-',
+  {ck:false,t:'表格視圖',f:()=>{try{bpTab('st')}catch(x){}}},{ck:false,t:'物件樹',f:()=>{mobile()?setView('tree'):setTab('tree')}},{ck:false,t:'圖表模板',sub:ctplSub()},'-',
+  {ck:false,t:`移除${nd}繪圖`,dis:!nd,f:()=>{snap(k);S.draws[k]=[];save();redrawSym(k)}},{ck:false,t:`移除${S.inds.length}指標`,dis:!S.inds.length,f:()=>{S.inds=[];save();refreshAll()}},'-',{i:mi('gear'),t:'設定…',f:()=>openSet()}])}
 function drawMenu(r,e,d){const k=S.panes[r.i].sym,L=tplList(d.k),KEYS=['c','f','w','st','txt','tc','fs','b','i','ext','pf','sf','lv','op','ta','va','ml','pct','rev','fill'];
  const mv=fn=>()=>{snap(k);const a=S.draws[k];const i=a.findIndex(z=>z.id===d.id);fn(a,i);save();redrawSym(k)};
  tvMenuAt(e.clientX,e.clientY,[{i:mi('alert'),t:`為${TL[d.k]?.l||'畫線'}新增快訊…`,k:'Alt + A',f:()=>openAlert(k,d.pts?.at(-1)?.p)},
@@ -3982,7 +3991,7 @@ function drawMenu(r,e,d){const k=S.panes[r.i].sym,L=tplList(d.k),KEYS=['c','f','
   {i:mi('lock'),t:d.lk?'解除鎖定':'鎖定',f:()=>editD(z=>z.lk=!z.lk)},{i:mi('eye'),t:'隱藏',f:()=>$('#dtbH').click()},{i:mi('trash'),t:'移除',k:'Del',f:()=>delSel()},'-',{i:mi('gear'),t:'設定…',f:()=>openDSet(0)}])}
 function priceMenu(r,e){const sc=CF().sc,set=(k,v)=>{sc[k]=v;applyCf()};const md=+sc.mode||0;
  tvMenuAt(e.clientX,e.clientY,[{i:mi('reset'),t:'重設價格坐標',k:'Alt + R',f:()=>{r.chart.priceScale(sc.side==='left'?'left':'right').applyOptions({autoScale:true})}},'-',
-  {ck:!!r.chart.priceScale(sc.side==='left'?'left':'right').options().autoScale,t:'自動(調整數據適於螢幕)',f:()=>{const ps=r.chart.priceScale(sc.side==='left'?'left':'right');ps.applyOptions({autoScale:!ps.options().autoScale})}},{ck:!!sc.inv,t:'翻轉刻度',k:'Alt + I',f:()=>set('inv',sc.inv?0:1)},'-',
+  {ck:!!r.chart.priceScale(sc.side==='left'?'left':'right').options().autoScale,t:'自動(調整數據適於螢幕)',f:()=>{const ps=r.chart.priceScale(sc.side==='left'?'left':'right');ps.applyOptions({autoScale:!ps.options().autoScale})}},{ck:!!+sc.lockR,t:'鎖定價格對K線比例',k:String(+sc.lockR&&+sc.ratio?+sc.ratio:curRatio()),f:()=>{if(!+sc.lockR)sc.ratio=String(curRatio());set('lockR',+sc.lockR?0:1)}},{ck:!!+sc.inv,t:'翻轉刻度',k:'Alt + I',f:()=>set('inv',sc.inv?0:1)},'-',
   {ck:md===0,t:'常規',f:()=>set('mode',0)},{ck:md===2,t:'百分比',k:'Alt + P',f:()=>set('mode',2)},{ck:md===3,t:'基準100',f:()=>set('mode',3)},{ck:md===1,t:'對數',k:'Alt + L',f:()=>set('mode',1)},'-',
   {ck:false,t:sc.side==='left'?'將刻度移至右側':'將刻度移至左側',f:()=>set('side',sc.side==='left'?'right':'left')},'-',
   {ck:false,t:'標籤',sub:[{ck:sc.nameLbl,t:'商品名稱標籤',f:()=>set('nameLbl',sc.nameLbl?0:1)},{ck:sc.lastLbl!==0,t:'商品最新價格標籤',f:()=>set('lastLbl',sc.lastLbl?0:1)},{ck:!!sc.hl,t:'高低價標籤',f:()=>set('hl',sc.hl?0:1)},{ck:sc.indLbl!==0,t:'指標和財務值標籤',f:()=>set('indLbl',sc.indLbl?0:1)},{ck:sc.cd!==0,t:'K棒關閉倒數計時',f:()=>set('cd',sc.cd?0:1)}]},
@@ -3991,7 +4000,7 @@ function priceMenu(r,e){const sc=CF().sc,set=(k,v)=>{sc[k]=v;applyCf()};const md
 function timeMenu(r,e){tvMenuAt(e.clientX,e.clientY,[{i:mi('reset'),t:'重設時間刻度',k:'Ctrl + Alt + Q',f:()=>r.chart.timeScale().resetTimeScale()},'-',{ck:false,t:'時區',sub:TZL.map(([v,n])=>({ck:CF().tz===v,t:n,f:()=>{S.cf.tz=v;save();location.reload()}}))},'-',{i:mi('gear'),t:'更多設定…',f:()=>openSet()}])}
 /* 掛到右鍵：取代舊的選單 */
 ctxMenu=function(r,e){e.preventDefault();const b=r.cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let pw=0,ph=0;try{pw=r.chart.timeScale().width();ph=r.chart.panes()[0].getHeight()}catch(z){}
- if(pw&&x>pw)return priceMenu(r,e);if(ph&&y>ph)return timeMenu(r,e);const h=hitD(r,x,y);if(h){sel={k:S.panes[r.i].sym,id:h.d.id};selUI();sched(r);return drawMenu(r,e,h.d)}chartMenu(r,e,x,y)};
+ if(pw&&x>pw)return priceMenu(r,e);if(ph&&y>ph)return timeMenu(r,e);const h=hitD(r,x,y);if(h){sel={k:S.panes[r.i].sym,id:h.d.id};selUI();sched(r);return drawMenu(r,e,h.d)}if(onBar(r,x,y))return symMenu(r,e,x,y);chartMenu(r,e,x,y)};
 document.addEventListener('keydown',e=>{if(e.target.matches?.('input,textarea'))return;const r=R[S.active];if(!r)return;
  if(e.altKey&&!e.ctrlKey&&e.code==='KeyR'){e.preventDefault();r.chart.timeScale().resetTimeScale();r.chart.priceScale('right').applyOptions({autoScale:true})}
  if(e.altKey&&!e.ctrlKey&&e.code==='KeyI'){e.preventDefault();CF().sc.inv=CF().sc.inv?0:1;applyCf()}
@@ -4880,6 +4889,27 @@ function fmtK(k,x,ref){const d=PXD[k];if(d==null||x==null||!isFinite(x))return f
 {const _kl=kl;kl=async function(k,tf,n){const b=await _kl.apply(this,arguments);try{if(b&&b.length){const v=[];for(const x of b.slice(-300))v.push(x.open,x.high,x.low,x.close);pxLearn(k,v)}}catch(e){}return b}}
 /* 復原／重做：沒有東西可復原時變灰（TV 一樣） */
 setInterval(()=>{try{const k=S.panes[S.active].sym;$('#bUndo').classList.toggle('dis',!(UND[k]&&UND[k].length));$('#bRedo').classList.toggle('dis',!(RED[k]&&RED[k].length))}catch(e){}},400);
+/* ===== 2026-12-17 照 TV 逐項比對（第 2 批） ===== */
+const CRYX=new Set(['BITGET','BINANCE','OKX','BYBIT','BINGX','KRAKEN','GATE','HL','HTX','CDC']);
+function ctplSub(){const U=S.ctpl||{},names=[...TVCT.map(t=>t.n),...Object.keys(U).filter(n=>!TVCT.some(t=>t.n===n))];const it=[{t:'套用預設值',f:()=>{openSet();setTimeout(()=>{try{$('#setReset').click();$('#mSet .x, #mSet [data-close]')?.click()}catch(e){}},50)}}];if(names.length)it.push('-',...names.map(n=>({t:n.replace(/[<>&]/g,''),f:()=>{ctApply(U[n]||TVCT.find(t=>t.n===n));toast('已套用範本：'+n)}})));return it}
+/* 點在 K 棒上按右鍵：TV 出現的是「商品」選單 */
+function onBar(r,x,y){try{const t=tOf(r,x),B=TFS[S.panes[r.i].tf];if(t==null)return false;const d=r.data;let b=null;for(let i=d.length-1;i>=0;i--){if(Math.abs(d[i].time-t)<B/2){b=d[i];break}if(d[i].time<t-B)break}if(!b)return false;const yh=r.cs.priceToCoordinate(b.high),yl=r.cs.priceToCoordinate(b.low);if(yh==null||yl==null)return false;return y>=Math.min(yh,yl)-3&&y<=Math.max(yh,yl)+3}catch(e){return false}}
+function symMenu(r,e,x,y){const k=S.panes[r.i].sym,p=r.cs.coordinateToPrice(y);if(p==null)return;const f=fmtK(k,p),n=nm(k);const inW=Object.values(S.wls||{}).some(a=>Array.isArray(a)&&a.includes(k));
+ tvMenuAt(e.clientX,e.clientY,[{i:mi('alert'),t:`在${f}增加關於${n}的快訊…`,k:'Alt + A',f:()=>openAlert(k,p)},{i:mi('ind'),t:`在${n}上增加指標/策略…`,f:()=>$('#bInd').click()},'-',
+  {i:mi('info'),t:'商品資訊…',f:()=>{try{document.querySelector(`[data-ov="${k}"]`)?.click()||renderDetail()}catch(x){}}},'-',
+  {ck:false,t:`複製價格 ${f}`,f:()=>{try{navigator.clipboard.writeText(f.replace(/,/g,''));toast('已複製 '+f)}catch(x){}}},{ck:false,t:'貼上',k:'Ctrl + V',f:()=>document.dispatchEvent(new KeyboardEvent('keydown',{key:'v',ctrlKey:true}))},'-',
+  {ck:false,t:'表格視圖',f:()=>{try{bpTab('st')}catch(x){}}},'-',
+  {i:mi('wl'),t:inW?`${n}已在觀察清單`:`新增${n}到觀察清單`,dis:inW,f:()=>{try{const L=S.wls[S.wl]||S.watch;if(!L.includes(k))L.push(k);save();renderLists();toast('已加入觀察清單')}catch(x){}}},'-',
+  {i:mi('gear'),t:'設定…',f:()=>openSet()}])}
+Object.assign(MIC,{gear:'<path d="M14 6.5l6.5 3.75v7.5L14 21.5l-6.5-3.75v-7.5z" stroke-linejoin="round"/><circle cx="14" cy="14" r="2.5"/>',ind:'<path d="M5 20l5-6 4 3 6-8"/><path d="M19 15v6M16 18h6"/>',info:'<circle cx="14" cy="14" r="8"/><path d="M14 13v5M14 10v.5"/>',wl:'<path d="M6 8h12M6 13h12M6 18h7M19 15v6M16 18h6"/>'});
+/* 時間軸：TV 用「三月」「2026」「13」，不是「3月」「13日」 */
+function tvTick(t,tp){const d=new Date(t*1000),p2=v=>String(v).padStart(2,'0');return tp===0?String(d.getUTCFullYear()):tp===1?MZH[d.getUTCMonth()]:tp===2?String(d.getUTCDate()):tp===4?`${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}:${p2(d.getUTCSeconds())}`:`${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}`}
+{const _a=applyCf;applyCf=function(){_a.apply(this,arguments);try{R.forEach(r=>r.chart&&r.chart.applyOptions({timeScale:{tickMarkFormatter:tvTick}}))}catch(e){}}}
+{const _d=applyData;applyData=function(r){_d.apply(this,arguments);try{if(!r._tvt){r._tvt=1;r.chart.applyOptions({timeScale:{tickMarkFormatter:tvTick}})}}catch(e){}}}
+/* 時間軸右下角齒輪（TV 有，開圖表設定） */
+setInterval(()=>{try{R.forEach(r=>{if(!r.el||!r.chart)return;let g=r.el.querySelector('.tsg');if(!g){g=document.createElement('button');g.className='tsg';g.title='設定';g.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"><use href="#i-gear"/></svg>';g.addEventListener('pointerdown',e=>e.stopPropagation(),true);g.onclick=e=>{e.stopPropagation();openSet()};r.el.appendChild(g)}let w=0,h=0;try{w=r.chart.priceScale(PS()).width();h=r.chart.timeScale().height()}catch(e){}g.style.display=w&&h&&!mobile()?'':'none';g.style.width=w+'px';g.style.height=h+'px';g.style.right=PS()==='left'?'auto':'0';g.style.left=PS()==='left'?'0':'auto'})}catch(e){}},1000);
+/* 帳號跟 TV 帳號一樣：浮水印指標是隱藏的、TV 的浮水印設定全關；ICT 時段和時區指標沒有被隱藏（只是日線不顯示） */
+if(!S.fac&&S.tvImp&&!S.tvWm7){for(const d of S.inds||[]){if(d.t==='WM')d.hid=1;if(d.t==='SB'||d.t==='GOSU')d.hid=0}if(S.cf&&S.cf.cv){S.cf.cv.wmSym=0;S.cf.cv.wmTf=0;S.cf.cv.wmDesc=0}S.tvWm7=1;save();setTimeout(()=>{try{refreshAll()}catch(e){}},0)}
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(()=>{if(!document.hidden)pollAll()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollAll()})}
 
