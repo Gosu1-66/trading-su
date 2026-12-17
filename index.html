@@ -1361,7 +1361,7 @@ function toS(r,d){const t=ctOf(r);if(t==='line'||t==='area'||t==='base'||t==='lm
  if(t==='renko')return renkoOf(d);if(t==='lb')return lbOf(d);if(t==='kagi')return kagiOf(d);if(t==='pnf')return pnfOf(d);if(CF().prevC&&(t==='candle'||t==='hollow'||t==='bar')){const k=K();return d.map((b,i)=>{const up=i?b.close>=d[i-1].close:b.close>=b.open;return{...b,color:up?(t==='hollow'?'rgba(0,0,0,0)':t==='bar'?k.ub:k.u):(t==='bar'?k.db:k.d),borderColor:up?k.ub:k.db,wickColor:up?k.wu:k.wd}})}return d}
 function ptS(r){const d=vd(r),t=ctOf(r),b=d[d.length-1];if(XFORM.has(t)||t==='vcandle'||t==='col')return null;if(t==='line'||t==='area'||t==='base'||t==='lmark'||t==='step'||t==='hlc')return{time:b.time,value:b.close};if(t==='hilo')return{time:b.time,open:b.low,high:b.high,low:b.low,close:b.high};if(t==='ha'){const h=haOf(d.slice(-60));return h[h.length-1]}return b}
 function mkMain(r){
- const k=K(),t=ctOf(r),c=C(),sc0=CF().sc,o={priceScaleId:PS(),lastValueVisible:!!sc0.lastLbl,priceLineVisible:!!sc0.lastLine,priceLineWidth:+sc0.plW||1,...(sc0.plC?{priceLineColor:sc0.plC}:{}),title:sc0.nameLbl?nm(S.panes[r.i].sym):'',autoscaleInfoProvider:f=>lockAS(r,f)};const A=(T2,x)=>r.chart.addSeries(T2,{...x,...o});
+ const k=K(),t=ctOf(r),c=C(),sc0=CF().sc,o={priceScaleId:PS(),lastValueVisible:!!sc0.lastLbl,priceLineVisible:!!sc0.lastLine,priceLineWidth:+sc0.plW||1,priceLineStyle:1,...(sc0.plC?{priceLineColor:sc0.plC}:{}),title:sc0.nameLbl?nm(S.panes[r.i].sym):'',autoscaleInfoProvider:f=>lockAS(r,f)};const A=(T2,x)=>r.chart.addSeries(T2,{...x,...o});
  if(t==='line')return A(LW.LineSeries,{color:'#2962ff',lineWidth:2});
  if(t==='lmark')return A(LW.LineSeries,{color:'#2962ff',lineWidth:2,pointMarkersVisible:true,pointMarkersRadius:2.5});
  if(t==='step')return A(LW.LineSeries,{color:'#2962ff',lineWidth:2,lineType:1});
@@ -1553,18 +1553,40 @@ function rpTrade(s){const r=R[S.active];if(!r||!r.rp)return;const rp=r.rp,px=r.d
 
 /* ---------- 收盤倒數 ---------- */
 function updCd(r){if(!r.cdEl)return;const d=r.data,L=d[d.length-1],sc=CF().sc;const pct=sc.lblMode==='pct';
- if(!L||r.rp||!r.chart||(!sc.cd&&!pct)||!sc.lastLbl){r.cdEl.style.display='none';return}
+ const off=()=>{r.cdEl.style.display='none';if(r.cdM)r.cdM.forEach(m=>m.style.display='none');if(r.chart&&r.chart._cdMW){r.chart._cdMW=0;try{r.chart.priceScale(PS()).applyOptions({minimumWidth:0})}catch(e){}}};
+ if(!L||r.rp||!r.chart||(!sc.cd&&!pct)||!sc.lastLbl)return off();
  const B=TFS[S.panes[r.i].tf],now=Date.now()/1000+TZ,left=Math.max(0,Math.floor(L.time+B-now));
  const y=r.cs.priceToCoordinate(L.close);let w=0;try{w=r.chart.priceScale(PS()).width()}catch(e){}
- if(y==null||!w){r.cdEl.style.display='none';return}
+ if(y==null||!w){r.cdEl.style.display='none';if(r.cdM)r.cdM.forEach(m=>m.style.display='none');return}
  const hh=Math.floor(left/3600),mm=Math.floor(left%3600/60),ss=left%60,p2=x=>String(x).padStart(2,'0');
- const ln=[];if(pct){const dc=dayChg(r);if(dc)ln.push((dc.c>=0?'+':'')+dc.p.toFixed(2)+'%')}
- if(sc.cd&&left<=B)ln.push((hh?p2(hh)+':':'')+p2(mm)+':'+p2(ss));
- if(!ln.length){r.cdEl.style.display='none';return}
- const tx=ln.join('\n');if(r.cdEl.textContent!==tx)r.cdEl.textContent=tx;
- const fs=+CF().cv.fs||11,bg=lblColor(r,L),st=r.cdEl.style;
- st.display='block';st.fontSize=fs+'px';st.lineHeight=Math.round(fs*1.25)+'px';st.whiteSpace='pre';st.top=(Math.round(y)+Math.ceil((fs+5)/2))+'px';st.width=w+'px';st.left=PS()==='left'?'0':'auto';st.right=PS()==='left'?'auto':'0';
- st.background=bg;st.color=lblFg(bg);st.padding='0 0 2px';st.borderRadius='0 0 2px 2px'}
+ const ext=[];if(pct){const dc=dayChg(r);if(dc)ext.push((dc.c>=0?'+':'')+dc.p.toFixed(2)+'%')}
+ if(sc.cd&&left<=B)ext.push((hh?p2(hh)+':':'')+p2(mm)+':'+p2(ss));
+ if(!ext.length)return off();
+ /* 照 TV：價格＋倒數是同一塊標籤（同底色、同字色、同字型、左邊對齊），整塊自己畫，蓋住圖表元件原本的價格標籤 */
+ let pt='';try{pt=r.cs.priceFormatter().format(L.close)}catch(e){pt=String(L.close)}
+ const ln=[pt,...ext],tx=ln.join('\n');if(r.cdEl.textContent!==tx)r.cdEl.textContent=tx;
+ const fs=+CF().cv.fs||11,lh=fs+2,st=r.cdEl.style,ff='-apple-system, sans-serif';let bg=lblColor(r,L);
+ try{const sm=lblSample(r,y,w);if(sm&&sm.c)bg=sm.c}catch(e){}
+ const mc=(updCd._m=updCd._m||document.createElement('canvas').getContext('2d'));mc.font=fs+'px '+ff;const need=Math.ceil(Math.max(...ln.map(t=>mc.measureText(t).width)));
+ const mw=need+18;if(mw>w&&r.chart._cdMW!==mw){r.chart._cdMW=mw;try{r.chart.priceScale(PS()).applyOptions({minimumWidth:mw})}catch(e){}}
+ const lf=PS()==='left',bw=Math.max(need+10,w-7);
+ st.display='block';st.fontFamily=ff;st.fontSize=fs+'px';st.lineHeight=lh+'px';st.whiteSpace='pre';st.textAlign='left';st.boxSizing='border-box';
+ st.top=(Math.round(y)-Math.round(lh/2)-1)+'px';st.width=bw+'px';
+ if(lf){st.left=(w-1-bw)+'px';st.right='auto';st.padding='2px 7px 1px 0';st.textAlign='right';st.borderRadius='2px 0 0 2px'}
+ else{st.right=(w-1-bw)+'px';st.left='auto';st.padding='2px 0 1px 7px';st.borderRadius='0 2px 2px 0'}
+ st.background=bg;st.color=lblFg(bg);try{cdMask(r,Math.round(y)-Math.round(lh/2)-1,lh*ln.length+3,w)}catch(e){}}
+/* TV 會把被價格標籤壓到一半的刻度數字整個藏起來；這裡找出露出半截的刻度數字，用刻度底色蓋掉 */
+function cdMask(r,top,h,w){if(!r.cdM){r.cdM=[0,1].map(()=>{const m=document.createElement('div');m.style.cssText='position:absolute;z-index:4;pointer-events:none;display:none';r.cdEl.parentNode.appendChild(m);return m})}
+ const hide=()=>r.cdM.forEach(m=>m.style.display='none');const cv=r._psCv;if(!cv||!cv.isConnected||r.cdEl.style.display==='none')return hide();
+ const pr=r.el.getBoundingClientRect(),b=cv.getBoundingClientRect(),k=cv.width/b.width,oy=b.top-pr.top,ctx=cv.getContext('2d',{willReadFrequently:true});if(!ctx)return hide();
+ const lf=PS()==='left',x0=Math.round((lf?2:4)*k),x1=Math.round((w-(lf?4:2))*k),ref=lf?Math.round((w-1)*k)-1:Math.round(2*k),fs=+CF().cv.fs||11,lim=Math.round((fs+6)*k);
+ const rowTx=Y=>{if(Y<0||Y>=cv.height)return false;const d=ctx.getImageData(0,Y,cv.width,1).data,o=ref*4,R0=d[o],G=d[o+1],B0=d[o+2];for(let x=x0;x<x1;x++){const q=x*4;if(Math.abs(d[q]-R0)+Math.abs(d[q+1]-G)+Math.abs(d[q+2]-B0)>60)return true}return false};
+ const bgAt=Y=>{const d=ctx.getImageData(ref,Math.max(0,Math.min(cv.height-1,Y)),1,1).data;return`rgb(${d[0]},${d[1]},${d[2]})`};
+ const T=Math.round((top-oy)*k),Bt=Math.round((top+h-oy)*k);
+ const run=(Y,dir)=>{if(!rowTx(Y))return 0;let n=0;while(n<lim&&rowTx(Y+dir*(n+1)))n++;return n>=lim-1?0:n+1};
+ [[T-1,-1],[Bt,1]].forEach(([Y,dir],i)=>{const m=r.cdM[i],n=run(Y,dir);if(!n){m.style.display='none';return}
+  const a=dir<0?(Y-n+1)/k+oy-1:top+h,hh=dir<0?top-a:(Y+n)/k+oy+1-a;m.style.display='block';m.style.top=a+'px';m.style.height=Math.ceil(hh)+'px';m.style.width=(w-1)+'px';m.style.background=bgAt(Y-dir*0);
+  if(lf){m.style.left='0';m.style.right='auto'}else{m.style.right='0';m.style.left='auto'}})}
 
 /* ---------- ICT 指標（自己實作）：時區、Silver Bullet、NWOG/NDOG、EHPDA、時段 ---------- */
 const NY='America/New_York',OFF=new Map();
@@ -3635,7 +3657,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797521169';
+const BUILD='1797521558';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4749,6 +4771,17 @@ function dfmt(d){const f=(CF().sc&&CF().sc.df)||'iso',Y=d.getUTCFullYear(),M=d.g
 function lblColor(r,L){const sc=CF().sc;if(sc.plC)return sc.plC;const t=ctOf(r),k=K(),c=C(),up=L.close>=L.open;
  if(['line','lmark','step','hlc','col','hilo','kagi','area'].includes(t))return '#2962ff';if(t==='base')return up?c.u:c.d;
  if(t==='bar')return S.cc==='mono'?(up?k.ub:k.db):(up?k.u:k.d);if(t==='hollow')return up?k.ub:k.d;return k.bOff?(up?k.ub:k.db):(up?k.u:k.d)}
+function lblSample(r,y,w){let cv=r._psCv;const pr=r.el.getBoundingClientRect();
+ if(!cv||!cv.isConnected){cv=null;for(const c of r.el.querySelectorAll('canvas')){const b=c.getBoundingClientRect();if(b.height>50&&Math.abs(b.width-w)<2&&(PS()==='left'?Math.abs(b.left-pr.left)<3:Math.abs(b.right-pr.right)<3)){cv=c;break}}r._psCv=cv}
+ if(!cv)return null;const b=cv.getBoundingClientRect(),k=cv.width/b.width,ctx=cv.getContext('2d',{willReadFrequently:true});if(!ctx)return null;
+ const x=Math.round((PS()==='left'?b.width-4:4)*k),oy=b.top-pr.top,yy=Math.round((y)*k);
+ const px=yy2=>{const d=ctx.getImageData(x,yy2,1,1).data;return d};const c0=px(yy);if(c0[3]<250)return null;
+ const same=d=>Math.abs(d[0]-c0[0])+Math.abs(d[1]-c0[1])+Math.abs(d[2]-c0[2])<12&&d[3]>240;
+ let yb=yy;for(let i=0;i<60*k&&yb<cv.height-1;i++){if(!same(px(yb+1)))break;yb++}
+ /* 標籤寬度（右邊圓角前）與數字左緣 */
+ const ym=yb-Math.round(4*k);let lw=0,tx=0;if(PS()!=='left'){const row=ctx.getImageData(0,ym,cv.width,1).data;for(let i=cv.width-1;i>=0;i--){const o=i*4;if(same([row[o],row[o+1],row[o+2],row[o+3]])){lw=i+1;break}}
+  const tr=ctx.getImageData(0,yy-Math.round(2*k),cv.width,Math.round(5*k)).data,W=cv.width;let mn=W;for(let j=0;j<tr.length/4;j++){const o=j*4;if(!same([tr[o],tr[o+1],tr[o+2],tr[o+3]])&&tr[o+3]>200){const xx=j%W;if(xx>2*k&&xx<lw-2*k&&xx<mn)mn=xx}}tx=mn<W?mn:0}
+ const hx=v=>v.toString(16).padStart(2,'0');return{c:'#'+hx(c0[0])+hx(c0[1])+hx(c0[2]),b:Math.round(oy+(yb+1)/k),w:lw?Math.round(lw/k):0,x:tx?Math.round(tx/k):0}}
 function lblFg(bg){const a=c2a(bg),n=parseInt((a.h||'#000000').slice(1),16),R0=n>>16&255,G=n>>8&255,B=n&255;return (0.199*R0+0.687*G+0.114*B)>160?'#000000':'#ffffff'}
 /* 最後一天變化值：最新價對前一天收盤 */
 function dayChg(r){const d=r.data;if(!d||d.length<2)return null;const L=d[d.length-1],tf=S.panes[r.i].tf,B=TFS[tf]||60;let pc=null;
