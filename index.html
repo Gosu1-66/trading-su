@@ -1572,8 +1572,8 @@ function updCd(r){if(!r.cdEl)return;const d=r.data,L=d[d.length-1],sc=CF().sc;co
  const lf=PS()==='left',bw=Math.max(need+10,w-7);
  st.display='block';st.fontFamily=ff;st.fontSize=fs+'px';st.lineHeight=lh+'px';st.whiteSpace='pre';st.textAlign='left';st.boxSizing='border-box';
  st.top=(Math.round(y)-Math.round(lh/2)-1)+'px';st.width=bw+'px';
- if(lf){st.left=(w-1-bw)+'px';st.right='auto';st.padding='1px 8px 2px 0';st.textAlign='right';st.borderRadius='3px 0 0 3px'}
- else{st.right=(w-1-bw)+'px';st.left='auto';st.padding='1px 0 2px 8px';st.borderRadius='0 3px 3px 0'}
+ if(lf){st.left=(w-1-bw)+'px';st.right='auto';st.padding='2px 7px 1px 0';st.textAlign='right';st.borderRadius='3px 0 0 3px'}
+ else{st.right=(w-1-bw)+'px';st.left='auto';st.padding='2px 0 1px 7px';st.borderRadius='0 3px 3px 0'}
  st.background=bg;st.color=lblFg(bg)}
 
 /* ---------- ICT 指標（自己實作）：時區、Silver Bullet、NWOG/NDOG、EHPDA、時段 ---------- */
@@ -3644,7 +3644,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797521295';
+const BUILD='1797521406';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
