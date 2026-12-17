@@ -1553,23 +1553,28 @@ function rpTrade(s){const r=R[S.active];if(!r||!r.rp)return;const rp=r.rp,px=r.d
 
 /* ---------- 收盤倒數 ---------- */
 function updCd(r){if(!r.cdEl)return;const d=r.data,L=d[d.length-1],sc=CF().sc;const pct=sc.lblMode==='pct';
- if(!L||r.rp||!r.chart||(!sc.cd&&!pct)||!sc.lastLbl){r.cdEl.style.display='none';return}
+ const off=()=>{r.cdEl.style.display='none';if(r.chart&&r.chart._cdMW){r.chart._cdMW=0;try{r.chart.priceScale(PS()).applyOptions({minimumWidth:0})}catch(e){}}};
+ if(!L||r.rp||!r.chart||(!sc.cd&&!pct)||!sc.lastLbl)return off();
  const B=TFS[S.panes[r.i].tf],now=Date.now()/1000+TZ,left=Math.max(0,Math.floor(L.time+B-now));
  const y=r.cs.priceToCoordinate(L.close);let w=0;try{w=r.chart.priceScale(PS()).width()}catch(e){}
  if(y==null||!w){r.cdEl.style.display='none';return}
  const hh=Math.floor(left/3600),mm=Math.floor(left%3600/60),ss=left%60,p2=x=>String(x).padStart(2,'0');
- const ln=[];if(pct){const dc=dayChg(r);if(dc)ln.push((dc.c>=0?'+':'')+dc.p.toFixed(2)+'%')}
- if(sc.cd&&left<=B)ln.push((hh?p2(hh)+':':'')+p2(mm)+':'+p2(ss));
- if(!ln.length){r.cdEl.style.display='none';return}
- const tx=ln.join('\n');if(r.cdEl.textContent!==tx)r.cdEl.textContent=tx;
- const fs=+CF().cv.fs||11,st=r.cdEl.style;let bg=lblColor(r,L),top=Math.round(y)+Math.ceil((fs+5)/2);
- /* 直接讀圖表右邊價格標籤的實際顏色和下緣，倒數接在正下方、同一個顏色（照 TV） */
- let lw=w,tx0=0;try{const sm=lblSample(r,y,w);if(sm){bg=sm.c;top=sm.b-2;if(sm.w)lw=sm.w;tx0=sm.x}}catch(e){}
- st.display='block';st.fontFamily='-apple-system, sans-serif';st.fontSize=fs+'px';st.lineHeight=fs+'px';st.whiteSpace='pre';st.textAlign=tx0?'left':'center';st.boxSizing='border-box';st.top=top+'px';st.width=lw+'px';st.left=PS()==='left'?Math.max(0,w-lw)+'px':'auto';st.right=PS()==='left'?'auto':Math.max(0,w-lw)+'px';
- let pl=0;if(tx0){const mc=(lblSample._m=lblSample._m||document.createElement('canvas').getContext('2d'));mc.font=fs+'px -apple-system, sans-serif';const need=Math.max(...ln.map(t=>mc.measureText(t).width));pl=Math.max(1,Math.min(tx0-1,Math.floor(lw-need-3)));
-  /* 跟 TV 一樣：價格刻度加寬到放得下倒數，數字左邊對齊價格 */
-  const mwN=Math.ceil(need+2*tx0+(w-lw));if(mwN>w&&r.chart._cdMW!==mwN){r.chart._cdMW=mwN;try{r.chart.priceScale(PS()).applyOptions({minimumWidth:mwN})}catch(e){}}}
- st.background=bg;st.color=lblFg(bg);st.padding=`${Math.round(fs*.2)}px 0 ${Math.round(fs*.3)}px ${pl}px`;st.borderRadius=PS()==='left'?'0 0 0 3px':'0 0 3px 0'}
+ const ext=[];if(pct){const dc=dayChg(r);if(dc)ext.push((dc.c>=0?'+':'')+dc.p.toFixed(2)+'%')}
+ if(sc.cd&&left<=B)ext.push((hh?p2(hh)+':':'')+p2(mm)+':'+p2(ss));
+ if(!ext.length)return off();
+ /* 照 TV：價格＋倒數是同一塊標籤（同底色、同字色、同字型、左邊對齊），整塊自己畫，蓋住圖表元件原本的價格標籤 */
+ let pt='';try{pt=r.cs.priceFormatter().format(L.close)}catch(e){pt=String(L.close)}
+ const ln=[pt,...ext],tx=ln.join('\n');if(r.cdEl.textContent!==tx)r.cdEl.textContent=tx;
+ const fs=+CF().cv.fs||11,lh=fs+2,st=r.cdEl.style,ff='-apple-system, sans-serif';let bg=lblColor(r,L);
+ try{const sm=lblSample(r,y,w);if(sm&&sm.c)bg=sm.c}catch(e){}
+ const mc=(updCd._m=updCd._m||document.createElement('canvas').getContext('2d'));mc.font=fs+'px '+ff;const need=Math.ceil(Math.max(...ln.map(t=>mc.measureText(t).width)));
+ const mw=need+18;if(mw>w&&r.chart._cdMW!==mw){r.chart._cdMW=mw;try{r.chart.priceScale(PS()).applyOptions({minimumWidth:mw})}catch(e){}}
+ const lf=PS()==='left',bw=Math.max(need+10,w-7);
+ st.display='block';st.fontFamily=ff;st.fontSize=fs+'px';st.lineHeight=lh+'px';st.whiteSpace='pre';st.textAlign='left';st.boxSizing='border-box';
+ st.top=(Math.round(y)-Math.round(lh/2)-1)+'px';st.width=bw+'px';
+ if(lf){st.left=(w-1-bw)+'px';st.right='auto';st.padding='1px 8px 2px 0';st.textAlign='right';st.borderRadius='3px 0 0 3px'}
+ else{st.right=(w-1-bw)+'px';st.left='auto';st.padding='1px 0 2px 8px';st.borderRadius='0 3px 3px 0'}
+ st.background=bg;st.color=lblFg(bg)}
 
 /* ---------- ICT 指標（自己實作）：時區、Silver Bullet、NWOG/NDOG、EHPDA、時段 ---------- */
 const NY='America/New_York',OFF=new Map();
@@ -3639,7 +3644,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797521171';
+const BUILD='1797521295';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
