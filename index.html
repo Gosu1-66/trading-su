@@ -325,7 +325,7 @@ nav{display:none}
 #rpBar .rpb{height:32px;min-width:32px;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:4px;background:none;border:0;color:#dbdbdb;font-size:14px;padding:0 4px;cursor:pointer}#rpBar .rpb:hover{background:#2e2e2e}#rpBar .rpb:disabled{color:#5d5d5d;background:none;cursor:default}
 #rpBar .rpk{padding:0 8px 0 2px;background:#2e2e2e}#rpBar .rpk.on{background:#dbdbdb;color:#131313}#rpBar .rpt{padding:0 8px}#rpBar .rpx{margin-left:6px}#rpBar #rpInfo{display:flex;gap:6px;align-items:center;font-size:12px;padding:0 6px}
 #wl .grpT.sec{border:0!important;border-radius:0!important;font-size:13px!important;color:#8c8c8c!important;padding:0 8px!important}#wl .grpT.sec>span{display:flex!important;align-items:center}#wl .grpT.sec .cv2{display:block!important;flex:none;font-size:0!important;width:18px;height:18px;margin-right:2px!important;background:no-repeat center/18px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%238c8c8c' stroke-width='1.2'%3E%3Cpath d='M5 7l4 4 4-4'/%3E%3C/svg%3E")}
-.wlph{height:40px!important;align-items:center}.wlph #wName b{font-size:16px;font-weight:600;color:#dbdbdb}.wlph .xb{width:34px;height:34px;display:grid;place-items:center;color:#dbdbdb;border-radius:4px}.wlph .xb:hover{background:#2e2e2e}.wlflag{display:grid;place-items:center;width:22px;margin-left:4px}
+.wlph{height:40px!important;align-items:center}.wlph #wName b{font-size:16px;font-weight:600;color:#dbdbdb}.wlph .xb{width:34px;height:34px;display:grid;place-items:center;color:#dbdbdb;border-radius:4px}.wlph .xb:hover{background:#2e2e2e}[data-th=light] .wlph #wName b,[data-th=light] .wlph .xb{color:#0f0f0f}[data-th=light] .wlph .xb:hover{background:#f2f2f2}.wlflag{display:grid;place-items:center;width:22px;margin-left:4px}
 .alpad{padding:8px 0!important}.alseg{display:flex;margin:4px 12px 8px;background:#2e2e2e;border-radius:8px;padding:3px}.alseg button{flex:1;height:30px;border-radius:6px;background:none;border:0;color:#dbdbdb;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}.alseg button.on{background:#4a4a4a}.alseg i{font-style:normal;background:#f23645;color:#fff;font-size:11px;border-radius:8px;padding:0 5px;line-height:16px}
 .altb{display:flex;align-items:center;padding:0 6px;border-bottom:1px solid #2e2e2e;height:40px}.altb .xb{width:34px;height:34px;display:grid;place-items:center;color:#dbdbdb;border-radius:4px}.altb .xb:hover{background:#2e2e2e}
 .ali{position:relative;padding:10px 40px 10px 12px;border-bottom:1px solid #2e2e2e;cursor:default}.ali:hover{background:#1e1e1e}.ali .t1{font-size:14px;color:#dbdbdb}.ali .t2{display:flex;align-items:center;gap:5px;font-size:13px;color:#b8b8b8;margin-top:4px;white-space:nowrap;overflow:hidden}#v-alert>.ph{display:none}.ali .t2>*{flex:none}.ali .t2 .ok{color:#22ab94}.ali .t2 .no{color:#f7525f}.ali .xb{position:absolute;right:8px;top:12px;opacity:0}.ali:hover .xb{opacity:1}#alMore{padding:8px 12px}
@@ -900,7 +900,7 @@ body.bp #bpw{display:block}
  <div class="chips sc" id="sCat"></div><div class="chips sc" id="sEx"></div>
  <div id="sList" class="slist"></div><div id="sFoot" class="sfoot mu"></div></div></div>
 <div class="modal" id="mIS"><div class="box"><h3><span id="isT">指標設定</span><button class="xb" data-close>✕</button></h3><div id="isNav" class="chips sc" style="padding-bottom:10px;border-bottom:1px solid var(--ln)"><button class="chip on" data-i="0">參數</button><button class="chip" data-i="1">樣式</button><button class="chip" data-i="2">可見性</button></div><div class="bd" id="isB"></div><div class="setf"><button class="sec" id="isDef">恢復預設</button><span class="sp"></span><button class="pri" data-close>確認</button></div></div></div>
-<div class="modal" id="mQS"><div class="box sbox" style="height:min(560px,90vh)"><div class="sh"><svg class="i"><use href="#i-search"/></svg><input id="qsI" placeholder="搜尋功能、畫圖工具、指標、週期、設定…" autocomplete="off"></div><div id="qsL" class="slist"></div></div></div>
+<div class="modal" id="mQS"><div class="box sbox" style="height:min(560px,90vh)"><div class="qsH">搜尋工具或功能</div><div class="sh"><svg class="i"><use href="#i-search"/></svg><input id="qsI" placeholder="搜尋功能、畫圖工具、指標、週期、設定…" autocomplete="off"></div><div id="qsL" class="slist"></div></div></div>
 <div class="modal" id="mAl"><div class="box al2"><h3><span>建立的快訊 <b id="alSym"></b></span><button class="xb" data-close>✕</button></h3><div class="bd">
  <div class="alr"><span>條件</span><div class="alc"><select class="sec" id="alSrc"></select><select class="sec" id="alOp"></select><div class="alv"><span class="alvL">價格</span><input class="in num" id="alV" type="number" step="any"><input class="in num" id="alV2" type="number" step="any" placeholder="通道另一邊" style="display:none"></div></div></div>
  <div class="alsep"></div>
@@ -2664,7 +2664,7 @@ function qsItems(){const it=[];for(const[k,v]of Object.entries(TL))if(v.g!=='al'
  SETT.forEach(([n],i)=>it.push(['設定',n,()=>{cfTab=i;openSet()}]));
  [['動作','截圖',()=>snapDl()],['動作','全螢幕',()=>$('#bFull').click()],['動作','K 線重播',()=>$('#bRp').click()],['動作','手畫找形態',()=>$('#bPat').click()],['動作','比較商品',()=>openSrch('cmp')],['動作','建立快訊',()=>openAlert()],['動作','物件樹',()=>mobile()?setView('tree'):setTab('tree')],['動作','儲存版面',()=>saveLayout()],['動作','跳到日期',()=>goDate()]].forEach(x=>it.push(x));return it}
 let QS=[];function openQS(){$('#mQS').classList.add('on');$('#qsI').value='';renderQS();setTimeout(()=>$('#qsI').focus(),30)}
-function renderQS(){const q=$('#qsI').value.trim().toLowerCase();QS=qsItems().filter(([g,n])=>!q||n.toLowerCase().includes(q)||g.includes(q)).slice(0,60);$('#qsL').innerHTML=QS.map(([g,n],i)=>`<div class="sr qs" data-qi="${i}"><span class="st" style="text-align:left">${g}</span><b>${n}</b></div>`).join('')||'<p class="pad mu">找不到</p>'}
+function renderQS(){const q=$('#qsI').value.trim().toLowerCase();QS=qsItems().filter(([g,n])=>!q||n.toLowerCase().includes(q)||g.includes(q)).slice(0,60);$('#qsL').innerHTML=QS.map(([g,n],i)=>`<div class="sr qs" data-qi="${i}"><span class="st" style="text-align:left">${g}</span><b>${n}</b></div>`).join('')||'<p class="pad mu" style="text-align:center;padding-top:60px">沒有東西符合您的標準</p>'}
 $('#qsI').addEventListener('input',renderQS);$('#qsI').addEventListener('keydown',e=>{if(e.key==='Enter'&&QS[0]){$('#mQS').classList.remove('on');QS[0][2]()}});
 $('#qsL').addEventListener('click',e=>{const r=e.target.closest('[data-qi]');if(r){$('#mQS').classList.remove('on');QS[+r.dataset.qi][2]()}});
 
@@ -3398,7 +3398,7 @@ function swpShow(w,dy){const r=w.el.closest('.mpill').getBoundingClientRect();if
  swp.classList.remove('snap');const W=Math.min(innerWidth-24,Math.max(w===WH.T?90:120,(+swp.dataset.mw||100)+28));swp.style.display='block';swp.style.width=W+'px';swp.style.left=((innerWidth-W)/2)+'px';swp.style.top=Math.max(60,(r.top-220)/2+10)+'px';swp.style.bottom='auto';document.body.classList.add('swping');swpPos(w,dy)}
 function swpPos(w,dy){const its=swp.querySelectorAll('.it'),f=dy/STEP*FS;its.forEach((it,j)=>{const pos=(j-w.cur)*FS+f,a=Math.abs(pos);if(a>FS*4){it.style.visibility='hidden';return}it.style.visibility='';it.style.transform=`translate3d(0,${pos}px,0)`;it.style.opacity=Math.max(.15,1-a/FS*.28);it.style.fontWeight=a<FS/2?700:500})}
 function swpHide(w){swp.classList.add('snap');swpPos(w,0);setTimeout(()=>{swp.style.display='none';swp.dataset.w='';document.body.classList.remove('swping')},260)}
-function whRender(w,dy){const items=w.el.children;for(let j=0;j<items.length;j++){const pos=(j-w.cur)*STEP+dy,a=Math.abs(pos);const it=items[j];if(a>STEP*2.2){it.style.visibility='hidden';continue}it.style.visibility='';it.style.transform=`translate3d(0,${pos}px,0)`;it.style.opacity=a<1?1:Math.max(0,1-a/STEP*.7-(a>STEP?.3*(a-STEP)/STEP:0));const c=it.querySelector('.cn');if(c)c.style.opacity=a<STEP*.5?1:0}}
+function whRender(w,dy){const items=w.el.children;for(let j=0;j<items.length;j++){const pos=(j-w.cur)*STEP+dy,a=Math.abs(pos);const it=items[j];if(a>STEP*2.2){it.style.visibility='hidden';continue}it.style.visibility='';it.style.transform=`translate3d(0,${pos}px,0)`;it.style.opacity=a<1?1:dy===0?0:Math.max(0,1-a/STEP*.7-(a>STEP?.3*(a-STEP)/STEP:0));const c=it.querySelector('.cn');if(c)c.style.opacity=a<STEP*.5?1:0}}
 function whBuild(){for(const w of Object.values(WH)){w.L=w.list();const g=w.get();if(!w.L.includes(g))w.L=[g,...w.L];w.cur=w.L.indexOf(g);w.el.innerHTML=w.L.map(x=>`<div class="wi">${w.lab(x)}</div>`).join('');whRender(w,0)}}
 for(const w of Object.values(WH)){let y0=null,dy=0,moved=false,t0=0;
  w.el.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;moved=false;t0=Date.now();w.el.classList.remove('snap');w.el.setPointerCapture(e.pointerId)});
@@ -3624,7 +3624,7 @@ document.addEventListener('click',e=>{const i=e.target.closest('input[type=color
 let dopDay=0,dopBusy=false;
 async function dopLoad(){if(dopBusy)return;dopBusy=true;try{
  const day=Math.floor(Date.now()/864e5);if(day!==dopDay){for(const k in DOP)delete DOP[k];dopDay=day}
- const ks=[...new Set([...S.watch.filter(k=>k[0]!=='#'),...S.panes.map(p=>p.sym)])].filter(k=>meta(k).cat==='crypto'&&!(DOP[k]>0));
+ const ks=[...new Set([...S.watch.filter(k=>k[0]!=='#'),...S.panes.map(p=>p.sym)])].filter(k=>!['TWSE','TPEX','UST','YAHOO','CME'].includes(ex(k))&&!(DOP[k]>0));
  const st=day*86400;let i=0;
  const work=async()=>{while(i<ks.length){const k=ks[i++];try{const b=await kl(k,'1d',3);const L=b[b.length-1];if(L&&L.time>=st&&L.open>0){DOP[k]=L.open;if(T[k])setT(k,{p:T[k].p})}}catch(e){}}};
  await Promise.all([work(),work(),work(),work()]);
@@ -3634,7 +3634,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797520431';
+const BUILD='1797520626';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4181,7 +4181,7 @@ S.ui=S.ui||{};const WU=S.ui.wlv||(S.ui.wlv={tbl:1,grp:'custom',cols:{p:1,ch:1,pc
 const quoteOf=k=>{const n=nm(k).replace(/\.P$/,'');const m=/(USDT|USDC|USD|TWD|EUR|JPY|BTC|ETH)$/.exec(n);return m?m[1]:'其他'};
 const typeOf=k=>{const p=k.split('|');return p[1]==='P'?'永續合約':meta(k).cat==='crypto'?'現貨':meta(k).cat==='stk'||meta(k).cat==='tw'?'股票':meta(k).cat==='idx'?'指數':meta(k).cat==='fx'?'外匯':'期貨'};
 const fmtV=v=>v==null?'—':v>=1e9?(v/1e9).toFixed(2)+'B':v>=1e6?(v/1e6).toFixed(2)+'M':v>=1e3?(v/1e3).toFixed(2)+'K':(+v).toFixed(0);
-function wlApplyCols(){const w=$('#wl'),ph=$('#wl')?.parentElement;if(!w)return;const C=WU.cols,cols=['minmax(0,1.75fr)'];if(C.p)cols.push('minmax(0,1.1fr)');if(C.ch)cols.push('minmax(0,1fr)');if(C.pct)cols.push('minmax(0,.85fr)');if(C.vol)cols.push('minmax(0,.9fr)');
+function wlApplyCols(){const w=$('#wl'),ph=$('#wl')?.parentElement;if(!w)return;const C=WU.cols;let mw=0;try{const cx=(wlApplyCols._c=wlApplyCols._c||document.createElement('canvas').getContext('2d'));const em=document.querySelector('#wl .row .s em');cx.font=em?getComputedStyle(em).font:'600 14px sans-serif';for(const k of S.watch)if(k[0]!=='#')mw=Math.max(mw,cx.measureText(nm(k)).width);mw=Math.ceil(mw+(WU.logo?34:0)+24);const pw=(ph&&ph.clientWidth)||300;mw=Math.min(mw,Math.round(pw*.42))}catch(e){mw=0}const cols=[mw?`minmax(${mw}px,1.75fr)`:'minmax(0,1.75fr)'];if(C.p)cols.push('minmax(0,1.1fr)');if(C.ch)cols.push('minmax(0,1fr)');if(C.pct)cols.push('minmax(0,.85fr)');if(C.vol)cols.push('minmax(0,.9fr)');
  const st=$('#wlColSt')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'wlColSt'}));
  st.textContent=`#v-watch .thd,#wl .row{grid-template-columns:${cols.join(' ')}!important}${C.p?'':'#v-watch .thd>span:nth-child(2),#wl .row>span.p{display:none}'}${C.ch?'':'#v-watch .thd>span:nth-child(3),#wl .row>span:nth-child(3){display:none}'}${C.pct?'':'#v-watch .thd>span:nth-child(4),#wl .row>span:nth-child(4){display:none}'}${C.vol?'':'#v-watch .thd>.vh,#wl .row>.vc{display:none}'}${WU.logo?'':'#wl .row .s>img,#wl .row .s>.cn,#wl .row .s>i.coin,#wl .row .s>span.coin{display:none}'}${WU.tbl?'':'#v-watch .thd{display:none}'}`;
  const th=document.querySelector('#v-watch .thd');if(th&&!th.querySelector('.vh'))th.insertAdjacentHTML('beforeend','<span class="vh">成交量</span>');
@@ -4784,6 +4784,25 @@ function psbApply(){const sc=CF().sc,pk=v=>v==='hide'?'hd':v==='show'?'sh':'mv';
 /* 指標和財務數據：名稱標籤 */
 {const _si=setupInd;setupInd=function(r){_si.apply(this,arguments);try{const on=!!CF().sc.indNm;for(const x of r.is||[]){const I=IND[x.d.t];const n=on?(LGN[x.d.t]||(I&&I.l||'').replace(/（.*?）/,'')):'';if(x.s&&x.s[0])x.s[0].applyOptions({title:n})}}catch(e){}}}
 setInterval(()=>{try{psbApply()}catch(e){}},5000);
+/* 手機：右上角『回到商品頁』按鈕移到價格刻度左邊，不蓋住價格數字 */
+function mfDownPos(){const b=document.getElementById('mfDown');if(!b)return;if(!mobile()){b.style.right='';return}let w=0;try{const r=R[S.active];w=r.chart.priceScale(PS()).width()}catch(e){}b.style.right=(PS()==='left'?8:(w?w+6:8))+'px'}
+{const _p=psbApply;psbApply=function(){_p.apply(this,arguments);try{mfDownPos()}catch(e){}}}
+/* 白色主題：設定視窗、範本另存為、多選下拉都改白色（照 TV） */
+{const st=document.createElement('style');st.textContent=`
+[data-th=light] #mSet .box{background:#fff!important;color:#0f0f0f;box-shadow:0 2px 16px rgba(0,0,0,.18)!important}
+[data-th=light] #mSet h3,[data-th=light] #mSet h3 .sx{color:#0f0f0f}[data-th=light] #mSet h3 .sx:hover{background:#f2f2f2;color:#0f0f0f}
+[data-th=light] #setNav .sn{color:#0f0f0f!important}[data-th=light] #setNav .sn.on{background:#f2f2f2!important;color:#0f0f0f!important}[data-th=light] #setNav .sn:hover{background:#f2f2f2}
+[data-th=light] #setBody .srow,[data-th=light] #setBody .srow>span,[data-th=light] #setBody .ccl{color:#0f0f0f!important}[data-th=light] #setBody .sh4{color:#6a6d78!important}[data-th=light] #setBody .mu{color:#6a6d78}
+[data-th=light] #setBody select,[data-th=light] #setBody .in,[data-th=light] #setBody .msb,[data-th=light] #setBody .tsw{background:#fff!important;border-color:#d1d4dc!important;color:#0f0f0f!important}
+[data-th=light] #setBody .tsw:hover,[data-th=light] #setBody select:hover,[data-th=light] #setBody .msb:hover{border-color:#a3a6af!important}[data-th=light] #setBody .tsw.on,[data-th=light] #setBody .msb.on{border-color:#2962ff!important}
+[data-th=light] #setBody input[type=checkbox],[data-th=light] #setBody .srg input{accent-color:#000}[data-th=light] #setBody .nunit i{color:#6a6d78}
+[data-th=light] #mSet .setf{border-color:#e0e3eb!important}[data-th=light] #mSet #setTpl{border-color:#d1d4dc!important;color:#0f0f0f!important}[data-th=light] #mSet #setTpl:hover{border-color:#a3a6af!important}
+[data-th=light] #mSet #setCancel{border-color:#0f0f0f!important;color:#0f0f0f!important}[data-th=light] #mSet #setCancel:hover{background:#f2f2f2!important}
+[data-th=light] #mSet .pri,[data-th=light] #mSet button.pri{background:#0f0f0f!important;color:#fff!important}
+[data-th=light] #msPop{background:#fff!important;border-color:#e0e3eb!important;box-shadow:0 6px 24px rgba(0,0,0,.15)!important}[data-th=light] #msPop label{color:#0f0f0f}[data-th=light] #msPop label:hover{background:#f2f2f2}[data-th=light] #msPop input{accent-color:#000}
+[data-th=light] .tsaB{background:#fff!important;color:#0f0f0f!important}[data-th=light] .tsaL,[data-th=light] .tsaX{color:#6a6d78}[data-th=light] .tsaI{background:#fff!important;border-color:#d1d4dc!important;color:#0f0f0f!important}[data-th=light] .tsaD{background:#fff;border-color:#e0e3eb}[data-th=light] .tsaO{color:#0f0f0f}[data-th=light] .tsaO:hover{background:#f2f2f2}[data-th=light] .tsaQ{color:#0f0f0f}
+[data-th=light] .tsaB .askF .askO{background:#0f0f0f!important;border-color:#0f0f0f!important;color:#fff!important}[data-th=light] .tsaB .askF .askC{border-color:#0f0f0f!important;color:#0f0f0f!important;background:#fff!important}
+.qsH{font-size:18px;font-weight:600;padding:16px 18px 4px}`;document.head.appendChild(st)}
 /* 範本另存為：照 TV（輸入名稱，或從下拉選既有的範本覆蓋，覆蓋前先確認） */
 function tplSaveAs(title,lab,names){return new Promise(res=>{names=[...new Set((names||[]).filter(Boolean))];const w=document.createElement('div');w.className='askW tsaW';
  w.innerHTML=`<div class="askB tsaB"><div class="tsaH"><b></b><button class="tsaX" title="關閉">✕</button></div><div class="tsaL"></div><div class="tsaC"><input class="askI tsaI" autocomplete="off" spellcheck="false"><button class="tsaA" type="button" tabindex="-1"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 7.5l4 4 4-4"/></svg></button><div class="tsaD"></div></div><div class="tsaQ"></div><div class="askF"><button class="askC">取消</button><button class="askO">儲存</button></div></div>`;
