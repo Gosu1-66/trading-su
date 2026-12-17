@@ -1361,7 +1361,7 @@ function toS(r,d){const t=ctOf(r);if(t==='line'||t==='area'||t==='base'||t==='lm
  if(t==='renko')return renkoOf(d);if(t==='lb')return lbOf(d);if(t==='kagi')return kagiOf(d);if(t==='pnf')return pnfOf(d);if(CF().prevC&&(t==='candle'||t==='hollow'||t==='bar')){const k=K();return d.map((b,i)=>{const up=i?b.close>=d[i-1].close:b.close>=b.open;return{...b,color:up?(t==='hollow'?'rgba(0,0,0,0)':t==='bar'?k.ub:k.u):(t==='bar'?k.db:k.d),borderColor:up?k.ub:k.db,wickColor:up?k.wu:k.wd}})}return d}
 function ptS(r){const d=vd(r),t=ctOf(r),b=d[d.length-1];if(XFORM.has(t)||t==='vcandle'||t==='col')return null;if(t==='line'||t==='area'||t==='base'||t==='lmark'||t==='step'||t==='hlc')return{time:b.time,value:b.close};if(t==='hilo')return{time:b.time,open:b.low,high:b.high,low:b.low,close:b.high};if(t==='ha'){const h=haOf(d.slice(-60));return h[h.length-1]}return b}
 function mkMain(r){
- const k=K(),t=ctOf(r),c=C(),sc0=CF().sc,o={priceScaleId:PS(),lastValueVisible:!!sc0.lastLbl,priceLineVisible:!!sc0.lastLine,priceLineWidth:+sc0.plW||1,...(sc0.plC?{priceLineColor:sc0.plC}:{}),title:sc0.nameLbl?nm(S.panes[r.i].sym):'',autoscaleInfoProvider:f=>lockAS(r,f)};const A=(T2,x)=>r.chart.addSeries(T2,{...x,...o});
+ const k=K(),t=ctOf(r),c=C(),sc0=CF().sc,o={priceScaleId:PS(),lastValueVisible:!!sc0.lastLbl,priceLineVisible:!!sc0.lastLine,priceLineWidth:+sc0.plW||1,priceLineStyle:1,...(sc0.plC?{priceLineColor:sc0.plC}:{}),title:sc0.nameLbl?nm(S.panes[r.i].sym):'',autoscaleInfoProvider:f=>lockAS(r,f)};const A=(T2,x)=>r.chart.addSeries(T2,{...x,...o});
  if(t==='line')return A(LW.LineSeries,{color:'#2962ff',lineWidth:2});
  if(t==='lmark')return A(LW.LineSeries,{color:'#2962ff',lineWidth:2,pointMarkersVisible:true,pointMarkersRadius:2.5});
  if(t==='step')return A(LW.LineSeries,{color:'#2962ff',lineWidth:2,lineType:1});
@@ -1572,8 +1572,8 @@ function updCd(r){if(!r.cdEl)return;const d=r.data,L=d[d.length-1],sc=CF().sc;co
  const lf=PS()==='left',bw=Math.max(need+10,w-7);
  st.display='block';st.fontFamily=ff;st.fontSize=fs+'px';st.lineHeight=lh+'px';st.whiteSpace='pre';st.textAlign='left';st.boxSizing='border-box';
  st.top=(Math.round(y)-Math.round(lh/2)-1)+'px';st.width=bw+'px';
- if(lf){st.left=(w-1-bw)+'px';st.right='auto';st.padding='2px 7px 1px 0';st.textAlign='right';st.borderRadius='3px 0 0 3px'}
- else{st.right=(w-1-bw)+'px';st.left='auto';st.padding='2px 0 1px 7px';st.borderRadius='0 3px 3px 0'}
+ if(lf){st.left=(w-1-bw)+'px';st.right='auto';st.padding='2px 7px 1px 0';st.textAlign='right';st.borderRadius='2px 0 0 2px'}
+ else{st.right=(w-1-bw)+'px';st.left='auto';st.padding='2px 0 1px 7px';st.borderRadius='0 2px 2px 0'}
  st.background=bg;st.color=lblFg(bg)}
 
 /* ---------- ICT 指標（自己實作）：時區、Silver Bullet、NWOG/NDOG、EHPDA、時段 ---------- */
@@ -3644,7 +3644,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797521406';
+const BUILD='1797521451';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
