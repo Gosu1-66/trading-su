@@ -3759,7 +3759,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797611271';
+const BUILD='1797611388';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -5183,7 +5183,7 @@ function sessDraw(r){const t=ctOf(r);if(t!=='tpo'&&t!=='svp')return;const tf=S.p
 /* ===== TV-100 第 19 批（2026-12-19） ===== */
 S.ui=S.ui||{};
 /* 95：僅縮放價格圖表：自動縮放只看 K 線，不被疊在價格坐標上的指標撐開 */
-function pOnlyApply(r){try{for(const x of r.is||[])for(const s of x.s||[]){try{if((s.options().priceScaleId||'right')===(r.cs.options().priceScaleId||'right'))s.applyOptions({autoscaleInfoProvider:S.ui.pOnly?()=>null:undefined})}catch(e){}}r.cs.priceScale().applyOptions({autoScale:true})}catch(e){}}
+function pOnlyApply(r){try{for(const x of r.is||[])for(const s of x.s||[]){try{if((s.options().priceScaleId||'right')===(r.cs.options().priceScaleId||'right'))s.applyOptions({autoscaleInfoProvider:S.ui.pOnly?()=>null:undefined})}catch(e){}}r.cs.priceScale().applyOptions({autoScale:true});const ts=r.chart.timeScale(),sp=ts.scrollPosition();ts.scrollToPosition(sp+1e-6,false);setTimeout(()=>{try{ts.scrollToPosition(sp,false)}catch(e){}},30)}catch(e){}}
 {const _si=setupInd;setupInd=function(r){_si.apply(this,arguments);try{if(S.ui.pOnly)pOnlyApply(r)}catch(e){}}}
 /* 98：主 K 線隱藏／顯示 */
 function hidSApply(r){try{r.cs.applyOptions({visible:!S.panes[r.i].hidS})}catch(e){}}
