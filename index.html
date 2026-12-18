@@ -3743,7 +3743,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797594024';
+const BUILD='1797594144';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -5090,7 +5090,10 @@ try{let ch=0;for(const a of S.alerts||[]){if(a.op&&a.src&&a.src!=='price'&&!a.ii
 /* ===== TV-100 第 11 批（2026-12-18） ===== */
 /* 71／72：觀察清單外匯報價最後一位小一號上標；休市的商品名稱後面加灰點（照 TV） */
 function pipSup(p){const tx=p.textContent,m=/\.(\d+)$/.exec(tx);if(!m||!(m[1].length===5||m[1].length===3))return;const sp=p.querySelector('span');if(sp&&sp.textContent.length>1){const st=sp.textContent;sp.innerHTML=st.slice(0,-1)+`<sup class="pip">${st.slice(-1)}</sup>`}else if(sp){sp.outerHTML=`<sup class="pip">${sp.outerHTML}</sup>`}else p.innerHTML=tx.slice(0,-1)+`<sup class="pip">${tx.slice(-1)}</sup>`}
-{const _fr=fillRow;fillRow=function(el,t){_fr.apply(this,arguments);try{const k=el.dataset.k;if(!k)return;if(meta(k).cat==='fx')pipSup(el.children[1]);const s=el.querySelector('.s');if(s){let d=s.querySelector('.mkd');const cl=!mktOpen(k);if(cl&&!d){d=document.createElement('i');d.className='mkd';d.title='收盤';(s.querySelector('em')||s).insertAdjacentElement('afterend',d)}if(d)d.style.display=cl?'':'none'}}catch(e){}}}
+function mkdRow(el){const k=el.dataset.k;if(!k||k[0]==='#')return;const s=el.querySelector('.s');if(!s)return;let d=s.querySelector('.mkd');const cl=!mktOpen(k);if(cl&&!d){d=document.createElement('i');d.className='mkd';d.title='收盤';(s.querySelector('em')||s).insertAdjacentElement('afterend',d)}if(d)d.style.display=cl?'':'none'}
+const mkdAll=()=>{try{document.querySelectorAll('#wl .row[data-k]').forEach(mkdRow)}catch(e){}};
+{const _fr=fillRow;fillRow=function(el,t){_fr.apply(this,arguments);try{const k=el.dataset.k;if(!k)return;if(meta(k).cat==='fx')pipSup(el.children[1]);mkdRow(el)}catch(e){}}}
+{const _rl=renderLists;renderLists=function(){const x=_rl.apply(this,arguments);setTimeout(mkdAll,50);return x}}setInterval(mkdAll,30000);setTimeout(mkdAll,1500);
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(()=>{if(!document.hidden)pollAll()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollAll()})}
 
