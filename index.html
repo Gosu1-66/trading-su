@@ -1490,7 +1490,7 @@ function drawInd(r){
 }
 /* 指標設定的精確度（0～8 位小數；系統預設＝不變） */
 function indPrec(d){const p=d&&d.o&&d.o.prec;return p!=null&&/^\d$/.test(String(p))?+p:null}
-function indPf(d,v){const p=indPrec(d);return p==null?null:(+v).toLocaleString('en-US',{minimumFractionDigits:p,maximumFractionDigits:p})}
+function indPf(d,v){const p=indPrec(d);if(p==null)return null;v=+v;if(d.t==='VOL'){const a=Math.abs(v);return a>=1e9?(v/1e9).toFixed(p)+'B':a>=1e6?(v/1e6).toFixed(p)+'M':a>=1e3?(v/1e3).toFixed(p)+'K':v.toFixed(p)}return v.toLocaleString('en-US',{minimumFractionDigits:p,maximumFractionDigits:p})}
 function indVals(r,q,j){const e=r.is.find(x=>x.j===j);if(!e)return'';const out=[];
  for(const s of e.s){let v=null;if(q&&q.seriesData){const d=q.seriesData.get(s);v=d&&d.value}if(v==null){try{const a=s.data();const L=a[a.length-1];v=L&&L.value}catch(x){}}
   if(v!=null&&isFinite(v))out.push(`<span style="color:${s.options().color||'var(--tx)'}">${indPf(e.d,v)??(e.d.t==='VOL'?ab(v):fmt(v,Math.abs(v)>1000?v:Math.abs(v)<1?v:100))}</span>`)}return out.join(' ')}
@@ -3718,7 +3718,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797592594';
+const BUILD='1797592742';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
