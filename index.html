@@ -1838,7 +1838,7 @@ const imgC={},icoC={};function icoImg(k,col){const key=k+col;if(icoC[key])return
 const EMO=['🚀','🔥','💰','📈','📉','⚠️','✅','❌','🎯','💎','🐂','🐻','👀','⭐','❤️','😀','😱','🤔','👍','👎','😂','😎','🤑','😭','😡','🥶','🤯','🙏','💪','👏','🎉','💥','⚡','🌙','☀️','🌊','🧨','💣','🪙','💵','🏦','🏆','📌','📍','🔔','⏰','⛔','🟢','🔴','🟡','⬆️','⬇️','↗️','↘️','🐋','🦈','🐳','🐸','🦍','🍀'];
 /* 工具定義：n 點數（-1 = 連點，雙擊或 Enter 結束；0 = 按住拖曳），g 分組 */
 const TL={
- cross:{n:0,g:'cur',l:'十字線'},hcur:{n:0,g:'cur',l:'水平游標'},vcur:{n:0,g:'cur',l:'垂直游標'},dot:{n:0,g:'cur',l:'點點'},arrowc:{n:0,g:'cur',l:'箭頭'},erase:{n:0,g:'cur',l:'清除'},
+ cross:{n:0,g:'cur',l:'十字線'},hcur:{n:0,g:'cur',l:'水平游標'},vcur:{n:0,g:'cur',l:'垂直游標'},dot:{n:0,g:'cur',l:'點點'},arrowc:{n:0,g:'cur',l:'箭頭'},hilite:{n:0,g:'cur',l:'螢光筆'},erase:{n:0,g:'cur',l:'清除'},
  t:{n:2,g:'trend',l:'趨勢線',ln:1,sec:'線'},ray:{n:2,g:'trend',l:'射線',ln:1},info:{n:2,g:'trend',l:'資訊線',ln:1},ext:{n:2,g:'trend',l:'延長線',ln:1},angle:{n:2,g:'trend',l:'趨勢角度',ln:1},
  h:{n:1,g:'trend',l:'水平線'},hr:{n:1,g:'trend',l:'水平射線'},v:{n:1,g:'trend',l:'垂直線'},crossl:{n:1,g:'trend',l:'十字線'},
  ch:{n:3,g:'trend',l:'平行通道',sec:'通道'},reg:{n:2,g:'trend',l:'迴歸趨勢'},flat:{n:3,g:'trend',l:'平頂/平底'},disj:{n:3,g:'trend',l:'不相交通道'},
@@ -3433,7 +3433,7 @@ $('#mMenu').onclick=e=>{const t=e.target.closest('[data-tf2]');if(t){mMenuX();se
 const SV=(d,vb=24)=>`<svg viewBox="0 0 ${vb} ${vb}" width="${vb}" height="${vb}" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter"><g transform="translate(.5 .5)">${d}</g></svg>`;
 const IC={
  trend:'<path d="M5 19L19 5"/><circle cx="5" cy="19" r="1.6"/><circle cx="19" cy="5" r="1.6"/>',ray:'<path d="M5 19L21 3"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="12" r="1.6"/>',
- hline:'<path d="M3 12h18"/><circle cx="12" cy="12" r="1.6"/>',hray:'<path d="M8 12h14"/><circle cx="8" cy="12" r="1.6"/>',vline:'<path d="M12 3v18"/><circle cx="12" cy="12" r="1.6"/>',cross:'<path d="M3 12h18M12 3v18"/>',hcur:'<path d="M3 12h18"/><path d="M12 9v6" stroke-width=".8"/>',vcur:'<path d="M12 3v18"/><path d="M9 12h6" stroke-width=".8"/>',
+ hline:'<path d="M3 12h18"/><circle cx="12" cy="12" r="1.6"/>',hray:'<path d="M8 12h14"/><circle cx="8" cy="12" r="1.6"/>',vline:'<path d="M12 3v18"/><circle cx="12" cy="12" r="1.6"/>',cross:'<path d="M3 12h18M12 3v18"/>',hilite:'<path d="M5 19l4-1 10-10-3-3L6 15z"/><path d="M4 21h7" stroke-width="2.2" opacity=".55"/>',hcur:'<path d="M3 12h18"/><path d="M12 9v6" stroke-width=".8"/>',vcur:'<path d="M12 3v18"/><path d="M9 12h6" stroke-width=".8"/>',
  chan:'<path d="M3 15L15 3M9 21L21 9"/><circle cx="3" cy="15" r="1.4"/><circle cx="15" cy="3" r="1.4"/>',fork:'<path d="M4 20L12 8M12 8l8-3M12 8l8 6M12 8v12"/>',
  fib:'<path d="M3 5h18M3 9.5h18M3 14h18M3 19h18"/><circle cx="5" cy="19" r="1.4"/><circle cx="19" cy="5" r="1.4"/>',fan:'<path d="M4 20L20 4M4 20l16-8M4 20l16 0M4 20L12 4"/>',
  circ:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>',spiral:'<path d="M12 12a2 2 0 1 1 2 2 4 4 0 1 1-4-4 6 6 0 1 1-6 6"/>',gann:'<path d="M4 4h16v16H4zM4 20L20 4M4 12h16M12 4v16"/>',
@@ -3463,7 +3463,7 @@ const ICK={atxt:'text',sticker:'emoji',icon:'up',img:'camera',t:'trend',ray:'ray
  xabcd:'pat',cypher:'pat',hs:'hs',abcd:'pat',tri:'pat',td:'pat',ew5:'wave',ewc:'wave',ewt:'wave',eww:'wave',ewz:'wave',cyc:'cyc',tcyc:'cyc',sine:'sine',
  long:'long',short:'short',pfc:'arrow',barsp:'ghost',ghost:'ghost',sector:'fan',avwap:'vprof',fvp:'vprof',avp:'vprof',meas:'range',drange:'drange',dprange:'meas',
  brush:'brush',hl:'hl',arrowm:'arrow',arrow:'arrow',aup:'up',adn:'dn',rect:'rect',rrect:'rrect',path:'path',circle:'circle',ellipse:'ellipse',poly:'path',triangle:'tri',arc:'arc',curve:'curve',dcurve:'curve',
- txt:'text',note:'note',pnote:'note',pin:'pin',table:'table',callout:'callout',comment:'callout',plabel:'label',sign:'sign',flag:'flag',emoji:'emoji',a:'bell',cross:'cross',hcur:'hcur',vcur:'vcur',dot:'dot',arrowc:'pointer',erase:'erase'};
+ txt:'text',note:'note',pnote:'note',pin:'pin',table:'table',callout:'callout',comment:'callout',plabel:'label',sign:'sign',flag:'flag',emoji:'emoji',a:'bell',cross:'cross',hilite:'hilite',hcur:'hcur',vcur:'vcur',dot:'dot',arrowc:'pointer',erase:'erase'};
 const ico=k=>SV(IC[k]||IC.trend);
 /* 繪圖面板：清單式（圖示＋名稱＋收藏星號），像 TV */
 S.favT=S.favT||['t','h','hr','v','ext','fib','rect','long','short','txt'];let dTab='fav';
@@ -3635,7 +3635,7 @@ brush:'<path d="M19 4c-3 2-6 5-8 9"/><path d="M11 13c-2-1-4 0-4.5 2S5 19 4 19.5c
 plabel:'<path d="M4 7h12l4 5-4 5H4z"/><circle cx="15" cy="12" r="1.2"/>',
 dprange:'<rect x="4" y="4" width="16" height="16"/><path d="M12 7v10M9.5 9.5L12 7l2.5 2.5M7 12h10M14.5 9.5L17 12l-2.5 2.5"/>',
 arrowc:'<path d="M8 4.5v14l3.6-3.6 2.7 5.6 2-1-2.7-5.5H18.5z"/>',
-cross:'<path d="M12 3v18M3 12h18"/>',hcur:'<path d="M3 12h18"/><path d="M12 9v6" stroke-width=".8"/>',vcur:'<path d="M12 3v18"/><path d="M9 12h6" stroke-width=".8"/>',dot:'<circle cx="12" cy="12" r="2.4" fill="currentColor"/>',
+cross:'<path d="M12 3v18M3 12h18"/>',hilite:'<path d="M5 19l4-1 10-10-3-3L6 15z"/><path d="M4 21h7" stroke-width="2.2" opacity=".55"/>',hcur:'<path d="M3 12h18"/><path d="M12 9v6" stroke-width=".8"/>',vcur:'<path d="M12 3v18"/><path d="M9 12h6" stroke-width=".8"/>',dot:'<circle cx="12" cy="12" r="2.4" fill="currentColor"/>',
 erase:'<path d="M4 15l9-9 7 7-6 6H8z"/><path d="M9.5 9.5l7 7M8 19h12"/>',
 ray:'<path d="M5 19L20 4"/><path d="M14.5 4H20v5.5"/><circle cx="5" cy="19" r="1.6"/>',
 info:'<path d="M4 20L14 10"/><circle cx="4" cy="20" r="1.6"/><circle cx="14" cy="10" r="1.6"/><rect x="14" y="3" width="7" height="5" rx="1"/>',
@@ -3749,7 +3749,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797595211';
+const BUILD='1797605720';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -5114,6 +5114,20 @@ window.addEventListener('keydown',e=>{if(e.shiftKey&&!e.ctrlKey&&!e.metaKey&&!e.
 window.addEventListener('keydown',e=>{const ae=document.activeElement;if(ae&&ae.matches&&ae.matches('input,textarea,select,[contenteditable]'))return;if(document.querySelector('.modal.on'))return;
  if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&(e.key==='s'||e.key==='S')){e.preventDefault();e.stopImmediatePropagation();try{const n=S.lname;if(n&&S.lays&&S.lays[n]){S.lays[n]={layout:S.layout,panes:JSON.parse(JSON.stringify(S.panes)),inds:JSON.parse(JSON.stringify(S.inds)),sy:S.sy,t:Date.now()};save();toast('已儲存版面：'+n)}else saveLayout()}catch(x){}return}
  if(e.key==='.'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey){const b=$('#bLn');if(b&&b.offsetParent){e.preventDefault();e.stopImmediatePropagation();b.click()}}},true);
+/* ===== TV-100 第 15 批（2026-12-18） ===== */
+/* 91：螢光筆游標：拖曳畫出暫時的線，放開約 1.5 秒後淡掉；畫的時候圖表不跟著拖 */
+function hlLoop(){if(hlLoop.raf)return;hlLoop.raf=requestAnimationFrame(()=>{hlLoop.raf=0;const now=performance.now();let more=false;
+ for(const r of R){const H=r.hl;if(!H)continue;const c=H.c,dp=devicePixelRatio||1,w=r.cv.clientWidth,hh=r.cv.clientHeight;if(c.width!==Math.round(w*dp)||c.height!==Math.round(hh*dp)){c.width=Math.round(w*dp);c.height=Math.round(hh*dp)}
+  const g=c.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,w,hh);H.st=H.st.filter(s=>!s.t||now-s.t<2300);
+  for(const s of H.st){const a=s.t?Math.max(0,Math.min(1,1-(now-s.t-1500)/800)):1;g.globalAlpha=a*.55;g.strokeStyle='#ffd600';g.lineWidth=8;g.lineCap='round';g.lineJoin='round';g.beginPath();s.p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));if(s.p.length===1)g.lineTo(s.p[0][0]+.1,s.p[0][1]);g.stroke()}
+  g.globalAlpha=1;if(H.st.length)more=true}
+ if(more)hlLoop()})}
+function hlPane(r){if(r.hl&&r.hl.c.isConnected)return;const c=document.createElement('canvas');c.className='hlc';c.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:6';r.cv.appendChild(c);r.hl={c,st:[],cur:null};
+ const pos=e=>{const b=r.cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+ r.cv.addEventListener('pointerdown',e=>{if((S.cur||'cross')!=='hilite'||mode||e.button!==0)return;const s={p:[pos(e)],t:0};r.hl.st.push(s);r.hl.cur=s;hlLoop()},true);
+ addEventListener('pointermove',e=>{const s=r.hl&&r.hl.cur;if(!s)return;s.p.push(pos(e));hlLoop()});
+ addEventListener('pointerup',()=>{const s=r.hl&&r.hl.cur;if(s){s.t=performance.now();r.hl.cur=null;hlLoop()}})}
+{const _ac=applyCursor;applyCursor=function(){_ac.apply(this,arguments);const on=(S.cur||'cross')==='hilite';R.forEach(r=>{try{if(on)hlPane(r);r.chart.applyOptions({handleScroll:{pressedMouseMove:!on}})}catch(e){}})}}
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(()=>{if(!document.hidden)pollAll()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollAll()})}
 
