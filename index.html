@@ -1788,7 +1788,7 @@ const EMO=['🚀','🔥','💰','📈','📉','⚠️','✅','❌','🎯','💎'
 /* 工具定義：n 點數（-1 = 連點，雙擊或 Enter 結束；0 = 按住拖曳），g 分組 */
 const TL={
  cross:{n:0,g:'cur',l:'十字線'},dot:{n:0,g:'cur',l:'點'},arrowc:{n:0,g:'cur',l:'箭頭'},erase:{n:0,g:'cur',l:'橡皮擦'},
- t:{n:2,g:'trend',l:'趨勢線',ln:1},ray:{n:2,g:'trend',l:'射線',ln:1},info:{n:2,g:'trend',l:'資訊線',ln:1},ext:{n:2,g:'trend',l:'延長線',ln:1},angle:{n:2,g:'trend',l:'趨勢角度',ln:1},
+ t:{n:2,g:'trend',l:'趨勢線',ln:1,sec:'線'},ray:{n:2,g:'trend',l:'射線',ln:1},info:{n:2,g:'trend',l:'資訊線',ln:1},ext:{n:2,g:'trend',l:'延長線',ln:1},angle:{n:2,g:'trend',l:'趨勢角度',ln:1},
  h:{n:1,g:'trend',l:'水平線'},hr:{n:1,g:'trend',l:'水平射線'},v:{n:1,g:'trend',l:'垂直線'},crossl:{n:1,g:'trend',l:'十字線'},
  ch:{n:3,g:'trend',l:'平行通道',sec:'通道'},reg:{n:2,g:'trend',l:'迴歸趨勢'},flat:{n:3,g:'trend',l:'平頂/平底'},disj:{n:3,g:'trend',l:'不相交通道'},
  pf:{n:3,g:'trend',l:'分叉線',sec:'分叉線'},pfs:{n:3,g:'trend',l:'希夫分叉線'},pfm:{n:3,g:'trend',l:'調整希夫分叉線'},pfi:{n:3,g:'trend',l:'內部分叉線'},
@@ -3696,7 +3696,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797590213';
+const BUILD='1797590341';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
