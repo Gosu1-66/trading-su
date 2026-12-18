@@ -701,7 +701,7 @@ body.bp #bpw{display:block}
 #bFavT{margin-top:auto}
 #bFavT.fon{background:#f2f2f2!important;color:#000!important;border-radius:6px}
 [data-th=light] #bFavT.fon{background:#000!important;color:#fff!important}
-.tvmi .tkb{margin-left:auto;padding-left:16px;font-style:normal;font-size:12px;color:#8c8c8c;white-space:nowrap}.tvmi .tkb+.fs{margin-left:10px}
+.tvmi+.mh{border-top:1px solid #2e2e2e!important;margin-top:6px;padding-top:10px}.tvmi .tkb{margin-left:auto;padding-left:16px;font-style:normal;font-size:12px;color:#8c8c8c;white-space:nowrap}.tvmi .tkb+.fs{margin-left:10px}
 </style>
 <style id="tv100b7">
 /* TV-100 第7批：視窗較窄時上方工具列只留圖示（照 TV），設定／全螢幕／截圖／帳號不再被擠出畫面 */
@@ -3704,7 +3704,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797590379';
+const BUILD='1797590401';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
