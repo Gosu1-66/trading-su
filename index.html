@@ -1675,8 +1675,9 @@ function updCd(r){if(!r.cdEl)return;const d=r.data,L=d[d.length-1],sc=CF().sc;co
  else{st.right=(w-bw)+'px';st.left='auto';st.padding='2px 0 1px 8px';st.borderRadius='0 2px 2px 0'}
  st.background=bg;st.color=lblFg(bg);
  /* 照 TV：十字線的價格標籤在最上層；十字線碰到這塊標籤時先讓開，露出十字線標籤 */
- const chHit=r._chY!=null&&r._chY>boxT-lh/2-2&&r._chY<boxT+boxH+lh/2+2;st.visibility=chHit?'hidden':'visible';
- try{if(chHit){if(r.cdM)r.cdM.forEach(m=>m.style.display='none')}else cdMask(r,boxT,boxH,w)}catch(e){}}
+ const chHit=r._chY!=null&&r._chY>boxT-lh/2-2&&r._chY<boxT+boxH+lh/2+2;st.visibility='visible';
+ if(chHit){const a1=Math.max(0,Math.round(r._chY-lh/2-3-boxT)),b1=Math.min(boxH,Math.round(r._chY+lh/2+3-boxT));st.clipPath=`polygon(0 0,100% 0,100% ${a1}px,0 ${a1}px,0 ${b1}px,100% ${b1}px,100% 100%,0 100%)`}else st.clipPath='';
+ try{cdMask(r,boxT,boxH,w)}catch(e){}}
 /* TV 會把被價格標籤壓到一半的刻度數字整個藏起來；這裡找出露出半截的刻度數字，用刻度底色蓋掉 */
 function cdMask(r,top,h,w){if(!r.cdM){r.cdM=[0,1].map(()=>{const m=document.createElement('div');m.style.cssText='position:absolute;z-index:4;pointer-events:none;display:none';r.cdEl.parentNode.appendChild(m);return m})}
  const hide=()=>r.cdM.forEach(m=>m.style.display='none');const cv=r._psCv;if(!cv||!cv.isConnected||r.cdEl.style.display==='none')return hide();
@@ -3763,7 +3764,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797612340';
+const BUILD='1797612467';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
