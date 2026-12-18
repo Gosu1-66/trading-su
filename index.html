@@ -1664,15 +1664,19 @@ function updCd(r){if(!r.cdEl)return;const d=r.data,L=d[d.length-1],sc=CF().sc;co
  let pt='';try{pt=r.cs.priceFormatter().format(L.close)}catch(e){pt=String(L.close)}
  const ln=[pt,...ext],tx=ln.join('\n');if(r.cdEl.textContent!==tx)r.cdEl.textContent=tx;
  const fs=+CF().cv.fs||11,lh=fs+2,st=r.cdEl.style,ff='-apple-system, sans-serif';let bg=lblColor(r,L);
- try{const sm=lblSample(r,y,w);if(sm&&sm.c)bg=sm.c}catch(e){}
+ const boxH=lh*ln.length+3,boxT=Math.round(y)-Math.round(lh/2)-1,chN=r._chY!=null&&r._chY>boxT-lh&&r._chY<boxT+boxH+lh;
+ try{if(chN&&r._lblC)bg=r._lblC;else{const sm=lblSample(r,y,w);if(sm&&sm.c)bg=sm.c;r._lblC=bg}}catch(e){}
  const mc=(updCd._m=updCd._m||document.createElement('canvas').getContext('2d'));mc.font=fs+'px '+ff;const need=Math.ceil(Math.max(...ln.map(t=>mc.measureText(t).width)));
  const mw=need+18;if(mw>w&&r.chart._cdMW!==mw){r.chart._cdMW=mw;try{r.chart.priceScale(PS()).applyOptions({minimumWidth:mw})}catch(e){}}
- const lf=PS()==='left',bw=Math.max(need+11,w-6);
+ const lf=PS()==='left',bw=Math.max(need+11,w);
  st.display='block';st.fontFamily=ff;st.fontSize=fs+'px';st.lineHeight=lh+'px';st.whiteSpace='pre';st.textAlign='left';st.boxSizing='border-box';
  st.top=(Math.round(y)-Math.round(lh/2)-1)+'px';st.width=bw+'px';
  if(lf){st.left=(w-bw)+'px';st.right='auto';st.padding='2px 8px 1px 0';st.textAlign='right';st.borderRadius='2px 0 0 2px'}
  else{st.right=(w-bw)+'px';st.left='auto';st.padding='2px 0 1px 8px';st.borderRadius='0 2px 2px 0'}
- st.background=bg;st.color=lblFg(bg);try{cdMask(r,Math.round(y)-Math.round(lh/2)-1,lh*ln.length+3,w)}catch(e){}}
+ st.background=bg;st.color=lblFg(bg);
+ /* 照 TV：十字線的價格標籤在最上層；十字線碰到這塊標籤時先讓開，露出十字線標籤 */
+ const chHit=r._chY!=null&&r._chY>boxT-lh/2-2&&r._chY<boxT+boxH+lh/2+2;st.visibility=chHit?'hidden':'visible';
+ try{if(chHit){if(r.cdM)r.cdM.forEach(m=>m.style.display='none')}else cdMask(r,boxT,boxH,w)}catch(e){}}
 /* TV 會把被價格標籤壓到一半的刻度數字整個藏起來；這裡找出露出半截的刻度數字，用刻度底色蓋掉 */
 function cdMask(r,top,h,w){if(!r.cdM){r.cdM=[0,1].map(()=>{const m=document.createElement('div');m.style.cssText='position:absolute;z-index:4;pointer-events:none;display:none';r.cdEl.parentNode.appendChild(m);return m})}
  const hide=()=>r.cdM.forEach(m=>m.style.display='none');const cv=r._psCv;if(!cv||!cv.isConnected||r.cdEl.style.display==='none')return hide();
@@ -3759,7 +3763,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797611879';
+const BUILD='1797612333';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -5202,6 +5206,9 @@ function sBrkDraw(r){if(!S.ui.sBrk)return;const B=TFS[S.panes[r.i].tf];if(!(B<86
 /* 99：圖例商品列滑鼠移上去出現「⋯」，點了打開商品選單（照 TV） */
 document.addEventListener('click',e=>{const b=e.target.closest('.lmo');if(!b)return;e.stopPropagation();const r=R.find(z=>z.lgEl&&z.lgEl.contains(b))||R[S.active];const last=r.data[r.data.length-1];const y=last?r.cs.priceToCoordinate(last.close):10;try{symMenu(r,{clientX:e.clientX,clientY:e.clientY+12,preventDefault(){}},0,y??10)}catch(x){}},true);
 {const _lg=legend;legend=function(r){const x=_lg.apply(this,arguments);try{const l1=r.lgEl&&r.lgEl.querySelector('.l1');if(l1&&!l1.querySelector('.lmo')){const fl=l1.querySelector('.lfl');const bt=document.createElement('button');bt.className='lmo';bt.title='更多';bt.textContent='⋯';(fl||l1.lastElementChild||l1).insertAdjacentElement(fl?'afterend':'beforeend',bt)}}catch(e){}return x}}
+/* 價格＋倒數標籤：記錄十字線位置，十字線移動時重畫標籤 */
+function chSub(r){if(r._chs||!r.chart)return;r._chs=1;r.chart.subscribeCrosshairMove(q=>{const y=q&&q.point?q.point.y:null;if(y===r._chY)return;r._chY=y;try{updCd(r)}catch(e){}})}
+setInterval(()=>{try{R.forEach(chSub)}catch(e){}},1500);
 window.__tsuT={alPrice:(k,p)=>alPrice(k,p),wlAlert:()=>wlAlert()};
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(()=>{if(!document.hidden)pollAll()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollAll()})}
