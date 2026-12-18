@@ -733,6 +733,19 @@ body.bp #bpw{display:block}
 body.side #bpBar{display:none}
 }
 </style>
+<style id="tv100b11">
+/* TV-100 第11批：右側商品詳情照 TV */
+#dTyp{font-size:12px;color:var(--mu);line-height:20px}
+#det .big{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 4px}#det .big #dC{font-size:15px;font-weight:500;margin-left:6px;letter-spacing:0}#det .big #dC i{font-style:normal;margin-left:6px}
+#dVol{margin:10px 0 6px}#dVol .dvr{display:flex;justify-content:space-between;color:var(--mu);font-size:12px;line-height:18px}#dVol .dvv b{color:var(--tx);font-weight:400;font-size:13px}
+#dVol .dvb{height:4px;background:#26c6da;border-radius:2px;margin:4px 0 0;overflow:hidden}#dVol .dvb i{display:block;height:100%;background:#2962ff;border-right:2px solid var(--pn)}
+#det .kv{grid-template-columns:1fr auto!important;margin-top:4px!important}#det .kv>span:nth-child(odd){color:var(--mu)}#det .kv>span:nth-child(even){text-align:right}#det .kv>span:empty{display:none}
+#dSea{position:relative}#dSea canvas{width:100%;height:120px;display:block}#dSea .sl{display:flex;gap:14px;justify-content:center;font-size:12px;color:var(--mu);margin-top:4px}#dSea .sl i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+#dTec{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0}#dTec b{font-size:14px;font-weight:600}
+#wl .row sup.pip{font-size:.72em;vertical-align:.45em;margin-left:1px}
+#wl .row .s .mkd{display:inline-block;width:6px;height:6px;border-radius:50%;background:#787b86;margin-left:5px;flex:none;vertical-align:middle}
+.lg .o i{margin-right:0!important}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1512,7 +1525,7 @@ function legend(r,q){
  let h=`<div class="l1">${sl.logo?coin(k):''}<span class="t">${ttl}</span>${ttl?`<button class="lfl${S.flags?.[k]?' on':''}" data-flag="${k}" title="${S.flags?.[k]?'取消標記商品':'標記商品'}" style="color:${S.flags?.[k]||'#8c8c8c'}"><svg viewBox="0 0 12 14" width="12" height="14"><path d="M1 1h10l-3 4.5L11 10H1z" fill="${S.flags?.[k]?'currentColor':'none'}" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></button>`:''}<span class="ts">${m.d} · ${TF[ps.tf][2]} · ${EXN[ex(k)]}</span><span class="lst" data-lst="${r.i}"${sl.mkt===0||(!r.err&&!r.rp&&CRYX.has(ex(k)))?' style="display:none"':''} title="${mktOpen(k)?'開市':'休市'}"><span class="dot" style="background:${r.err?'var(--dn)':r.rp?'#f7a600':mktOpen(k)?'var(--up)':'#9598a1'}"></span>${ex(k)==='YAHOO'?'<b class="dly">D</b>':'<b class="rt">≈</b>'}</span>`;
  if(r.err)h+=`<span class="dn">${r.err}</span>`;
  else if(b&&b.open!=null){const cl=b.close>=b.open?'up':'dn',ch=b.close-b.open;h+='<span class="ohg">';
-  if(sl.ohlc)h+=`<span class="o"><i>開</i><b class="${cl}">${fmt(b.open)}</b></span><span class="o"><i>高</i><b class="${cl}">${fmt(b.high)}</b></span><span class="o"><i>低</i><b class="${cl}">${fmt(b.low)}</b></span><span class="o"><i>收</i><b class="${cl}">${fmt(b.close)}</b></span>`;
+  if(sl.ohlc)h+=`<span class="o"><i>開=</i><b class="${cl}">${fmt(b.open)}</b></span><span class="o"><i>高=</i><b class="${cl}">${fmt(b.high)}</b></span><span class="o"><i>低=</i><b class="${cl}">${fmt(b.low)}</b></span><span class="o"><i>收=</i><b class="${cl}">${fmt(b.close)}</b></span>`;
   h+=`<b class="cp ${cl}">${fmt(b.close)}</b>`;
   if(sl.chg)h+=`<span class="${cl}">${ch>=0?'+':''}${fmt(ch,b.close)} (${ch>=0?'+':''}${(ch/b.open*100).toFixed(2)}%)</span>`;
   if(sl.dchg){const dc=dayChg(r);if(dc){const c2=dc.c>=0?'up':'dn';h+=`<span class="${c2}" title="最後一天變化值">${dc.c>=0?'+':''}${fmt(dc.c,L.close)} (${dc.c>=0?'+':''}${dc.p.toFixed(2)}%)</span>`}}
@@ -2255,8 +2268,8 @@ async function renderDetail(){
  const same=EXO.map(e=>Object.keys(T).find(x=>ex(x)===e&&mk(x)===mk(k)&&meta(x).b===m.b&&/^USD/.test(meta(x).q))).filter(Boolean);
  $('#det').innerHTML=`<div class="dh">${coin(k)}<b>${m.d}</b><button class="dov2" data-ov="${k}" title="商品概覽">概覽 ›</button></div><div class="dsub">${m.desc} · ${String(EXN[E]).replace(/（.*/,'').toUpperCase()}</div>
  <div class="big"><span id="dP" class="num"></span><small>${m.q}</small></div><div id="dC" class="num"></div>
- <div class="kv num"><span>24h 高</span><span>${fmt(t.hi)}</span><span>24h 低</span><span>${fmt(t.lo)}</span><span>成交額</span><span>${ab(t.v)}</span><span>資金費率</span><span>${t.fr!=null&&isFinite(t.fr)?(t.fr*100).toFixed(4)+'%':'—'}</span><span>未平倉量</span><span>${ab(t.oi)}</span><span></span><span></span></div>
- <h5>績效</h5><div class="perf" id="dPerf">${['1 週','1 月','3 月','6 月','今年','1 年'].map(x=>`<div><span class="mu">—</span><small>${x}</small></div>`).join('')}</div>
+ <div class="kv num"><span>24h 高</span><span>${fmt(t.hi)}</span><span>24h 低</span><span>${fmt(t.lo)}</span><span>成交額</span><span>${ab(t.v)}</span><span>資金費率</span><span>${t.fr!=null&&isFinite(t.fr)?(t.fr*100).toFixed(4)+'%':'—'}</span><span>未平倉合約</span><span>${ab(t.oi)}</span><span></span><span></span></div>
+ <h5>績效</h5><div class="perf" id="dPerf">${['1W','1M','3M','6M','YTD','1Y'].map(x=>`<div><span class="mu">—</span><small>${x}</small></div>`).join('')}</div>
  <h5>52 週區間</h5><div class="rng num" id="dRng"><span>—</span><span class="bar"></span><span>—</span></div>
  <h5>各交易所價格</h5>${same.map(x=>`<div class="exr" data-k="${x}"><i style="background:${EXC[ex(x)]}"></i><span style="flex:1">${EXN[ex(x)]}</span><b class="num">${fmt(T[x]?.p)}</b><span>${x===k?'目前':''}</span></div>`).join('')}`;
  detPrice();
@@ -2264,7 +2277,7 @@ async function renderDetail(){
   if(k!==S.panes[S.active].sym)return;const b=d.b,n=b.length;if(!n)return;const p=T[k]?.p||b[n-1].close;
   const w=d.w||[],nw=w.length;const pf=N=>n>N?(p/b[n-1-N].close-1)*100:(N>=60&&nw>Math.round(N/7))?(p/w[nw-1-Math.round(N/7)].close-1)*100:null;const y0=new Date(new Date().getFullYear(),0,1).getTime()/1000+TZ;const yb=b[0]&&b[0].time<=y0+86400?b.find(x=>x.time>=y0):w.find(x=>x.time>=y0-6*86400);
   const vals=[pf(7),pf(30),pf(90),pf(180),yb?(p/yb.open-1)*100:null,pf(365)];
-  $('#dPerf').innerHTML=vals.map((v,i)=>`<div class="${v==null?'':v>=0?'pu':'pd'}">${v==null?'—':(v>=0?'+':'')+v.toFixed(2)+'%'}<small>${['1 週','1 月','3 月','6 月','今年','1 年'][i]}</small></div>`).join('');
+  $('#dPerf').innerHTML=vals.map((v,i)=>`<div class="${v==null?'':v>=0?'pu':'pd'}">${v==null?'—':(v>=0?'+':'')+v.toFixed(2)+'%'}<small>${['1W','1M','3M','6M','YTD','1Y'][i]}</small></div>`).join('');
   const yr=n>=300?b.slice(-365):w.slice(-52).length?w.slice(-52):b,hi=Math.max(...yr.map(x=>x.high)),lo=Math.min(...yr.map(x=>x.low)),pos=Math.max(0,Math.min(1,(p-lo)/((hi-lo)||1)));
   $('#dRng').innerHTML=`<span>${fmt(lo)}</span><span class="bar"><i style="left:${(pos*100).toFixed(1)}%"></i></span><span>${fmt(hi)}</span>`;
  }catch(e){}
@@ -2399,7 +2412,7 @@ $('#pRes').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if
 
 /* ---------- 事件 ---------- */
 $('#tfs').addEventListener('click',e=>{const b=e.target.closest('[data-tf]');if(b)setTF(b.dataset.tf)});
-const RG=[['1天',86400,'1m'],['5天',432000,'5m'],['1月',2592000,'30m'],['3月',7776000,'1h'],['6月',15552000,'2h'],['YTD','ytd','1d'],['1年',31536000,'1d'],['全部','all','1M']];
+const RG=[['1天',86400,'1m'],['5天',432000,'5m'],['1月',2592000,'30m'],['3月',7776000,'1h'],['6月',15552000,'2h'],['YTD','ytd','1d'],['1年',31536000,'1d'],['5年',157680000,'1w'],['全部','all','1M']];
 $('#rngs').innerHTML=RG.map((x,i)=>`<button class="tb" data-r="${i}" title="${tfLong(x[2])}時間週期內的${x[0]}">${x[0]}</button>`).join('');{const g=$('#bGo');if(g){const sp=document.createElement('span');sp.className='rdv';sp.style.margin='0 4px';$('#rngs').after(sp);sp.after(g)}}
 $('#rngs').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const[,sec,tf]=RG[+b.dataset.r];if(S.panes[S.active].tf===tf)setRange(R[S.active],sec);else setTF(tf,sec)});
 $$('#lt [data-m]').forEach(b=>b.onclick=()=>{setMode(mode===b.dataset.m?null:b.dataset.m);if(mobile())document.body.classList.remove('tools')});
@@ -3730,7 +3743,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797593684';
+const BUILD='1797594016';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -5001,14 +5014,51 @@ try{$$('#lt [data-g] .tri').forEach(i=>{const g=i.parentElement.dataset.g,t=(TGR
 /* ===== TV-100 第 8 批（2026-12-18） ===== */
 /* 45／46：右側商品詳情加市場狀態、成交量／30 天平均成交量對比（照 TV） */
 function detExtra(){const k=S.panes[S.active].sym,det=$('#det');if(!det)return;const c=$('#dC');if(!c)return;
- let s=$('#dMk');if(!s){s=document.createElement('div');s.id='dMk';c.insertAdjacentElement('afterend',s)}
- const op=mktOpen(k);s.innerHTML=`<i style="background:${op?'var(--up)':'#f7a600'}"></i>${op?'市場開放':'市場收盤'}`;
+ /* 61：類型行（現貨／永續合約 • Crypto／股票…） */
+ const sub=det.querySelector('.dsub');if(sub&&!$('#dTyp')){const m=meta(k),cat={crypto:'Crypto',stk:'股票',tw:'股票',idx:'指數',fx:'外匯',fut:'期貨',cmd:'商品'}[m.cat]||'';let ty='';try{ty=typeOf(k)}catch(e){}sub.insertAdjacentHTML('afterend',`<div id="dTyp">${ty}${ty&&cat?' • ':''}${cat}</div>`)}
+ /* 62：漲跌跟價格同一行 */
+ const big=det.querySelector('.big');if(big&&c.parentElement!==big)big.appendChild(c);
+ let s=$('#dMk');if(!s){s=document.createElement('div');s.id='dMk';big.insertAdjacentElement('afterend',s)}
+ const op=mktOpen(k);s.innerHTML=`<i style="background:${op?'var(--up)':'#787b86'}"></i>${op?'開市':'收盤'}`;
+ {const kv=det.querySelector('.kv');if(kv){let ks=$('#dKs');if(!ks){kv.insertAdjacentHTML('beforebegin','<h5 id="dKs">關鍵統計數據</h5>');ks=$('#dKs')}else if(ks.nextElementSibling!==kv)ks.insertAdjacentElement('afterend',kv)}}
+ detSea(k);detTech(k);
  const d=DC[k],b=d&&d.b||[],n=b.length;let v=$('#dVol');
  if(n<31||!(b[n-1].volume>0)){if(v)v.remove();return}
  const cur=b[n-1].volume,av=b.slice(n-31,n-1).reduce((a,x)=>a+(+x.volume||0),0)/30;if(!(av>0)){if(v)v.remove();return}
- if(!v){v=document.createElement('div');v.id='dVol';const kv=det.querySelector('.kv');(kv||s).insertAdjacentElement('afterend',v)}
- const mx=Math.max(cur,av),fv=x=>x>=1e9?(x/1e9).toFixed(2)+'B':x>=1e6?(x/1e6).toFixed(2)+'M':x>=1e3?(x/1e3).toFixed(2)+'K':x.toFixed(0);
- v.innerHTML=`<div class="dvr"><span>成交量</span><b class="num">${fv(cur)}</b></div><div class="dvb"><i style="width:${(cur/mx*100).toFixed(1)}%"></i></div><div class="dvb av"><i style="width:${(av/mx*100).toFixed(1)}%"></i></div><div class="dvr"><span>平均成交量（30）</span><b class="num">${fv(av)}</b></div>`}
+ if(!v){v=document.createElement('div');v.id='dVol'}s.insertAdjacentElement('afterend',v);
+ const fv=x=>x>=1e9?(x/1e9).toFixed(2)+' B':x>=1e6?(x/1e6).toFixed(2)+' M':x>=1e3?(x/1e3).toFixed(2)+' K':x.toFixed(0);
+ v.innerHTML=`<div class="dvr"><span>成交量</span><span>平均成交量 (30天)</span></div><div class="dvr dvv"><b class="num">${fv(cur)}</b><b class="num">${fv(av)}</b></div><div class="dvb"><i style="width:${(cur/(cur+av)*100).toFixed(1)}%"></i></div>`;
+ {const ks=$('#dKs');if(ks&&v.nextElementSibling!==ks)v.insertAdjacentElement('afterend',ks);const kv=det.querySelector('.kv');if(ks&&kv&&ks.nextElementSibling!==kv)ks.insertAdjacentElement('afterend',kv)}
+}
+/* 67：季節性（今年、去年、前年從 1 月 1 日起的累積漲跌，照 TV） */
+const SEA={};
+async function detSea(k){const pf=$('#dPerf');if(!pf)return;let box=$('#dSea');if(!box){pf.insertAdjacentHTML('afterend','<h5 id="dSeaH">季節性</h5><div id="dSea"><canvas width="560" height="240"></canvas><div class="sl"></div></div>');box=$('#dSea')}
+ let d=SEA[k];if(!d||Date.now()-d.t>36e5){try{const b=await kl(k,'1d',1100);d=SEA[k]={t:Date.now(),b}}catch(e){return}}if(k!==S.panes[S.active].sym)return;
+ const b=d.b||[];const yr=new Date().getFullYear(),cols=['#2962ff','#22ab94','#ff9800'],ser=[];
+ for(let i=0;i<3;i++){const Y=yr-i,t0=Date.UTC(Y,0,1)/1000+TZ,t1=Date.UTC(Y+1,0,1)/1000+TZ,xs=b.filter(x=>x.time>=t0&&x.time<t1);if(xs.length<20)continue;const o=xs[0].open||xs[0].close;ser.push({Y,c:cols[i],p:xs.map(x=>[(x.time-t0)/(t1-t0),(x.close/o-1)*100])})}
+ const sh=$('#dSeaH');if(ser.length<2){box.style.display='none';if(sh)sh.style.display='none';return}box.style.display='';if(sh)sh.style.display='';
+ const cv=box.querySelector('canvas'),g=cv.getContext('2d'),W=cv.width,H=cv.height,pd=16;g.clearRect(0,0,W,H);
+ let lo=0,hi=0;for(const s of ser)for(const q of s.p){lo=Math.min(lo,q[1]);hi=Math.max(hi,q[1])}const rg=(hi-lo)||1,yy=v=>pd+(hi-v)/rg*(H-pd*2-20),xx=f=>f*W;
+ const css=getComputedStyle(document.body),mu=css.getPropertyValue('--mu')||'#787b86',ln=css.getPropertyValue('--ln')||'#2a2e39';
+ g.strokeStyle=mu;g.setLineDash([3,4]);g.lineWidth=1;g.beginPath();g.moveTo(0,yy(0));g.lineTo(W,yy(0));g.stroke();g.setLineDash([]);
+ g.fillStyle=mu;g.font='20px sans-serif';[['1月',0],['5月',120/365],['9月',243/365]].forEach(([t,f])=>g.fillText(t,xx(f)+2,H-4));
+ for(const s of ser.slice().reverse()){g.strokeStyle=s.c;g.lineWidth=s===ser[0]?4:2.5;g.beginPath();s.p.forEach((q,i)=>i?g.lineTo(xx(q[0]),yy(q[1])):g.moveTo(xx(q[0]),yy(q[1])));g.stroke()}
+ const L=ser[0].p[ser[0].p.length-1];g.fillStyle=ser[0].c;g.beginPath();g.arc(xx(L[0]),yy(L[1]),6,0,7);g.fill();
+ box.querySelector('.sl').innerHTML=ser.map(s=>`<span><i style="background:${s.c}"></i>${s.Y}</span>`).join('')}
+/* 68：技術評級（移動平均＋震盪指標，照 TV 技術評級的算法簡化） */
+function techRate(c,h,l){const n=c.length,P=c[n-1];if(n<60)return null;const sma=(a,p)=>a.slice(-p).reduce((x,y)=>x+y,0)/p,ema=(a,p)=>{const k=2/(p+1);let e=a[0];for(let i=1;i<a.length;i++)e=a[i]*k+e*(1-k);return e};
+ const ma=[];for(const p of[10,20,30,50,100,200]){if(n<p)continue;for(const v of[sma(c,p),ema(c.slice(-p*4),p)])ma.push(v<P?1:v>P?-1:0)}
+ const os=[];{let g=0,s=0;for(let i=n-14;i<n;i++){const d=c[i]-c[i-1];d>0?g+=d:s-=d}const rsi=s?100-100/(1+g/s):100;os.push(rsi<30?1:rsi>70?-1:0)}
+ {const hh=Math.max(...h.slice(-14)),ll=Math.min(...l.slice(-14)),k=hh>ll?(P-ll)/(hh-ll)*100:50;os.push(k<20?1:k>80?-1:0)}
+ {const tp=c.slice(-20).map((x,i)=>(x+h[n-20+i]+l[n-20+i])/3),m=tp.reduce((a,b)=>a+b,0)/20,md=tp.reduce((a,b)=>a+Math.abs(b-m),0)/20,cci=md?(tp[19]-m)/(.015*md):0;os.push(cci<-100?1:cci>100?-1:0)}
+ {const mo=P-c[n-11],mp=c[n-2]-c[n-12];os.push(mo>mp?1:mo<mp?-1:0)}
+ {const m1=ema(c.slice(-120),12)-ema(c.slice(-120),26),arr=[];for(let j=9;j>=0;j--){const cc=c.slice(0,n-j).slice(-120);arr.push(ema(cc,12)-ema(cc,26))}const sg=ema(arr,9);os.push(m1>sg?1:m1<sg?-1:0)}
+ const r=a=>a.reduce((x,y)=>x+y,0)/a.length;return (r(ma)+r(os))/2}
+function detTech(k){const d=DC[k],b=d&&d.b||[];let box=$('#dTec');const anc=$('#dSea')||$('#dPerf');if(!anc)return;
+ if(!box){anc.insertAdjacentHTML('afterend','<h5 id="dTecH">技術</h5><div id="dTec" title="依移動平均和震盪指標（日線）計算"></div>');box=$('#dTec')}else if(anc.nextElementSibling&&anc.nextElementSibling.id!=='dTecH'){anc.insertAdjacentElement('afterend',box);box.insertAdjacentElement('beforebegin',$('#dTecH'))}
+ const v=techRate(b.map(x=>x.close),b.map(x=>x.high),b.map(x=>x.low));if(v==null){box.style.display='none';$('#dTecH').style.display='none';return}box.style.display='';$('#dTecH').style.display='';
+ const t=v>.5?'強烈買入':v>.1?'買入':v>=-.1?'中立':v>=-.5?'賣出':'強烈賣出',cl=v>.1?'var(--up)':v<-.1?'var(--dn)':'var(--mu)',a=Math.PI*(1-(v+1)/2),cx=60,cy=56,R0=44;
+ box.innerHTML=`<svg width="120" height="66" viewBox="0 0 120 66"><path d="M16 56A44 44 0 0 1 104 56" fill="none" stroke="var(--ln)" stroke-width="6" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${(cx+Math.cos(a)*R0*.8).toFixed(1)}" y2="${(cy-Math.sin(a)*R0*.8).toFixed(1)}" stroke="var(--tx)" stroke-width="2" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="3" fill="var(--tx)"/></svg><b style="color:${cl}">${t}</b>`}
 {const _rd=renderDetail;renderDetail=async function(){const x=await _rd.apply(this,arguments);try{detExtra()}catch(e){}return x}}
 setInterval(()=>{try{if($('#dMk'))detExtra()}catch(e){}},60000);
 /* 44：外匯報價最後一位（pipette）小一號上標，照 TV */
@@ -5037,6 +5087,10 @@ function alIid(src){if(!src||src==='price')return undefined;const j=+String(src)
 try{let ch=0;for(const a of S.alerts||[]){if(a.op&&a.src&&a.src!=='price'&&!a.iid){const id=alIid(a.src);if(id){a.iid=id;ch=1}}}if(ch)save()}catch(e){}
 /* 54：底部「選股器／熱力圖／Pine 編輯器／策略測試」照 TV 放在日期範圍列下面的獨立一列，面板內容在它下面 */
 {const c=$('#center'),bot=$('#bot'),bw=$('#bpw'),tb=$('#bpTabs');if(c&&bot&&bw&&tb&&!$('#bpBar')){const bar=document.createElement('div');bar.id='bpBar';bot.insertAdjacentElement('afterend',bar);bar.appendChild(tb);bar.insertAdjacentElement('afterend',bw)}}
+/* ===== TV-100 第 11 批（2026-12-18） ===== */
+/* 71／72：觀察清單外匯報價最後一位小一號上標；休市的商品名稱後面加灰點（照 TV） */
+function pipSup(p){const tx=p.textContent,m=/\.(\d+)$/.exec(tx);if(!m||!(m[1].length===5||m[1].length===3))return;const sp=p.querySelector('span');if(sp&&sp.textContent.length>1){const st=sp.textContent;sp.innerHTML=st.slice(0,-1)+`<sup class="pip">${st.slice(-1)}</sup>`}else if(sp){sp.outerHTML=`<sup class="pip">${sp.outerHTML}</sup>`}else p.innerHTML=tx.slice(0,-1)+`<sup class="pip">${tx.slice(-1)}</sup>`}
+{const _fr=fillRow;fillRow=function(el,t){_fr.apply(this,arguments);try{const k=el.dataset.k;if(!k)return;if(meta(k).cat==='fx')pipSup(el.children[1]);const s=el.querySelector('.s');if(s){let d=s.querySelector('.mkd');const cl=!mktOpen(k);if(cl&&!d){d=document.createElement('i');d.className='mkd';d.title='收盤';(s.querySelector('em')||s).insertAdjacentElement('afterend',d)}if(d)d.style.display=cl?'':'none'}}catch(e){}}}
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(()=>{if(!document.hidden)pollAll()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollAll()})}
 
