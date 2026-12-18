@@ -746,6 +746,9 @@ body.side #bpBar{display:none}
 #wl .row .s .mkd{display:inline-block;width:6px;height:6px;border-radius:50%;background:#787b86;margin-left:5px;flex:none;vertical-align:middle}
 .lg .o i{margin-right:0!important}
 </style>
+<style id="tv100b14">
+#tFly .mkk{float:right;margin-left:24px;color:var(--mu);font-weight:400}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2789,7 +2792,7 @@ const LAYS=[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[6,'6'],[8,'8'],[9,'9'],[12,'12'],[1
 async function saveLayout(){let n='';try{n=await askP('版面名稱',S.lname||'我的版面')}catch(e){}if(!n)return;S.lays=S.lays||{};S.lays[n]={layout:S.layout,panes:JSON.parse(JSON.stringify(S.panes)),inds:JSON.parse(JSON.stringify(S.inds)),sy:S.sy,t:Date.now()};S.lname=n;save();toast('已儲存版面：'+n);$('#lnT').textContent=n}
 function loadLayout(n){const L=S.lays?.[n];if(!L)return;S.panes=JSON.parse(JSON.stringify(L.panes));S.inds=JSON.parse(JSON.stringify(L.inds));S.sy=L.sy||{};S.lname=n;save();while(R.length)R.pop().el.remove();$('#grid').innerHTML='';setLayout(L.layout);refreshAll();renderTfs();$('#lnT').textContent=n;toast('已切換到：'+n)}
 $('#bLay').onclick=e=>{e.stopPropagation();S.sy=S.sy||{};fly($('#bLay'),`<div class="mh">版面</div><div class="lyg">${LAYS.map(([n])=>`<button class="ly${S.layout===n?' on':''}" data-v="L${n}">${n}</button>`).join('')}</div><div class="mh">同步（所有圖表）</div>${[['s','商品'],['i','週期'],['x','十字線'],['t','時間'],['d','日期範圍']].map(([k,n])=>`<button class="mi${S.sy[k]?' on':''}" data-v="S${k}">${n}</button>`).join('')}`,v=>{if(v[0]==='L')setLayout(+v.slice(1));else{S.sy[v.slice(1)]=!S.sy[v.slice(1)];if(v==='Sd')S.sy.t=S.sy.d;save()}})};
-$('#bLn').onclick=e=>{e.stopPropagation();const L=S.lays||{};fly($('#bLn'),`<button class="mi" data-v="+">儲存目前版面…</button><button class="mi" data-v="new">＋ 新版面（1 圖）</button><div class="mh">我的版面</div>${Object.keys(L).map(n=>`<div class="mir"><button class="mi${S.lname===n?' on':''}" data-v="o:${n.replace(/"/g,'')}">${n.replace(/[<>&]/g,'')}</button><button class="star" data-v="x:${n.replace(/"/g,'')}">✕</button></div>`).join('')||'<p class="mu pad">還沒有儲存的版面</p>'}`,v=>{if(v==='+')saveLayout();else if(v==='new'){S.lname='';setLayout(1);$('#lnT').textContent='未命名'}else if(v.startsWith('o:'))loadLayout(v.slice(2));else if(v.startsWith('x:')){const n=v.slice(2);delete S.lays[n];if(S.lname===n){S.lname='';$('#lnT').textContent='未命名'}save();toast('已刪除版面')}})};
+$('#bLn').onclick=e=>{e.stopPropagation();const L=S.lays||{};fly($('#bLn'),`<button class="mi" data-v="+">儲存版面<span class="mkk">Ctrl + S</span></button><button class="mi" data-v="csv">下載圖表數據…</button><div class="mh" style="margin:0;padding:0;height:1px;background:var(--ln)"></div><button class="mi" data-v="new">建立新版面…</button><div class="mh">開啟版面<span class="mkk">.</span></div>${Object.keys(L).map(n=>`<div class="mir"><button class="mi${S.lname===n?' on':''}" data-v="o:${n.replace(/"/g,'')}">${n.replace(/[<>&]/g,'')}</button><button class="star" data-v="x:${n.replace(/"/g,'')}">✕</button></div>`).join('')||'<p class="mu pad">還沒有儲存的版面</p>'}`,v=>{if(v==='+')saveLayout();else if(v==='csv'){try{$('#bCsv').click()}catch(e){}}else if(v==='new'){S.lname='';setLayout(1);$('#lnT').textContent='未命名'}else if(v.startsWith('o:'))loadLayout(v.slice(2));else if(v.startsWith('x:')){const n=v.slice(2);delete S.lays[n];if(S.lname===n){S.lname='';$('#lnT').textContent='未命名'}save();toast('已刪除版面')}})};
 
 /* ---------- 建立快訊視窗（條件） ---------- */
 const AOP=[['cross','交叉'],['up','向上交叉'],['dn','向下交叉'],['gt','大於'],['lt','小於'],['enter','進入通道'],['exit','離開通道'],['in','在通道內'],['out','在通道外'],['mup','移動向上 %'],['mdn','移動向下 %']];
@@ -3746,7 +3749,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797594999';
+const BUILD='1797595210';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -5106,6 +5109,11 @@ async function wlShare(){const u=location.origin+location.pathname+'#wl='+encode
 try{if(location.hash.startsWith('#wl=')){const o=JSON.parse(decodeURIComponent(location.hash.slice(4)));history.replaceState(null,'',location.pathname+location.search);if(o&&Array.isArray(o.k)&&o.k.length){const ks=o.k.filter(k=>typeof k==='string').slice(0,500);setTimeout(()=>{if(confirm(`匯入分享的清單「${o.n||'清單'}」（${ks.filter(k=>k[0]!=='#').length} 個商品）？`)){let n=String(o.n||'分享的清單').slice(0,40);while(S.wls[n])n+=' (2)';S.wls[n]=ks;swWL(n);toast('已匯入清單：'+n)}},1500)}}}catch(e){}
 /* 81：Shift+W 開啟清單選單（照 TV） */
 window.addEventListener('keydown',e=>{if(e.shiftKey&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&(e.key==='W'||e.key==='w')&&!document.activeElement?.matches?.('input,textarea,select,[contenteditable]')&&!document.querySelector('.modal.on')){const b=$('#wName');if(b&&b.offsetParent){e.preventDefault();e.stopImmediatePropagation();b.click()}}},true);
+/* ===== TV-100 第 14 批（2026-12-18） ===== */
+/* 94：版面快捷鍵照 TV：Ctrl+S 儲存版面、「.」開啟版面 */
+window.addEventListener('keydown',e=>{const ae=document.activeElement;if(ae&&ae.matches&&ae.matches('input,textarea,select,[contenteditable]'))return;if(document.querySelector('.modal.on'))return;
+ if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&(e.key==='s'||e.key==='S')){e.preventDefault();e.stopImmediatePropagation();try{const n=S.lname;if(n&&S.lays&&S.lays[n]){S.lays[n]={layout:S.layout,panes:JSON.parse(JSON.stringify(S.panes)),inds:JSON.parse(JSON.stringify(S.inds)),sy:S.sy,t:Date.now()};save();toast('已儲存版面：'+n)}else saveLayout()}catch(x){}return}
+ if(e.key==='.'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey){const b=$('#bLn');if(b&&b.offsetParent){e.preventDefault();e.stopImmediatePropagation();b.click()}}},true);
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(()=>{if(!document.hidden)pollAll()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollAll()})}
 
