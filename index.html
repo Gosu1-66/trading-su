@@ -749,6 +749,10 @@ body.side #bpBar{display:none}
 <style id="tv100b14">
 #tFly .mkk{float:right;margin-left:24px;color:var(--mu);font-weight:400}
 </style>
+<style id="tv100b17">
+#tFly .lpck{width:16px;height:16px;border:1px solid var(--mu);border-radius:3px;display:inline-block;margin-right:10px;flex:none;position:relative}#tFly .lpck.on{background:#2962ff;border-color:#2962ff}#tFly .lpck.on::after{content:'';position:absolute;left:5px;top:1px;width:4px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#lpTip{position:fixed;z-index:60;display:none;background:var(--pn);border:1px solid var(--ln);border-radius:6px;padding:6px 10px;font-size:12px;min-width:110px;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none}#lpTip div{display:flex;justify-content:space-between;gap:12px;line-height:18px}#lpTip i{font-style:normal;color:var(--mu)}#lpTip b{font-weight:500;color:var(--tx)}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -3749,7 +3753,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797610411';
+const BUILD='1797610545';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -5135,6 +5139,18 @@ async function wlAlert(){let s='';try{s=await askP(`清單「${S.wl}」任一商
  S.alerts.push({id:Date.now()+''+Math.random(),k:'#WL',wl:S.wl,pct:n,on:true,tr:'every',bases:{},t:Date.now()});save();try{renderAlerts()}catch(e){}toast(`已建立清單快訊：${S.wl} 任一商品漲跌超過 ${n}%`)}
 {const _ap=alPrice;alPrice=function(k,p){let hit=_ap.apply(this,arguments);try{for(const a of S.alerts){if(!a.on||!a.wl)continue;const L=S.wls[a.wl];if(!L||!L.includes(k)||!(p>0))continue;a.bases=a.bases||{};const b=a.bases[k]??(a.bases[k]=p);const ch=(p/b-1)*100;
  if(Math.abs(ch)>=a.pct){a.bases[k]=p;alFire({id:a.id+'|'+k,k,src:'price',op:ch>0?'mup':'mdn',p:a.pct,base:b,tr:'every',on:true,snd:a.snd,pop:a.pop,nm:`清單「${a.wl}」：${nm(k)} ${ch>0?'上漲':'下跌'} ${Math.abs(ch).toFixed(2)}%`},p);hit=true}}}catch(e){}return hit}}
+/* ===== TV-100 第 17 批（2026-12-19） ===== */
+/* 92：游標選單「長按顯示數值工具提示」：觸控裝置長按圖表時，在手指旁邊顯示那根 K 線的開高低收 */
+S.ui=S.ui||{};
+try{$('#lt [data-g="cur"]').addEventListener('click',()=>setTimeout(()=>{const m=$('#tFly');if(m.style.display!=='block'||m.querySelector('[data-lp]'))return;m.insertAdjacentHTML('beforeend',`<div style="height:1px;background:var(--ln);margin:4px 0"></div><button class="mi" data-lp="1"><span class="lpck${S.ui.lpTip?' on':''}"></span><span>長按顯示數值工具提示</span></button>`)},0))}catch(e){}
+$('#tFly').addEventListener('click',e=>{const b=e.target.closest('[data-lp]');if(!b)return;e.stopPropagation();S.ui.lpTip=!S.ui.lpTip;save();b.querySelector('.lpck').classList.toggle('on',!!S.ui.lpTip);toast(S.ui.lpTip?'已開啟：長按圖表顯示數值':'已關閉長按顯示數值')},true);
+const lpTouch=()=>matchMedia('(pointer:coarse)').matches;
+function lpSub(r){if(r._lp)return;r._lp=1;r.chart.subscribeCrosshairMove(q=>{let d=$('#lpTip');if(!S.ui.lpTip||!lpTouch()||!q||!q.point||!q.time){if(d)d.style.display='none';return}
+ const b=q.seriesData&&q.seriesData.get(r.cs);if(!b||b.open==null){if(d)d.style.display='none';return}
+ if(!d){d=document.createElement('div');d.id='lpTip';document.body.appendChild(d)}const k=S.panes[r.i].sym,f=x=>fmtK(k,x),ch=b.close-b.open,cl=ch>=0?'var(--up)':'var(--dn)';
+ d.innerHTML=`<div><i>開</i><b>${f(b.open)}</b></div><div><i>高</i><b>${f(b.high)}</b></div><div><i>低</i><b>${f(b.low)}</b></div><div><i>收</i><b style="color:${cl}">${f(b.close)}</b></div>`;
+ const bb=r.cv.getBoundingClientRect();let x=bb.left+q.point.x+16,y=bb.top+q.point.y-90;if(x+130>innerWidth)x=bb.left+q.point.x-146;if(y<bb.top)y=bb.top+4;d.style.left=x+'px';d.style.top=y+'px';d.style.display='block'})}
+setInterval(()=>{try{R.forEach(lpSub)}catch(e){}},2000);
 window.__tsuT={alPrice:(k,p)=>alPrice(k,p),wlAlert:()=>wlAlert()};
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(()=>{if(!document.hidden)pollAll()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollAll()})}
