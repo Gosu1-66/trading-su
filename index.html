@@ -3759,7 +3759,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797611578';
+const BUILD='1797611714';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4992,6 +4992,7 @@ function symMenu(r,e,x,y){const k=S.panes[r.i].sym,p=r.cs.coordinateToPrice(y);i
   {ck:false,t:`複製價格 ${f}`,f:()=>{try{navigator.clipboard.writeText(f.replace(/,/g,''));toast('已複製 '+f)}catch(x){}}},{ck:false,t:'貼上',k:'Ctrl + V',f:()=>document.dispatchEvent(new KeyboardEvent('keydown',{key:'v',ctrlKey:true}))},'-',
   {ck:false,t:'表格視圖',f:()=>{try{tblView()}catch(x){}}},'-',
   {i:mi('wl'),t:inW?`${n}已在觀察清單`:`新增${n}到觀察清單`,dis:inW,f:()=>{try{const L=S.wls[S.wl]||S.watch;if(!L.includes(k))L.push(k);save();renderLists();toast('已加入觀察清單')}catch(x){}}},'-',
+  {ck:false,t:'指標',sub:(S.inds||[]).map((d,j)=>({ck:false,t:(IND[d.t]?.l||d.t)+(d.hid?'（已隱藏）':''),f:()=>{try{openIS(j)}catch(x){}}})).concat([{ck:false,t:'＋ 增加指標…',f:()=>$('#bInd').click()}])},{ck:false,t:`固定至刻度（目前在${PS()==='left'?'左側':'右側'}）`,sub:[{ck:PS()==='right',t:'右側刻度',f:()=>{CF().sc.side='right';applyCf();save()}},{ck:PS()==='left',t:'左側刻度',f:()=>{CF().sc.side='left';applyCf();save()}}]},
   {ck:!!S.panes[r.i].hidS,t:S.panes[r.i].hidS?'顯示':'隱藏',f:()=>{const ps=S.panes[r.i];ps.hidS=!ps.hidS;save();hidSApply(r)}},{ck:false,t:`為${n}增加文字筆記`,k:'Alt + N',f:()=>quickNote(r)},'-',
   {i:mi('gear'),t:'設定…',f:()=>openSet()}])}
 Object.assign(MIC,{cmp:'<circle cx="14" cy="14" r="8"/><path d="M14 10v8M10 14h8"/>',sec:'<path d="M6 9h16M6 19h16M6 14h4M12 14h4M18 14h4"/>',add:'<path d="M14 7v14M7 14h14"/>'});
