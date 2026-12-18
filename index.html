@@ -754,8 +754,8 @@ body.side #bpBar{display:none}
 #lpTip{position:fixed;z-index:60;display:none;background:var(--pn);border:1px solid var(--ln);border-radius:6px;padding:6px 10px;font-size:12px;min-width:110px;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none}#lpTip div{display:flex;justify-content:space-between;gap:12px;line-height:18px}#lpTip i{font-style:normal;color:var(--mu)}#lpTip b{font-weight:500;color:var(--tx)}
 </style>
 <style id="tv100b19">
-.l1 .lmo{border:0;background:transparent;color:var(--tx);font-size:15px;line-height:1;padding:0 5px;margin-left:2px;border-radius:4px;cursor:pointer;opacity:0;letter-spacing:1px}
-.lg:hover .l1 .lmo{opacity:1}.l1 .lmo:hover{background:var(--hv)}
+.l1 .lmo{border:0;background:transparent;color:var(--tx);font-size:15px;line-height:1;padding:1px 5px;margin-left:2px;border-radius:4px;cursor:pointer;display:none;pointer-events:auto;letter-spacing:1px;flex:none}
+.l1:hover .lmo{display:inline-block}.l1 .lmo:hover{background:var(--hv)}
 @media(max-width:900px){.l1 .lmo{display:none}}
 </style>
 </head>
@@ -3759,7 +3759,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797611500';
+const BUILD='1797611578';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
