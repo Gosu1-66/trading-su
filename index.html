@@ -3759,7 +3759,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797611052';
+const BUILD='1797611163';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -5197,8 +5197,8 @@ function sBrkDraw(r){if(!S.ui.sBrk)return;const B=TFS[S.panes[r.i].tf];if(!(B<86
  c.save();c.strokeStyle='rgba(41,98,255,.55)';c.setLineDash([4,4]);c.lineWidth=1;for(let i=i0;i<=i1;i++){if(Math.floor(d[i].time/86400)!==Math.floor(d[i-1].time/86400)){const x=xOf(r,d[i].time);if(x==null)continue;const xx=Math.round(x-bs/2)+.5;c.beginPath();c.moveTo(xx,0);c.lineTo(xx,H);c.stroke()}}c.restore()}
 {const _od2=ovDraw;ovDraw=function(r){_od2.apply(this,arguments);try{sBrkDraw(r)}catch(e){}}}
 /* 99：圖例商品列滑鼠移上去出現「⋯」，點了打開商品選單（照 TV） */
-document.addEventListener('click',e=>{const b=e.target.closest('.lmo');if(!b)return;e.stopPropagation();const r=R.find(z=>z.el&&z.el.contains(b))||R[S.active];const last=r.data[r.data.length-1];const y=last?r.cs.priceToCoordinate(last.close):10;try{symMenu(r,{clientX:e.clientX,clientY:e.clientY+12,preventDefault(){}},0,y??10)}catch(x){}},true);
-{const _lg=legend;legend=function(r){const x=_lg.apply(this,arguments);try{const l1=r.lg&&r.lg.querySelector('.l1');if(l1&&!l1.querySelector('.lmo')){const fl=l1.querySelector('.lfl');const bt=document.createElement('button');bt.className='lmo';bt.title='更多';bt.textContent='⋯';(fl||l1.lastElementChild||l1).insertAdjacentElement(fl?'afterend':'beforeend',bt)}}catch(e){}return x}}
+document.addEventListener('click',e=>{const b=e.target.closest('.lmo');if(!b)return;e.stopPropagation();const r=R.find(z=>z.lgEl&&z.lgEl.contains(b))||R[S.active];const last=r.data[r.data.length-1];const y=last?r.cs.priceToCoordinate(last.close):10;try{symMenu(r,{clientX:e.clientX,clientY:e.clientY+12,preventDefault(){}},0,y??10)}catch(x){}},true);
+{const _lg=legend;legend=function(r){const x=_lg.apply(this,arguments);try{const l1=r.lgEl&&r.lgEl.querySelector('.l1');if(l1&&!l1.querySelector('.lmo')){const fl=l1.querySelector('.lfl');const bt=document.createElement('button');bt.className='lmo';bt.title='更多';bt.textContent='⋯';(fl||l1.lastElementChild||l1).insertAdjacentElement(fl?'afterend':'beforeend',bt)}}catch(e){}return x}}
 window.__tsuT={alPrice:(k,p)=>alPrice(k,p),wlAlert:()=>wlAlert()};
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(()=>{if(!document.hidden)pollAll()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollAll()})}
