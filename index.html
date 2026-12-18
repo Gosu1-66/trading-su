@@ -722,6 +722,17 @@ body.bp #bpw{display:block}
 .tblv{width:100%;border-collapse:collapse;font-size:12px}.tblv th{position:sticky;top:40px;background:var(--pn);color:var(--mu);font-weight:400;text-align:right;padding:6px 10px;border-bottom:1px solid var(--ln)}
 .tblv td{text-align:right;padding:4px 10px;border-bottom:1px solid var(--ln);white-space:nowrap}.tblv th:first-child,.tblv td:first-child{text-align:left}.tblv td.up{color:var(--up)}.tblv td.dn{color:var(--dn)}
 </style>
+<style id="tv100b10">
+/* TV-100 第10批：底部分頁獨立一列（電腦版） */
+#bpBar{display:none}
+@media(min-width:901px){
+#center{grid-template-rows:minmax(0,1fr) 38px 34px auto!important}#center>#grid{grid-row:1!important}#center>#bot{grid-row:2!important}#center>#bpBar{grid-row:3}#center>#bpw{grid-row:4!important}
+#bpBar{display:flex;align-items:center;padding:0 8px;background:var(--pn);border-top:1px solid var(--ln);min-width:0;overflow:hidden}
+#bpBar #bpTabs{flex:1;margin-left:0;border-left:0;padding-left:0;height:100%;align-items:center}
+#bpBar #bpTabs .tb{height:26px;padding:0 8px}#bpBar #bpX{margin-left:auto}
+body.side #bpBar{display:none}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2775,19 +2786,20 @@ function openAlert(k,p){k=k||S.panes[S.active].sym;const cur=T[k]?.p||0;$('#alSy
 function alOpUI(){const o=$('#alOp').value;$('#alV2').style.display=['enter','exit','in','out'].includes(o)?'':'none';$('#alV').placeholder=o==='mup'||o==='mdn'?'百分比，例如 5':'數值'}
 $('#alOp').onchange=alOpUI;
 $('#alGo').onclick=()=>{const k=$('#alSym').dataset.k,src=$('#alSrc').value,op=$('#alOp').value,v=+$('#alV').value,v2=+$('#alV2').value;if(!isFinite(v)){toast('請輸入數值');return}
- const a={id:Date.now()+''+Math.random(),k,p:v,v2,op,src,tf:S.panes[S.active].tf,tr:$('#alTr').value,exp:Date.parse($('#alX').value)||0,nm:$('#alN').value.trim(),msg:$('#alM').value.trim(),snd:$('#alS').checked,sk:$('#alSnd').value,sd:+$('#alDur').value,pop:$('#alP').checked,on:true,base:T[k]?.p,dir:v>=(T[k]?.p||0)?'up':'dn',t0:Date.now()};
+ const a={id:Date.now()+''+Math.random(),k,p:v,v2,op,src,tf:S.panes[S.active].tf,tr:$('#alTr').value,iid:alIid(src),exp:Date.parse($('#alX').value)||0,nm:$('#alN').value.trim(),msg:$('#alM').value.trim(),snd:$('#alS').checked,sk:$('#alSnd').value,sd:+$('#alDur').value,pop:$('#alP').checked,on:true,base:T[k]?.p,dir:v>=(T[k]?.p||0)?'up':'dn',t0:Date.now()};
  S.alerts.push(a);save();$('#mAl').classList.remove('on');renderAlerts();redrawSym(k);alFeed(a);toast('已建立快訊：'+alDesc(a))};
-function alDesc(a){if(!a.op)return `${nm(a.k)} ${a.dir==='up'?'漲到':'跌到'} ${fmt(a.p)}`;const s=a.src==='price'?'價格':(()=>{const[j,i]=a.src.split(':').map(Number);return IND[S.inds[j]?.t]?.l||'指標'})();return `${nm(a.k)} ${s} ${AOP.find(x=>x[0]===a.op)[1]} ${a.op==='mup'||a.op==='mdn'?a.p+'%':fmt(a.p)}${a.v2?'~'+fmt(a.v2):''}${a.src!=='price'?'（'+tfLab(a.tf)+'）':''}`}
+function alDesc(a){if(!a.op)return `${nm(a.k)} ${a.dir==='up'?'漲到':'跌到'} ${fmt(a.p)}`;const s=a.src==='price'?'價格':(()=>{const[j0]=a.src.split(':').map(Number),j=alJ(a,j0);return IND[S.inds[j]?.t]?.l||'指標'})();return `${nm(a.k)} ${s} ${AOP.find(x=>x[0]===a.op)[1]} ${a.op==='mup'||a.op==='mdn'?a.p+'%':fmt(a.p)}${a.v2?'~'+fmt(a.v2):''}${a.src!=='price'?'（'+tfLab(a.tf)+'）':''}`}
 const AFEED={};
-function alFeed(a){if(!a.op||a.src==='price')return;const key=a.k+'|'+a.tf;if(AFEED[key])return;const f=AFEED[key]={d:[]};kl(a.k,a.tf,500).then(d=>{f.d=d}).catch(()=>{});f.un=subK(a.k,a.tf,b=>{const L=f.d[f.d.length-1];if(!L||b.time<L.time)return;if(b.time>L.time){f.d.push(b);f.closed=L}else f.d[f.d.length-1]=b;clearTimeout(f.tm);f.tm=setTimeout(()=>alEval(key),300)})}
-function alVal(a,d){if(a.src==='price')return d.map(b=>b.close);const[j,i]=a.src.split(':').map(Number),x=S.inds[j];if(!x||!IND[x.t]?.f)return null;const o={t:d.map(b=>b.time),o:d.map(b=>b.open),h:d.map(b=>b.high),l:d.map(b=>b.low),c:d.map(b=>b.close),v:d.map(b=>b.volume||0)};return IND[x.t].f(o,x.p)[i]}
+function alFeed(a){if(!a.op||(a.src==='price'&&a.tr!=='close'))return;const key=a.k+'|'+a.tf;if(AFEED[key])return;const f=AFEED[key]={d:[]};kl(a.k,a.tf,500).then(d=>{f.d=d}).catch(()=>{});f.un=subK(a.k,a.tf,b=>{const L=f.d[f.d.length-1];if(!L||b.time<L.time)return;if(b.time>L.time){f.d.push(b);f.closed=L}else f.d[f.d.length-1]=b;clearTimeout(f.tm);f.tm=setTimeout(()=>alEval(key),300)})}
+function alJ(a,j0){if(a.iid){const j=S.inds.findIndex(d=>d.id===a.iid);return j}return j0}
+function alVal(a,d){if(a.src==='price')return d.map(b=>b.close);const[j0,i]=a.src.split(':').map(Number),j=alJ(a,j0),x=S.inds[j];if(!x||!IND[x.t]?.f)return null;const o={t:d.map(b=>b.time),o:d.map(b=>b.open),h:d.map(b=>b.high),l:d.map(b=>b.low),c:d.map(b=>b.close),v:d.map(b=>b.volume||0)};return IND[x.t].f(o,x.p)[i]}
 function alHit(a,prev,cur){const v=a.p,v2=a.v2,lo=Math.min(v,v2),hi=Math.max(v,v2);switch(a.op){case 'cross':return(prev<v&&cur>=v)||(prev>v&&cur<=v);case 'up':return prev<v&&cur>=v;case 'dn':return prev>v&&cur<=v;case 'gt':return cur>v;case 'lt':return cur<v;
  case 'enter':return(prev<lo||prev>hi)&&cur>=lo&&cur<=hi;case 'exit':return prev>=lo&&prev<=hi&&(cur<lo||cur>hi);case 'in':return cur>=lo&&cur<=hi;case 'out':return cur<lo||cur>hi;case 'mup':return a.base&&(cur/a.base-1)*100>=v;case 'mdn':return a.base&&(1-cur/a.base)*100>=v}return false}
-function alEval(key){const f=AFEED[key];if(!f||f.d.length<3)return;for(const a of S.alerts){if(!a.on||!a.op||a.k+'|'+a.tf!==key||a.src==='price')continue;const s=alVal(a,f.d);if(!s)continue;const n=s.length,cur=s[n-1],prev=s[n-2];if(cur==null||prev==null)continue;const bt=f.d[n-1].time;
+function alEval(key){const f=AFEED[key];if(!f||f.d.length<3)return;for(const a of S.alerts){if(!a.on||!a.op||a.k+'|'+a.tf!==key||(a.src==='price'&&a.tr!=='close'))continue;const s=alVal(a,f.d);if(!s)continue;const n=s.length,cur=s[n-1],prev=s[n-2];if(cur==null||prev==null)continue;const bt=f.d[n-1].time;
   if(a.tr==='close'){const cs=s[n-2],ps=s[n-3];if(f.lastClose===f.d[n-2].time||cs==null||ps==null)continue;if(alHit(a,ps,cs)){a.lb=bt;alFire(a,f.d[n-2].close)}f.lastClose=f.d[n-2].time;continue}
   if(a.tr==='bar'&&a.lb===bt)continue;if(alHit(a,prev,cur)){a.lb=bt;alFire(a,f.d[n-1].close)}}}
 function alFire(a,p){if(a.tr==='every'){const nw=Date.now();if(a._lf&&nw-a._lf<60000)return;a._lf=nw}const _sticky=CF().al&&!CF().al.hide;const m=(a.nm?a.nm+'：':'')+alDesc(a)+`（現價 ${fmt(p)}）`+(a.msg?'\n'+a.msg:'');if(a.tr==='once'||!a.tr)a.on=false;if(a.pop!==false){if(_sticky){const d=document.createElement('div');d.className='alStick';d.innerHTML='<b>🔔 快訊</b><span></span><button title="關閉">✕</button>';d.querySelector('span').textContent=m;d.querySelector('button').onclick=()=>d.remove();(document.getElementById('alStk')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'alStk'}))).appendChild(d)}else toast(m)}if(a.snd!==false)beep(a.sk||'alarm',a.sd??15,m);S.log.unshift({t:Date.now(),m});S.log=S.log.slice(0,100);try{if(window.Notification&&Notification.permission==='granted')new Notification('Trading SU 快訊',{body:m})}catch(e){}save();renderAlerts();redrawSym(a.k)}
-function alPrice(k,p){let hit=false;const now=Date.now();for(const a of S.alerts){if(!a.on||a.k!==k||(a.op&&a.src!=='price'))continue;if(a.exp&&now>a.exp+864e5){a.on=false;continue}
+function alPrice(k,p){let hit=false;const now=Date.now();for(const a of S.alerts){if(!a.on||a.k!==k||(a.op&&(a.src!=='price'||a.tr==='close')))continue;if(a.exp&&now>a.exp+864e5){a.on=false;continue}
   if(!a.op){if(a.dir==='up'?p>=a.p:p<=a.p){alFire(a,p);hit=true}continue}
   const prev=a.lp??a.base??p;a.lp=p;if(a.tr==='bar'&&a.lb&&now-a.lb<TFS[a.tf]*1000)continue;if(alHit(a,prev,p)){a.lb=now;alFire(a,p);hit=true}}return hit}
 
@@ -3718,7 +3730,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797592742';
+const BUILD='1797593684';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -5019,6 +5031,12 @@ function tblView(){if(!$('#bp-tbl')){const v=document.createElement('div');v.cla
  try{if(rp&&S.panes[r.i].sym===rp.sym&&r.data.length&&!r.rp){let i=-1;for(let k=0;k<r.data.length;k++){if(r.data[k].time<=rp.t)i=k;else break}if(i>=20){startRp(r,i);r.rp.sp=rp.sp;if(rp.play)playRp(r)}}}catch(e){}return x}}
 /* 52：精確度也套用到指標在價格坐標上的標籤 */
 {const _si=setupInd;setupInd=function(r){_si.apply(this,arguments);try{for(const x of r.is||[]){const p=indPrec(x.d);if(p==null||x.d.t==='VOL')continue;for(const s of x.s||[])s.applyOptions({priceFormat:{type:'price',precision:p,minMove:10**-p}})}}catch(e){}}}
+/* ===== TV-100 第 10 批（2026-12-18） ===== */
+/* 51：指標快訊用指標的 id 對應（舊快訊補上） */
+function alIid(src){if(!src||src==='price')return undefined;const j=+String(src).split(':')[0],d=S.inds[j];if(!d)return undefined;if(!d.id)d.id='i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);return d.id}
+try{let ch=0;for(const a of S.alerts||[]){if(a.op&&a.src&&a.src!=='price'&&!a.iid){const id=alIid(a.src);if(id){a.iid=id;ch=1}}}if(ch)save()}catch(e){}
+/* 54：底部「選股器／熱力圖／Pine 編輯器／策略測試」照 TV 放在日期範圍列下面的獨立一列，面板內容在它下面 */
+{const c=$('#center'),bot=$('#bot'),bw=$('#bpw'),tb=$('#bpTabs');if(c&&bot&&bw&&tb&&!$('#bpBar')){const bar=document.createElement('div');bar.id='bpBar';bot.insertAdjacentElement('afterend',bar);bar.appendChild(tb);bar.insertAdjacentElement('afterend',bw)}}
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(()=>{if(!document.hidden)pollAll()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollAll()})}
 
