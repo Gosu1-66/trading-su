@@ -3759,7 +3759,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797611714';
+const BUILD='1797611879';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4055,6 +4055,8 @@ function tvMenuAt(x,y,items){tvMenu({getBoundingClientRect:()=>({left:x,right:x,
   tvMenuEl.querySelectorAll('.tmI').forEach(b=>{const it=it2[+b.dataset.i];if(!it)return;if(it.i==='__ck'){b.querySelector('svg')?.remove();b.insertAdjacentHTML('afterbegin',MCK)}if(it.ck===false&&!it.i){b.querySelector('.tmN')||b.insertAdjacentHTML('afterbegin','<i class="tmN"></i>')}if(it.dis)b.classList.add('dis');if(it.sub){b.insertAdjacentHTML('beforeend','<em class="tmArr">›</em>');b.onmouseenter=()=>{const r=b.getBoundingClientRect();tvMenu2.innerHTML=it.sub.map((s,j)=>s==='-'?'<div class="tmS"></div>':`<button class="tmI" data-j="${j}">${s.ck?MCK:'<i class="tmN"></i>'}<span>${s.t}</span>${s.k?`<em>${s.k}</em>`:''}</button>`).join('');tvMenu2.style.display='block';let x=r.right+2;if(x+tvMenu2.offsetWidth>innerWidth-6)x=r.left-tvMenu2.offsetWidth-2;tvMenu2.style.left=x+'px';tvMenu2.style.top=Math.min(r.top-6,innerHeight-tvMenu2.offsetHeight-6)+'px';tvMenu2.onclick=e=>{const q=e.target.closest('[data-j]');if(!q)return;tvMenuHide();it.sub[+q.dataset.j].f()}}}else b.onmouseenter=()=>{tvMenu2.style.display='none'}});
   const oc=tvMenuEl.onclick;tvMenuEl.onclick=e=>{const b=e.target.closest('[data-i]');if(b&&(it2[+b.dataset.i]?.sub||it2[+b.dataset.i]?.dis))return;oc(e)}}}
 {const _h=tvMenuHide;tvMenuHide=function(){_h();tvMenu2.style.display='none'}}
+/* 子選單：按下滑鼠時不要被「點選單外面就關閉」關掉（不然用滑鼠點不到子選單項目） */
+tvMenu2.addEventListener('pointerdown',e=>e.stopPropagation());
 document.addEventListener('pointerdown',e=>{if(tvMenu2.style.display==='block'&&!tvMenu2.contains(e.target)&&!tvMenuEl.contains(e.target))tvMenu2.style.display='none'});
 const MIC={reset:'<path d="M7 9.5A8 8 0 1 1 6 15"/><path d="M6 5v5h5"/>',copy:'<rect x="10" y="10" width="12" height="12" rx="1"/><path d="M7 18H6V6h12v1"/>',paste:'<rect x="7" y="6" width="14" height="17" rx="1"/><path d="M11 6V4h6v2"/>',alert:'<circle cx="14" cy="15" r="7"/><path d="M14 11v4l2.5 2M8 6l-3 3M20 6l3 3"/>',sell:'<path d="M6 10l8 8 8-8"/>',buy:'<path d="M6 18l8-8 8 8"/>',order:'<path d="M8 14h12M14 8v12"/>',lock:'<rect x="8" y="13" width="12" height="9" rx="1"/><path d="M10.5 13v-3a3.5 3.5 0 0 1 7 0v3"/>',table:'<rect x="6" y="7" width="16" height="14"/><path d="M6 12h16M6 16.5h16M11 7v14"/>',tree:'<path d="M7 7h6M10 7v14M10 12h7M10 18h7"/>',tpl:'<rect x="6.5" y="6.5" width="6" height="6" rx="1"/><rect x="15.5" y="6.5" width="6" height="6" rx="1"/><rect x="6.5" y="15.5" width="6" height="6" rx="1"/><path d="M18.5 15v7M15 18.5h7"/>',trash:'<path d="M8 9h12M11 9V7h6v2M9.5 9l1 13h7l1-13"/>',gear:'<path d="M14 8.5l4.8 2.75v5.5L14 19.5l-4.8-2.75v-5.5z"/><circle cx="14" cy="14" r="2.3"/>',eye:'<path d="M4 14s3.5-6 10-6 10 6 10 6-3.5 6-10 6S4 14 4 14z"/><circle cx="14" cy="14" r="2.5"/>',order2:'<path d="M9 9h10M9 14h10M9 19h10"/>'};
 const mi=(k)=>`<g transform="translate(.5 .5)">${MIC[k]}</g>`;
