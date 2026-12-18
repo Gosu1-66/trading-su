@@ -1417,14 +1417,16 @@ const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).tri
 
 /* ---------- 圖表 ---------- */
 const R=[];let mode=null,pend=null;
-const CT=[['bar','美國線'],['candle','K線'],['hollow','空心K線'],['vcandle','成交量K線'],['line','線形圖'],['lmark','帶標記線'],['step','階梯線'],['area','面積圖'],['hlc','HLC區域'],['base','基準線'],['col','柱狀圖'],['hilo','高-低'],['ha','平均K線'],['renko','磚形圖'],['lb','新價線'],['kagi','卡吉圖'],['pnf','點數圖']];
-const XFORM=new Set(['renko','lb','kagi','pnf']);
+const CT=[['bar','美國線'],['candle','K線'],['hollow','空心K線'],['vcandle','成交量K線'],['line','線形圖'],['lmark','帶標記線'],['step','階梯線'],['area','面積圖'],['hlc','HLC區域'],['base','基準線'],['col','柱狀圖'],['hilo','高-低'],['ha','平均K線'],['renko','磚形圖'],['lb','新價線'],['kagi','卡吉圖'],['pnf','點數圖'],['range','範圍圖']];
+const XFORM=new Set(['renko','lb','kagi','pnf','range']);
 const ctOf=r=>S.panes[r.i].ct||'candle';
 const vd=r=>r.rp?r.data.slice(0,r.rp.i+1):r.data;
 function haOf(d){const o=[];for(let i=0;i<d.length;i++){const b=d[i],c=(b.open+b.high+b.low+b.close)/4,op=i?(o[i-1].open+o[i-1].close)/2:(b.open+b.close)/2;o.push({time:b.time,open:op,high:Math.max(b.high,op,c),low:Math.min(b.low,op,c),close:c,volume:b.volume})}return o}
 function boxSz(d){const a=atr({h:d.map(b=>b.high),l:d.map(b=>b.low),c:d.map(b=>b.close)},14);const v=(a[a.length-1]||d[d.length-1].close*.01)*.5;const p=10**Math.floor(Math.log10(v));return Math.max(p,Math.round(v/p)*p)}
 function uniq(o){for(let i=1;i<o.length;i++)if(o[i].time<=o[i-1].time)o[i].time=o[i-1].time+1;return o}
 function renkoOf(d){const bx=boxSz(d),o=[];let last=Math.round(d[0].close/bx)*bx;for(const b of d){while(b.close>=last+bx){o.push({time:b.time,open:last,high:last+bx,low:last,close:last+bx});last+=bx}while(b.close<=last-bx){o.push({time:b.time,open:last,high:last,low:last-bx,close:last-bx});last-=bx}}return uniq(o)}
+function rangeOf(d){const R0=boxSz(d),o=[];let c=null;const step=(t,p)=>{if(!c){c={time:t,open:p,high:p,low:p,close:p};return}for(let g=0;g<5000;g++){if(p>c.high){if(p-c.low>=R0){const tp=c.low+R0;c.high=tp;c.close=tp;o.push(c);c={time:t,open:tp,high:tp,low:tp,close:tp};continue}c.high=p}else if(p<c.low){if(c.high-p>=R0){const bt=c.high-R0;c.low=bt;c.close=bt;o.push(c);c={time:t,open:bt,high:bt,low:bt,close:bt};continue}c.low=p}c.close=p;break}};
+ for(const b of d){const up=b.close>=b.open;for(const p of[b.open,up?b.low:b.high,up?b.high:b.low,b.close])step(b.time,p)}if(c)o.push({...c});return uniq(o)}
 function lbOf(d,n=3){const o=[];for(const b of d){if(!o.length){o.push({time:b.time,open:b.open,close:b.close,high:Math.max(b.open,b.close),low:Math.min(b.open,b.close)});continue}const L=o.slice(-n),hi=Math.max(...L.map(x=>Math.max(x.open,x.close))),lo=Math.min(...L.map(x=>Math.min(x.open,x.close))),p=o[o.length-1],top=Math.max(p.open,p.close),bot=Math.min(p.open,p.close);
  if(b.close>hi){const op=p.close>p.open?p.close:(b.close>top?top:p.close);o.push({time:b.time,open:p.close>p.open?top:top,close:b.close,high:b.close,low:top})}else if(b.close<lo){o.push({time:b.time,open:bot,close:b.close,high:bot,low:b.close})}}return uniq(o)}
 function kagiOf(d){const rv=boxSz(d)*2,o=[{time:d[0].time,value:d[0].close}];let dir=0,ext=d[0].close;for(const b of d){if(dir>=0){if(b.close>ext){ext=b.close;if(dir===0)dir=1;o[o.length-1]={time:b.time,value:ext}}else if(ext-b.close>=rv){dir=-1;ext=b.close;o.push({time:b.time,value:ext})}}else{if(b.close<ext){ext=b.close;o[o.length-1]={time:b.time,value:ext}}else if(b.close-ext>=rv){dir=1;ext=b.close;o.push({time:b.time,value:ext})}}}return uniq(o)}
@@ -1435,7 +1437,7 @@ function toS(r,d){const t=ctOf(r);if(t==='line'||t==='area'||t==='base'||t==='lm
  if(t==='col')return d.map((b,i)=>({time:b.time,value:b.close,color:(i?b.close>=d[i-1].close:b.close>=b.open)?C().u+'aa':C().d+'aa'}));
  if(t==='hilo')return d.map(b=>({time:b.time,open:b.low,high:b.high,low:b.low,close:b.high}));
  if(t==='vcandle'){const vs=d.map(b=>b.volume||0).slice().sort((x,y)=>x-y),pct=v=>{let lo=0,hi=vs.length;while(lo<hi){const m=(lo+hi)>>1;if(vs[m]<v)lo=m+1;else hi=m}return lo/vs.length},k=K();return d.map(b=>{const a=.25+.75*pct(b.volume||0),up=b.close>=b.open,cc=up?C().u:C().d;return{...b,color:al(cc,a),borderColor:cc,wickColor:cc}})}
- if(t==='renko')return renkoOf(d);if(t==='lb')return lbOf(d);if(t==='kagi')return kagiOf(d);if(t==='pnf')return pnfOf(d);if(CF().prevC&&(t==='candle'||t==='hollow'||t==='bar')){const k=K();return d.map((b,i)=>{const up=i?b.close>=d[i-1].close:b.close>=b.open;return{...b,color:up?(t==='hollow'?'rgba(0,0,0,0)':t==='bar'?k.ub:k.u):(t==='bar'?k.db:k.d),borderColor:up?k.ub:k.db,wickColor:up?k.wu:k.wd}})}return d}
+ if(t==='renko')return renkoOf(d);if(t==='range')return rangeOf(d);if(t==='lb')return lbOf(d);if(t==='kagi')return kagiOf(d);if(t==='pnf')return pnfOf(d);if(CF().prevC&&(t==='candle'||t==='hollow'||t==='bar')){const k=K();return d.map((b,i)=>{const up=i?b.close>=d[i-1].close:b.close>=b.open;return{...b,color:up?(t==='hollow'?'rgba(0,0,0,0)':t==='bar'?k.ub:k.u):(t==='bar'?k.db:k.d),borderColor:up?k.ub:k.db,wickColor:up?k.wu:k.wd}})}return d}
 function ptS(r){const d=vd(r),t=ctOf(r),b=d[d.length-1];if(XFORM.has(t)||t==='vcandle'||t==='col')return null;if(t==='line'||t==='area'||t==='base'||t==='lmark'||t==='step'||t==='hlc')return{time:b.time,value:b.close};if(t==='hilo')return{time:b.time,open:b.low,high:b.high,low:b.low,close:b.high};if(t==='ha'){const h=haOf(d.slice(-60));return h[h.length-1]}return b}
 function mkMain(r){
  const k=K(),t=ctOf(r),c=C(),sc0=CF().sc,o={priceScaleId:PS(),lastValueVisible:!!sc0.lastLbl,priceLineVisible:!!sc0.lastLine,priceLineWidth:+sc0.plW||1,priceLineStyle:1,...(sc0.plC?{priceLineColor:sc0.plC}:{}),title:sc0.nameLbl?nm(S.panes[r.i].sym):'',autoscaleInfoProvider:f=>lockAS(r,f)};const A=(T2,x)=>r.chart.addSeries(T2,{...x,...o});
@@ -1833,7 +1835,7 @@ const imgC={},icoC={};function icoImg(k,col){const key=k+col;if(icoC[key])return
 const EMO=['🚀','🔥','💰','📈','📉','⚠️','✅','❌','🎯','💎','🐂','🐻','👀','⭐','❤️','😀','😱','🤔','👍','👎','😂','😎','🤑','😭','😡','🥶','🤯','🙏','💪','👏','🎉','💥','⚡','🌙','☀️','🌊','🧨','💣','🪙','💵','🏦','🏆','📌','📍','🔔','⏰','⛔','🟢','🔴','🟡','⬆️','⬇️','↗️','↘️','🐋','🦈','🐳','🐸','🦍','🍀'];
 /* 工具定義：n 點數（-1 = 連點，雙擊或 Enter 結束；0 = 按住拖曳），g 分組 */
 const TL={
- cross:{n:0,g:'cur',l:'十字線'},dot:{n:0,g:'cur',l:'點'},arrowc:{n:0,g:'cur',l:'箭頭'},erase:{n:0,g:'cur',l:'橡皮擦'},
+ cross:{n:0,g:'cur',l:'十字線'},hcur:{n:0,g:'cur',l:'水平游標'},vcur:{n:0,g:'cur',l:'垂直游標'},dot:{n:0,g:'cur',l:'點點'},arrowc:{n:0,g:'cur',l:'箭頭'},erase:{n:0,g:'cur',l:'清除'},
  t:{n:2,g:'trend',l:'趨勢線',ln:1,sec:'線'},ray:{n:2,g:'trend',l:'射線',ln:1},info:{n:2,g:'trend',l:'資訊線',ln:1},ext:{n:2,g:'trend',l:'延長線',ln:1},angle:{n:2,g:'trend',l:'趨勢角度',ln:1},
  h:{n:1,g:'trend',l:'水平線'},hr:{n:1,g:'trend',l:'水平射線'},v:{n:1,g:'trend',l:'垂直線'},crossl:{n:1,g:'trend',l:'十字線'},
  ch:{n:3,g:'trend',l:'平行通道',sec:'通道'},reg:{n:2,g:'trend',l:'迴歸趨勢'},flat:{n:3,g:'trend',l:'平頂/平底'},disj:{n:3,g:'trend',l:'不相交通道'},
@@ -1889,7 +1891,7 @@ async function finishD(r){if(!pend)return;const k=S.panes[r.i].sym,m=pend.k,T2=T
 function setMode(m){if(m&&TL[m]&&TL[m].g==='cur'){curC=m;S.cur=m;applyCursor();m=m==='erase'?'erase':null}
  mode=m;pend=null;if(m&&TL[m])S.tg[TL[m].g]=m;toolUI();
  hint(m==='rp'?'點圖表選擇重播的起點':m==='erase'?'橡皮擦：點一下要刪掉的畫線':m==='a'?'點圖表設定快訊價格':m?`${TL[m].l}：${TL[m].n===0?'按住拖曳來畫':'點第 1 個點'}`:'');rpUI();R.forEach(sched)}
-function applyCursor(){const c=S.cur||'cross';R.forEach(r=>{try{const vis=c==='cross';r.chart.applyOptions({crosshair:{vertLine:{visible:vis},horzLine:{visible:vis,labelVisible:true}}})}catch(e){}r.cv.style.cursor=c==='arrowc'?'default':c==='dot'?'none':c==='erase'?'cell':'crosshair'})}
+function applyCursor(){const c=S.cur||'cross';R.forEach(r=>{try{const vv=c==='cross'||c==='vcur',hv=c==='cross'||c==='hcur';r.chart.applyOptions({crosshair:{vertLine:{visible:vv,labelVisible:true},horzLine:{visible:hv,labelVisible:true}}})}catch(e){}r.cv.style.cursor=c==='arrowc'?'default':c==='dot'?'none':c==='erase'?'cell':'crosshair'})}
 function toolUI(){$$('#lt [data-g]').forEach(b=>{const g=b.dataset.g,cur=g==='cur'?(S.cur||'cross'):(S.tg[g]&&TL[S.tg[g]]?.g===g?S.tg[g]:Object.keys(TL).find(k=>TL[k].g===g));b.classList.toggle('on',g==='cur'?(!mode||mode==='erase'):!!mode&&TL[mode]?.g===g);b.title=g==='icon'?'圖示':(TL[cur]?.l||'');if(b.dataset.cur!==cur){const sv=b.querySelector('svg');if(sv&&typeof tIco==='function'){const t=document.createElement('span');t.innerHTML=g==='icon'?'<svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor"><g transform="translate(.5 .5)"><circle cx="14" cy="14" r="9"/><path d="M10 16c1 2 2.4 3 4 3s3-1 4-3"/><circle cx="11" cy="12" r=".8" fill="currentColor"/><circle cx="17" cy="12" r=".8" fill="currentColor"/></g></svg>':tIco(cur);const n=t.firstElementChild;if(n){n.classList.add('i');sv.replaceWith(n)}}}b.dataset.cur=cur});
  $$('#lt [data-m]').forEach(b=>b.classList.toggle('on',mode===b.dataset.m));$('#bMag').classList.toggle('on',!!S.mag);$('#bKeep').classList.toggle('on',!!S.keep);$('#bLock').classList.toggle('on',!!S.lockD);$('#bEye').classList.toggle('on',!!(S.hide||S.hideI||S.hideP))}
 
@@ -3428,7 +3430,7 @@ $('#mMenu').onclick=e=>{const t=e.target.closest('[data-tf2]');if(t){mMenuX();se
 const SV=(d,vb=24)=>`<svg viewBox="0 0 ${vb} ${vb}" width="${vb}" height="${vb}" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter"><g transform="translate(.5 .5)">${d}</g></svg>`;
 const IC={
  trend:'<path d="M5 19L19 5"/><circle cx="5" cy="19" r="1.6"/><circle cx="19" cy="5" r="1.6"/>',ray:'<path d="M5 19L21 3"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="12" r="1.6"/>',
- hline:'<path d="M3 12h18"/><circle cx="12" cy="12" r="1.6"/>',hray:'<path d="M8 12h14"/><circle cx="8" cy="12" r="1.6"/>',vline:'<path d="M12 3v18"/><circle cx="12" cy="12" r="1.6"/>',cross:'<path d="M3 12h18M12 3v18"/>',
+ hline:'<path d="M3 12h18"/><circle cx="12" cy="12" r="1.6"/>',hray:'<path d="M8 12h14"/><circle cx="8" cy="12" r="1.6"/>',vline:'<path d="M12 3v18"/><circle cx="12" cy="12" r="1.6"/>',cross:'<path d="M3 12h18M12 3v18"/>',hcur:'<path d="M3 12h18"/><path d="M12 9v6" stroke-width=".8"/>',vcur:'<path d="M12 3v18"/><path d="M9 12h6" stroke-width=".8"/>',
  chan:'<path d="M3 15L15 3M9 21L21 9"/><circle cx="3" cy="15" r="1.4"/><circle cx="15" cy="3" r="1.4"/>',fork:'<path d="M4 20L12 8M12 8l8-3M12 8l8 6M12 8v12"/>',
  fib:'<path d="M3 5h18M3 9.5h18M3 14h18M3 19h18"/><circle cx="5" cy="19" r="1.4"/><circle cx="19" cy="5" r="1.4"/>',fan:'<path d="M4 20L20 4M4 20l16-8M4 20l16 0M4 20L12 4"/>',
  circ:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>',spiral:'<path d="M12 12a2 2 0 1 1 2 2 4 4 0 1 1-4-4 6 6 0 1 1-6 6"/>',gann:'<path d="M4 4h16v16H4zM4 20L20 4M4 12h16M12 4v16"/>',
@@ -3458,7 +3460,7 @@ const ICK={atxt:'text',sticker:'emoji',icon:'up',img:'camera',t:'trend',ray:'ray
  xabcd:'pat',cypher:'pat',hs:'hs',abcd:'pat',tri:'pat',td:'pat',ew5:'wave',ewc:'wave',ewt:'wave',eww:'wave',ewz:'wave',cyc:'cyc',tcyc:'cyc',sine:'sine',
  long:'long',short:'short',pfc:'arrow',barsp:'ghost',ghost:'ghost',sector:'fan',avwap:'vprof',fvp:'vprof',avp:'vprof',meas:'range',drange:'drange',dprange:'meas',
  brush:'brush',hl:'hl',arrowm:'arrow',arrow:'arrow',aup:'up',adn:'dn',rect:'rect',rrect:'rrect',path:'path',circle:'circle',ellipse:'ellipse',poly:'path',triangle:'tri',arc:'arc',curve:'curve',dcurve:'curve',
- txt:'text',note:'note',pnote:'note',pin:'pin',table:'table',callout:'callout',comment:'callout',plabel:'label',sign:'sign',flag:'flag',emoji:'emoji',a:'bell',cross:'cross',dot:'dot',arrowc:'pointer',erase:'erase'};
+ txt:'text',note:'note',pnote:'note',pin:'pin',table:'table',callout:'callout',comment:'callout',plabel:'label',sign:'sign',flag:'flag',emoji:'emoji',a:'bell',cross:'cross',hcur:'hcur',vcur:'vcur',dot:'dot',arrowc:'pointer',erase:'erase'};
 const ico=k=>SV(IC[k]||IC.trend);
 /* 繪圖面板：清單式（圖示＋名稱＋收藏星號），像 TV */
 S.favT=S.favT||['t','h','hr','v','ext','fib','rect','long','short','txt'];let dTab='fav';
@@ -3475,7 +3477,7 @@ $('#mMenu').addEventListener('click',e=>{if(e.target.id==='dshX'||e.target.id===
  const dk=e.target.closest('[data-dk]');if(dk){mMenuX();setMode(dk.dataset.dk);return}
  const m2=e.target.closest('[data-mm2]');if(m2){mMenuX();({mag:()=>magPickAt(e,m2),lock:()=>$('#bLock').click(),hide:()=>$('#bEye').click(),clr:()=>$('#bClr').click()}[m2.dataset.mm2])()}},true);
 /* 更多（清單式） */
-const CTL=[['candle','candle','K 線'],['hollow','hollow','空心 K 線'],['ha','ha','平均 K 線'],['bar','bar','美國線'],['col','bar','柱狀'],['line','line','折線'],['step','line','階梯線'],['hlc','line','收盤線 HLC'],['area','area','面積'],['base','base','基準線'],['hilo','hl','高-低線'],['renko','renko','磚形圖']];
+const CTL=[['candle','candle','K 線'],['hollow','hollow','空心 K 線'],['ha','ha','平均 K 線'],['bar','bar','美國線'],['col','bar','柱狀'],['line','line','折線'],['step','line','階梯線'],['hlc','line','收盤線 HLC'],['area','area','面積'],['base','base','基準線'],['hilo','hl','高-低線'],['renko','renko','磚形圖'],['range','renko','範圍圖']];
 const lr=(v,i,n,x='')=>`<button class="lrow" data-mm="${v}">${ico(i)}<span>${n}</span>${x}</button>`;
 function moreSheet(){const ct=S.panes[S.active].ct||'candle',sm=+CF().sc.mode||0;
  mMenu(`<div class="lsh"><div class="lttl">更多<button id="mshX" aria-label="關閉">${SV('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div><div class="lbody">
@@ -3630,7 +3632,7 @@ brush:'<path d="M19 4c-3 2-6 5-8 9"/><path d="M11 13c-2-1-4 0-4.5 2S5 19 4 19.5c
 plabel:'<path d="M4 7h12l4 5-4 5H4z"/><circle cx="15" cy="12" r="1.2"/>',
 dprange:'<rect x="4" y="4" width="16" height="16"/><path d="M12 7v10M9.5 9.5L12 7l2.5 2.5M7 12h10M14.5 9.5L17 12l-2.5 2.5"/>',
 arrowc:'<path d="M8 4.5v14l3.6-3.6 2.7 5.6 2-1-2.7-5.5H18.5z"/>',
-cross:'<path d="M12 3v18M3 12h18"/>',dot:'<circle cx="12" cy="12" r="2.4" fill="currentColor"/>',
+cross:'<path d="M12 3v18M3 12h18"/>',hcur:'<path d="M3 12h18"/><path d="M12 9v6" stroke-width=".8"/>',vcur:'<path d="M12 3v18"/><path d="M9 12h6" stroke-width=".8"/>',dot:'<circle cx="12" cy="12" r="2.4" fill="currentColor"/>',
 erase:'<path d="M4 15l9-9 7 7-6 6H8z"/><path d="M9.5 9.5l7 7M8 19h12"/>',
 ray:'<path d="M5 19L20 4"/><path d="M14.5 4H20v5.5"/><circle cx="5" cy="19" r="1.6"/>',
 info:'<path d="M4 20L14 10"/><circle cx="4" cy="20" r="1.6"/><circle cx="14" cy="10" r="1.6"/><rect x="14" y="3" width="7" height="5" rx="1"/>',
@@ -3744,7 +3746,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797594780';
+const BUILD='1797594990';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4100,8 +4102,8 @@ tfMenu=function(btn){
 document.addEventListener('mousedown',e=>{const m=$('#tfMenu');if(m&&m.style.display==='block'&&!e.target.closest('#tfMenu')&&!e.target.closest('#bTf'))m.style.display='none'},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=$('#tfMenu');if(m)m.style.display='none'}});
 /* ---------- 圖表類型選單：照 TV（分組分隔線、圖示、選取白底、星號） ---------- */
-const CTI={bar:'<path d="M9 5v17M9 8H6M9 18h3M19 6v16M19 10h-3M19 19h3"/>',candle:'<path d="M9 5v3M9 19v3M19 7v3M19 18v3"/><rect x="7" y="8" width="4" height="11" fill="currentColor"/><rect x="17" y="10" width="4" height="8"/>',hollow:'<path d="M9 5v3M9 19v3M19 7v3M19 18v3"/><rect x="7" y="8" width="4" height="11"/><rect x="17" y="10" width="4" height="8"/>',vcandle:'<path d="M8 6v3M8 19v3M19 6v3M19 19v3"/><rect x="5" y="9" width="6" height="10"/><rect x="17" y="9" width="4" height="10"/>',line:'<path d="M4 19l6-7 5 4 9-10"/>',lmark:'<path d="M4 19l6-7 5 4 9-10"/><circle cx="10" cy="12" r="1.5" fill="currentColor"/><circle cx="15" cy="16" r="1.5" fill="currentColor"/>',step:'<path d="M4 20h5v-6h5v4h5V8h5"/>',area:'<path d="M4 19l6-7 5 4 9-10"/><path d="M4 19l6-7 5 4 9-10V23H4z" fill="currentColor" opacity=".25" stroke="none"/>',hlc:'<path d="M4 12l6-4 5 3 9-6M4 20l6-4 5 3 9-6"/>',base:'<path d="M4 14h20" stroke-dasharray="2 2"/><path d="M4 18l5-6 5 3 5-9 5 4"/>',col:'<path d="M7 22V12M12 22V8M17 22v-6M22 22V10"/>',hilo:'<rect x="6" y="8" width="4" height="10"/><rect x="17" y="6" width="4" height="12"/>',ha:'<path d="M9 5v3M9 19v3M19 7v3M19 18v3"/><rect x="7" y="8" width="4" height="11" fill="currentColor"/><rect x="17" y="10" width="4" height="8" fill="currentColor"/>',renko:'<rect x="5" y="16" width="5" height="5"/><rect x="11" y="11" width="5" height="5"/><rect x="17" y="6" width="5" height="5"/>',lb:'<rect x="5" y="14" width="5" height="8"/><rect x="11" y="9" width="5" height="7"/><rect x="17" y="5" width="5" height="6"/>',kagi:'<path d="M6 22V10h5v8h5V6h5v10"/>',pnf:'<path d="M6 8l3 3m0-3l-3 3M6 14l3 3m0-3l-3 3"/><circle cx="15" cy="10" r="1.8"/><circle cx="15" cy="16" r="1.8"/><path d="M20 6l3 3m0-3l-3 3"/>'};
-const CTG=[['bar','candle','hollow','vcandle'],['line','lmark','step'],['area','hlc','base'],['col','hilo'],['ha','renko','lb','kagi','pnf']];
+const CTI={bar:'<path d="M9 5v17M9 8H6M9 18h3M19 6v16M19 10h-3M19 19h3"/>',candle:'<path d="M9 5v3M9 19v3M19 7v3M19 18v3"/><rect x="7" y="8" width="4" height="11" fill="currentColor"/><rect x="17" y="10" width="4" height="8"/>',hollow:'<path d="M9 5v3M9 19v3M19 7v3M19 18v3"/><rect x="7" y="8" width="4" height="11"/><rect x="17" y="10" width="4" height="8"/>',vcandle:'<path d="M8 6v3M8 19v3M19 6v3M19 19v3"/><rect x="5" y="9" width="6" height="10"/><rect x="17" y="9" width="4" height="10"/>',line:'<path d="M4 19l6-7 5 4 9-10"/>',lmark:'<path d="M4 19l6-7 5 4 9-10"/><circle cx="10" cy="12" r="1.5" fill="currentColor"/><circle cx="15" cy="16" r="1.5" fill="currentColor"/>',step:'<path d="M4 20h5v-6h5v4h5V8h5"/>',area:'<path d="M4 19l6-7 5 4 9-10"/><path d="M4 19l6-7 5 4 9-10V23H4z" fill="currentColor" opacity=".25" stroke="none"/>',hlc:'<path d="M4 12l6-4 5 3 9-6M4 20l6-4 5 3 9-6"/>',base:'<path d="M4 14h20" stroke-dasharray="2 2"/><path d="M4 18l5-6 5 3 5-9 5 4"/>',col:'<path d="M7 22V12M12 22V8M17 22v-6M22 22V10"/>',hilo:'<rect x="6" y="8" width="4" height="10"/><rect x="17" y="6" width="4" height="12"/>',ha:'<path d="M9 5v3M9 19v3M19 7v3M19 18v3"/><rect x="7" y="8" width="4" height="11" fill="currentColor"/><rect x="17" y="10" width="4" height="8" fill="currentColor"/>',renko:'<rect x="5" y="16" width="5" height="5"/><rect x="11" y="11" width="5" height="5"/><rect x="17" y="6" width="5" height="5"/>',lb:'<rect x="5" y="14" width="5" height="8"/><rect x="11" y="9" width="5" height="7"/><rect x="17" y="5" width="5" height="6"/>',kagi:'<path d="M6 22V10h5v8h5V6h5v10"/>',range:'<path d="M6 6v8M6 6h3v8H6M12 10v8h3v-8zM18 4v8h3V4z"/>',pnf:'<path d="M6 8l3 3m0-3l-3 3M6 14l3 3m0-3l-3 3"/><circle cx="15" cy="10" r="1.8"/><circle cx="15" cy="16" r="1.8"/><path d="M20 6l3 3m0-3l-3 3"/>'};
+const CTG=[['bar','candle','hollow','vcandle'],['line','lmark','step'],['area','hlc','base'],['col','hilo'],['ha','renko','lb','kagi','pnf','range']];
 const ctMenuRender=()=>{S.ui=S.ui||{};const fav=S.ui.ctFav||(S.ui.ctFav=['candle','line']);const cur=S.panes[S.active].ct||'candle';$('#ctMenu').innerHTML=CTG.map(g=>g.map(v=>{const n=(CT.find(c=>c[0]===v)||[])[1]||v;return `<div class="cti${cur===v?' on':''}" data-ct="${v}"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)">${CTI[v]||''}</g></svg><span>${n}</span><i class="tfs${fav.includes(v)?' f':''}" data-cfav="${v}">${TFSTAR}</i></div>`}).join('')).join('<div class="ctsep"></div>')};
 $('#bCt').onclick=e=>{e.stopPropagation();ctMenuRender();pop($('#bCt'),$('#ctMenu'))};
 $('#ctMenu').onclick=e=>{e.stopPropagation();const f=e.target.closest('[data-cfav]');if(f){const v=f.dataset.cfav,L=S.ui.ctFav,i=L.indexOf(v);if(i>=0)L.splice(i,1);else L.push(v);save();f.classList.toggle('f',L.includes(v));return}const b=e.target.closest('[data-ct]');if(!b)return;S.panes[S.active].ct=b.dataset.ct;save();refresh(R[S.active]);setActive(S.active);$('#ctMenu').style.display='none'};
