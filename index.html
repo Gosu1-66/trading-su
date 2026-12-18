@@ -701,6 +701,7 @@ body.bp #bpw{display:block}
 #bFavT{margin-top:auto}
 #bFavT.fon{background:#f2f2f2!important;color:#000!important;border-radius:6px}
 [data-th=light] #bFavT.fon{background:#000!important;color:#fff!important}
+.tvmi .tkb{margin-left:auto;padding-left:16px;font-style:normal;font-size:12px;color:#8c8c8c;white-space:nowrap}.tvmi .tkb+.fs{margin-left:10px}
 </style>
 </head>
 <body>
@@ -749,30 +750,30 @@ body.bp #bpw{display:block}
 <header id="top">
  <span class="brand" aria-label="Trading SU" title="Trading SU"><svg viewBox="0 0 64 64" width="32" height="32"><rect x="1" y="1" width="62" height="62" rx="14" fill="#0b0f0e" stroke="#2b3531" stroke-width="2"/><text x="32" y="35" text-anchor="middle" font-family="Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-weight="700" font-size="24" fill="#ffffff">SU</text><polyline points="12.00,57.50 30.00,42.39 36.50,51.89 51.29,39.49" fill="none" stroke="#22c55e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M54.50,36.79 L52.11,43.89 L47.09,37.92 Z" fill="#22c55e" stroke="#22c55e" stroke-width="1.2" stroke-linejoin="round"/></svg></span>
  <button class="tb sym" id="bSym"><b id="symT">BTCUSDT</b></button>
- <button class="tb" id="bCmp" title="加入比較商品"><svg class="i"><use href="#i-cmp"/></svg></button>
+ <button class="tb" id="bCmp" title="比較商品"><svg class="i"><use href="#i-cmp"/></svg></button>
  <span class="dv"></span>
  <span id="tfs" style="display:flex;gap:0;flex:none"></span>
  <span class="dv"></span>
- <button class="tb" id="bCt" title="圖表類型"><svg class="i"><use href="#i-chart"/></svg><span id="ctT" class="ctT-hide">K 線</span></button>
+ <button class="tb" id="bCt" title="圖表樣式"><svg class="i"><use href="#i-chart"/></svg><span id="ctT" class="ctT-hide">K 線</span></button>
  <span class="dv"></span>
- <button class="tb" id="bInd"><svg class="i"><use href="#i-ind"/></svg>技術指標</button>
+ <button class="tb" id="bInd" title="指標、衡量標準和策略"><svg class="i"><use href="#i-ind"/></svg>技術指標</button>
  <button class="tb" id="bPat"><svg class="i"><use href="#i-pat"/></svg>形態</button>
  <button class="tb" id="bStr"><svg class="i"><use href="#i-str"/></svg>結構</button>
- <button class="tb" id="bAl"><svg class="i"><use href="#i-clock"/></svg>快訊</button>
- <button class="tb" id="bRp" title="K 線重播"><svg class="i"><use href="#i-rp"/></svg>重播</button>
+ <button class="tb" id="bAl" title="建立快訊"><svg class="i"><use href="#i-clock"/></svg>快訊</button>
+ <button class="tb" id="bRp" title="K線重播"><svg class="i"><use href="#i-rp"/></svg>重播</button>
  <button class="tb" id="bSync" style="display:none"></button>
  <span class="dv"></span>
  <button class="tb" id="bUndo" title="復原 Ctrl+Z"><svg class="i"><use href="#i-undo"/></svg></button><button class="tb" id="bRedo" title="重做 Ctrl+Y"><svg class="i"><use href="#i-redo"/></svg></button>
  <span class="sp"></span>
- <button class="tb" id="bLay" title="版面設定（分割、同步）"><svg class="i"><use href="#i-grid"/></svg></button>
+ <button class="tb" id="bLay" title="版面設定"><svg class="i"><use href="#i-grid"/></svg></button>
  <button class="tb" id="bLn" title="管理版面"><span id="lnT">未命名</span> ▾</button>
- <button class="tb" id="bQS" title="快速搜尋 Ctrl+K"><svg class="i"><use href="#i-search"/></svg></button>
+ <button class="tb" id="bQS" title="快速搜尋"><svg class="i"><use href="#i-search"/></svg></button>
  <button class="tb" id="bDraw" title="畫圖工具"><svg class="i"><use href="#i-pen"/></svg></button>
  <button class="tb" id="bSet" title="設定"><svg class="i"><use href="#i-gear"/></svg></button>
- <button class="tb" id="bFull" title="全螢幕"><svg class="i"><use href="#i-full"/></svg></button>
+ <button class="tb" id="bFull" title="全螢幕模式"><svg class="i"><use href="#i-full"/></svg></button>
  <button class="tb" id="bDm" title="彈幕：廣場訊息從圖表飛過">彈幕</button>
  <button class="tb" id="bCard" title="生成圖卡（可下載分享）">圖卡</button>
- <button class="tb" id="bCam" title="下載截圖"><svg class="i"><use href="#i-cam"/></svg></button>
+ <button class="tb" id="bCam" title="快照"><svg class="i"><use href="#i-cam"/></svg></button>
  <button class="tvTrade" id="bTrade">交易</button>
  <button class="tb" id="bAcct" title="帳號登入"><span class="acav">?</span></button>
 </header>
@@ -788,15 +789,15 @@ body.bp #bpw{display:block}
   <button class="tb tg" data-g="icon"><svg class="i" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)"><circle cx="14" cy="14" r="9"/><path d="M10 16c1 2 2.4 3 4 3s3-1 4-3"/><circle cx="11" cy="12" r=".8" fill="currentColor"/><circle cx="17" cy="12" r=".8" fill="currentColor"/></g></svg><i class="tri"></i></button>
   <hr>
   <button class="tb" data-m="meas" title="測量"><svg class="i" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)"><path d="M5 19L19 5l4 4L9 23z"/><path d="M8 16l2 2M11 13l2 2M14 10l2 2M17 7l2 2"/></g></svg></button>
-  <button class="tb" data-m="zoom" id="bZoom" title="放大（拖曳框選範圍）"><svg class="i" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)"><circle cx="12" cy="12" r="7"/><path d="M17 17l6 6M12 9v6M9 12h6"/></g></svg></button>
+  <button class="tb" data-m="zoom" id="bZoom" title="放大"><svg class="i" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)"><circle cx="12" cy="12" r="7"/><path d="M17 17l6 6M12 9v6M9 12h6"/></g></svg></button>
   <hr>
   <button class="tb" id="bMag" title="磁鐵"><svg class="i"><use href="#i-mag"/></svg><i class="tri"></i></button>
   <button class="tb" id="bKeep" title="保持繪圖模式"><svg class="i" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)"><path d="M6 20l1-4 9-9 3 3-9 9z"/><path d="M14 9l3 3"/><rect x="16" y="18" width="7" height="5" rx="1"/><path d="M17.5 18v-1.5a2 2 0 0 1 4 0V18"/></g></svg></button>
-  <button class="tb" id="bLock" title="鎖定所有繪圖"><svg class="i" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)"><rect x="8" y="13" width="12" height="9" rx="1"/><path d="M10.5 13V9.5a3.5 3.5 0 0 1 6.8-1"/></g></svg></button>
-  <button class="tb" id="bEye" title="隱藏選項"><svg class="i"><use href="#i-eye"/></svg><i class="tri"></i></button>
-  <button class="tb" id="bSyncD" title="同步繪圖到所有版面中的圖表"><svg class="i" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)"><path d="M12 16l4-4"/><path d="M13.5 9.5l2-2a3.5 3.5 0 0 1 5 5l-2 2M14.5 18.5l-2 2a3.5 3.5 0 0 1-5-5l2-2"/></g></svg></button>
+  <button class="tb" id="bLock" title="鎖定繪圖和指標"><svg class="i" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)"><rect x="8" y="13" width="12" height="9" rx="1"/><path d="M10.5 13V9.5a3.5 3.5 0 0 1 6.8-1"/></g></svg></button>
+  <button class="tb" id="bEye" title="隱藏所有圖形"><svg class="i"><use href="#i-eye"/></svg><i class="tri"></i></button>
+  <button class="tb" id="bSyncD" title="新繪圖不會同步"><svg class="i" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><g transform="translate(.5 .5)"><path d="M12 16l4-4"/><path d="M13.5 9.5l2-2a3.5 3.5 0 0 1 5 5l-2 2M14.5 18.5l-2 2a3.5 3.5 0 0 1-5-5l2-2"/></g></svg></button>
   <hr>
-  <button class="tb" id="bClr" title="刪除選項"><svg class="i"><use href="#i-trash"/></svg><i class="tri"></i></button>
+  <button class="tb" id="bClr" title="移除物件"><svg class="i"><use href="#i-trash"/></svg><i class="tri"></i></button>
  </div>
  <section id="center">
   <div id="grid"></div>
@@ -1786,26 +1787,27 @@ const imgC={},icoC={};function icoImg(k,col){const key=k+col;if(icoC[key])return
 const EMO=['🚀','🔥','💰','📈','📉','⚠️','✅','❌','🎯','💎','🐂','🐻','👀','⭐','❤️','😀','😱','🤔','👍','👎','😂','😎','🤑','😭','😡','🥶','🤯','🙏','💪','👏','🎉','💥','⚡','🌙','☀️','🌊','🧨','💣','🪙','💵','🏦','🏆','📌','📍','🔔','⏰','⛔','🟢','🔴','🟡','⬆️','⬇️','↗️','↘️','🐋','🦈','🐳','🐸','🦍','🍀'];
 /* 工具定義：n 點數（-1 = 連點，雙擊或 Enter 結束；0 = 按住拖曳），g 分組 */
 const TL={
- cross:{n:0,g:'cur',l:'十字'},dot:{n:0,g:'cur',l:'點'},arrowc:{n:0,g:'cur',l:'箭頭'},erase:{n:0,g:'cur',l:'橡皮擦'},
- t:{n:2,g:'trend',l:'趨勢線',ln:1},ray:{n:2,g:'trend',l:'射線',ln:1},info:{n:2,g:'trend',l:'資訊線',ln:1},ext:{n:2,g:'trend',l:'延伸線',ln:1},angle:{n:2,g:'trend',l:'趨勢角度',ln:1},
+ cross:{n:0,g:'cur',l:'十字線'},dot:{n:0,g:'cur',l:'點'},arrowc:{n:0,g:'cur',l:'箭頭'},erase:{n:0,g:'cur',l:'橡皮擦'},
+ t:{n:2,g:'trend',l:'趨勢線',ln:1},ray:{n:2,g:'trend',l:'射線',ln:1},info:{n:2,g:'trend',l:'資訊線',ln:1},ext:{n:2,g:'trend',l:'延長線',ln:1},angle:{n:2,g:'trend',l:'趨勢角度',ln:1},
  h:{n:1,g:'trend',l:'水平線'},hr:{n:1,g:'trend',l:'水平射線'},v:{n:1,g:'trend',l:'垂直線'},crossl:{n:1,g:'trend',l:'十字線'},
- ch:{n:3,g:'trend',l:'平行通道',sec:'通道'},reg:{n:2,g:'trend',l:'回歸趨勢'},flat:{n:3,g:'trend',l:'平頂/平底'},disj:{n:3,g:'trend',l:'不相交通道'},
- pf:{n:3,g:'trend',l:'叉形線',sec:'叉形線'},pfs:{n:3,g:'trend',l:'Schiff 叉形線'},pfm:{n:3,g:'trend',l:'修正 Schiff 叉形線'},pfi:{n:3,g:'trend',l:'內部叉形線'},
- fib:{n:2,g:'fib',l:'費波那契回撤',sec:'費波那契'},fibx:{n:3,g:'fib',l:'趨勢費波那契延伸'},fibch:{n:3,g:'fib',l:'費波那契通道'},fibtz:{n:2,g:'fib',l:'費波那契時間區間'},
- fibfan:{n:2,g:'fib',l:'費波那契速度阻力扇'},fibtt:{n:3,g:'fib',l:'趨勢費波那契時間'},fibc:{n:2,g:'fib',l:'費波那契圓'},fibsp:{n:2,g:'fib',l:'費波那契螺旋'},fibarc:{n:2,g:'fib',l:'費波那契速度阻力弧'},
- fibw:{n:3,g:'fib',l:'費波那契楔形'},pfan:{n:3,g:'fib',l:'叉形扇'},gbox:{n:2,g:'fib',l:'江恩箱',sec:'江恩'},gsqf:{n:2,g:'fib',l:'固定江恩正方'},gsq:{n:2,g:'fib',l:'江恩正方'},gfan:{n:2,g:'fib',l:'江恩扇'},
- xabcd:{n:5,g:'pat',l:'XABCD 型態',sec:'圖表型態'},cypher:{n:5,g:'pat',l:'Cypher 型態'},hs:{n:7,g:'pat',l:'頭肩'},abcd:{n:4,g:'pat',l:'ABCD 型態'},tri:{n:4,g:'pat',l:'三角型態'},td:{n:7,g:'pat',l:'三驅動型態'},
- ew5:{n:6,g:'pat',l:'艾略特推動波 (1·2·3·4·5)',sec:'艾略特波浪'},ewc:{n:4,g:'pat',l:'艾略特修正波 (A·B·C)'},ewt:{n:6,g:'pat',l:'艾略特三角波 (A·B·C·D·E)'},eww:{n:4,g:'pat',l:'艾略特雙重組合 (W·X·Y)'},ewz:{n:6,g:'pat',l:'艾略特三重組合 (W·X·Y·X·Z)'},
- cyc:{n:2,g:'pat',l:'週期線',sec:'週期'},tcyc:{n:2,g:'pat',l:'時間週期'},sine:{n:2,g:'pat',l:'正弦線'},
- long:{n:1,g:'fc',l:'多單部位',sec:'預測'},short:{n:1,g:'fc',l:'空單部位'},pfc:{n:2,g:'fc',l:'部位預測'},barsp:{n:2,g:'fc',l:'K 棒型態'},ghost:{n:-1,g:'fc',l:'幽靈 K 線'},sector:{n:3,g:'fc',l:'扇區'},
- avwap:{n:1,g:'fc',l:'錨定 VWAP',sec:'成交量'},fvp:{n:2,g:'fc',l:'固定範圍成交量分布'},avp:{n:1,g:'fc',l:'錨定成交量分布'},
- meas:{n:2,g:'fc',l:'價格範圍',sec:'測量'},drange:{n:2,g:'fc',l:'日期範圍'},dprange:{n:2,g:'fc',l:'日期與價格範圍'},
- brush:{n:0,g:'shape',l:'筆刷',sec:'筆刷'},hl:{n:0,g:'shape',l:'螢光筆'},arrowm:{n:2,g:'shape',l:'箭頭標記',sec:'箭頭'},arrow:{n:2,g:'shape',l:'箭頭'},aup:{n:1,g:'shape',l:'向上箭頭'},adn:{n:1,g:'shape',l:'向下箭頭'},
- rect:{n:2,g:'shape',l:'矩形',sec:'形狀'},rrect:{n:3,g:'shape',l:'旋轉矩形'},path:{n:-1,g:'shape',l:'路徑'},circle:{n:2,g:'shape',l:'圓形'},ellipse:{n:3,g:'shape',l:'橢圓'},poly:{n:-1,g:'shape',l:'折線'},triangle:{n:3,g:'shape',l:'三角形'},arc:{n:3,g:'shape',l:'弧形'},curve:{n:3,g:'shape',l:'曲線'},dcurve:{n:3,g:'shape',l:'雙曲線'},
- txt:{n:1,g:'note',l:'文字',sec:'文字與註記',tx:1},note:{n:1,g:'note',l:'註記',tx:1},pnote:{n:2,g:'note',l:'價格註記',tx:1},pin:{n:1,g:'note',l:'圖釘',tx:1},table:{n:1,g:'note',l:'表格',tx:1},callout:{n:2,g:'note',l:'對話框',tx:1},
- atxt:{n:1,g:'note',l:'錨定文字',tx:1},comment:{n:1,g:'note',l:'評論',tx:1},plabel:{n:1,g:'note',l:'價格標籤'},sign:{n:1,g:'note',l:'路標',tx:1},flag:{n:1,g:'note',l:'旗標'},emoji:{n:1,g:'icon',l:'表情符號'},sticker:{n:1,g:'icon',l:'貼圖'},icon:{n:1,g:'icon',l:'圖示'},img:{n:2,g:'note',l:'圖片',sec:'內容'},
+ ch:{n:3,g:'trend',l:'平行通道',sec:'通道'},reg:{n:2,g:'trend',l:'迴歸趨勢'},flat:{n:3,g:'trend',l:'平頂/平底'},disj:{n:3,g:'trend',l:'不相交通道'},
+ pf:{n:3,g:'trend',l:'分叉線',sec:'分叉線'},pfs:{n:3,g:'trend',l:'希夫分叉線'},pfm:{n:3,g:'trend',l:'調整希夫分叉線'},pfi:{n:3,g:'trend',l:'內部分叉線'},
+ fib:{n:2,g:'fib',l:'斐波那契回撤',sec:'斐波那契'},fibx:{n:3,g:'fib',l:'斐波那契趨勢擴展'},fibch:{n:3,g:'fib',l:'斐波那契通道'},fibtz:{n:2,g:'fib',l:'斐波那契時區'},
+ fibfan:{n:2,g:'fib',l:'斐波那契速度阻力扇'},fibtt:{n:3,g:'fib',l:'斐波那契趨勢時間'},fibc:{n:2,g:'fib',l:'斐波那契圈'},fibsp:{n:2,g:'fib',l:'斐波那契螺旋'},fibarc:{n:2,g:'fib',l:'斐波那契速度阻力弧'},
+ fibw:{n:3,g:'fib',l:'斐波那契楔形'},pfan:{n:3,g:'fib',l:'傾斜扇形'},gbox:{n:2,g:'fib',l:'江恩箱',sec:'江恩'},gsqf:{n:2,g:'fib',l:'固定江恩正方'},gsq:{n:2,g:'fib',l:'江恩正方'},gfan:{n:2,g:'fib',l:'江恩扇'},
+ xabcd:{n:5,g:'pat',l:'XABCD形態',sec:'圖表形態'},cypher:{n:5,g:'pat',l:'賽福形態'},hs:{n:7,g:'pat',l:'頭肩形態'},abcd:{n:4,g:'pat',l:'ABCD形態'},tri:{n:4,g:'pat',l:'三角形態'},td:{n:7,g:'pat',l:'三驅形態'},
+ ew5:{n:6,g:'pat',l:'艾略特脈衝波(1·2·3·4·5)',sec:'艾略特波浪'},ewc:{n:4,g:'pat',l:'艾略特修正浪(A·B·C)'},ewt:{n:6,g:'pat',l:'艾略特三角波(A·B·C·D·E)'},eww:{n:4,g:'pat',l:'艾略特雙重組合浪(W·X·Y)'},ewz:{n:6,g:'pat',l:'艾略特三重組合浪(W·X·Y·X·Z)'},
+ cyc:{n:2,g:'pat',l:'循環線',sec:'循環'},tcyc:{n:2,g:'pat',l:'時間循環'},sine:{n:2,g:'pat',l:'正弦線'},
+ long:{n:1,g:'fc',l:'多頭倉位',sec:'預測'},short:{n:1,g:'fc',l:'空頭倉位'},pfc:{n:2,g:'fc',l:'倉位預測'},barsp:{n:2,g:'fc',l:'K線形態'},ghost:{n:-1,g:'fc',l:'幽靈 K 線'},sector:{n:3,g:'fc',l:'扇形'},
+ avwap:{n:1,g:'fc',l:'錨定VWAP',sec:'基於成交量'},fvp:{n:2,g:'fc',l:'固定範圍成交量分佈圖'},avp:{n:1,g:'fc',l:'錨定成交量分佈圖'},
+ meas:{n:2,g:'fc',l:'價格範圍',sec:'測量'},drange:{n:2,g:'fc',l:'日期範圍'},dprange:{n:2,g:'fc',l:'日期和價格範圍'},
+ brush:{n:0,g:'shape',l:'筆刷',sec:'筆刷'},hl:{n:0,g:'shape',l:'螢光筆'},arrowm:{n:2,g:'shape',l:'箭頭標記',sec:'箭頭'},arrow:{n:2,g:'shape',l:'箭頭'},aup:{n:1,g:'shape',l:'上箭頭'},adn:{n:1,g:'shape',l:'下箭頭'},
+ rect:{n:2,g:'shape',l:'矩形',sec:'形狀'},rrect:{n:3,g:'shape',l:'旋轉矩形'},path:{n:-1,g:'shape',l:'路徑'},circle:{n:2,g:'shape',l:'圓'},ellipse:{n:3,g:'shape',l:'橢圓'},poly:{n:-1,g:'shape',l:'折線'},triangle:{n:3,g:'shape',l:'三角形'},arc:{n:3,g:'shape',l:'弧形'},curve:{n:3,g:'shape',l:'曲線'},dcurve:{n:3,g:'shape',l:'雙曲線'},
+ txt:{n:1,g:'note',l:'文字',sec:'文字和筆記',tx:1},note:{n:1,g:'note',l:'筆記',tx:1},pnote:{n:2,g:'note',l:'價格筆記',tx:1},pin:{n:1,g:'note',l:'固定',tx:1},table:{n:1,g:'note',l:'表格',tx:1},callout:{n:2,g:'note',l:'標註',tx:1},
+ atxt:{n:1,g:'note',l:'錨定文字',tx:1},comment:{n:1,g:'note',l:'評論',tx:1},plabel:{n:1,g:'note',l:'價格標籤'},sign:{n:1,g:'note',l:'指示牌',tx:1},flag:{n:1,g:'note',l:'旗標'},emoji:{n:1,g:'icon',l:'表情符號'},sticker:{n:1,g:'icon',l:'貼圖'},icon:{n:1,g:'icon',l:'圖示'},img:{n:2,g:'note',l:'圖片',sec:'內容'},
  a:{n:1,g:'al',l:'快訊線'}};
-const TGRP=[['cur','游標','i-cross'],['trend','趨勢線工具','i-trend'],['fib','費波那契與江恩','i-fib'],['pat','型態','i-pat'],['fc','預測與測量','i-long'],['shape','幾何形狀','i-rect'],['note','標註工具','i-text'],['icon','圖示','i-text']];
+const TKB={t:'Alt + T',h:'Alt + H',hr:'Alt + J',v:'Alt + V',crossl:'Alt + C',fib:'Alt + F',rect:'Alt + Shift + R'};
+const TGRP=[['cur','游標','i-cross'],['trend','趨勢線工具','i-trend'],['fib','江恩和斐波那契工具','i-fib'],['pat','形態','i-pat'],['fc','預測和測量工具','i-long'],['shape','幾何形狀','i-rect'],['note','註釋工具','i-text'],['icon','圖示','i-text']];
 const TOOLN=Object.fromEntries(Object.entries(TL).map(([k,v])=>[k,v.l]));
 S.tg=S.tg||{};let curC='cross';
 function onClick(r,q){
@@ -1842,7 +1844,7 @@ function setMode(m){if(m&&TL[m]&&TL[m].g==='cur'){curC=m;S.cur=m;applyCursor();m
  mode=m;pend=null;if(m&&TL[m])S.tg[TL[m].g]=m;toolUI();
  hint(m==='rp'?'點圖表選擇重播的起點':m==='erase'?'橡皮擦：點一下要刪掉的畫線':m==='a'?'點圖表設定快訊價格':m?`${TL[m].l}：${TL[m].n===0?'按住拖曳來畫':'點第 1 個點'}`:'');rpUI();R.forEach(sched)}
 function applyCursor(){const c=S.cur||'cross';R.forEach(r=>{try{const vis=c==='cross';r.chart.applyOptions({crosshair:{vertLine:{visible:vis},horzLine:{visible:vis,labelVisible:true}}})}catch(e){}r.cv.style.cursor=c==='arrowc'?'default':c==='dot'?'none':c==='erase'?'cell':'crosshair'})}
-function toolUI(){$$('#lt [data-g]').forEach(b=>{const g=b.dataset.g,cur=g==='cur'?(S.cur||'cross'):(S.tg[g]&&TL[S.tg[g]]?.g===g?S.tg[g]:Object.keys(TL).find(k=>TL[k].g===g));b.classList.toggle('on',g==='cur'?(!mode||mode==='erase'):!!mode&&TL[mode]?.g===g);b.title=TL[cur]?.l||'';if(b.dataset.cur!==cur){const sv=b.querySelector('svg');if(sv&&typeof tIco==='function'){const t=document.createElement('span');t.innerHTML=g==='icon'?'<svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor"><g transform="translate(.5 .5)"><circle cx="14" cy="14" r="9"/><path d="M10 16c1 2 2.4 3 4 3s3-1 4-3"/><circle cx="11" cy="12" r=".8" fill="currentColor"/><circle cx="17" cy="12" r=".8" fill="currentColor"/></g></svg>':tIco(cur);const n=t.firstElementChild;if(n){n.classList.add('i');sv.replaceWith(n)}}}b.dataset.cur=cur});
+function toolUI(){$$('#lt [data-g]').forEach(b=>{const g=b.dataset.g,cur=g==='cur'?(S.cur||'cross'):(S.tg[g]&&TL[S.tg[g]]?.g===g?S.tg[g]:Object.keys(TL).find(k=>TL[k].g===g));b.classList.toggle('on',g==='cur'?(!mode||mode==='erase'):!!mode&&TL[mode]?.g===g);b.title=g==='icon'?'圖示':(TL[cur]?.l||'');if(b.dataset.cur!==cur){const sv=b.querySelector('svg');if(sv&&typeof tIco==='function'){const t=document.createElement('span');t.innerHTML=g==='icon'?'<svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor"><g transform="translate(.5 .5)"><circle cx="14" cy="14" r="9"/><path d="M10 16c1 2 2.4 3 4 3s3-1 4-3"/><circle cx="11" cy="12" r=".8" fill="currentColor"/><circle cx="17" cy="12" r=".8" fill="currentColor"/></g></svg>':tIco(cur);const n=t.firstElementChild;if(n){n.classList.add('i');sv.replaceWith(n)}}}b.dataset.cur=cur});
  $$('#lt [data-m]').forEach(b=>b.classList.toggle('on',mode===b.dataset.m));$('#bMag').classList.toggle('on',!!S.mag);$('#bKeep').classList.toggle('on',!!S.keep);$('#bLock').classList.toggle('on',!!S.lockD);$('#bEye').classList.toggle('on',!!(S.hide||S.hideI||S.hideP))}
 
 /* 繪製 */
@@ -2369,16 +2371,16 @@ $('#rngs').innerHTML=RG.map((x,i)=>`<button class="tb" data-r="${i}" title="${tf
 $('#rngs').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const[,sec,tf]=RG[+b.dataset.r];if(S.panes[S.active].tf===tf)setRange(R[S.active],sec);else setTF(tf,sec)});
 $$('#lt [data-m]').forEach(b=>b.onclick=()=>{setMode(mode===b.dataset.m?null:b.dataset.m);if(mobile())document.body.classList.remove('tools')});
 const fly=(btn,html,onpick)=>{const m=$('#tFly');m.innerHTML=html;m.onclick=e=>{const it=e.target.closest('[data-v]');if(!it)return;e.stopPropagation();m.style.display='none';onpick(it.dataset.v);if(mobile())document.body.classList.remove('tools')};$$('.menu').forEach(z=>z!==m&&(z.style.display='none'));const bb=btn.getBoundingClientRect();m.style.display='block';m.style.left=(bb.right+6)+'px';m.style.top=Math.max(8,Math.min(bb.top,innerHeight-m.offsetHeight-8))+'px';if(bb.right+m.offsetWidth>innerWidth)m.style.left=Math.max(8,innerWidth-m.offsetWidth-8)+'px'};
-$$('#lt [data-g]').forEach(b=>b.onclick=e=>{e.stopPropagation();const g=b.dataset.g;let html='';for(const[k,v]of Object.entries(TL))if(v.g===g){if(v.sec)html+=`<div class="mh">${v.sec}</div>`;html+=`<button class="mi tvmi${(g==='cur'?(S.cur||'cross'):mode)===k?' on':''}" data-v="${k}">${tIco(k)}<span>${v.l}</span>${g==='cur'?'':`<i class="fs${(S.favT||[]).includes(k)?' on':''}" data-fv="${k}">★</i>`}</button>`}
+$$('#lt [data-g]').forEach(b=>b.onclick=e=>{e.stopPropagation();const g=b.dataset.g;let html='';for(const[k,v]of Object.entries(TL))if(v.g===g){if(v.sec)html+=`<div class="mh">${v.sec}</div>`;html+=`<button class="mi tvmi${(g==='cur'?(S.cur||'cross'):mode)===k?' on':''}" data-v="${k}">${tIco(k)}<span>${v.l}</span>${TKB[k]?`<em class="tkb">${TKB[k]}</em>`:''}${g==='cur'?'':`<i class="fs${(S.favT||[]).includes(k)?' on':''}" data-fv="${k}">★</i>`}</button>`}
  if(g==='note')html+=`<div class="pal" style="grid-template-columns:repeat(10,26px)">${EMO.map(s=>`<button data-v="emo:${s}" style="font-size:16px;border:0;background:none">${s}</button>`).join('')}</div>`;
  fly(b,html,v=>{if(v.startsWith('emo:')){S.emo=v.slice(4);setMode('emoji');return}setMode(v)})});
 $('#bMag').onclick=e=>{e.stopPropagation();fly($('#bMag'),magHtml(),v=>{S.mag=+v;save();toolUI();0})};
 $('#bKeep').onclick=()=>{S.keep=!S.keep;save();toolUI();toast(S.keep?'連續畫線：開（畫完一條可以接著畫）':'連續畫線：關')};
 $('#bLock').onclick=()=>{S.lockD=!S.lockD;save();toolUI();toast(S.lockD?'已鎖定所有畫線（不能拖動）':'已解除鎖定')};
-$('#bEye').onclick=e=>{e.stopPropagation();fly($('#bEye'),[['hide','隱藏畫線'],['hideI','隱藏指標'],['hideP','隱藏持倉和委託'],['all','全部隱藏'],['none','全部顯示']].map(([v,n])=>`<button class="mi${v!=='all'&&v!=='none'&&S[v]?' on':''}" data-v="${v}">${n}</button>`).join(''),v=>{if(v==='all'){S.hide=S.hideI=S.hideP=true}else if(v==='none'){S.hide=S.hideI=S.hideP=false}else S[v]=!S[v];save();toolUI();refreshAll()})};
+$('#bEye').onclick=e=>{e.stopPropagation();fly($('#bEye'),[['hide','隱藏圖形'],['hideI','隱藏指標'],['hideP','隱藏倉位和訂單'],['all','全部隱藏']].map(([v,n])=>`<button class="mi${(v==='all'?S.hide&&S.hideI&&S.hideP:S[v])?' on':''}" data-v="${v}">${n}</button>`).join(''),v=>{if(v==='all'){const on=!(S.hide&&S.hideI&&S.hideP);S.hide=S.hideI=S.hideP=on}else S[v]=!S[v];save();toolUI();refreshAll()})};
 $('#bUndo').onclick=undo;$('#bRedo').onclick=redo;
 $('#bClr').onclick=e=>{e.stopPropagation();if(delSel())return;const k=S.panes[S.active].sym,nd=(S.draws[k]||[]).length,ni=S.inds.length;
- fly($('#bClr'),`<button class="mi" data-v="d">刪除 ${nd} 個畫線</button><button class="mi" data-v="i">刪除 ${ni} 個指標</button><button class="mi" data-v="b">刪除 ${nd} 個畫線和 ${ni} 個指標</button>`,v=>{if(v!=='i'){snap(k);S.draws[k]=[];redrawSym(k)}if(v!=='d'){S.inds=[];refreshAll()}save();toast('已刪除')})};
+ fly($('#bClr'),`<button class="mi" data-v="d">移除${nd}繪圖</button><button class="mi" data-v="i">移除${ni}指標</button><button class="mi" data-v="b">移除${nd}繪圖&amp;${ni}指標</button>`,v=>{if(v!=='i'){snap(k);S.draws[k]=[];redrawSym(k)}if(v!=='d'){S.inds=[];refreshAll()}save();toast('已刪除')})};
 const strBtn=()=>$('#bStr').classList.toggle('on',S.str);
 $('#bStr').onclick=e=>{e&&e.stopPropagation&&e.stopPropagation();const b=$('#bStr'),vis=b.offsetParent!==null,set=(on,m)=>{S.str=on;if(m)S.strM=m;save();strBtn();R.forEach(drawMarks)},m=strM();
  const an=vis?b:{getBoundingClientRect:()=>({left:innerWidth/2-110,right:innerWidth/2+110,bottom:innerHeight/3}),contains:()=>false};
@@ -2465,6 +2467,7 @@ addEventListener('keydown',e=>{const tg=e.target,typing=tg&&(tg.tagName==='INPUT
  if(mod&&e.key.toLowerCase()==='k'){e.preventDefault();openQS();return}
  if(e.altKey&&e.code==='KeyG'){e.preventDefault();goDate();return}
  if(e.altKey&&e.code==='KeyA'){e.preventDefault();openAlert();return}
+ if(e.altKey&&e.shiftKey&&e.code==='KeyR'){e.preventDefault();setMode('rect');return}
  if(e.altKey){const m={h:'h',t:'t',f:'fib',v:'v',j:'hr',c:'crossl',a:'a'}[e.code.replace('Key','').toLowerCase()];if(m){e.preventDefault();setMode(m)}return}
  const r=R[S.active];if(r&&r.rp&&e.key==='ArrowRight'){e.preventDefault();pauseRp(r);stepRp(r);return}
  if(!mod&&e.key.length===1&&/[a-z0-9]/i.test(e.key)&&!$('.modal.on')){openSrch();$('#sq').value=e.key.toUpperCase();renderSrch();e.preventDefault()}});
@@ -2661,7 +2664,7 @@ function plusAt(r,q){const b=r.plEl;if(!b)return;if(!CF().sc.plus||mode||!q||!q.
 
 /* ---------- 週期選單（收藏＋自訂） ---------- */
 S.ftf=S.ftf||['1m','5m','15m','1h','4h','1d','1w'];S.ctf=S.ctf||[];
-function renderTfs(){$('#tfs').innerHTML=S.ftf.map(t=>`<button class="tb tf" data-tf="${t}">${tfLab(t)}</button>`).join('')+`<button class="tb" id="bTf" title="所有週期">▾</button>`;$$('.tf').forEach(b=>b.classList.toggle('on',b.dataset.tf===S.panes[S.active].tf))}
+function renderTfs(){$('#tfs').innerHTML=S.ftf.map(t=>`<button class="tb tf" data-tf="${t}">${tfLab(t)}</button>`).join('')+`<button class="tb" id="bTf" title="圖表時間週期">▾</button>`;$$('.tf').forEach(b=>b.classList.toggle('on',b.dataset.tf===S.panes[S.active].tf))}
 function tfMenu(btn){const all=[...new Set([...TFK,...S.ctf])].sort((a,b)=>tfSec(a)-tfSec(b)),grp=[['秒',/s$/],['分鐘',/m$/],['小時',/h$/],['天',/d$/],['週',/w$/],['月',/M$/]];
  let h='<button class="mi" data-v="add">＋ 新增自訂週期…</button>';for(const[n,re]of grp){const ks=all.filter(t=>re.test(t));if(!ks.length)continue;h+=`<div class="mh">${n}</div>`+ks.map(t=>`<div class="mir"><button class="mi${S.panes[S.active].tf===t?' on':''}" data-v="${t}">${tfLab(t)}${natTF(S.panes[S.active].sym,t)?'':' <span class="mu">（合成）</span>'}</button><button class="star${S.ftf.includes(t)?' on':''}" data-fav="${t}">${S.ftf.includes(t)?'★':'☆'}</button></div>`).join('')}
  fly(btn,h,async v=>{if(v==='add'){let s='';try{s=await askP('輸入週期，例如 15s、2m、10m、45m、8h、2d、2w、3M','')}catch(e){}if(!s)return;s=s.trim();if(!/^\d+[smhdwM]$/.test(s)){toast('格式不對，例如 10m、8h、2d');return}if(!S.ctf.includes(s))S.ctf.push(s);save();setTF(s);renderTfs();return}setTF(v);renderTfs()});
@@ -3693,7 +3696,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797550480';
+const BUILD='1797589992';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4149,7 +4152,7 @@ const PATS={'傳統型態':[
  gr.addEventListener('pointerdown',e=>{if(mode!=='zoom'||e.button)return;const pe=e.target.closest('.pane,[data-i]')||gr;const r=R.find(z=>z.el.contains(e.target));if(!r)return;e.stopPropagation();e.preventDefault();const b=r.el.getBoundingClientRect();zs={r,x0:e.clientX,b};zb=document.createElement('div');zb.className='zbox';zb.style.cssText=`left:${e.clientX}px;top:${b.top}px;height:${b.height}px;width:0`;document.body.appendChild(zb)},true);
  addEventListener('pointermove',e=>{if(!zs)return;const x1=Math.min(zs.x0,e.clientX),x2=Math.max(zs.x0,e.clientX);zb.style.left=x1+'px';zb.style.width=(x2-x1)+'px'},true);
  addEventListener('pointerup',e=>{if(!zs)return;const{r,x0,b}=zs;zs=null;zb.remove();const a1=Math.min(x0,e.clientX)-b.left,a2=Math.max(x0,e.clientX)-b.left;if(a2-a1>8){const ts=r.chart.timeScale(),l1=ts.coordinateToLogical(a1),l2=ts.coordinateToLogical(a2);if(l1!=null&&l2!=null)ts.setVisibleLogicalRange({from:l1,to:l2})}setMode(null)},true);
- const sb=$('#bSyncD');if(sb){S.ui=S.ui||{};if(S.ui.syncD===undefined)S.ui.syncD=false;sb.classList.toggle('on',!!S.ui.syncD);sb.onclick=()=>{S.ui.syncD=!S.ui.syncD;sb.classList.toggle('on',S.ui.syncD);save();toast(S.ui.syncD?'繪圖會同步到所有版面中同商品的圖表':'已關閉繪圖同步')}}
+ const sb=$('#bSyncD');if(sb){S.ui=S.ui||{};if(S.ui.syncD===undefined)S.ui.syncD=false;sb.classList.toggle('on',!!S.ui.syncD);sb.onclick=()=>{S.ui.syncD=!S.ui.syncD;sb.classList.toggle('on',S.ui.syncD);save();sb.title=S.ui.syncD?'在版面同步新繪圖':'新繪圖不會同步';toast(S.ui.syncD?'在版面同步新繪圖':'新繪圖不會同步')};sb.title=S.ui.syncD?'在版面同步新繪圖':'新繪圖不會同步'}
  toolUI()}
 
 /* ---------- 點找形態結果：在圖上標出形態位置 1.5 秒後淡出（諧波顯示實際斐波比例） ---------- */
@@ -4946,12 +4949,14 @@ $('#ctMenu').addEventListener('click',()=>setTimeout(ctFavUI,0));setTimeout(ctFa
 /* 帳號的時間週期可見性照 Gosu 的 TV：ICT Silver Bullet 只在 1~5 分顯示、Gosu時區指標只在分鐘和 1 小時顯示（日線上顯示橘色眼睛） */
 if(!S.fac&&S.tvImp&&!S.tvVis8){for(const d of S.inds||[]){if(d.t==='SB'){tvO(d);d.tvv=Object.assign({},TVVIS0,{tk:1,s:[1,1,59],m:[1,1,5],h:[0,1,24],d:[0,1,366],w:[0,1,52],M:[0,1,12]})}if(d.t==='GOSU'){tvO(d);d.tvv=Object.assign({},TVVIS0,{tk:1,s:[1,1,59],m:[1,1,59],h:[1,1,1],d:[0,1,366],w:[0,1,52],M:[0,1,12]})}}S.tvVis8=1;save();setTimeout(()=>{try{refreshAll()}catch(e){}},0)}
 /* 左側工具列最下面的 ☆：開關收藏工具列（TV 一樣） */
-{const lt=$('#lt');if(lt&&!$('#bFavT')){const b=document.createElement('button');b.className='tb';b.id='bFavT';b.title='顯示收藏工具列';b.innerHTML='<svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor"><path d="M14 5.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L14 18.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" stroke-linejoin="round"/></svg>';lt.appendChild(b);
+{const lt=$('#lt');if(lt&&!$('#bFavT')){const b=document.createElement('button');b.className='tb';b.id='bFavT';b.title='顯示常用繪圖工具列';b.innerHTML='<svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor"><path d="M14 5.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L14 18.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" stroke-linejoin="round"/></svg>';lt.appendChild(b);
  const ui=()=>{const on=!(S.ui&&S.ui.fbOff)&&(S.favT||[]).length;b.classList.toggle('fon',!!on);b.style.display=(S.favT||[]).length?'':'none'};
  b.onclick=()=>{S.ui=S.ui||{};S.ui.fbOff=S.ui.fbOff?0:1;save();try{renderFav()}catch(e){}ui()};ui();setInterval(ui,1500)}}
 /* 版面名稱：Gosu 的 TV 版面叫 GOSU */
 if(!S.fac&&S.tvImp&&!S.lname&&!S.lnMig9){S.lname='GOSU';S.lnMig9=1;save()}
 try{if(S.lname)$('#lnT').textContent=S.lname}catch(e){}
+/* 左側工具列小三角提示照 TV（群組名稱） */
+try{$$('#lt [data-g] .tri').forEach(i=>{const g=i.parentElement.dataset.g,t=(TGRP.find(x=>x[0]===g)||[])[1];if(g!=='cur'&&t)i.title=t})}catch(e){}
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(()=>{if(!document.hidden)pollAll()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollAll()})}
 
