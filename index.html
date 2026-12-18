@@ -1488,9 +1488,12 @@ function drawInd(r){
  }
  calcOv(r);
 }
+/* 指標設定的精確度（0～8 位小數；系統預設＝不變） */
+function indPrec(d){const p=d&&d.o&&d.o.prec;return p!=null&&/^\d$/.test(String(p))?+p:null}
+function indPf(d,v){const p=indPrec(d);return p==null?null:(+v).toLocaleString('en-US',{minimumFractionDigits:p,maximumFractionDigits:p})}
 function indVals(r,q,j){const e=r.is.find(x=>x.j===j);if(!e)return'';const out=[];
  for(const s of e.s){let v=null;if(q&&q.seriesData){const d=q.seriesData.get(s);v=d&&d.value}if(v==null){try{const a=s.data();const L=a[a.length-1];v=L&&L.value}catch(x){}}
-  if(v!=null&&isFinite(v))out.push(`<span style="color:${s.options().color||'var(--tx)'}">${e.d.t==='VOL'?ab(v):fmt(v,Math.abs(v)>1000?v:Math.abs(v)<1?v:100)}</span>`)}return out.join(' ')}
+  if(v!=null&&isFinite(v))out.push(`<span style="color:${s.options().color||'var(--tx)'}">${indPf(e.d,v)??(e.d.t==='VOL'?ab(v):fmt(v,Math.abs(v)>1000?v:Math.abs(v)<1?v:100))}</span>`)}return out.join(' ')}
 function legend(r,q){
  const ps=S.panes[r.i],k=ps.sym,fmt=(x,ref)=>fmtK(k,x,ref),d=vd(r),L=d[d.length-1],m=meta(k),cf=CF(),sl=cf.sl;
  let b=q&&q.time!=null?d.find(x=>x.time===q.time):null;if(!b)b=L;
@@ -1514,7 +1517,7 @@ function legend(r,q){
  if(r.rp)h+=`<div class="vl" style="color:#f7a600">重播中 · ${new Date((L.time-TZ)*1000).toLocaleString('zh-TW',{hour12:false})}</div>`;
  if(r._lgh!==h){r._lgh=h;r.lgEl.innerHTML=h}r.lgEl.classList.toggle('lbg',!!sl.bg);
  const wmOn=!!(+cf.cv.wmSym||+cf.cv.wmTf||+cf.cv.wmDesc||(r.rp&&+cf.cv.wmRp));{const wi=S.inds.find(d=>d.t==='WM');r.wmEl.style.display=(wi?!wi.hid&&!S.hideI&&tvVisOK(wi,S.panes[r.i].tf):wmOn)?'':'none'}
- {const wi=S.inds.find(d=>d.t==='WM');if(wi){const O=tvO(wi),pos=(v,hh)=>`${v==='top'?'top:6px':v==='bottom'?'bottom:28px':'top:50%;transform:translateY(-50%)'};${hh==='left'?'left:8px':hh==='right'?'right:70px':'left:0;right:0'};text-align:${hh}`,ft=(c,s,a)=>`color:${c};font-size:${TSZ[s]||14}px;text-align:${a};font-weight:600;line-height:1.15`,esc=s=>String(s).replace(/[<>&]/g,'');r.wmEl.dataset.p='tv';r.wmEl.style.color='';r.wmEl.innerHTML=`<div class="wmb" style="${pos(O.vp,O.hp)};background:${O.bg}"><div style="${ft(O.tC,O.tS,O.tA)}">${esc(O.title)}</div>${O.sub?`<div style="${ft(O.sC,O.sS,O.sA)}">${esc(O.sub)}</div>`:''}</div>${O.sym?`<div class="wmb" style="${pos(O.svp,O.shp)}"><div style="${ft(O.yC,O.yS,O.yA)}">${m.d}, ${TF[ps.tf][2]}</div></div>`:''}`;r.wmEl.style.display=(!wi.hid&&!S.hideI&&tvVisOK(wi,ps.tf))?'':'none';return}}
+ {const wi=S.inds.find(d=>d.t==='WM');if(wi){const O=tvO(wi),pos=(v,hh)=>`${v==='top'?'top:6px':v==='bottom'?'bottom:28px':'top:50%;transform:translateY(-50%)'};${hh==='left'?'left:8px':hh==='right'?'right:70px':'left:0;right:0'};text-align:${hh}`,ft=(c,s,a)=>`color:${c};font-size:${TSZ[s]||14}px;text-align:${a};font-weight:600;line-height:1.15`,esc=s=>String(s).replace(/[<>&]/g,'');r.wmEl.dataset.p='tv';r.wmEl.style.color='';r.wmEl.innerHTML=`<div class="wmb" style="${pos(O.vp,O.hp)};background:${O.bg};${+O.cw>0?`width:${+O.cw}%;box-sizing:border-box;${O.hp==='center'?'margin:0 auto;':''}`:''}${+O.ch>0?`min-height:${+O.ch}%;`:''}"><div style="${ft(O.tC,O.tS,O.tA)}">${esc(O.title)}</div>${O.sub?`<div style="${ft(O.sC,O.sS,O.sA)}">${esc(O.sub)}</div>`:''}</div>${O.sym?`<div class="wmb" style="${pos(O.svp,O.shp)}"><div style="${ft(O.yC,O.yS,O.yA)}">${m.d}, ${TF[ps.tf][2]}</div></div>`:''}`;r.wmEl.style.display=(!wi.hid&&!S.hideI&&tvVisOK(wi,ps.tf))?'':'none';return}}
  const wt=cf.cv.wmT;r.wmEl.dataset.p=cf.cv.wmP||'center';r.wmEl.style.color=cf.cv.wmC||'';{const v=cf.cv,any=+v.wmSym||+v.wmTf||+v.wmDesc,a=[(any?+v.wmSym:1)?m.d:'',(any?+v.wmTf:1)?TF[ps.tf][2]:''].filter(Boolean).join(', ');r.wmEl.innerHTML=wt?`<b>${String(wt).replace(/[<>&]/g,'')}</b><span>${m.d} · ${TF[ps.tf][2]} · ${m.desc}</span>`:`${a?`<b>${a}</b>`:''}${(any?+v.wmDesc:1)?`<span>${m.desc}</span>`:''}`}
 }
 async function load(r){
@@ -1591,7 +1594,7 @@ function syncTime(r){if(!S.sy?.t||syncing||S.layout<2||!r.data.length)return;con
 function startRp(r,i){stopRp(r,true);r.rp={i:Math.max(20,Math.min(i,r.data.length-2)),sp:1,play:false};applyData(r);
  r.chart.timeScale().setVisibleLogicalRange({from:r.rp.i-120,to:r.rp.i+20});rpUI()}
 function stepRp(r){if(!r.rp)return;if(r.rp.i>=r.data.length-1){toast('已經播到最新一根');pauseRp(r);return}r.rp.i++;
- try{r.cs.update(ptS(r));r.vol&&r.vol.update(vb(r.data[r.rp.i]))}catch(e){}
+ try{const pt=ptS(r);if(!pt){applyData(r);rpUI();return}r.cs.update(pt);r.vol&&r.vol.update(vb(r.data[r.rp.i]))}catch(e){}
  for(const c of r.cmps||[]){const b=c.data.find(x=>x.time===r.data[r.rp.i].time);if(b&&c.s)try{c.s.update({time:b.time,value:b.close})}catch(e){}}
  legend(r);if(r.rp.i%3===0)drawMarks(r);clearTimeout(r.th);r.th=setTimeout(()=>{r.th=0;drawInd(r)},150);rpUI()}
 function playRp(r){if(!r.rp)return;r.rp.play=true;clearInterval(r.rp.tm);r.rp.tm=setInterval(()=>stepRp(r),1000/r.rp.sp);rpUI()}
@@ -3715,7 +3718,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797590623';
+const BUILD='1797592594';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -5010,6 +5013,12 @@ function tblRender(){const v=$('#bp-tbl');if(!v||!v.classList.contains('on'))ret
  $('#tblX').onclick=()=>bpTab(null)}
 function tblView(){if(!$('#bp-tbl')){const v=document.createElement('div');v.className='bpv';v.id='bp-tbl';$('#bp-st').insertAdjacentElement('afterend',v)}bpTab('tbl');tblRender();clearInterval(tblT);tblT=setInterval(()=>{if(bpCur!=='tbl'){clearInterval(tblT);return}const v=$('#bp-tbl');if(v&&v.scrollTop<4)tblRender()},3000)}
 {const _sa=setActive;setActive=function(){_sa.apply(this,arguments);try{if(bpCur==='tbl')tblRender()}catch(e){}}}
+/* ===== TV-100 第 9 批（2026-12-18） ===== */
+/* 49：重播中切換週期繼續重播（停在同一個時間點，照 TV） */
+{const _ld=load;load=async function(r){const ps=S.panes[r.i],rp=r&&r.rp&&r.data[r.rp.i]?{t:r.data[r.rp.i].time,sp:r.rp.sp,play:r.rp.play,sym:ps.sym}:null;const x=await _ld.apply(this,arguments);
+ try{if(rp&&S.panes[r.i].sym===rp.sym&&r.data.length&&!r.rp){let i=-1;for(let k=0;k<r.data.length;k++){if(r.data[k].time<=rp.t)i=k;else break}if(i>=20){startRp(r,i);r.rp.sp=rp.sp;if(rp.play)playRp(r)}}}catch(e){}return x}}
+/* 52：精確度也套用到指標在價格坐標上的標籤 */
+{const _si=setupInd;setupInd=function(r){_si.apply(this,arguments);try{for(const x of r.is||[]){const p=indPrec(x.d);if(p==null||x.d.t==='VOL')continue;for(const s of x.s||[])s.applyOptions({priceFormat:{type:'price',precision:p,minMove:10**-p}})}}catch(e){}}}
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(()=>{if(!document.hidden)pollAll()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollAll()})}
 
