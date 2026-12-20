@@ -57,9 +57,9 @@ while [ "$(date +%s)" -lt "$END" ]; do
     ntw=$((now + 1800))
     today=$(date -u +%Y-%m-%d)
     stamp=$(curl -sfL "$RAW/tw-data/tw/stamp.txt" || echo none)
-    if [ "$stamp" != "$today" ] && { [ "$(date -u +%H)" -ge 6 ] || [ "$stamp" = none ]; }; then
+    if [ "$stamp" != "$today m" ] && { [ "$(date -u +%H)" -ge 6 ] || [ "$stamp" = none ]; }; then
       ( mkdir -p /tmp/tw/tw && timeout 1700 python scripts/tw_hist.py /tmp/tw/tw \
-        && push /tmp/tw tw-data "台股 60 分 $today" new ) &
+        && push /tmp/tw tw-data "台股 60/5/1 分 $today" new ) &
       tpid=$!
     fi
   fi
