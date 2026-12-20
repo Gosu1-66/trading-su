@@ -1249,7 +1249,11 @@ async function twLst(e){const q=TWQ[e];if(q.r&&Date.now()-q.t<(twOpen()?3e4:6e5)
  const r=B.map(b=>{const x=got[b.c];if(x&&x['6']>0)return{s:b.c,p:+x['6'],o24:+x['21']||undefined,hi:+x['12']||undefined,lo:+x['13']||undefined,v:+x['200067']||0};if(b.p>0)return{s:b.c,p:b.p,o24:b.ch!=null?b.p-b.ch:undefined,hi:b.h,lo:b.l,v:b.val||0};return null}).filter(Boolean);
  q.t=Date.now();q.r=r;return r}
 const G_TW={'1m':'1','5m':'5','1h':'60','1d':'D','1w':'W','1M':'M'},TWH='https://raw.githubusercontent.com/Gosu1-66/trading-su/tw-data/tw/';
-async function twKl(s,tf,n){if(tf==='1h'){const td=aggr(await twKl(s,'5m',300),'1h');if(n<=5)return td.slice(-n);let h=[];try{h=(await J(`${TWH}${s}.json?d=${Math.floor(Date.now()/36e5)}`)).map(x=>bar([x[0]*1000,x[1],x[2],x[3],x[4],x[5]]))}catch(e){}const t0=td.length?td[0].time:Infinity;return h.filter(b=>b.time<t0).concat(td).slice(-n)}
+/* 分 K 跟 TV 一樣看得到前幾天：今天盤中用鉅亨網即時，之前的日子接 tw-data（1 分 5 天、5 分 1 個月、60 分 3 個月；1/5 分只有成交值前 300 名） */
+const TWHC={};function twHist(s,sub){const k=sub+s,d=Math.floor(Date.now()/36e5);const c=TWHC[k];if(c&&c.d===d)return c.p;const p=J(`${TWH}${sub}${s}.json?d=${d}`).then(a=>a.map(x=>bar([x[0]*1000,x[1],x[2],x[3],x[4],x[5]]))).catch(()=>[]);TWHC[k]={d,p};return p}
+async function twKl(s,tf,n){if(tf==='1h'){const td=aggr(await twKl0(s,'5m',300),'1h');if(n<=5)return td.slice(-n);const h=await twHist(s,'');const t0=td.length?td[0].time:Infinity;return h.filter(b=>b.time<t0).concat(td).slice(-n)}
+ const td=await twKl0(s,tf,n);if((tf!=='1m'&&tf!=='5m')||n<=5)return td;const h=await twHist(s,tf==='1m'?'m1/':'m5/');if(!h.length)return td;const t0=td.length?td[0].time:Infinity;return h.filter(b=>b.time<t0).concat(td).slice(-n)}
+async function twKl0(s,tf,n){
 const now=Math.floor(Date.now()/1000),sec=tf==='1M'?2678400:tf==='1w'?604800:86400,to=now-Math.min(n,5000)*sec*1.5;
  const j=await J(`${CNY}charting/history?resolution=${G_TW[tf]}&symbol=${cnSym(s)}&from=${now}&to=${Math.floor(to)}`);const d=j.data||{};if(!d.t)return[];
  const vm=TWI[s]?1:1000,out=[];for(let i=d.t.length-1;i>=0;i--)out.push(bar([d.t[i]*1000,d.o[i],d.h[i],d.l[i],d.c[i],(d.v?.[i]||0)*vm]));return out.slice(-n)}
@@ -3767,7 +3771,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797742749';
+const BUILD='1797750546';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
