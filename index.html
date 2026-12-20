@@ -3767,7 +3767,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797741959';
+const BUILD='1797742270';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -5449,7 +5449,7 @@ box.addEventListener('click',e=>{const t=e.target;let b;
   if(a==='set'){openSet();return}
   if(a==='dark'){S.th=S.th==='dark'?'light':'dark';save();applyCf();M_h();return}
   if(a==='in'){if(!window.SUAUTH){toast('登入元件載入中，請稍後再試');return}SUAUTH.signIn().then(()=>tv_renderME()).catch(err=>toast('登入失敗：'+(err&&err.code||err)));return}
-  if(a==='out'){tv_sheet('確定登出？',[['y','登出','red'],['n','取消']],v=>{if(v==='y'&&window.SUAUTH)SUAUTH.signOut().then(()=>{tv_renderME();toast('已登出')})});return}}});
+  if(a==='out'){tv_sheet('確定登出？',[['y','登出','red'],['n','取消']],async v=>{if(v!=='y'||!window.SUAUTH)return;try{await SUAUTH.signOut()}catch(_){}/* 同 SU 選單：登出＝回到原廠設定，帳號資料留在雲端 */try{for(const k of ['tradingsu','tradingsu_uid','tradingsu_prefac'])localStorage.removeItem(k);for(const k of Object.keys(localStorage))if(/^tradingsu_sync/.test(k))localStorage.removeItem(k)}catch(_){}toast('已登出');setTimeout(()=>location.reload(),300)});return}}});
 const M_h=()=>{$('#tvmME')._h='';tv_renderME()};
 setInterval(()=>{tv_mini();if(!isOn())return;if(pg==='wl')tv_renderWL();else if(pg==='me')tv_renderME()},1000);
 setInterval(tv_exTick,10000);
@@ -7308,15 +7308,23 @@ function hpMQAll(){
  A.signIn=()=>{const p=new firebase.auth.GoogleAuthProvider();return auth.signInWithPopup(p).catch(e=>{if(e&&e.code==='auth/popup-blocked')throw {code:'跳出視窗被瀏覽器擋住，請允許此網站的彈出視窗後再試'};if(e&&e.code==='auth/popup-closed-by-user')throw {code:'登入視窗被關掉了'};throw e})};
  A.signOut=()=>auth.signOut();
  const orig=Storage.prototype.setItem;let tm=0;
- const push=()=>{const u=A.user;if(!u||!A.ready)return;const s=localStorage.getItem(KEY);if(!s)return;if(s.length>900000){A.status='資料太大，未同步';rer();return}
+ const isFac=s=>{try{return !!JSON.parse(s).fac}catch(e){return false}};
+ const push=()=>{const u=A.user;if(!u||!A.ready)return;const s=localStorage.getItem(KEY);if(!s)return;if(A.cloudPersonal&&isFac(s)){A.status='未同步（這台是原廠設定，不蓋掉雲端）';rer();return}if(s.length>900000){A.status='資料太大，未同步';rer();return}
   const t=Date.now();db.collection('users').doc(u.uid).set({s,t,v:1}).then(()=>{orig.call(localStorage,SY,String(t));A.status='已同步';rer()}).catch(e=>{A.status='同步失敗';rer()})};
  Storage.prototype.setItem=function(k,v){orig.call(this,k,v);if(this===localStorage&&k===KEY&&A.user&&A.ready){clearTimeout(tm);tm=setTimeout(push,1500)}};
  auth.onAuthStateChanged(async u=>{A.user=u;A.ready=false;rer();if(!u)return;A.status='同步中…';rer();
   try{const d=await db.collection('users').doc(u.uid).get();const last=+localStorage.getItem(SY)||0,mine=localStorage.getItem('tradingsu_uid');
-   if(d.exists&&d.data().s&&(mine!==u.uid||d.data().t>last)){
-    orig.call(localStorage,KEY,d.data().s);orig.call(localStorage,SY,String(d.data().t));orig.call(localStorage,'tradingsu_uid',u.uid);
-    if(!sessionStorage.getItem('su_pulled')){sessionStorage.setItem('su_pulled','1');location.reload();return}
+   const cs=d.exists&&d.data().s,ct=cs?d.data().t:0,loc=localStorage.getItem(KEY),cfac=cs?isFac(cs):false,lfac=loc?isFac(loc):true;
+   A.cloudPersonal=!!cs&&!cfac;
+   /* 雲端被原廠設定蓋掉、這台還有本人的資料 → 不拉，改用這台的資料把雲端補回來 */
+   const heal=cs&&cfac&&loc&&!lfac&&mine===u.uid;
+   if(cs&&!heal&&(mine!==u.uid||ct>last||(lfac&&!cfac))){
+    if(loc&&!lfac)orig.call(localStorage,'tradingsu_bk_pull',loc);
+    orig.call(localStorage,KEY,cs);orig.call(localStorage,SY,String(ct));orig.call(localStorage,'tradingsu_uid',u.uid);
+    /* 一定要重新整理，不然畫面還是舊資料、之後存檔會把舊資料推回雲端 */
+    const tag=u.uid+':'+ct;if(sessionStorage.getItem('su_pulled')!==tag){sessionStorage.setItem('su_pulled',tag);location.reload();return}
    }
+   if(heal){orig.call(localStorage,'tradingsu_uid',u.uid);A.ready=true;A.cloudPersonal=false;push();return}
    if(!(d.exists&&d.data().s)&&mine&&mine!==u.uid){let keep=false;try{keep=confirm('這個 Google 帳號還沒有雲端資料。\n這台裝置目前的畫線和設定屬於另一個帳號。\n\n按「確定」：把目前的資料帶進這個新帳號\n按「取消」：這個帳號從空白開始')}catch(_){}
     if(!keep){localStorage.removeItem(KEY);orig.call(localStorage,'tradingsu_uid',u.uid);orig.call(localStorage,SY,'0');location.reload();return}}
    orig.call(localStorage,'tradingsu_uid',u.uid);A.ready=true;if(!d.exists||!(d.data().t>last))push();else{A.status='已同步';rer()}
