@@ -21,7 +21,10 @@ ok_json() { # 檔案 欄位：欄位是非空陣列才推（抓失敗時保留�
   python3 -c "import json,sys;d=json.load(open('$1'));sys.exit(0 if d.get('$2') else 1)" 2>/dev/null
 }
 
-mkdir -p /tmp/bx/bx /tmp/cm/cme /tmp/ins/ins
+mkdir -p /tmp/bx/bx/P /tmp/cm/cme /tmp/ins/ins
+# 先放回分支上自選 NC 合約（美股／外匯／指數）的歷史檔：週末或 BingX 一時抓不到時沿用，圖表不會整個空掉
+( git clone -q --depth 1 -b bingx-data "$REPO" /tmp/bxold 2>/dev/null \
+  && for f in /tmp/bxold/bx/P/NC*.json; do [ -e "$f" ] && cp -n "$f" /tmp/bx/bx/P/ 2>/dev/null; done; rm -rf /tmp/bxold ) || true
 curl -sfL "$RAW/insider-data/ins/f4cache.json" -o /tmp/ins/ins/f4cache.json || true
 
 nf=0; nt=0; nc=0; ni=0
