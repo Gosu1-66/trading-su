@@ -68,7 +68,8 @@ def main():
     print('tickers', len(P), len(S))
     ps = {x['s'] for x in P}
     ss = {x['s'] for x in S}
-    wantP = [b + '-USDT' for b in MY_P if b + '-USDT' in ps] + [x for x in MY_PX if x in ps] + [x['s'] for x in sorted(P, key=lambda x: -x['v'])[:40]]
+    # 外匯／部分指數合約週末會從行情列表消失，但 K 線還抓得到：自選的 NC 合約一律抓
+    wantP = [b + '-USDT' for b in MY_P if b + '-USDT' in ps] + MY_PX + [x['s'] for x in sorted(P, key=lambda x: -x['v'])[:40]]
     wantS = [b + '-USDT' for b in MY_S if b + '-USDT' in ss] + [x['s'] for x in sorted(S, key=lambda x: -x['v'])[:12]]
     jobs = [('P', s, tf) for s in dict.fromkeys(wantP) for tf in TFS] + [('S', s, tf) for s in dict.fromkeys(wantS) for tf in TFS]
 

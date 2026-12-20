@@ -1119,7 +1119,9 @@ async function bxList(){if(!BXL||Date.now()-BXT>12e4){BXL=await J(BXR+'list.json
 async function bxKl(m,s,tf,n){const q='?t='+Math.floor(Date.now()/6e4);
  /* 完整歷史（每 30 分鐘更新）＋最後 90 根（每分鐘更新）合併，都是 BingX 自己的資料；缺口由 gapHeal 定時補 */
  const[d,t]=await Promise.all([J(`${BXR}${m}/${s}_${tf}.json${q}`).catch(()=>[]),J(`${BXR}${m}/${s}_t.json${q}`).catch(()=>null)]);
- const mp=new Map();for(const x of d)mp.set(x[0],x);for(const x of(t&&t[tf])||[])mp.set(x[0],x);if(!mp.size)throw new Error('no data');
+ const mp=new Map();for(const x of d)mp.set(x[0],x);for(const x of(t&&t[tf])||[])mp.set(x[0],x);
+ /* BingX 沒有這個商品的歷史檔（只抓成交量前幾名＋自選）：加密幣改用 Bitget／Binance 同一交易對的真實 K 線當歷史，即時跳動仍是 BingX；美股／外匯等 NC 合約沒有別的來源 */
+ if(!mp.size){if(!/^NC/.test(s)){const p=s.replace('-','');for(const[id,f]of[[m==='P'?'BITGETP':'BITGETS',x=>x],[m==='P'?'BINANCEP':'BINANCES',x=>x]]){try{const b=await ADP[id].kl(f(p),tf,n);if(b&&b.length)return b.sort((x,y)=>x.time-y.time).slice(-n)}catch(e){}}}throw new Error('no data')}
  return[...mp.values()].sort((x,y)=>x[0]-y[0]).slice(-n).map(x=>bar([x[0]*1000,x[1],x[2],x[3],x[4],x[5]]))}
 const G_BNS={'1s':'1s',...G_BN};
 const bnWs=(u,G=G_BN)=>({url:u,sub:(s,tf)=>({method:'SUBSCRIBE',params:[s.toLowerCase()+'@kline_'+G[tf]],id:sid++}),unsub:(s,tf)=>({method:'UNSUBSCRIBE',params:[s.toLowerCase()+'@kline_'+G[tf]],id:sid++}),
@@ -1574,7 +1576,7 @@ async function load(r){
   /* 照 TV：換商品／週期後價格坐標回到自動縮放（之前手動拖過價格軸也一樣），K 線才不會跑到畫面外 */
   for(const sd of ['right','left'])try{r.chart.priceScale(sd).applyOptions({autoScale:true})}catch(x){}
   if(r.rng){setRange(r,r.rng);r.rng=0}else r.chart.timeScale().scrollToRealTime();
- }catch(e){if(g===r.lg){r.fails=(r.fails||0)+1;if(r.fails<=3){r.err='載入中，重試第 '+r.fails+' 次…';legend(r);setTimeout(()=>{if(g===r.lg)load(r)},4000*r.fails);return}r.err='這個交易所沒有此商品或載入失敗';legend(r)}}
+ }catch(e){if(g===r.lg){r.fails=(r.fails||0)+1;if(r.fails<=2){r.err='載入中…';legend(r);setTimeout(()=>{if(g===r.lg)load(r)},1500*r.fails);return}r.fails=0;r.err='暫時載入不到這個商品的 K 線，請換交易所或稍後再試';legend(r)}}
  if(g===r.lg){r.unsub=subK(ps.sym,ps.tf,b=>{if(g===r.lg)tick(r,b)});loadCmp(r)}
 }
 function tick(r,b){
@@ -2419,10 +2421,11 @@ async function scan(){
  const tf=S.panes[S.active].tf,L=+$('#pL').value,u=$('#pU').value;
  const U=u==='w'?S.watch.filter(k=>k[0]!=='#'):Object.keys(T).filter(k=>ex(k)===ex(S.panes[S.active].sym)&&mk(k)===mk(S.panes[S.active].sym)).sort((a,b)=>T[b].v-T[a].v).slice(0,+u);
  if(!U.length){$('#pProg').textContent='行情還在載入，稍等再試';return}
- scanning=true;const res=[],q=U.slice();let n=0;$('#pRes').innerHTML='';
- const run=async()=>{while(q.length){const k=q.shift();try{const d=await kl(k,tf,L);if(d.length>=L*.8){const c=d.map(b=>b.close),z=zn(resample(c,M));res.push({k,s:z.reduce((s,x,i)=>s+x*sh[i],0)/M,c,d})}}catch(e){}n++;$('#pProg').textContent=`掃描中 ${n}/${U.length}（${TF[tf][2]}線）`}};
- await Promise.all(Array.from({length:6},run));
- res.sort((a,b)=>b.s-a.s);if(typeof patCur!=='undefined'&&patCur&&patCur.g==='諧波型態'){for(const x of res){x.hc=harmCheck(patCur.n,patPivots(x.d,patCur.v).map(o=>o.p)).ok}res.sort((a,b)=>(b.hc===true)-(a.hc===true)||b.s-a.s)}scanning=false;patLast=res;
+ scanning=true;const res=[],q=U.slice();let n=0;$('#pRes').innerHTML='';$('#pProg').textContent=`掃描中 0/${U.length}（${TF[tf][2]}線）`;try{
+ const run=async()=>{while(q.length){const k=q.shift();try{const d=await Promise.race([kl(k,tf,L),new Promise((_,j)=>setTimeout(()=>j(0),12000))]);if(d.length>=L*.8){const c=d.map(b=>b.close),z=zn(resample(c,M));res.push({k,s:z.reduce((s,x,i)=>s+x*sh[i],0)/M,c,d})}}catch(e){}n++;$('#pProg').textContent=`掃描中 ${n}/${U.length}（${TF[tf][2]}線）`}};
+ await Promise.all(Array.from({length:8},run));
+ res.sort((a,b)=>b.s-a.s);if(typeof patCur!=='undefined'&&patCur&&patCur.g==='諧波型態'){for(const x of res){try{x.hc=harmCheck(patCur.n,patPivots(x.d,patCur.v).map(o=>o.p)).ok}catch(e){}}res.sort((a,b)=>(b.hc===true)-(a.hc===true)||b.s-a.s)}}finally{scanning=false}patLast=res;
+ if(!res.length){$('#pProg').textContent=`這次 ${U.length} 個商品都沒抓到 ${TF[tf][2]}線資料，換個週期或稍後再按一次「開始找」`;return}
  $('#pProg').textContent=`找完了：${U.length} 個商品，${TF[tf][2]}線最近 ${L} 根，相似度最高的：`;
  $('#pRes').innerHTML=res.slice(0,12).map(x=>`<div class="res" data-go="${x.k}"><div><b>${nm(x.k)}</b> <span class="mu">${EXN[ex(x.k)]}</span>${x.hc===true?' <span style="color:#22ab94;font-size:11px">✓比例符合</span>':x.hc===false?' <span style="color:#8c8c8c;font-size:11px">比例不符</span>':''}</div>${cspark(x.d)}<b class="num" style="text-align:right">${Math.max(0,x.s*100).toFixed(0)}%</b></div>`).join('');
 }
@@ -3764,7 +3767,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797741764';
+const BUILD='1797741959';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
