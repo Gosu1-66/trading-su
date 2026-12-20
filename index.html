@@ -3764,7 +3764,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797739791';
+const BUILD='1797741007';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -5218,37 +5218,59 @@ const tvmCss=document.createElement('style');tvmCss.textContent=`
 html.tvm-on #tvm{display:block}html.tvm-on body>#app>nav,html.tvm-sub body>#app>nav,html.tvm-on #hp,html.tvm-on #hpMenu{display:none!important}
 html.tvm-on #mPlay{z-index:31;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));border-radius:28px;height:54px}
 html.tvm-sub #mPlay{bottom:calc(14px + env(safe-area-inset-bottom));border-radius:28px}
-#tvm .tvm-pg{display:none;position:absolute;left:0;right:0;top:0;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(160px + env(safe-area-inset-bottom))}
+#tvm .tvm-pg{display:none;position:absolute;left:0;right:0;top:0;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 #tvm .tvm-pg.on{display:block}
 #tvm button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.tvm-hd{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;height:56px;padding:calc(env(safe-area-inset-top)) 12px 0;background:var(--bg)}
-.tvm-rb{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--pn2)!important;color:var(--tx)}
+.tvm-hd{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;height:60px;padding:calc(env(safe-area-inset-top)) 14px 0;background:var(--bg);border-bottom:1px solid var(--ln)}
+.tvm-rb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg)!important;border:1px solid var(--ln)!important;box-shadow:0 1px 5px rgba(0,0,0,.07);color:var(--tx)}.tvm-rb svg{width:25px;height:25px}
+.tvm-rb.txt{width:auto;padding:0 16px!important;border-radius:23px;font-size:16px!important;font-weight:700}
+.tvm-brand{height:36px;padding:0 16px!important;border-radius:18px;border:2.5px solid transparent!important;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#2962ff,#7b3fe4,#c13ad6) border-box!important;display:flex;align-items:center;gap:8px;font-size:16px!important;font-weight:800;color:var(--tx)}
+.tvm-brand i{font-style:normal;background:var(--tx);color:var(--bg);border-radius:6px;font-size:12px;font-weight:900;padding:3px 5px;letter-spacing:-.3px}
 .tvm-rb.gh{visibility:hidden}
 .tvm-ttl{flex:1;text-align:center;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
 .tvm-ttl .tvm-logo{width:30px;height:30px;border-radius:8px;background:var(--tx);color:var(--bg);display:grid;place-items:center;font-size:12px;font-weight:900;letter-spacing:-.3px}
-.tvm-pills{display:flex;gap:8px;overflow-x:auto;padding:4px 12px 12px;scrollbar-width:none}.tvm-pills::-webkit-scrollbar{display:none}
+.tvm-pills{display:flex;gap:8px;overflow-x:auto;padding:12px 14px 4px;scrollbar-width:none}.tvm-pills::-webkit-scrollbar{display:none}
 .tvm-pill{flex:0 0 auto;height:36px;padding:0 15px!important;border-radius:18px;border:1px solid var(--ln)!important;font-size:15px;font-weight:700;white-space:nowrap}
 .tvm-pill.on{background:var(--tx)!important;color:var(--bg)!important;border-color:var(--tx)!important}
 html[data-th=dark] .tvm-pill.on{background:#fff!important;color:#000!important;border-color:#fff!important}
 .tvm-pill i{font-style:normal;font-weight:600;opacity:.55;margin-left:6px;font-size:13px}
-.tvm-sec{font-size:13px;font-weight:700;color:var(--mu);padding:14px 16px 4px}
-.tvm-row{display:flex;align-items:center;gap:12px;min-height:60px;padding:6px 16px;cursor:pointer}
-.tvm-row:active{background:var(--pn2)}
-.tvm-ico{flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center;overflow:hidden;border-radius:50%}
-.tvm-ico>*{transform:scale(1.4)}
+.tvm-sec{font-size:14px;font-weight:700;color:var(--mu);padding:22px 16px 10px}
+.tvm-row{display:flex;align-items:center;gap:11px;min-height:60px;margin:0 16px;padding:6px 0;border-bottom:1px solid var(--ln);cursor:pointer}
+#tvmEX .tvm-row{margin:0 16px}
+.tvm-row:active{opacity:.6}
+.tvm-ico{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;overflow:hidden;border-radius:50%}
+.tvm-ico>*{transform:scale(1.45)}
 .tvm-nm{flex:1;min-width:0}
-.tvm-nm b{display:flex;align-items:center;gap:5px;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden}
-.tvm-nm b sup{font-size:11px;font-weight:700;color:#ff9800;vertical-align:0}
-.tvm-nm span{display:block;font-size:13px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.tvm-nm b{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;letter-spacing:-.2px}
+.tvm-nm b u{flex:0 0 auto;width:12px;height:4px;border-radius:2px;background:var(--mu);text-decoration:none;opacity:.8}
+.tvm-nm b em{font-style:normal;font-size:16px;font-weight:700;color:#ff9800}
+.tvm-nm span{display:block;font-size:14.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .tvm-px{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.tvm-px b{display:block;font-size:16px;font-weight:600}
-.tvm-px span{display:block;font-size:13px;margin-top:2px}
+.tvm-px b{display:block;font-size:17px;font-weight:700}
+.tvm-px span{display:block;font-size:14.5px;font-weight:600;margin-top:2px}
+#tvmEX .tvm-nm b{font-size:16px}#tvmEX .tvm-nm span{font-size:13px}#tvmEX .tvm-px b{font-size:16px}#tvmEX .tvm-px span{font-size:13px}
 #tvm .up{color:var(--up)}#tvm .dn{color:var(--dn)}
 .tvm-empty{padding:40px 20px;text-align:center;color:var(--mu);font-size:14px}
-.tvm-nav{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));height:60px;display:flex;padding:5px;border-radius:30px;background:var(--pn2);border:1px solid var(--ln);box-shadow:0 6px 24px rgba(0,0,0,.35);z-index:5}
-.tvm-nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:25px!important;font-size:11px!important;font-weight:600;color:var(--tx)}
-.tvm-nav button.on{background:color-mix(in srgb,var(--tx) 12%,transparent)!important}
-.tvm-nav svg{width:24px;height:24px}
+.tvm-nav{position:absolute;left:16px;right:16px;bottom:calc(6px + env(safe-area-inset-bottom));height:60px;display:flex;padding:5px;border-radius:30px;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;border:1px solid var(--ln);box-shadow:0 4px 22px rgba(0,0,0,.12);z-index:5}
+.tvm-nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:25px!important;font-size:11.5px!important;font-weight:700;color:var(--tx)}
+.tvm-nav button.on{background:color-mix(in srgb,var(--tx) 11%,transparent)!important}
+.tvm-nav svg{width:25px;height:25px}.tvm-nav button.on .fl{fill:currentColor}.tvm-nav button.on .fl+path{stroke:var(--bg)}
+.tvm-mini{position:absolute;left:22px;right:22px;bottom:calc(74px + env(safe-area-inset-bottom));height:50px;display:none;align-items:center;gap:10px;padding:0 12px 0 6px;border-radius:25px;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;border:1px solid var(--ln);box-shadow:0 4px 22px rgba(0,0,0,.12);z-index:5;cursor:pointer}
+.tvm-mini.on{display:flex}.tvm-mini .tvm-ico{flex:0 0 38px;width:38px;height:38px}
+.tvm-mini .t{min-width:0;white-space:nowrap}.tvm-mini .t b{display:block;font-size:14.5px;font-weight:700}.tvm-mini .t b i{font-style:normal;color:var(--mu);margin:0 5px}.tvm-mini .t span{display:block;font-size:14px;font-weight:600}
+.tvm-mini svg.sp{flex:1;min-width:0;height:34px}.tvm-mini .u{width:30px;display:grid;place-items:center}
+html.tvm-on #mPlay{display:none!important}
+.tvm-pop{display:none;position:fixed;z-index:62;left:12px;top:calc(8px + env(safe-area-inset-top));width:min(255px,calc(100vw - 24px));border-radius:26px;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(20px)!important;backdrop-filter:blur(20px)!important;border:1px solid var(--ln);box-shadow:0 10px 40px rgba(0,0,0,.18);padding:12px 0 8px;color:var(--tx);transform-origin:12% 0;animation:tvmPop .18s ease-out}
+@keyframes tvmPop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.tvm-pop.on{display:block}.tvm-pop .hd{font-size:13px;font-weight:700;color:var(--mu);padding:6px 22px 6px}
+.tvm-pop button{width:100%;display:flex;align-items:center;gap:14px;height:42px;padding:0 20px;border:0;background:none;color:var(--tx);font-size:16.5px;font-weight:600;text-align:left;cursor:pointer}
+.tvm-pop button svg{width:24px;height:24px;flex:0 0 auto}.tvm-pop button span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tvm-pop button em{font-style:normal;color:#2962ff}
+.tvm-pop hr{border:0;height:1px;background:var(--ln);margin:6px 20px}
+#tvmPopBg{display:none;position:fixed;inset:0;z-index:61}#tvmPopBg.on{display:block}
+.tvm-row .rm,.tvm-row .dg{display:none}
+#tvmWL.ed .tvm-row .rm{display:grid;flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:#f23645;color:#fff;place-items:center;font-size:20px;font-weight:700;line-height:1}
+#tvmWL.ed .tvm-row .dg{display:grid;place-items:center;width:34px;height:44px;color:var(--mu);touch-action:none}
+#tvmWL.ed .tvm-row .tvm-px{display:none}#tvmWL.ed .tvm-row.drag{opacity:.5}
 .tvm-qb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 12px 4px}
 .tvm-qb button{height:58px;border-radius:14px;background:var(--pn2)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px!important;font-weight:600}
 .tvm-qb svg{width:22px;height:22px}
@@ -5287,7 +5309,8 @@ html[data-th=dark] .tvm-pill.on{background:#fff!important;color:#000!important;b
 html.tvm-sub #tvmBack{display:grid}
 `;document.head.appendChild(tvmCss);
 const I=(d,w=1.5)=>`<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-const IC={list:'<path d="M7 4.5h14v19H7z"/><path d="M10.5 9.5h7M10.5 13.5h7M10.5 17.5h4"/>',
+const IC={list:'<path class="fl" d="M7 4.5h14v19H7z"/><path d="M10.5 9.5h7M10.5 13.5h7M10.5 17.5h4"/>',
+ edit:'<path d="M17.5 5.5l5 5L11 22H6v-5z"/><path d="M15 8l5 5"/>',sort:'<path d="M9 5v18M5 19l4 4 4-4M19 23V5M15 9l4-4 4 4"/>',wnews:'<path d="M5 6h14v15H7a2 2 0 0 1-2-2z"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4"/><path d="M19 15h4v8l-2-1.5-2 1.5z" fill="currentColor"/>',all:'<path d="M7 4.5h14v19H7z"/><path d="M10.5 9.5h7M10.5 13.5h7M10.5 17.5h7"/>',plus:'<path d="M14 5v18M5 14h18"/>',chev:'<path d="M11 8l6 6-6 6"/>',
  exp:'<circle cx="14" cy="14" r="9.5"/><path d="M17.8 10.2l-2.3 5.3-5.3 2.3 2.3-5.3z"/>',
  me:'<circle cx="14" cy="10" r="4.2"/><path d="M5.5 23c1.2-4.4 4.5-6.6 8.5-6.6s7.3 2.2 8.5 6.6"/>',
  more:'<circle cx="8" cy="14" r="1.3" fill="currentColor"/><circle cx="14" cy="14" r="1.3" fill="currentColor"/><circle cx="20" cy="14" r="1.3" fill="currentColor"/>',
@@ -5301,11 +5324,11 @@ const IC={list:'<path d="M7 4.5h14v19H7z"/><path d="M10.5 9.5h7M10.5 13.5h7M10.5
  out:'<path d="M12 6.5H7v15h5"/><path d="M16 10l4 4-4 4M20 14h-9"/>',
  back:'<path d="M17 7l-7 7 7 7"/>'};
 const box=document.createElement('div');box.id='tvm';
-box.innerHTML=`<div class="tvm-pg on" data-p="wl"><div class="tvm-hd"><button class="tvm-rb" data-a="wmore" title="清單選單">${I(IC.more)}</button><div class="tvm-ttl" id="tvmWT"><span class="tvm-logo">SU</span></div><button class="tvm-rb" data-a="srch" title="搜尋">${I(IC.srch,1.8)}</button></div><div class="tvm-pills" id="tvmPills"></div><div id="tvmWL"></div></div>
+box.innerHTML=`<div class="tvm-pg on" data-p="wl"><div class="tvm-hd"><button class="tvm-rb" data-a="wmore" title="清單選單" id="tvmMoreB">${I(IC.more)}</button><div class="tvm-ttl" id="tvmWT"><button class="tvm-brand" data-a="brand"><i>SU</i>Trading</button></div><button class="tvm-rb" data-a="srch" title="搜尋">${I(IC.srch,1.8)}</button></div><div class="tvm-pills" id="tvmPills"></div><div id="tvmWL"></div></div>
 <div class="tvm-pg" data-p="ex"><div class="tvm-hd"><span class="tvm-rb gh"></span><div class="tvm-ttl">探索</div><button class="tvm-rb" data-a="srch" title="搜尋">${I(IC.srch,1.8)}</button></div>
  <div class="tvm-qb"><button data-sub="news">${I(IC.news)}新聞</button><button data-sub="cal">${I(IC.cal)}日曆</button><button data-sub="guru">${I(IC.guru)}名人持倉</button></div><div id="tvmEX"></div></div>
 <div class="tvm-pg" data-p="me"><div class="tvm-hd"><span class="tvm-rb gh"></span><div class="tvm-ttl">個人資料</div><span class="tvm-rb gh"></span></div><div id="tvmME"></div></div>
-<div class="tvm-nav"><button data-n="wl" class="on">${I(IC.list)}觀察清單</button><button data-n="ex">${I(IC.exp)}探索</button><button data-n="me">${I(IC.me)}個人資料</button></div>`;
+<div class="tvm-mini" id="tvmMini"></div><div class="tvm-nav"><button data-n="wl" class="on">${I(IC.list)}觀察清單</button><button data-n="ex">${I(IC.exp)}探索</button><button data-n="me">${I(IC.me)}個人資料</button></div>`;
 document.body.appendChild(box);
 const sh=document.body.appendChild(Object.assign(document.createElement('div'),{id:'tvmSh'}));
 const bk=document.body.appendChild(Object.assign(document.createElement('button'),{id:'tvmBack',title:'返回',innerHTML:I(IC.back,2)}));
@@ -5318,12 +5341,32 @@ function tv_go(p){pg=p;box.querySelectorAll('.tvm-pg').forEach(x=>x.classList.to
 function tv_renderPg(){if(!isOn())return;if(pg==='wl')tv_renderWL();else if(pg==='ex')tv_renderEX();else tv_renderME()}
 /* ---- 觀察清單 ---- */
 function tv_wlSwitch(n){if(!S.wls[n])return;S.wl=n;S.watch=S.wls[n];save();try{wlName();renderLists();liveSync()}catch(e){}tv_renderWL(true)}
-function tv_wrow(k){const t=T[k],up=t&&t.c>=0,cl=t?(up?'up':'dn'):'',f=x=>fmtK(k,x,t&&t.p),m=meta(k)||{},dl=ex(k)==='YAHOO'||ex(k)==='CME';
- return `<div class="tvm-row" data-k="${esc(k)}"><span class="tvm-ico">${coin(k)}</span><span class="tvm-nm"><b>${esc(nm(k))}${dl?'<sup>D</sup>':''}</b><span>${esc((m.desc||m.d||'').replace(/（[^）]*）$/,''))}</span></span><span class="tvm-px"><b>${t?f(t.p):'—'}</b><span class="${cl}">${t?nzs((t.ch>=0?'+':'')+f(t.ch))+' '+nzs((up?'+':'')+t.c.toFixed(2)+'%'):'—'}</span></span></div>`}
+let ed=false;
+function tv_wrow(k,i){const t=T[k],up=t&&t.c>=0,cl=t?(up?'up':'dn'):'',f=x=>fmtK(k,x,t&&t.p),m=meta(k)||{},dl=ex(k)==='YAHOO'||ex(k)==='CME';
+ return `<div class="tvm-row" data-k="${esc(k)}" data-i="${i}"><button class="rm" data-rm="${i}">−</button><span class="tvm-ico">${coin(k)}</span><span class="tvm-nm"><b>${esc(nm(k))}${m.cat!=='crypto'?'<u></u>':''}${dl?'<em>D</em>':''}</b><span>${esc((m.desc||m.d||'').replace(/（[^）]*）$/,''))}</span></span><span class="tvm-px"><b>${t?f(t.p):'—'}</b><span class="${cl}">${t?nzs((t.ch>=0?'+':'')+f(t.ch))+' '+nzs((up?'+':'')+t.c.toFixed(2)+'%'):'—'}</span></span><span class="dg" data-dg="${i}">${I('<path d="M7 10h14M7 14h14M7 18h14"/>',1.8)}</span></div>`}
+const SORTS=[['','手動排序'],['sym','代號'],['chg','漲跌幅 %'],['px','價格']];
+function tv_order(){const W=(S.watch||[]).map((k,i)=>[k,i]),so=(S.ui&&S.ui.tvmSort)||'';if(!so||ed)return W;
+ const out=[];let grp=[];const fl=()=>{grp.sort((x,y)=>{const a=T[x[0]],b2=T[y[0]];if(so==='sym')return nm(x[0]).localeCompare(nm(y[0]));const va=a?(so==='chg'?a.c:a.p):-1e18,vb=b2?(so==='chg'?b2.c:b2.p):-1e18;return vb-va});out.push(...grp);grp=[]};
+ for(const e of W){if(e[0][0]==='#'){fl();out.push(e)}else grp.push(e)}fl();return out}
 function tv_renderWL(force){const P=$('#tvmPills'),ns=Object.keys(S.wls||{});
- const ph=ns.map(n=>`<button class="tvm-pill${n===S.wl?' on':''}" data-wl="${esc(n)}">${esc(n)}</button>`).join('');if(P._h!==ph){P._h=ph;P.innerHTML=ph;const a=P.querySelector('.on');if(a)a.scrollIntoView({inline:'center',block:'nearest'})}
- const W=S.watch||[];const h=W.length?W.map(k=>k[0]==='#'?`<div class="tvm-sec">${esc(k.slice(1))}</div>`:tv_wrow(k)).join(''):'<div class="tvm-empty">這個清單還沒有商品<br><br>按右上角搜尋，把商品加進來</div>';
- const L=$('#tvmWL');if(force||L._h!==h){L._h=h;L.innerHTML=h}}
+ const ph=ns.length>1&&!ed?ns.map(n=>`<button class="tvm-pill${n===S.wl?' on':''}" data-wl="${esc(n)}">${esc(n)}</button>`).join(''):'';if(P._h!==ph){P._h=ph;P.innerHTML=ph;P.style.display=ph?'':'none';const a=P.querySelector('.on');if(a)a.scrollIntoView({inline:'center',block:'nearest'})}
+ const mb=$('#tvmMoreB'),mh=ed?'完成':I(IC.more);if(mb._h!==mh){mb._h=mh;mb.innerHTML=mh;mb.classList.toggle('txt',ed)}
+ const O=tv_order();const h=O.length?O.map(([k,i])=>k[0]==='#'?`<div class="tvm-sec" data-i="${i}">${esc(k.slice(1))}</div>`:tv_wrow(k,i)).join(''):'<div class="tvm-empty">這個清單還沒有商品<br><br>按右上角搜尋，把商品加進來</div>';
+ const L2=$('#tvmWL');L2.classList.toggle('ed',ed);if(force||L2._h!==h){L2._h=h;L2.innerHTML=h}}
+/* 底部目前商品列（照 TV：圖示、代號 • 價格、今天漲跌、面積走勢＋圓點） */
+function tv_mini(){const M=$('#tvmMini');if(!isOn()||ed){M.classList.remove('on');return}let k,r,t;try{k=S.panes[S.active].sym;r=R[S.active];t=T[k]}catch(e){return}
+ const d=(r&&r.data||[]).slice(-60).map(b=>b.close),p=t?.p??d[d.length-1],c=t?.c??0,up=c>=0,col=up?'#089981':'#f23645';let sp='';
+ if(d.length>1){const W=200,Hh=40,lo=Math.min(...d),hi=Math.max(...d),X=i=>(i/(d.length-1)*(W-6)).toFixed(1),Y=v=>(Hh-4-(v-lo)/((hi-lo)||1)*(Hh-10)).toFixed(1),pts=d.map((v,i)=>X(i)+','+Y(v)).join(' ');
+  sp=`<svg class="sp" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none"><defs><linearGradient id="tvmG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".22"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><polygon fill="url(#tvmG)" points="0,${Hh} ${pts} ${X(d.length-1)},${Hh}"/><polyline fill="none" stroke="${col}" stroke-width="1.6" vector-effect="non-scaling-stroke" points="${pts}"/><circle cx="${X(d.length-1)}" cy="${Y(d[d.length-1])}" r="3.6" fill="${col}"/></svg>`}
+ const h=`<span class="tvm-ico">${coin(k)}</span><span class="t"><b>${esc(nm(k))}<i>•</i>${fmt(p)}</b><span class="${up?'up':'dn'}">${up?'+':''}${(+c).toFixed(2)}% 今天</span></span>${sp||'<span style="flex:1"></span>'}<span class="u">${I('<path d="M8 17l6-6 6 6"/>',2)}</span>`;
+ if(M._h!==h){M._h=h;M.innerHTML=h}M.classList.add('on')}
+$('#tvmMini').onclick=()=>setView('chart');
+/* 編輯模式：⊖ 移除、拖右邊三條線排順序 */
+{let dr=null;$('#tvmWL').addEventListener('pointerdown',e=>{const g=e.target.closest('[data-dg]');if(!g||!ed)return;e.preventDefault();dr={i:+g.dataset.dg};const r0=g.closest('.tvm-row');if(r0)r0.classList.add('drag')});
+ addEventListener('pointermove',e=>{if(!dr)return;const rows=[...$$('#tvmWL .tvm-row,#tvmWL .tvm-sec')];const over=rows.find(r=>{const b=r.getBoundingClientRect();return e.clientY>=b.top&&e.clientY<b.bottom});if(!over)return;
+  const to=+over.dataset.i;if(to===dr.i||!isFinite(to))return;const W=S.watch,[k]=W.splice(dr.i,1);W.splice(to,0,k);dr.i=to;tv_renderWL(true);const nr=$(`#tvmWL .tvm-row[data-i="${to}"]`);if(nr)nr.classList.add('drag')});
+ addEventListener('pointerup',()=>{if(!dr)return;dr=null;save();try{renderLists();liveSync()}catch(x){}tv_renderWL(true)})}
+
 /* ---- 探索：Bitget 永續即時報價 ---- */
 const BG='https://api.bitget.com/api/v2/mix/market/';
 const EX={idx:[['NDX100USDT','那斯達克 100'],['JP225USDT','日經 225'],['DXYUSDT','美元指數']],
@@ -5371,18 +5414,27 @@ bk.onclick=tv_closeSub;
 /* ---- 清單選單 ---- */
 function tv_sheet(hd,items,cb){sh.innerHTML=`<div class="bx">${hd?`<div class="hd">${esc(hd)}</div>`:''}${items.map(([v,t,c])=>`<button data-v="${esc(v)}" class="${c||''}">${esc(t)}</button>`).join('')}</div>`;sh.classList.add('on');
  sh.onclick=e=>{const b=e.target.closest('[data-v]');if(!b&&e.target.closest('.bx'))return;sh.classList.remove('on');if(b)cb(b.dataset.v)}}
-function tv_wMore(){const ns=Object.keys(S.wls);tv_sheet(S.wl,[['add','新增商品'],['new','建立新清單…'],['ren','重新命名…'],['sec','新增分組標題…'],...(ns.length>1?[['del','刪除這個清單','red']]:[])],async v=>{
- if(v==='add'){openSrch('','');return}
- let n='';
- if(v==='new'){try{n=await askP('清單名稱','新清單')}catch(x){}if(!n||S.wls[n])return;S.wls[n]=[];tv_wlSwitch(n);return}
- if(v==='ren'){try{n=await askP('新名稱',S.wl)}catch(x){}if(!n||S.wls[n])return;const o=S.wl,N={};for(const k of Object.keys(S.wls))N[k===o?n:k]=S.wls[k];S.wls=N;tv_wlSwitch(n);return}
- if(v==='sec'){try{n=await askP('分組標題','')}catch(x){}if(!n)return;S.watch.push('#'+n.slice(0,20));save();try{renderLists()}catch(e){}tv_renderWL(true);return}
- if(v==='del'){tv_sheet('確定刪除「'+S.wl+'」？',[['y','刪除','red'],['n','取消']],a=>{if(a!=='y')return;delete S.wls[S.wl];tv_wlSwitch(Object.keys(S.wls)[0])})}})}
+const pop=document.body.appendChild(Object.assign(document.createElement('div'),{className:'tvm-pop',id:'tvmPop'})),popBg=document.body.appendChild(Object.assign(document.createElement('div'),{id:'tvmPopBg'}));
+function tv_popX(){pop.classList.remove('on');popBg.classList.remove('on')}popBg.onclick=tv_popX;
+function tv_pop(html,cb){pop.innerHTML=html;pop.classList.remove('on');void pop.offsetWidth;pop.classList.add('on');popBg.classList.add('on');pop.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;tv_popX();cb(b.dataset.v)}}
+const pi=(v,ic,t,r='')=>`<button data-v="${esc(v)}">${ic?I(ic,1.6):'<svg></svg>'}<span>${esc(t)}</span>${r}</button>`;
+function tv_wMore(){tv_pop(`<div class="hd">${esc(S.wl)}</div>${pi('edit',IC.edit,'編輯')}${pi('sort',IC.sort,'排序',I(IC.chev,1.6))}${pi('news',IC.wnews,'觀察清單的新聞')}<hr><div class="hd">觀察清單</div>${pi('all',IC.all,'所有觀察清單',I(IC.chev,1.6))}${pi('new',IC.plus,'建立新清單')}`,async v=>{
+ if(v==='edit'){ed=true;tv_renderWL(true);tv_mini();return}
+ if(v==='news')return tv_openSub('news');
+ if(v==='sort'){const so=(S.ui&&S.ui.tvmSort)||'';tv_pop(`<div class="hd">排序</div>`+SORTS.map(([x,n])=>pi('s:'+x,'',n,x===so?'<em>✓</em>':'')).join(''),w=>{S.ui=S.ui||{};S.ui.tvmSort=w.slice(2);save();tv_renderWL(true)});return}
+ if(v==='all'){const ns=Object.keys(S.wls);tv_pop(`<div class="hd">所有觀察清單</div>`+ns.map(n=>pi('o:'+n,'',n+'（'+S.wls[n].filter(k=>k[0]!=='#').length+'）',n===S.wl?'<em>✓</em>':'')).join('')+'<hr>'+pi('ren',IC.edit,'重新命名目前清單')+pi('sec',IC.plus,'新增分組標題')+(ns.length>1?pi('del','','刪除目前清單'):''),async w=>{
+   let n='';if(w.startsWith('o:'))return tv_wlSwitch(w.slice(2));
+   if(w==='ren'){try{n=await askP('新名稱',S.wl)}catch(x){}if(!n||S.wls[n])return;const o=S.wl,N={};for(const k of Object.keys(S.wls))N[k===o?n:k]=S.wls[k];S.wls=N;tv_wlSwitch(n);return}
+   if(w==='sec'){try{n=await askP('分組標題','')}catch(x){}if(!n)return;S.watch.push('#'+n.slice(0,20));save();try{renderLists()}catch(e){}tv_renderWL(true);return}
+   if(w==='del')tv_pop(`<div class="hd">刪除「${esc(S.wl)}」？</div>`+pi('y','','刪除')+pi('n','','取消'),z=>{if(z!=='y')return;delete S.wls[S.wl];tv_wlSwitch(Object.keys(S.wls)[0])})});return}
+ if(v==='new'){let n='';try{n=await askP('清單名稱','新清單')}catch(x){}if(!n||S.wls[n])return;S.wls[n]=[];tv_wlSwitch(n)}})}
 /* ---- 事件 ---- */
 box.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('.tvm-nav [data-n]'))return tv_go(b.dataset.n);
  if(b=t.closest('[data-wl]'))return tv_wlSwitch(b.dataset.wl);
- if(b=t.closest('[data-a]')){if(b.dataset.a==='srch')openSrch('','');else if(b.dataset.a==='wmore')tv_wMore();return}
+ if(b=t.closest('[data-rm]')){const i=+b.dataset.rm;S.watch.splice(i,1);save();try{renderLists();liveSync()}catch(x){}tv_renderWL(true);return}
+ if(b=t.closest('[data-a]')){const a=b.dataset.a;if(a==='srch')openSrch('','');else if(a==='wmore'){if(ed){ed=false;tv_renderWL(true);tv_mini()}else tv_wMore()}else if(a==='brand')openSrch('','');return}
+ if(ed)return;
  if(b=t.closest('[data-k]')){setSym(b.dataset.k);setView('chart');return}
  if(b=t.closest('[data-bk]')){setSym(bk2(b.dataset.bk));setView('chart');return}
  if(b=t.closest('[data-sub]'))return tv_openSub(b.dataset.sub);
@@ -5394,7 +5446,7 @@ box.addEventListener('click',e=>{const t=e.target;let b;
   if(a==='in'){if(!window.SUAUTH){toast('登入元件載入中，請稍後再試');return}SUAUTH.signIn().then(()=>tv_renderME()).catch(err=>toast('登入失敗：'+(err&&err.code||err)));return}
   if(a==='out'){tv_sheet('確定登出？',[['y','登出','red'],['n','取消']],v=>{if(v==='y'&&window.SUAUTH)SUAUTH.signOut().then(()=>{tv_renderME();toast('已登出')})});return}}});
 const M_h=()=>{$('#tvmME')._h='';tv_renderME()};
-setInterval(()=>{if(!isOn())return;if(pg==='wl')tv_renderWL();else if(pg==='me')tv_renderME()},1000);
+setInterval(()=>{tv_mini();if(!isOn())return;if(pg==='wl')tv_renderWL();else if(pg==='me')tv_renderME()},1000);
 setInterval(tv_exTick,10000);
 tvmSync();
 }
