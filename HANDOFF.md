@@ -163,6 +163,7 @@ BingX 代號顯示：`meta()` 已把 `NCSKNVDA2USD-USDT` 顯示成 `NVDAUSD.P`�
 - 商品圖示全部用 TV 的 logo CDN（`logos.json` 由 `scripts/logos.py` 每週更新）；外匯雙國旗。
 - 搜尋：左上商品框開 TV 樣式搜尋（會帶入目前商品），旗標 7 色調色盤（搜尋、清單、圖例都能標）。
 - 新交易所：HTX、Crypto.com；CME 期貨（延遲，`scripts/cme.py` → `cme-data` 分支），放在使用者 TV 清單的同位置。
+- 自選清單的旗子可換 24 種圖案（`WLI`，存 `S.ui.wlIco[清單名]`）：點清單名稱旁的圖案、再點目前的圓鈕、或在圓鈕按右鍵。
 - 圖表左鍵上下左右拖曳、滾輪平滑縮放；經濟日曆改 TV 樣式；左側工具可長按拖曳排序（`S.ui.railOrd`）。
 - 形態（傳統／諧波／SMC）標在圖上的連線改紅色 `#f23645`。
 - 新 Logo：黑底白 SU＋綠色折線箭頭（icon-192/512、favicon）。
