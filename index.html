@@ -3466,8 +3466,8 @@ const ALIAS={BTC:['比特幣','BTC'],ETH:['以太','ETH'],SOL:['Solana','SOL'],X
 const SHV='<svg viewBox="0 0 11 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.500 1.500l4 4 4-4"/></svg>',SHR1='<svg viewBox="0 0 9 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l5 5-5 5"/></svg>';
 const shEsc=s=>String(s??'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 function shOpen(k){shK=k;setSym(k);if(mobile())setView('watch');const m=meta(k);$('#shIco').innerHTML=coin(k);shHead();
- $('#shSub').innerHTML=`${shEsc(m.d)} • ${shEsc((EXN[ex(k)]||ex(k)).toUpperCase())}<i style="--dc:${isDl(k)?'#f48904':mktOpen(k)?'#22ab94':'#8c8c8c'}" title="${isDl(k)?'延遲報價':mktOpen(k)?'開市':'休市'}"></i>`;
- $('#shQ').textContent=m.cat==='tw'?'TWD':m.q||'USD';$('#shPx').innerHTML='<i class="tvm-sk" style="width:150px;height:28px"></i>';$('#shPx')._h='';$('#shCh').textContent='';$('#shWk').textContent='';shD=[];shDraw();$('#sheet').style.transform='';$('#sheet').hidden=false;$('#shBg').hidden=false;$('#sheet').scrollTop=0;
+ $('#shSub').innerHTML=`${shEsc(m.d)} • ${shEsc((m.cat==='tw'?ex(k):EXN[ex(k)]||ex(k)).toUpperCase())}<i style="--dc:${isDl(k)?'#f48904':mktOpen(k)?'#22ab94':'#8c8c8c'}" title="${isDl(k)?'延遲報價':mktOpen(k)?'開市':'休市'}"></i>`;
+ $('#shQ').textContent=m.cat==='idx'||TWI[m.b]&&m.cat==='tw'?'POINT':m.cat==='tw'?'TWD':m.q||'USD';$('#shPx').innerHTML='<i class="tvm-sk" style="width:150px;height:28px"></i>';$('#shPx')._h='';$('#shCh').textContent='';$('#shWk').textContent='';shD=[];shDraw();$('#sheet').style.transform='';$('#sheet').hidden=false;$('#shBg').hidden=false;$('#sheet').scrollTop=0;
  $('#shR').innerHTML=SHR.map(([v,n])=>`<button data-r="${v}" class="${v===shRng?'on':''}">${n}</button>`).join('')+`<button data-full="1" title="全螢幕圖表"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 6H8a2 2 0 0 0-2 2v2M18 6h2a2 2 0 0 1 2 2v2M10 22H8a2 2 0 0 1-2-2v-2M18 22h2a2 2 0 0 0 2-2v-2"/></svg></button>`;shTick();shLoad();shTabR();clearInterval(shTm);shTm=setInterval(shTick,1000)}
 function shClose(){$('#sheet').hidden=true;$('#shBg').hidden=true;$('#sheet').style.transform='';clearInterval(shTm);shK=null}
 /* 往下捲：標題換成價格＋漲跌（照 TV） */
@@ -3874,7 +3874,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797918615';
+const BUILD='1797918690';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -5138,7 +5138,7 @@ function tplSaveAs(title,lab,names){return new Promise(res=>{names=[...new Set((
 function pxLearn(k,vals){let mx=0;for(const v of vals)if(isFinite(v)&&Math.abs(v)>mx)mx=Math.abs(v);if(!(mx>0))return;const lim=Math.min(10,dec(mx)+3);let d=0;
  for(;d<=lim;d++){const f=10**d;if(vals.every(v=>!isFinite(v)||Math.abs(v*f-Math.round(v*f))<=1e-9*Math.abs(v*f)+1e-7))break}
  if(d>lim)return;if(PXD[k]==null||d>PXD[k])PXD[k]=d}
-function fmtK(k,x,ref){const d=PXD[k];if(d==null||x==null||!isFinite(x))return fmt(x,ref);return(+x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function fmtK(k,x,ref){const d=PXD[k]>2&&/^T(WSE|PEX)\|S\|(TAIEX|TWOI)$/.test(k)?2:PXD[k];if(d==null||x==null||!isFinite(x))return fmt(x,ref);return(+x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
 {const _kl=kl;kl=async function(k,tf,n){const b=await _kl.apply(this,arguments);try{if(b&&b.length){const v=[];for(const x of b.slice(-300))v.push(x.open,x.high,x.low,x.close);pxLearn(k,v)}}catch(e){}return b}}
 /* 復原／重做：沒有東西可復原時變灰（TV 一樣） */
 setInterval(()=>{try{const k=S.panes[S.active].sym;$('#bUndo').classList.toggle('dis',!(UND[k]&&UND[k].length));$('#bRedo').classList.toggle('dis',!(RED[k]&&RED[k].length))}catch(e){}},400);
