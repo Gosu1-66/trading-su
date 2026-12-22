@@ -1029,9 +1029,9 @@ const PAL=['#f7a600','#2962ff','#9c27b0','#e91e63','#00897b','#ff6d00','#43a047'
 const tfLong=k=>{const m=/^(\d+)([smhdwM])$/.exec(k||'');if(!m)return k;return m[1]+' '+{s:'秒',m:'分鐘',h:'小時',d:'天',w:'週',M:'月'}[m[2]]};
 
 /* ---------- 交易所 ---------- */
-const EXO=['BITGET','BINANCE','OKX','BYBIT','BINGX','TWSE','TPEX','KRAKEN','GATE','HL','UST','HTX','CDC','CME','YAHOO'];
-const EXN={CME:'CME（延遲）',BITGET:'Bitget',BINANCE:'Binance',OKX:'OKX',BYBIT:'Bybit',GATE:'Gate',HTX:'HTX',CDC:'Crypto.com',HL:'Hyperliquid',KRAKEN:'Kraken',BINGX:'BingX',YAHOO:'Yahoo（延遲）',TWSE:'上市',TPEX:'上櫃',UST:'美債',PIONEX:'Pionex 派網'};
-const EXC={CME:'#0a2d6e',HTX:'#2ea6ff',CDC:'#1199fa',BITGET:'#00c2d6',BINANCE:'#f0b90b',OKX:'var(--tx)',BYBIT:'#f7a600',GATE:'#2354e6',HL:'#50d2c1',KRAKEN:'#5741d9',BINGX:'#2a54ff',YAHOO:'#7e1fff',TWSE:'#e53935',TPEX:'#f57c00',UST:'#3f6bd8',PIONEX:'#ff7a1a'};
+const EXO=['BITGET','BINANCE','OKX','BYBIT','BINGX','TWSE','TPEX','KRAKEN','GATE','HL','UST','HTX','CDC','CME','YAHOO','NASDAQ','NYSE','AMEX','CBOE'];
+const EXN={CME:'CME（延遲）',BITGET:'Bitget',BINANCE:'Binance',OKX:'OKX',BYBIT:'Bybit',GATE:'Gate',HTX:'HTX',CDC:'Crypto.com',HL:'Hyperliquid',KRAKEN:'Kraken',BINGX:'BingX',YAHOO:'Yahoo（延遲）',TWSE:'上市',TPEX:'上櫃',UST:'美債',PIONEX:'Pionex 派網',NASDAQ:'NASDAQ',NYSE:'NYSE',AMEX:'AMEX',CBOE:'Cboe'};
+const EXC={CME:'#0a2d6e',HTX:'#2ea6ff',CDC:'#1199fa',BITGET:'#00c2d6',BINANCE:'#f0b90b',OKX:'var(--tx)',BYBIT:'#f7a600',GATE:'#2354e6',HL:'#50d2c1',KRAKEN:'#5741d9',BINGX:'#2a54ff',YAHOO:'#7e1fff',TWSE:'#e53935',TPEX:'#f57c00',UST:'#3f6bd8',PIONEX:'#ff7a1a',NASDAQ:'#0996c7',NYSE:'#1f4e9b',AMEX:'#1f4e9b',CBOE:'#2c6ed5'};
 const CMEC={MNQ:['idx','微型那斯達克 100 期貨'],NQ:['idx','那斯達克 100 期貨'],MES:['idx','微型標普 500 期貨'],ES:['idx','標普 500 期貨'],MYM:['idx','微型道瓊期貨'],YM:['idx','道瓊期貨'],M2K:['idx','微型羅素 2000 期貨'],RTY:['idx','羅素 2000 期貨'],MGC:['cmdty','微型黃金期貨'],GC:['cmdty','黃金期貨'],SI:['cmdty','白銀期貨'],HG:['cmdty','銅期貨'],MCL:['cmdty','微型原油期貨'],CL:['cmdty','WTI 原油期貨'],NG:['cmdty','天然氣期貨'],ZN:['idx','美國 10 年期公債期貨'],ZB:['idx','美國 30 年期公債期貨'],'6E':['cmdty','歐元期貨'],'6J':['cmdty','日圓期貨'],BTC:['crypto','CME 比特幣期貨'],MBT:['crypto','CME 微型比特幣期貨'],ETH:['crypto','CME 以太幣期貨']};
 const ex=k=>k.split('|')[0],mk=k=>k.split('|')[1],sy=k=>k.split('|').slice(2).join('|');
 const FX=new Set(['EURUSD','GBPUSD','USDJPY','USDCHF','AUDUSD','USDCAD','EURJPY','EURGBP','EUR','JPY','GBP','KRW','DXY']);
@@ -1039,6 +1039,7 @@ const CMD=new Set(['XAU','XAG','GOLD','SILVER','CL','BRENTOIL','NATGAS','COPPER'
 const IDX=new Set(['NDX100','SP500','XYZ100','JP225','HSI','KR200','VIX','NIFTY','IBOV','US30','US500','NAS100','SPX500','DJI']);
 const STK=new Set(['AAPL','TSLA','NVDA','MSFT','AMZN','META','GOOGL','GOOG','COIN','MSTR','TSM','QQQ','SPY','HOOD','PLTR','AMD','NFLX','INTC','ORCL','CRCL','MU','AVGO','ARM','SMCI','BABA','GME','COST','LLY','UBER','SNOW','CRWD','RDDT','MRVL','DELL','IBM','QCOM','ASML','NOW','SHOP','PYPL','DIS','JPM','V','MA']);
 const META={};
+const USX=new Set(['NASDAQ','NYSE','AMEX','CBOE']),USN={},USE={},isDl=k=>{const e=ex(k);return e==='YAHOO'||e==='CME'||USX.has(e)};
 const TWI={TAIEX:['TSE01','加權指數'],TWOI:['OTC01','櫃買指數']},TWN={};
 const USTN={US03M:'美國 3 個月期公債殖利率',US02Y:'美國 2 年期公債殖利率',US05Y:'美國 5 年期公債殖利率',US10Y:'美國 10 年期公債殖利率',US30Y:'美國 30 年期公債殖利率',US10Y2Y:'美債 10 年減 2 年利差（負的＝倒掛）'};
 const YHN={'2330':['台積電','tw'],'2317':['鴻海','tw'],'2303':['聯電','tw'],'2327':['國巨','tw'],'2454':['聯發科','tw'],'2308':['台達電','tw'],'2882':['國泰金','tw'],'2881':['富邦金','tw'],'0050':['元大台灣50','tw'],'00878':['國泰永續高股息','tw'],'00631L':['元大台灣50正2','tw'],'0056':['元大高股息','tw'],'00919':['群益台灣精選高息','tw'],TWII:['台灣加權指數','idx'],QQQ:['那斯達克100 ETF','stk'],VOO:['Vanguard S&P 500 ETF','stk'],SPY:['SPDR S&P 500 ETF','stk'],QLD:['那斯達克100 兩倍做多','stk'],TSLL:['特斯拉 兩倍做多','stk'],GGLL:['Google 兩倍做多','stk'],NVDL:['輝達 兩倍做多','stk'],MSFU:['微軟 兩倍做多','stk'],AMZU:['亞馬遜 兩倍做多','stk'],SPCH:['SpaceX 兩倍做多','stk'],DXY:['美元指數','idx'],NDX:['那斯達克100 指數','idx'],SPX:['S&P 500 指數','idx'],VIX:['恐慌指數 VIX','idx'],MNQ:['微型那斯達克期貨','idx'],MES:['微型標普期貨','idx'],MGC:['微型黃金期貨','cmdty'],M2K:['微型羅素2000期貨','idx'],BTC1:['CME 比特幣期貨','crypto'],NQ:['那斯達克期貨','idx'],ES:['標普期貨','idx'],GC:['黃金期貨','cmdty'],CL:['原油期貨','cmdty'],AUDNZD:['澳幣／紐幣','fx'],AUDCHF:['澳幣／瑞郎','fx'],AUDCAD:['澳幣／加幣','fx'],AUDJPY:['澳幣／日圓','fx'],GBPJPY:['英鎊／日圓','fx'],GBPCAD:['英鎊／加幣','fx'],GBPNZD:['英鎊／紐幣','fx'],GBPAUD:['英鎊／澳幣','fx'],NZDUSD:['紐幣／美元','fx'],XAGUSD:['白銀','cmdty'],USOIL:['美國原油','cmdty']};
@@ -1051,6 +1052,8 @@ function meta(k){let m=META[k];if(m)return m;
   return META[k]={b:bb.replace(/USD$/,'')||bb,q:'USD',cat:t==='SK'?'stk':t==='SI'?'idx':'cmdty',d:bb+(/USD$/.test(bb)?'':'USD')+'.P',desc:`${bb} 永續合約（BingX）`}}
  if(e==='TWSE'||e==='TPEX'){const ix=!!TWI[s],n=ix?TWI[s][1]:(TWN[s]||[])[0],o={b:s,q:'TWD',cat:'tw',d:s,desc:ix?n+'（台股指數）':n||s,zh:n||'',tk:ix?'指數':/^00/.test(s)?'ETF':'股票'};if(n)META[k]=o;return o}
  if(e==='UST'){const n=USTN[s]||s;return META[k]={b:s,q:'%',cat:'bond',d:s,desc:n+'（收盤後資料）',zh:n,tk:'殖利率'}}
+/* 美股交易所（延遲 15 分，Yahoo 全市場成交資料）：名稱來自 us-data/list.json */
+ if(USX.has(e)){const n=USN[s]||'',o={b:s,q:'USD',cat:'stk',d:s,desc:(n||s)+'（延遲 15 分）',zh:'',tk:USE[s]==='ETF'?'ETF':'股票'};if(n)META[k]=o;return o}
  if(e==='CME'){const c=CMEC[s]||['idx',s];return META[k]={b:s,q:'USD',cat:c[0],d:s+'1!',desc:c[1]+'（延遲報價）',zh:c[1]}}
  if(e==='OKX'||e==='BINGX'||e==='HTX'){const p=s.split('-');b=p[0];q=p[1]}else if(e==='GATE'){[b,q]=s.split('_')}else if(e==='CDC'){if(/-PERP$/.test(s)){b=s.replace(/USD-PERP$/,'');q='USD'}else{[b,q]=s.split('_')}}else if(e==='HL'){b=s.replace(/^xyz:/,'');q='USD'}else if(e==='KRAKEN'){b=s.slice(0,3);q=s.slice(3)}
  else{q=s.endsWith('USDT')?'USDT':s.endsWith('USDC')?'USDC':'USD';b=s.slice(0,-q.length)}
@@ -1263,6 +1266,11 @@ ADP.TWSES={lst:()=>twLst('TWSE'),kl:twKl,ws:null,poll:10000};
 ADP.TPEXS={lst:()=>twLst('TPEX'),kl:twKl,ws:null,poll:10000};
 ADP.USTD={lst:async()=>{const d=await J('data/ust/list.json?t='+Math.floor(Date.now()/36e5));return(d.rows||[]).map(r=>({s:r.s,p:r.p,o24:r.o24,v:0}))},
  kl:async(s,tf,n)=>{const d=(await J(`data/ust/${s}.json?t=${Math.floor(Date.now()/36e5)}`)).slice(-n-1);/* 財政部每天只有一個收盤值：開盤用前一天收盤，K 棒才看得出漲跌 */return d.slice(1).map((x,i)=>{const o=d[i][1],c=x[1];return bar([x[0]*1000,o,Math.max(o,c),Math.min(o,c),c,0])})},ws:null,poll:600000};
+/* 美股 NASDAQ／NYSE／AMEX／CBOE：GitHub Actions 每 3 分鐘（盤中）從 Yahoo 抓 → us-data 分支，延遲約 15～20 分 */
+const USR='https://raw.githubusercontent.com/Gosu1-66/trading-su/us-data/us/';let USL=null,USLt=0;
+async function usList(){if(USL&&Date.now()-USLt<6e4)return USL;const d=await J(USR+'list.json?t='+Math.floor(Date.now()/6e4));for(const r of d.rows||[]){USN[r.s]=r.n;USE[r.s]=r.ty;for(const e of USX)delete META[e+'|D|'+r.s]}USL=d.rows||[];USLt=Date.now();return USL}
+for(const e of['NASDAQ','NYSE','AMEX','CBOE'])ADP[e+'D']={lst:async()=>(await usList()).filter(r=>r.e===e).map(r=>({s:r.s,p:r.p,o24:r.o24,v:r.v||0,hi:r.hi,lo:r.lo})),
+ kl:async(s,tf,n)=>(await J(`${USR}${s}_${tf}.json?t=${Math.floor(Date.now()/6e4)}`)).slice(-n).map(x=>bar([x[0]*1000,x[1],x[2],x[3],x[4],x[5]])),ws:null,poll:60000,g:{'1m':'1m','5m':'5m','1h':'1h','1d':'1d'}};
 for(const id of['TWSES','TPEXS'])ADP[id].g=G_TW;ADP.USTD.g={'1d':'1d'};
 const MKS={P:'永續',S:'現貨',F:'外匯',D:'延遲'};
 for(const[id,g]of Object.entries({BITGETP:G_BG,BITGETS:G_BGS,BINANCEP:G_BN,BINANCES:G_BNS,OKXP:G_OK,OKXS:G_OK,BYBITP:G_BY,BYBITS:G_BY,GATEP:G_GT,GATES:G_GT,HLP:G_HL,KRAKENF:G_KR,BINGXP:G_BX,BINGXS:G_BX,HTXP:G_HTX,CDCP:G_CDC,CDCS:G_CDC,CMED:{'1m':'1m','5m':'5m','15m':'15m','1h':'1h','1d':'1d'},YAHOOD:{'1h':'1h','1d':'1d'}}))ADP[id].g=g;
@@ -2240,7 +2248,7 @@ function fillRow(el,t){const fmt=(x,ref)=>fmtK(el.dataset.k,x,ref);
  const vc=el.querySelector('.vc');if(vc){try{vc.textContent=fmtV(t?.v)}catch(e){}}}
 const nzs=s=>/^-[0.,]+%?$/.test(s)?s.slice(1):s;
 function row(k){const fmt=(x,ref)=>fmtK(k,x,ref);const t=T[k],cur=k===S.panes[S.active]?.sym,up=t&&t.c>=0,cl=t?(up?'up':'dn'):'';
- return `<div class="row${cur?' cur':''}" data-k="${k}"><span class="s"><button class="flg" data-flag="${k}" style="color:${S.flags?.[k]||'transparent'}" title="旗標"><svg viewBox="0 0 12 14" width="10" height="12"><path d="M1 1h10l-3 4.5L11 10H1z" fill="currentColor"/></svg></button>${coin(k)}<em>${nm(k)}</em>${ex(k)==='YAHOO'||ex(k)==='CME'?'<sup class="dly" title="延遲報價">D</sup>':''}</span><span class="p">${t?fmt(t.p):'—'}</span><span class="ch ${cl}">${t?nzs(fmt(t.ch,t.p)):'—'}</span><span class="ch ${cl}">${t?nzs(t.c.toFixed(2)+'%'):'—'}</span></div>`}
+ return `<div class="row${cur?' cur':''}" data-k="${k}"><span class="s"><button class="flg" data-flag="${k}" style="color:${S.flags?.[k]||'transparent'}" title="旗標"><svg viewBox="0 0 12 14" width="10" height="12"><path d="M1 1h10l-3 4.5L11 10H1z" fill="currentColor"/></svg></button>${coin(k)}<em>${nm(k)}</em>${isDl(k)?'<sup class="dly" title="延遲報價">D</sup>':''}</span><span class="p">${t?fmt(t.p):'—'}</span><span class="ch ${cl}">${t?nzs(fmt(t.ch,t.p)):'—'}</span><span class="ch ${cl}">${t?nzs(t.c.toFixed(2)+'%'):'—'}</span></div>`}
 function regVis(root){for(const el of root.querySelectorAll('.row[data-k]')){const k=el.dataset.k;if(!VIS.has(k))VIS.set(k,[]);VIS.get(k).push(el)}}
 function renderLists(){
  VIS.clear();
@@ -2279,7 +2287,7 @@ function renderSrch(soft){
 }
 
 
-const EXD={CME:'cmegroup.com',HTX:'htx.com',CDC:'crypto.com',BITGET:'bitget.com',BINANCE:'binance.com',OKX:'okx.com',BYBIT:'bybit.com',GATE:'gate.io',BINGX:'bingx.com',HL:'hyperliquid.xyz',KRAKEN:'kraken.com',YAHOO:'finance.yahoo.com',TWSE:'twse.com.tw',TPEX:'tpex.org.tw',UST:'treasury.gov',PIONEX:'pionex.com'};
+const EXD={CME:'cmegroup.com',HTX:'htx.com',CDC:'crypto.com',BITGET:'bitget.com',BINANCE:'binance.com',OKX:'okx.com',BYBIT:'bybit.com',GATE:'gate.io',BINGX:'bingx.com',HL:'hyperliquid.xyz',KRAKEN:'kraken.com',YAHOO:'finance.yahoo.com',TWSE:'twse.com.tw',TPEX:'tpex.org.tw',UST:'treasury.gov',PIONEX:'pionex.com',NASDAQ:'nasdaq.com',NYSE:'nyse.com',AMEX:'nyse.com',CBOE:'cboe.com'};
 function exLogo(e){if(e==='TWSE'||e==='TPEX'||e==='UST')return `<span class="xl" style="background:${EXC[e]}">${(EXN[e]||'?')[0]}</span>`;return `<span class="xl" style="background:${EXC[e]}">${(EXN[e]||'?')[0]}<img src="https://www.google.com/s2/favicons?domain=${EXD[e]}&sz=64" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>`}
 $('#sClr').onclick=()=>{$('#sq').value='';renderSrch();$('#sq').focus()};
 
@@ -3399,7 +3407,7 @@ let shK=null,shChart=null,shSer=null,shRng='1w',shTab='ov',shTm=null;
 const SHR=[['1d','1天','5m',288],['1w','1週','1h',168],['1m','1月','4h',186],['3m','3月','1d',92],['ytd','YTD','1d',0],['1y','1年','1d',366],['5y','5年','1w',261],['all','全部','1w',1500]];
 const ALIAS={BTC:['比特幣','BTC'],ETH:['以太','ETH'],SOL:['Solana','SOL'],XRP:['瑞波','XRP'],DOGE:['狗狗幣','DOGE'],BNB:['幣安幣','BNB'],TSLA:['特斯拉'],NVDA:['輝達','NVIDIA'],AAPL:['蘋果'],MSFT:['微軟'],AMZN:['亞馬遜'],GOOGL:['Google','谷歌','Alphabet'],META:['Meta','臉書'],AMD:['AMD','超微'],TSM:['台積電'],GOLD:['黃金','金價'],XAU:['黃金','金價'],MGC:['黃金'],SPCX:['SpaceX'],SPCH:['SpaceX'],MSTR:['微策略','MicroStrategy','Strategy'],MU:['美光'],XYZ100:['那斯達克','那指'],MNQ:['那斯達克','那指'],MES:['標普','S&P'],SP500:['標普','S&P'],DXY:['美元'],USDJPY:['日圓'],EURUSD:['歐元'],GBPUSD:['英鎊']};
 function shOpen(k){shK=k;const sv=document.body.classList.contains('side');setSym(k);if(mobile())setView('watch');const m=meta(k);$('#shIco').innerHTML=coin(k);$('#shName').textContent=m.zh||m.desc.replace(/\s*\/.*$/,'')+'';$('#shName').textContent=(m.zh?m.zh+' ':'')+m.desc;
- $('#shSub').innerHTML=`${m.d} · ${EXN[ex(k)].toUpperCase()} <i class="dot" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${ex(k)==='YAHOO'?'#ff9800':'#089981'};margin-left:4px"></i>`;
+ $('#shSub').innerHTML=`${m.d} · ${EXN[ex(k)].toUpperCase()} <i class="dot" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${isDl(k)?'#ff9800':'#089981'};margin-left:4px"></i>`;
  $('#shQ').textContent=m.q&&m.q!=='USD'?m.q:(m.cat==='tw'?'TWD':'USD');$('#shWk').textContent='';$('#sheet').hidden=false;$('#shBg').hidden=false;$('#sheet').scrollTop=0;
  $('#shR').innerHTML=SHR.map(([v,n])=>`<button data-r="${v}" class="${v===shRng?'on':''}">${n}</button>`).join('');shTick();shLoad();shWeek();shTabR();clearInterval(shTm);shTm=setInterval(shTick,1000)}
 function shClose(){$('#sheet').hidden=true;$('#shBg').hidden=true;clearInterval(shTm);shK=null}
@@ -3763,7 +3771,7 @@ document.addEventListener('click',e=>{const i=e.target.closest('input[type=color
 let dopDay=0,dopBusy=false;
 async function dopLoad(){if(dopBusy)return;dopBusy=true;try{
  const day=Math.floor(Date.now()/864e5);if(day!==dopDay){for(const k in DOP)delete DOP[k];dopDay=day}
- const ks=[...new Set([...S.watch.filter(k=>k[0]!=='#'),...S.panes.map(p=>p.sym)])].filter(k=>!['TWSE','TPEX','UST','YAHOO','CME'].includes(ex(k))&&!(DOP[k]>0));
+ const ks=[...new Set([...S.watch.filter(k=>k[0]!=='#'),...S.panes.map(p=>p.sym)])].filter(k=>!(['TWSE','TPEX','UST'].includes(ex(k))||isDl(k))&&!(DOP[k]>0));
  const st=day*86400;let i=0;
  const work=async()=>{while(i<ks.length){const k=ks[i++];try{const b=await kl(k,'1d',3);const L=b[b.length-1];if(L&&L.time>=st&&L.open>0){DOP[k]=L.open;if(T[k])setT(k,{p:T[k].p})}}catch(e){}}};
  await Promise.all([work(),work(),work(),work()]);
@@ -3773,7 +3781,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797915057';
+const BUILD='1797915159';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4921,7 +4929,7 @@ function suWm(){try{R.forEach(r=>{if(!r.el||!r.chart)return;let e=r.suWm;if(!e||
 setInterval(suWm,700);addEventListener('resize',()=>setTimeout(suWm,50));
 
 /* ===== TV 圖表設定補齊（2026-12-17）：多選下拉、A/L 按鈕、貨幣、鎖定比例、日期格式、最後一天變化、開市狀態、範本另存為（可覆蓋） ===== */
-function exTz(k){k=k||'';const e=k.split('|')[0];return e==='TWSE'||e==='TPEX'?'Asia/Taipei':e==='CME'?'America/Chicago':(e==='UST'||/NCSK|NCSI/.test(k))?'America/New_York':'UTC'}
+function exTz(k){k=k||'';const e=k.split('|')[0];return e==='TWSE'||e==='TPEX'?'Asia/Taipei':e==='CME'?'America/Chicago':(e==='UST'||USX.has(e)||/NCSK|NCSI/.test(k))?'America/New_York':'UTC'}
 function fracF(p,dn){const sg=p<0?'-':'',a=Math.abs(+p),ip=Math.floor(a+1e-9);let n=Math.round((a-ip)*dn),I=ip;if(n>=dn){n-=dn;I++}return sg+I+"'"+String(n).padStart(String(dn-1).length,'0')}
 const MZH=['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
 function dfmt(d){const f=(CF().sc&&CF().sc.df)||'iso',Y=d.getUTCFullYear(),M=d.getUTCMonth()+1,D=d.getUTCDate(),p2=x=>String(x).padStart(2,'0'),yy=p2(Y%100),mn=MZH[M-1],q='Q'+Math.ceil(M/3);
@@ -4950,7 +4958,7 @@ function dayChg(r){const d=r.data;if(!d||d.length<2)return null;const L=d[d.leng
  if(pc==null||!pc)return null;const c=L.close-pc;return{c,p:c/pc*100}}
 /* 開市狀態：加密貨幣、BingX 永續 24 小時；台股 09:00–13:30（台北）；美債／CME 平日 */
 function mktOpen(k){k=k||'';const e=k.split('|')[0],now=new Date();const tw=new Date(now.getTime()+8*3600e3),wd=tw.getUTCDay(),m=tw.getUTCHours()*60+tw.getUTCMinutes();
- if(e==='TWSE'||e==='TPEX')return wd>0&&wd<6&&m>=540&&m<=810;if(e==='UST'||e==='CME'||e==='YAHOO'){const u=now.getUTCDay();return u>0&&u<6}return true}
+ if(e==='TWSE'||e==='TPEX')return wd>0&&wd<6&&m>=540&&m<=810;if(USX.has(e)){const ny=new Date(now.toLocaleString('en-US',{timeZone:'America/New_York'})),d=ny.getDay(),mm=ny.getHours()*60+ny.getMinutes();return d>0&&d<6&&mm>=570&&mm<960}if(e==='UST'||e==='CME'||e==='YAHOO'){const u=now.getUTCDay();return u>0&&u<6}return true}
 /* 鎖定價格對K線比例：價格範圍＝比例 × 圖高 ÷ K棒間距 */
 function curRatio(){try{const r=R[S.active];const h=r.chart.panes()[0].getHeight(),bs=r.chart.timeScale().options().barSpacing,p0=r.cs.coordinateToPrice(0),p1=r.cs.coordinateToPrice(h);return +((Math.abs(p0-p1)/h)*bs).toPrecision(7)}catch(e){return 1}}
 function lockAS(r,f){const a=f();const sc=CF().sc;if(!a||!a.priceRange||!+sc.lockR||!(+sc.ratio>0))return a;try{const h=r.chart.panes()[0].getHeight(),bs=r.chart.timeScale().options().barSpacing,mid=(a.priceRange.minValue+a.priceRange.maxValue)/2,cv=CF().cv,half=(+sc.ratio)*h/bs/2*Math.max(.1,1-(+cv.mt||0)/100-(+cv.mb||0)/100);return{...a,priceRange:{minValue:mid-half,maxValue:mid+half}}}catch(e){return a}}
@@ -5387,7 +5395,7 @@ function tv_renderPg(){if(!isOn())return;if(pg==='wl')tv_renderWL();else if(pg==
 /* ---- 觀察清單 ---- */
 function tv_wlSwitch(n){if(!S.wls[n])return;S.wl=n;S.watch=S.wls[n];save();try{wlName();renderLists();liveSync()}catch(e){}tv_renderWL(true)}
 let ed=false;
-function tv_wrow(k,i){const t=T[k],up=t&&t.c>=0,cl=t?(up?'up':'dn'):'',f=x=>fmtK(k,x,t&&t.p),m=meta(k)||{},dl=ex(k)==='YAHOO'||ex(k)==='CME';
+function tv_wrow(k,i){const t=T[k],up=t&&t.c>=0,cl=t?(up?'up':'dn'):'',f=x=>fmtK(k,x,t&&t.p),m=meta(k)||{},dl=isDl(k);
  return `<div class="tvm-row" data-k="${esc(k)}" data-i="${i}"><button class="rm" data-rm="${i}">−</button><span class="tvm-ico">${coin(k)}</span><span class="tvm-nm"><b>${esc(nm(k))}${m.cat!=='crypto'?'<u></u>':''}${dl?'<em>D</em>':''}</b><span>${esc((m.desc||m.d||'').replace(/（[^）]*）$/,''))}</span></span><span class="tvm-px"><b>${t?f(t.p):'—'}</b><span class="${cl}">${t?nzs((t.ch>=0?'+':'')+f(t.ch))+' '+nzs((up?'+':'')+t.c.toFixed(2)+'%'):'—'}</span></span><span class="dg" data-dg="${i}">${I('<path d="M7 10h14M7 14h14M7 18h14"/>',1.8)}</span></div>`}
 const SORTS=[['','手動排序'],['sym','代號'],['chg','漲跌幅 %'],['px','價格']];
 function tv_order(){const W=(S.watch||[]).map((k,i)=>[k,i]),so=(S.ui&&S.ui.tvmSort)||'';if(!so||ed)return W;
