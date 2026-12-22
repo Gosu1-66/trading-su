@@ -781,7 +781,7 @@ body.side #bpBar{display:none}
 .mfr{width:43px;height:43px;border:0;background:#fffffff2;box-shadow:0 1px 6px rgba(0,0,0,.18)}[data-th=dark] .mfr{color:#dbdbdb;background:#3c3d3ff2;box-shadow:inset 0 .5px .5px rgba(255,255,255,.3),inset 0 -.5px .5px rgba(255,255,255,.18),0 0 0 .5px rgba(0,0,0,.35)}.mfr{width:44px!important;height:44px!important}#mfDown{right:8px!important;top:calc(5px + env(safe-area-inset-top))}#mfUndo{left:7px;bottom:calc(max(10px,env(safe-area-inset-bottom) - 6px) + 147px)}
 .mfb{bottom:max(10px,calc(env(safe-area-inset-bottom) - 6px))!important;justify-content:center;gap:13px;padding:0 29px}
 .mfb .mpill{height:48px;border:.5px solid color-mix(in srgb,var(--tvT) 14%,transparent);background:#f0f0f0!important;color:var(--tvT)}[data-th=dark] .mfb .mpill{border:0;color:#dbdbdb;background:#3d3d3d!important;box-shadow:0 0 0 .5px rgba(0,0,0,.55),inset 0 .5px .5px rgba(255,255,255,.34),inset 0 1.500px 2px rgba(255,255,255,.1),inset 0 -.5px .5px rgba(255,255,255,.34),inset 0 -1.500px 2px rgba(255,255,255,.1)}.mfb .mpill button{color:inherit}.mfb #mfSym{transition:transform .16s,background .16s}.mfb #mfSym.hot{transform:scale(1.09)}[data-th=dark] .mfb #mfSym.hot{background:#515151!important;color:#f7f7f7}.mfb #mfSym{overflow:hidden}#whS .n7{font-size:15px;letter-spacing:-.2px}#whS .n8{font-size:13px;letter-spacing:-.2px}
-#mfSym{flex:1 1 189px!important;max-width:189px!important;padding:0 8px 0 6px!important;gap:5px!important}#mfSym+.mpill{flex:0 0 auto;min-width:145px;box-sizing:border-box;justify-content:space-between;gap:0;padding:0 6px}
+#mfSym{flex:1 1 189px!important;max-width:189px!important;padding:0 8px 0 6px!important;gap:5px!important}#mfSym+.mpill{flex:0 0 auto;min-width:143px;box-sizing:border-box;justify-content:space-between;gap:0;padding:0 6px}
 #mfSym .wi{font-size:17px;top:12px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"PingFang TC",sans-serif}#whS .wi .cn{width:34px;height:34px;flex:none;margin:0}#whS .wi{gap:8px}#whT{width:46px!important}#whT .wi{justify-content:flex-start}#whS .wi span{text-overflow:clip}#mfSym .whl{height:48px}
 /* 商品／週期滾輪：照 TV App 截圖量（1206×2622，3 倍） */
 #swp{position:fixed;z-index:80;display:none;pointer-events:none;box-sizing:border-box;width:200px;height:248px;overflow:hidden;border-radius:36px;font:600 17px/32px -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"PingFang TC",sans-serif;color:#0f0f0f;background:rgba(250,250,250,.72);-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08),0 0 0 .5px rgba(0,0,0,.08),0 6px 28px rgba(0,0,0,.16)}
@@ -793,7 +793,7 @@ body.side #bpBar{display:none}
 .mpill button svg{width:28px;height:28px}#mfMore{font-size:0!important}
 /* TV App 圖表上沒有這幾顆（電腦版滑鼠移上去才出現；手機點一下圖表就會卡在畫面上，還蓋住價格） */
 @media(hover:none){.pane .navc.mv,.pane .pmn.mv,.pane .psb.mv{display:none!important}}
-body:not(.side) #center{padding-bottom:calc(max(10px,env(safe-area-inset-bottom) - 6px) + 55px)}body:not(.side) #grid{border-radius:0 0 30px 30px;overflow:hidden}body:not(.side){background:#fafafa}[data-th=dark] body:not(.side),[data-th=dark] body:not(.side) #app{background:#1f1f1f}
+body:not(.side) #center{padding-bottom:calc(max(10px,env(safe-area-inset-bottom) - 6px) + 55px)}body:not(.side) #grid{border-radius:0 0 30px 30px;overflow:hidden}body:not(.side){background:#fff}body:not(.side) #app{background:linear-gradient(#fff env(safe-area-inset-top),#fafafa 0)}[data-th=dark] body:not(.side){background:#000}[data-th=dark] body:not(.side) #app{background:linear-gradient(#000 env(safe-area-inset-top),#1f1f1f 0)}
 /* 繪圖／分析中心面板 */
 #mMenu:has(.osh){--sb:#f7f7f7;--st:#ececec;background:var(--sb);color:var(--tvT);border-radius:22px 22px 0 0;max-height:none;top:calc(6px + env(safe-area-inset-top));font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"PingFang TC",sans-serif;transition:left .22s,right .22s,top .22s}[data-th=dark] #mMenu:has(.osh){--sb:#1a1a1c;--st:#262628}
 #mMenu:has(.osh)::before{width:57px;height:4px;background:#5c5c5e;margin:7px auto 0}
@@ -1520,7 +1520,7 @@ function toS(r,d){const t=ctOf(r);if(t==='line'||t==='area'||t==='base'||t==='lm
  if(t==='renko')return renkoOf(d);if(t==='range')return rangeOf(d);if(t==='lb')return lbOf(d);if(t==='kagi')return kagiOf(d);if(t==='pnf')return pnfOf(d);if(CF().prevC&&(t==='candle'||t==='hollow'||t==='bar')){const k=K();return d.map((b,i)=>{const up=i?b.close>=d[i-1].close:b.close>=b.open;return{...b,color:up?(t==='hollow'?'rgba(0,0,0,0)':t==='bar'?k.ub:k.u):(t==='bar'?k.db:k.d),borderColor:up?k.ub:k.db,wickColor:up?k.wu:k.wd}})}return d}
 function ptS(r){const d=vd(r),t=ctOf(r),b=d[d.length-1];if(XFORM.has(t)||t==='vcandle'||t==='col')return null;if(t==='line'||t==='area'||t==='base'||t==='lmark'||t==='step'||t==='hlc')return{time:b.time,value:b.close};if(t==='hilo')return{time:b.time,open:b.low,high:b.high,low:b.low,close:b.high};if(t==='ha'){const h=haOf(d.slice(-60));return h[h.length-1]}return b}
 function mkMain(r){
- const k=K(),t=ctOf(r),c=C(),sc0=CF().sc,o={priceScaleId:PS(),lastValueVisible:!!sc0.lastLbl,priceLineVisible:!!sc0.lastLine,priceLineWidth:+sc0.plW||1,priceLineStyle:1,...(sc0.plC?{priceLineColor:sc0.plC}:{}),title:sc0.nameLbl?nm(S.panes[r.i].sym):'',autoscaleInfoProvider:f=>lockAS(r,f)};const A=(T2,x)=>r.chart.addSeries(T2,{...x,...o});
+ const k=K(),t=ctOf(r),c=C(),sc0=CF().sc,o={priceScaleId:PS(),lastValueVisible:!!sc0.lastLbl,priceLineVisible:!!sc0.lastLine,priceLineWidth:tvPl()?2:+sc0.plW||1,priceLineStyle:tvPl()?4:1,...(sc0.plC||tvPl()?{priceLineColor:sc0.plC||tvPl()}:{}),title:sc0.nameLbl?nm(S.panes[r.i].sym):'',autoscaleInfoProvider:f=>lockAS(r,f)};const A=(T2,x)=>r.chart.addSeries(T2,{...x,...o});
  if(t==='line')return A(LW.LineSeries,{color:'#2962ff',lineWidth:2});
  if(t==='lmark')return A(LW.LineSeries,{color:'#2962ff',lineWidth:2,pointMarkersVisible:true,pointMarkersRadius:2.5});
  if(t==='step')return A(LW.LineSeries,{color:'#2962ff',lineWidth:2,lineType:1});
@@ -1720,7 +1720,9 @@ function rpTrade(s){const r=R[S.active];if(!r||!r.rp)return;const rp=r.rp,px=r.d
 
 /* ---------- 收盤倒數 ---------- */
 function updCd(r){if(!r.cdEl)return;const d=r.data,L=d[d.length-1],sc=CF().sc;const pct=sc.lblMode==='pct';
- const off=()=>{r.cdEl.style.display='none';if(r.cdM)r.cdM.forEach(m=>m.style.display='none');if(r.chart&&r.chart._cdMW){r.chart._cdMW=0;try{r.chart.priceScale(PS()).applyOptions({minimumWidth:0})}catch(e){}}};
+ /* 圖表元件自己的價格標籤會跟著「畫面上最後一根」跳，手機改成只留我們畫的這一塊 */
+ const own=v=>{if(r.cs&&r.cs._own!==v&&(v||r.cs._own!=null)){r.cs._own=v;try{r.cs.applyOptions({lastValueVisible:!v&&!!sc.lastLbl})}catch(e){}}};
+ const off=()=>{own(false);r.cdEl.style.display='none';if(r.cdM)r.cdM.forEach(m=>m.style.display='none');if(r.chart&&r.chart._cdMW){r.chart._cdMW=0;try{r.chart.priceScale(PS()).applyOptions({minimumWidth:0})}catch(e){}}};
  if(!L||r.rp||!r.chart||(!sc.cd&&!pct)||!sc.lastLbl)return off();
  const B=TFS[S.panes[r.i].tf],now=Date.now()/1000+TZ,left=Math.max(0,Math.floor(L.time+B-now));
  const y=r.cs.priceToCoordinate(L.close);let w=0;try{w=r.chart.priceScale(PS()).width()}catch(e){}
@@ -1734,19 +1736,20 @@ function updCd(r){if(!r.cdEl)return;const d=r.data,L=d[d.length-1],sc=CF().sc;co
  const ln=[pt,...ext],tx=ln.join('\n');if(r.cdEl.textContent!==tx)r.cdEl.textContent=tx;
  const fs=+CF().cv.fs||11,lh=fs+2,st=r.cdEl.style,ff='-apple-system, sans-serif';let bg=lblColor(r,L);
  const boxH=lh*ln.length+3,boxT=Math.round(y)-Math.round(lh/2)-1,chN=r._chY!=null&&r._chY>boxT-lh&&r._chY<boxT+boxH+lh;
- try{if(chN&&r._lblC)bg=r._lblC;else{const sm=lblSample(r,y,w);if(sm&&sm.c)bg=sm.c;r._lblC=bg}}catch(e){}
+ const mob=mobile();own(mob);
+ try{if(mob);else if(chN&&r._lblC)bg=r._lblC;else{const sm=lblSample(r,y,w);if(sm&&sm.c)bg=sm.c;r._lblC=bg}}catch(e){}
  const mc=(updCd._m=updCd._m||document.createElement('canvas').getContext('2d'));mc.font=fs+'px '+ff;const need=Math.ceil(Math.max(...ln.map(t=>mc.measureText(t).width)));
  const mw=need+18;if(mw>w&&r.chart._cdMW!==mw){r.chart._cdMW=mw;try{r.chart.priceScale(PS()).applyOptions({minimumWidth:mw})}catch(e){}}
- const lf=PS()==='left',bw=Math.max(need+11,w);
+ const lf=PS()==='left',bw=mob?need+12:Math.max(need+11,w);
  st.display='block';st.fontFamily=ff;st.fontSize=fs+'px';st.lineHeight=lh+'px';st.whiteSpace='pre';st.textAlign='left';st.boxSizing='border-box';
  st.top=(Math.round(y)-Math.round(lh/2)-1)+'px';st.width=bw+'px';
  if(lf){st.left=(w-bw)+'px';st.right='auto';st.padding='2px 8px 1px 0';st.textAlign='right';st.borderRadius='2px 0 0 2px'}
- else{st.right=(w-bw)+'px';st.left='auto';st.padding='2px 0 1px 8px';st.borderRadius='0 2px 2px 0'}
+ else{st.right=(w-bw)+'px';st.left='auto';st.padding='2px 0 1px 8px';st.borderRadius=mob?'2px':'0 2px 2px 0'}
  st.background=bg;st.color=lblFg(bg);
  /* 照 TV：十字線的價格標籤在最上層；十字線碰到這塊標籤時先讓開，露出十字線標籤 */
  const chHit=r._chY!=null&&r._chY>boxT-lh/2-2&&r._chY<boxT+boxH+lh/2+2;st.visibility='visible';
  if(chHit){const a1=Math.max(0,Math.round(r._chY-lh/2-3-boxT)),b1=Math.min(boxH,Math.round(r._chY+lh/2+3-boxT));st.clipPath=`polygon(0 0,100% 0,100% ${a1}px,0 ${a1}px,0 ${b1}px,100% ${b1}px,100% 100%,0 100%)`}else st.clipPath='';
- try{cdMask(r,boxT,boxH,w)}catch(e){}}
+ if(!mob)try{cdMask(r,boxT,boxH,w)}catch(e){}else if(r.cdM)r.cdM.forEach(m=>m.style.display='none')}
 /* TV 會把被價格標籤壓到一半的刻度數字整個藏起來；這裡找出露出半截的刻度數字，用刻度底色蓋掉 */
 function cdMask(r,top,h,w){if(!r.cdM){r.cdM=[0,1].map(()=>{const m=document.createElement('div');m.style.cssText='position:absolute;z-index:4;pointer-events:none;display:none';r.cdEl.parentNode.appendChild(m);return m})}
  const hide=()=>r.cdM.forEach(m=>m.style.display='none');const cv=r._psCv;if(!cv||!cv.isConnected||r.cdEl.style.display==='none')return hide();
@@ -2189,7 +2192,7 @@ function attachDrag(r){
   const b=r.cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let pw=0,ph=0;try{pw=r.chart.timeScale().width();ph=r.chart.panes()[0].getHeight()}catch(z){}if(x<0||y<0||x>pw||y>ph)return;onClick(r,{point:{x,y}})},true);
  r.el.addEventListener('dblclick',e=>{if(pend&&TL[pend.k]?.n===-1){finishD(r)}});
  r.el.addEventListener('pointerdown',e=>{
-  if(e.button>0||!r.data.length)return;const p=loc(e);let pw=0;try{pw=r.chart.timeScale().width()}catch(x){}if(p.x>pw)return;
+  if(e.button>0||!r.data.length||e.pointerType==='touch'&&!e.isPrimary)return;const p=loc(e);let pw=0;try{pw=r.chart.timeScale().width()}catch(x){}if(p.x>pw)return;
   const k=S.panes[r.i].sym;
   if(mode&&TL[mode]&&TL[mode].n===0&&(mode==='brush'||mode==='hl')){r.blk=true;e.stopPropagation();e.preventDefault();const st=ptAt(r,p.x,p.y);if(!st)return;pend={r:r.i,k:mode,pts:[st],fh:1};
    const mv=ev=>{const q=loc(ev),pt=ptAt(r,q.x,q.y);if(pt){pend.pts.push(pt);sched(r)}};
@@ -2204,7 +2207,7 @@ function attachDrag(r){
    if(!ps||!ph||p.y>ph)return;
    const f=v=>lg?Math.log(Math.max(v,1e-12)):v,g=v=>lg?Math.exp(v):v;
    const x0=e.clientX;let gb=false;
-   const mv=ev=>{if(!gb&&(ev.clientX!==x0||ev.clientY!==y0)){gb=true;r._grab=true;curSet(r,'grabbing')}const dy=ev.clientY-y0;if(!on){if(Math.abs(dy)<4)return;on=true;try{vr=ps.getVisibleRange();if(ps.options().autoScale)ps.applyOptions({autoScale:false});vr=ps.getVisibleRange()||vr}catch(x){}}
+   const mv=ev=>{if(!gb&&(ev.clientX!==x0||ev.clientY!==y0)){gb=true;r._grab=true;curSet(r,'grabbing')}const dy=ev.clientY-y0;if(!on){if(Math.abs(dy)<4)return;if(e.pointerType==='touch'&&r._chY!=null){y0=ev.clientY;return}on=true;try{vr=ps.getVisibleRange();if(ps.options().autoScale)ps.applyOptions({autoScale:false});vr=ps.getVisibleRange()||vr}catch(x){}}
     if(!vr)return;const a=f(vr.from),b=f(vr.to),d=(b-a)*dy/ph*(inv?-1:1);try{ps.setVisibleRange({from:g(a+d),to:g(b+d)})}catch(x){}sched(r)};
    const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(r._grab){r._grab=false;curSet(r,curBase(r,ev?ev.clientX-r.cv.getBoundingClientRect().left:0,0))}};
    addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
@@ -2219,7 +2222,7 @@ function attachDrag(r){
    if(dr.h.j>=0){const pt=ptAt(r,q.x,q.y);if(!pt)return;const J=dr.h.j;if(d.k==='h')d.pts[0].p=pt.p;else if(J<10)d.pts[J]=pt;else{const A=d.pts[0],B=d.pts[1];if(J===10){A.t=pt.t;B.p=pt.p}else if(J===11){B.t=pt.t;A.p=pt.p}else if(J===20)A.p=pt.p;else if(J===21)B.p=pt.p;else if(J===22)A.t=pt.t;else if(J===23)B.t=pt.t}}
    else{const t1=tOf(r,q.x),p1=r.cs.coordinateToPrice(q.y);if(t1==null||p1==null)return;const dt=d.k==='h'?0:t1-dr.t0,dp=p1-dr.pr0;d.pts=dr.o.map(o=>({t:o.t+dt,p:o.p+dp}))}
    sched(r)};
-  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);r.blk=false;if(dr&&dr.moved){save();curSet(r,dr.h.j>=0?(curHover||'default'):'pointer')}dragDone=true;setTimeout(()=>dragDone=false,50);dr=null;r._dr=null;sched(r)};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);r.blk=false;if(mobile())try{r.chart.clearCrosshairPosition()}catch(z){}if(dr&&dr.moved){save();curSet(r,dr.h.j>=0?(curHover||'default'):'pointer')}dragDone=true;setTimeout(()=>dragDone=false,50);dr=null;r._dr=null;sched(r)};
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
  },true);
 }
@@ -2524,7 +2527,7 @@ $('#bStr').onclick=e=>{e&&e.stopPropagation&&e.stopPropagation();const b=$('#bSt
  const CK='<path d="M7 14.5l4.5 4.5L21 9.5" stroke-width="1.6"/>',ck=o=>(o.on&&(o.i=CK),o);
  tvMenu(an,[{h:'自動結構'},ck({t:'一般結構（HH／HL／LH／LL）',on:S.str&&m==='cl',f:()=>set(true,'cl')}),ck({t:'ICT 短中長期高低點',on:S.str&&m==='ict',f:()=>set(true,'ict')}),ck({t:'兩種一起顯示',on:S.str&&m==='both',f:()=>set(true,'both')}),'-',ck({t:'關閉結構',on:!S.str,f:()=>set(false)})])};
 function applyTheme(){document.documentElement.dataset.th=S.th;const c=C();document.documentElement.style.setProperty('--up',c.u);document.documentElement.style.setProperty('--dn',c.d);
- document.querySelector('meta[name=theme-color]').content=S.th==='dark'?'#151922':'#ffffff';
+ document.querySelector('meta[name=theme-color]').content=S.th==='dark'?(mobile()?'#000000':'#151922'):'#ffffff';
 }
 $('#bSet').onclick=openSet;
 $('#bInd').onclick=()=>{renderInd();$('#mInd').classList.add('on')};
@@ -3915,7 +3918,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797932298';
+const BUILD='1797949972';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4624,9 +4627,37 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lst]');con
  addEventListener('touchmove',e=>{if(!A)return;stop(e);A.y=e.touches[0].clientY;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!A)return;const f=Math.exp((A.y-A.y0)/180),c=(A.g.from+A.g.to)/2,hf=(A.g.to-A.g.from)/2*f;try{PSA(A.r).setVisibleRange({from:c-hf,to:c+hf})}catch(z){}sched(A.r)})},{capture:true,passive:false});
  const end=e=>{if(!A)return;stop(e);A=null};addEventListener('touchend',end,{capture:true,passive:false});addEventListener('touchcancel',end,{capture:true,passive:false});
  for(const t of['pointerdown','mousedown'])addEventListener(t,e=>{if(e.pointerType==='touch'||mobile()&&t==='mousedown'){if(hit(e,e))stop(e)}},true)}
+/* 手機：雙指縮放自己處理。以前兩根手指各拖各的，圖會上下亂跳，十字線也會留在畫面上。
+   現在兩指中間那根K線固定在手指下，距離決定縮放、中點決定平移，放手後帶一點慣性。 */
+{let G=null,rf=0;
+ const pt=(e,ids)=>{const a=[...e.touches].filter(t=>!ids||ids.includes(t.identifier)).slice(0,2);if(!a.length)return null;const p=a[0],q=a[1]||p;
+  return{n:a.length,ids:a.map(t=>t.identifier),x:(p.clientX+q.clientX)/2,y:(p.clientY+q.clientY)/2,d:a[1]?Math.max(24,Math.hypot(p.clientX-q.clientX,p.clientY-q.clientY)):0}};
+ const inPlot=(r,t)=>{const b=r.cv.getBoundingClientRect();let pw=0;try{pw=r.chart.timeScale().width()}catch(z){}const x=t.clientX-b.left,y=t.clientY-b.top;return x>=0&&x<=pw&&y>=0&&y<=b.height};
+ const stop=e=>{e.stopImmediatePropagation();if(e.cancelable)e.preventDefault()};
+ /* 讓圖表元件放掉第一根手指：順便離開十字線模式 */
+ const release=(r,t)=>{const ev=new Event('touchend');ev.touches=[];ev.targetTouches=[];ev.changedTouches=[t];try{r.chart.applyOptions({trackingMode:{exitMode:0}});document.documentElement.dispatchEvent(ev)}catch(z){}try{r.chart.applyOptions({trackingMode:{exitMode:1}});r.chart.clearCrosshairPosition()}catch(z){}};
+ /* 縮放 k 倍、中點從 x0 移到 x1（圖內座標）、上下移 dy */
+ const mvTo=(r,k,x0,x1,dy)=>{const ts=r.chart.timeScale(),W=ts.width(),lr=ts.getVisibleLogicalRange();if(!lr||!W)return;
+  const bs=W/(lr.to-lr.from+1),nb=Math.max(.6,Math.min(60,bs*k)),to=lr.to-(W-x0)/bs+(W-x1)/nb;ts.setVisibleLogicalRange({from:to-W/nb+1,to});
+  if(!dy)return;const ps=r.chart.priceScale(PS()),o=ps.options();if(o.autoScale)return;const v=ps.getVisibleRange(),h=r.chart.panes()[0].getHeight();if(!v||!h)return;
+  const lg=o.mode===1||o.mode===2,f=z=>lg?Math.log(Math.max(z,1e-12)):z,g=z=>lg?Math.exp(z):z,a=f(v.from),b=f(v.to),d=(b-a)*dy/h*(o.invertScale?-1:1);ps.setVisibleRange({from:g(a+d),to:g(b+d)})};
+ const quit=()=>{cancelAnimationFrame(rf);rf=0};
+ addEventListener('touchstart',e=>{quit();if(G){stop(e);const p=pt(e);if(p)Object.assign(G,p);return}
+  if(!mobile()||e.touches.length<2||mode||TD.on||e.target.closest&&e.target.closest('button,.lg'))return;
+  const r=R.find(x=>x&&x.el&&x.chart&&x.el.contains(e.target)),a=e.touches[0],b=e.touches[1];if(!r||!r.data.length||!r.el.contains(a.target)||!inPlot(r,a)||!inPlot(r,b))return;
+  const q=r._dr;if(q){const d=(S.draws[q.k]||[]).find(z=>z.id===q.h.d.id);if(d)d.pts=q.o;q.moved=false}
+  dispatchEvent(new Event('pointercancel'));r.pd=null;stop(e);release(r,a);G={r,vk:0,vx:0,vy:0,t:performance.now(),...pt(e)};r._pz=1},{capture:true,passive:false});
+ addEventListener('touchmove',e=>{if(!G)return;stop(e);const p=pt(e,G.ids);if(!p)return;const r=G.r,now=performance.now(),dt=Math.max(4,now-G.t),L=r.cv.getBoundingClientRect().left,k=p.n===2&&G.n===2?p.d/G.d:1,dx=p.x-G.x,dy=p.y-G.y;
+  try{mvTo(r,k,G.x-L,p.x-L,dy)}catch(z){}const m=.55;G.vk=G.vk*(1-m)+Math.log(k)/dt*m;G.vx=G.vx*(1-m)+dx/dt*m;G.vy=G.vy*(1-m)+dy/dt*m;G.t=now;Object.assign(G,p)},{capture:true,passive:false});
+ const end=e=>{if(!G)return;stop(e);const p=pt(e);if(p){Object.assign(G,p);G.r.pd=null;return}
+  const g=G,r=g.r,x=g.x-r.cv.getBoundingClientRect().left;G=null;r.pd=null;let t0=performance.now();const fin=()=>{r._pz=0;sched(r)};if(t0-g.t>60||e.type==='touchcancel')return fin();
+  const step=t=>{rf=0;const dt=Math.max(1,Math.min(50,t-t0));t0=t;const c=Math.exp(-dt/110);if(Math.abs(g.vk)<2e-4&&Math.abs(g.vx)<.02)return fin();try{mvTo(r,Math.exp(g.vk*dt),x,x+g.vx*dt,g.vy*dt)}catch(z){return fin()}g.vk*=c;g.vx*=c;g.vy*=c;rf=requestAnimationFrame(step)};rf=requestAnimationFrame(step)};
+ addEventListener('touchend',end,{capture:true,passive:false});addEventListener('touchcancel',end,{capture:true,passive:false})}
 /* 價格座標一變（拖座標、上下拖圖、自動縮放），畫線馬上跟著重畫，不會留在原位 */
 {const fp=r=>{try{const L=r.data[r.data.length-1];if(!L)return'';const a=r.cs.priceToCoordinate(L.close),b=r.cs.priceToCoordinate(L.close*1.01);return a.toFixed(1)+','+b.toFixed(1)}catch(e){return''}};
- const loop=()=>{if(!document.hidden)for(const r of R){if(!r||!r.chart||!r.cs)continue;const k=fp(r);if(k&&k!==r._pfp){r._pfp=k;try{ovDraw(r)}catch(e){}}}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+ /* 手機：掛在圖表自己的繪製流程裡，K線、畫線、價格標籤同一格一起更新，不會慢一格 */
+ const syn=r=>{if(r.cs._syn||!mobile()||!r.cs.attachPrimitive)return;r.cs._syn=1;const cs=r.cs;cs.attachPrimitive({paneViews:()=>[{renderer:()=>({draw(){if(r.cs!==cs||!mobile())return;if(r.rq){cancelAnimationFrame(r.rq);r.rq=0}r._pfp=fp(r);try{ovDraw(r)}catch(e){}}})}]})};
+ const loop=()=>{if(!document.hidden)for(const r of R){if(!r||!r.chart||!r.cs)continue;syn(r);if(r._pz)continue;const k=fp(r);if(k&&k!==r._pfp){r._pfp=k;try{ovDraw(r)}catch(e){}}}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 
 /* ---------- 開始 ---------- */
 
@@ -5107,7 +5138,9 @@ function dfmt(d){const f=(CF().sc&&CF().sc.df)||'iso',Y=d.getUTCFullYear(),M=d.g
  case 'yy-mm-dd':return yy+'-'+p2(M)+'-'+p2(D);case 'yy/mm/dd':return yy+'/'+p2(M)+'/'+p2(D);case 'yyyy/mm/dd':return Y+'/'+p2(M)+'/'+p2(D);case 'dd-mm-yyyy':return p2(D)+'-'+p2(M)+'-'+Y;case 'dd-mm-yy':return p2(D)+'-'+p2(M)+'-'+yy;case 'dd/mm/yy':return p2(D)+'/'+p2(M)+'/'+yy;case 'dd/mm/yyyy':return p2(D)+'/'+p2(M)+'/'+Y;case 'mm/dd/yy':return p2(M)+'/'+p2(D)+'/'+yy;case 'mm/dd/yyyy':return p2(M)+'/'+p2(D)+'/'+Y;
  default:return Y+'-'+p2(M)+'-'+p2(D)}}
 /* 價格標籤底色（跟圖表右邊的價格標籤同色）與文字顏色（照圖表元件的對比規則） */
-function lblColor(r,L){const sc=CF().sc;if(sc.plC)return sc.plC;const t=ctOf(r),k=K(),c=C(),up=L.close>=L.open;
+/* 手機（個人黑白配色）：現價線和標籤固定用白色，照 Gosu 的 TV App；沒有就回傳空字串 */
+function tvPl(){return mobile()&&!S.fac&&S.cc==='mono'&&!CF().sc.plC?(S.th==='dark'?'#ffffff':'#131722'):''}
+function lblColor(r,L){const sc=CF().sc;if(sc.plC||tvPl())return sc.plC||tvPl();const t=ctOf(r),k=K(),c=C(),up=L.close>=L.open;
  if(['line','lmark','step','hlc','col','hilo','kagi','area'].includes(t))return '#2962ff';if(t==='base')return up?c.u:c.d;
  if(t==='bar')return S.cc==='mono'?(up?k.ub:k.db):(up?k.u:k.d);if(t==='hollow')return up?k.ub:k.d;return k.bOff?(up?k.ub:k.db):(up?k.u:k.d)}
 function lblSample(r,y,w){let cv=r._psCv;const pr=r.el.getBoundingClientRect();
@@ -5163,17 +5196,15 @@ setInterval(()=>{try{psbApply()}catch(e){}},5000);
 /* 手機：右上角『回到商品頁』按鈕移到價格刻度左邊，不蓋住價格數字 */
 function mfDownPos(){const b=document.getElementById('mfDown');if(!b)return;if(!mobile()){b.style.right='';return}let w=0;try{const r=R[S.active];w=r.chart.priceScale(PS()).width()}catch(e){}const rr=(PS()==='left'?8:(w?w+6:8));b.style.right=rr+'px';document.documentElement.style.setProperty('--mfr',(rr+58)+'px')}
 {const _p=psbApply;psbApply=function(){_p.apply(this,arguments);try{mfDownPos()}catch(e){}}}
-/* 手機：右上角圓鈕底下的刻度數字整個藏起來（不露半截）；從按鈕下緣往下找，剛好被切到的數字也一起蓋掉 */
-function axMask(r){let m=r.axM;const hide=()=>{if(m)m.style.display='none'};const b=document.getElementById('mfDown'),cv=r._psCv;
- if(!mobile()||!r.el||!b||!b.offsetWidth||!cv||!cv.isConnected)return hide();
- const q=b.getBoundingClientRect(),c=cv.getBoundingClientRect(),pr=r.el.getBoundingClientRect();
- if(!c.width||q.right<c.left||q.left>c.right||q.bottom<c.top||q.top>c.bottom)return hide();
- const bot=q.bottom+3;if(r._chY!=null&&pr.top+r._chY<bot+10)return hide();
- const k=cv.width/c.width,g=cv.getContext('2d',{willReadFrequently:true}),x0=Math.round(4*k),W=cv.width-x0*2,ref=g.getImageData(Math.round(2*k),Math.max(0,Math.round((bot-c.top)*k)),1,1).data;
- const row=y=>{if(y<0||y>=cv.height)return false;const d=g.getImageData(x0,y,W,1).data;for(let i=0;i<d.length;i+=4)if(Math.abs(d[i]-ref[0])+Math.abs(d[i+1]-ref[1])+Math.abs(d[i+2]-ref[2])>60)return true;return false};
- const Y=Math.round((bot-c.top)*k),lim=Math.round(20*k);let n=0;while(n<lim&&row(Y+n))n++;if(n>=lim)n=0;
- if(!m){m=r.axM=document.createElement('div');m.style.cssText='position:absolute;z-index:3;pointer-events:none';r.el.appendChild(m)}
- m.style.display='block';m.style.left=(c.left-pr.left+1)+'px';m.style.width=(c.width-1)+'px';m.style.top=(c.top-pr.top)+'px';m.style.height=(bot-c.top+(n?n/k+1:0))+'px';m.style.background=`rgb(${ref[0]},${ref[1]},${ref[2]})`}
+/* 手機：右上角圓鈕底下的刻度數字藏起來，下緣漸層淡出（不讀畫布像素，縮放時才不會卡） */
+function axMask(r){let m=r.axM;const hide=()=>{if(m)m.style.display='none'};const b=document.getElementById('mfDown');
+ if(!mobile()||!r.el||!b||!b.offsetWidth)return hide();let w=0;try{w=r.chart.priceScale(PS()).width()}catch(e){}if(!w)return hide();
+ const q=b.getBoundingClientRect(),pr=r.el.getBoundingClientRect(),lf=PS()==='left',x0=lf?pr.left:pr.right-w;
+ if(q.right<x0||q.left>x0+w||q.bottom<pr.top||q.top>pr.bottom)return hide();
+ const bot=q.bottom+3-pr.top;if(r._chY!=null&&r._chY<bot+10)return hide();
+ let bg='';try{const o=r.chart.options().layout.background;bg=o.type==='solid'?o.color:o.topColor}catch(e){}if(!bg)return hide();
+ if(!m){m=r.axM=document.createElement('div');m.style.cssText='position:absolute;z-index:3;pointer-events:none;top:0';r.el.appendChild(m)}
+ const st=m.style;st.display='block';st.left=(lf?0:pr.width-w+1)+'px';st.width=(w-1)+'px';st.height=(bot+12)+'px';st.background=`linear-gradient(${bg} ${bot}px,transparent)`}
 {const _u=updCd;updCd=function(r){_u(r);try{axMask(r)}catch(e){}}}
 addEventListener('resize',()=>{try{mfDownPos()}catch(e){}});[300,1200,3000].forEach(t=>setTimeout(()=>{try{psbApply()}catch(e){}},t));
 /* 白色主題：設定視窗、範本另存為、多選下拉都改白色（照 TV） */
