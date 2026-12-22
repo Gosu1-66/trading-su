@@ -543,15 +543,22 @@ body.bp #bpw{display:block}
 @media(max-width:900px){#bpw{height:50vh}#bpTabs .bl{display:none}}
 .bk{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:2px 12px;font-size:12px;position:relative;cursor:pointer}.bk>*{position:relative;text-align:right}.bk>:first-child:not(i){text-align:left}.bk i{position:absolute;right:0;top:1px;bottom:1px;left:auto}.bk.h{color:var(--mu);cursor:default}.bk.sp{grid-template-columns:auto 1fr;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:6px 12px;cursor:default}.bk.lq{grid-template-columns:62px 1fr 1fr 1fr 1fr;cursor:default}.bk.lq.big{background:#f7a60022}.bk:not(.h):not(.sp):not(.lq):hover{background:var(--hv)}
 #ring[hidden],#sndOn[hidden]{display:none!important}#ring{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:99;background:var(--pn);border:2px solid #f23645;border-radius:12px;padding:16px 20px;display:flex;flex-direction:column;gap:12px;align-items:center;box-shadow:0 10px 40px #0006;max-width:90vw;text-align:center;white-space:pre-line}#ring:not([hidden]){animation:ringp 1s infinite}@keyframes ringp{50%{border-color:#ff9800}}#sndOn{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);z-index:98;background:#f7a600;color:#131722;border:0;border-radius:20px;padding:8px 16px;font-weight:600;cursor:pointer}
-#shBg{position:fixed;inset:0;background:#0008;z-index:60}#sheet{position:fixed;left:0;right:0;bottom:0;height:94vh;z-index:61;background:var(--bg);border-radius:16px 16px 0 0;overflow-y:auto;padding:0 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px #0006}
-#sheet[hidden],#shBg[hidden]{display:none}.shH{position:sticky;top:0;display:flex;justify-content:center;padding:8px 0;background:var(--bg);z-index:2}.shH i{width:40px;height:5px;border-radius:3px;background:var(--mu);opacity:.5}
-.shTop{display:flex;gap:10px;align-items:center}.shTop .cn{width:44px;height:44px;font-size:20px}.shN{font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shP{margin-top:14px;display:flex;align-items:baseline;gap:6px}.shP b{font-size:38px;font-weight:800;letter-spacing:-.5px}#shCh{font-size:17px;font-weight:700;margin-top:2px}#shWk{font-size:14px;font-weight:600;margin-top:4px}
-#shC{height:300px;margin:14px -16px 0;position:relative}.shBtns{display:flex;margin-top:-58px;position:relative;z-index:3;pointer-events:none}.shRound{pointer-events:auto;height:46px;min-width:70px;border-radius:23px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font-size:15px}
-.shR{display:flex;gap:4px;justify-content:space-between;margin:22px 0 14px}.shR button{border:0;background:none;color:var(--tx);font-size:14px;font-weight:600;padding:8px 6px;border-radius:10px;white-space:nowrap}.shR button.on{background:var(--pn2)}
-.shTrade{width:100%;height:50px;border-radius:25px;border:0;background:var(--tx);color:var(--bg);font-size:18px;font-weight:700;margin:6px 0 16px}
-.shTabs{display:flex;gap:8px;border-top:1px solid var(--ln);padding-top:14px;position:sticky;top:20px;background:var(--bg);z-index:2}.shTabs button{border:0;background:none;color:var(--mu);font-size:17px;font-weight:700;padding:8px 14px;border-radius:12px}.shTabs button.on{background:var(--pn2);color:var(--tx)}
-#shBody{padding:10px 0 30px;font-size:14px}#shBody .kv2{font-size:14px}.gauge{height:10px;border-radius:5px;background:linear-gradient(90deg,#f23645,#ff9800,#9598a1,#8bc34a,#089981);position:relative;margin:16px 0 6px}.gauge i{position:absolute;top:-5px;width:4px;height:20px;background:var(--tx);border-radius:2px}
+/* 手機商品頁：照 TV App 量（底部拉起的一整頁、36 圖示、38 價格、滿版走勢圖） */
+#shBg{position:fixed;inset:0;background:#0009;z-index:60}#sheet{position:fixed;left:0;right:0;bottom:0;top:calc(24px + env(safe-area-inset-top));z-index:61;background:var(--tvB);color:var(--tvT);border-radius:20px 20px 0 0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:0 0 calc(24px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px #0006;scrollbar-width:none;animation:shUp .26s cubic-bezier(.2,.8,.3,1)}
+#sheet[hidden],#shBg[hidden]{display:none}#sheet::-webkit-scrollbar{display:none}#sheet button{border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.shHd{position:sticky;top:0;z-index:4;background:var(--tvB);border-bottom:.5px solid transparent}.shHd.shsc{border-color:var(--tvL)}.shH{display:flex;justify-content:center;padding:6px 0 0;height:16px;box-sizing:border-box}.shH i{width:35px;height:5px;border-radius:3px;background:var(--tvM);opacity:.65}
+.shTop{display:flex;gap:9px;align-items:center;height:46px;padding:0 12px 0 16px}#shIco{flex:0 0 36px;width:36px;height:36px}#shIco .cn{width:36px!important;height:36px!important;margin:0!important;font-size:15px!important}
+.shN{display:flex;align-items:center;gap:7px;font-size:17px;line-height:22px;font-weight:600;letter-spacing:.2px;cursor:pointer}.shN>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shN svg{flex:none;width:11px;height:7px}
+#shSub{display:flex;align-items:center;gap:5px;font-size:13px;line-height:17px;font-weight:500;letter-spacing:.4px;color:var(--tvM)}#shSub i{width:8px;height:8px;border-radius:50%;margin-left:3px;background:var(--dc);box-shadow:0 0 0 4px color-mix(in srgb,var(--dc) 25%,transparent)}
+#sheet #shMo{width:40px;height:44px;display:grid;place-items:center;flex:none}#shMo svg{width:28px;height:28px}
+.shP{margin:21px 16px 0;display:flex;align-items:baseline;gap:6px;line-height:42px}.shP b{font-size:38px;font-weight:700;letter-spacing:.2px}#shQ{font-size:13px;font-weight:600;letter-spacing:.3px;color:var(--tvT)}#shCh{font-size:18px;line-height:23px;font-weight:600;letter-spacing:.2px;margin:3px 16px 0}#shCh small,#shWk small{font-size:13px;font-weight:600;margin-left:2px}#shWk{font-size:14px;line-height:19px;font-weight:600;letter-spacing:.2px;margin:8px 16px 0;min-height:19px}
+#shC{height:384px;margin:36px 0 0;position:relative;touch-action:pan-y}#shC canvas{display:block;width:100%;height:100%}.shBtns{position:absolute;left:16px;right:16px;bottom:47px;display:flex;justify-content:space-between;pointer-events:none}#sheet .shRound{pointer-events:auto;height:31px;width:49px;border-radius:16px;border:1px solid var(--tvL);background:var(--tvB);display:grid;place-items:center}.shRound svg{width:22px;height:22px}
+.shR{display:flex;align-items:center;justify-content:space-between;margin:0;padding:11px 16px 14px;border-bottom:.5px solid var(--tvL)}#sheet .shR button{font-size:13px;font-weight:600;height:32px;min-width:36px;padding:0 4px;border-radius:8px;white-space:nowrap}#sheet .shR button.on{background:var(--tvK)}.shR svg{width:28px;height:28px;display:block}
+#sheet .shGo{display:block;width:calc(100% - 32px);height:40px;margin:15px 16px 0;border-radius:20px;background:var(--tvT);color:var(--tvB);font-size:16px;font-weight:600}html[data-th=dark] #sheet .shGo{background:#fff;color:#000}
+.shTabs{display:flex;gap:6px;padding:38px 16px 0}#sheet .shTabs button{color:var(--tvM);font-size:16px;font-weight:600;height:34px;padding:0 12px;border-radius:12px}#sheet .shTabs button.on{background:var(--tvT);color:var(--tvB)}html[data-th=dark] #sheet .shTabs button.on{background:#fff;color:#000}
+#shBody{padding:25px 16px 30px;font-size:15px}.shNF{display:flex;gap:10px;align-items:center;padding:15px 18px 15px 20px;margin-bottom:25px;border-radius:14px;background:var(--tvN);color:inherit;text-decoration:none;font-size:15px;line-height:18.5px;font-weight:500}.shNF svg{flex:none;width:9px;height:14px}.shNF .z{color:#9d5cf6}.shNF b{flex:1;font-weight:500;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.shCd{border-radius:14px;background:var(--tvC);padding:22px 16px 14px;margin-bottom:24px}.shCd h4{display:flex;align-items:center;gap:7px;margin:0 0 20px;font-size:17px;line-height:22px;font-weight:600}.shCd h4 svg{width:8px;height:13px}.shCd .k{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;line-height:36px}.shCd .k b{font-weight:600;letter-spacing:.2px}.shCd .k small{font-size:11px;font-weight:600;margin-left:3px}.shCd h5{display:none}.shCd .kv2{display:block}.shCd .kv2>div{display:flex;justify-content:space-between;font-size:15px;line-height:36px;border:0;padding:0}
+.shGa{display:block;width:100%;max-width:330px;margin:0 auto}.shGa text{font-size:12.5px;font-weight:500;fill:var(--tvM)}.shGa text.on{font-weight:600;fill:var(--gc)}.shGa .big{font-size:17px;font-weight:600;fill:var(--gc)}.shTc{text-align:center;font-size:13px;line-height:20px;color:var(--tvM);padding:4px 0 8px}
 #mfc{display:none}
 @media(max-width:900px){
  body:not(.side) #top,body:not(.side) nav,body:not(.side) #bot{display:none}
@@ -758,6 +765,42 @@ body.side #bpBar{display:none}
 .l1 .lmo{border:0;background:transparent;color:var(--tx);font-size:15px;line-height:1;padding:1px 5px;margin-left:2px;border-radius:4px;cursor:pointer;display:none;pointer-events:auto;letter-spacing:1px;flex:none}
 .l1:hover .lmo{display:inline-block}.l1 .lmo:hover{background:var(--hv)}
 @media(max-width:900px){.l1 .lmo{display:none}}
+</style>
+<style>
+/* 手機圖表照 TV App */
+@media(max-width:900px){
+.lg .l1.ml1{display:flex!important;align-items:center;gap:6px!important;flex-wrap:nowrap!important;height:22px;pointer-events:auto}.ml1 .cn{width:18px!important;height:18px!important;margin:0!important;flex:none}.ml1 .ms1,.ml1 .ms2{font-size:16px;line-height:22px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none;color:#5d606b}.ml1 .ms1{flex:0 1 auto;max-width:58px}.ml1 .ms2{flex:1 1 0;min-width:0;font-weight:500}[data-th=dark] .ml1 .ms1,[data-th=dark] .ml1 .ms2{color:#919192}
+.lg .ml2{font-size:12px;line-height:17px;pointer-events:none}.lg .ml2 .ohg{display:flex!important;flex-wrap:wrap;gap:0 7px}.lg .ml2 .o{display:inline!important}.lg .ml2 .cp{display:none!important}
+.pane .lg{left:10px!important;top:calc(6px + env(safe-area-inset-top))!important;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"PingFang TC",sans-serif}
+.lg .ir2{height:26px;line-height:26px!important;font-size:13px!important;gap:8px!important;pointer-events:auto;width:max-content;max-width:100%}.lg .ir2 .in2{max-width:138px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.2px}
+.lg .ir2 .ib{display:none!important}.lg .ir2.hid .ib,.lg .ir2.tfh .ib,.lg .ir2.sel .ib{display:inline-flex!important}.lg .ir2.hid:not(.sel) .ib button:not(.ie),.lg .ir2.tfh:not(.sel) .ib button:not(.ie){display:none!important}.lg .ir2.hid .in2{color:#b2b5be!important}[data-th=dark] .lg .ir2.hid .in2,[data-th=dark] .lg .ir2.tfh .in2{color:#4d4f4e!important}.lg .ir2.tfh .ie{color:#f48904!important}
+.lg .ir2.sel{background:color-mix(in srgb,var(--bg) 82%,transparent);border-radius:6px}
+.lg .lgc{width:32px;min-width:32px!important;height:26px!important;border-radius:4px!important;margin-top:4px;display:grid;place-items:center}[data-th=light] .lg .lgc{background:#fff!important;border:1px solid #e0e3eb!important;color:#5d606b!important}
+.mfr{width:43px;height:43px;border:0;background:#fffffff2;box-shadow:0 1px 6px rgba(0,0,0,.18)}[data-th=dark] .mfr{background:#3a3b3df2;box-shadow:none}#mfDown{right:8px!important;top:calc(5px + env(safe-area-inset-top))}#mfUndo{left:7px;bottom:calc(max(10px,env(safe-area-inset-bottom) - 6px) + 147px)}
+.mfb{bottom:max(10px,calc(env(safe-area-inset-bottom) - 6px))!important;justify-content:center;gap:13px;padding:0 29px}
+.mfb .mpill{height:47px;border:.5px solid color-mix(in srgb,var(--tvT) 14%,transparent);background:#f0f0f0!important;color:var(--tvT)}[data-th=dark] .mfb .mpill{background:#353535!important}
+#mfSym{flex:1 1 189px!important;max-width:189px!important;padding:0 8px 0 5px!important;gap:2px!important}#mfSym+.mpill{flex:0 0 auto;min-width:143px;box-sizing:border-box;justify-content:space-between;gap:0;padding:0 10px}
+#mfSym .wi{font-size:17px;letter-spacing:.2px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"PingFang TC",sans-serif}#whS .wi .cn{width:36px;height:36px;flex:none;margin:0}#whS .wi{gap:7px}#whT{width:38px!important}#whS .wi span{text-overflow:clip}#mfSym .whl{height:47px}
+.mpill button svg{width:27px;height:27px}#mfMore{font-size:0!important}
+body:not(.side) #center{padding-bottom:calc(max(10px,env(safe-area-inset-bottom) - 6px) + 57px)}body:not(.side){background:#fafafa}[data-th=dark] body:not(.side),[data-th=dark] body:not(.side) #app{background:#1c1c1c}
+/* 繪圖／分析中心面板 */
+#mMenu:has(.osh){--sb:#f7f7f7;--st:#ececec;background:var(--sb);color:var(--tvT);border-radius:22px 22px 0 0;max-height:none;top:calc(6px + env(safe-area-inset-top));font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"PingFang TC",sans-serif;transition:left .22s,right .22s,top .22s}[data-th=dark] #mMenu:has(.osh){--sb:#1a1a1c;--st:#262628}
+#mMenu.half:has(.osh){left:8px;right:8px;top:calc(100% - 250px - env(safe-area-inset-bottom));bottom:6px;border-radius:26px}#mMenu.half .ofoot{display:none}
+#mMenu:has(.osh)::before{width:57px;height:4px;background:#5c5c5e;margin:7px auto 0}
+#mMenu .osh{height:calc(100% - 11px);max-height:none}#mMenu .osh .lttl{font-size:17px;font-weight:600;padding:16px 0 18px;line-height:22px}
+#mMenu .osh .lttl .orb{top:6px;right:16px;width:43px;height:43px;border-radius:50%;background:var(--st);color:var(--tvT);padding:0}[data-th=dark] #mMenu .osh .lttl .orb{background:#333335}#mMenu .osh .lttl .orb.l{right:auto;left:16px}.orb svg{pointer-events:none}
+#mMenu .osr{flex:none;display:flex;align-items:center;gap:8px;height:43px;margin:0 16px 14px;padding:0 14px;border-radius:22px;background:var(--st);color:var(--tvM)}[data-th=dark] #mMenu .osr{background:#2b2a2f}.osr input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--tvT);font-size:17px;font-family:inherit;-webkit-appearance:none}.osr input::placeholder{color:var(--tvM)}
+#mMenu .osh .otabs{flex:none;gap:4px;padding:0 16px 12px;border:0}#mMenu .osh .otabs button{font-size:15px;font-weight:600;height:32px;padding:0 11px;border-radius:9px;color:var(--tvM);display:grid;place-items:center}#mMenu .osh .otabs button.on{background:var(--st);color:var(--tvT);font-weight:600}
+#mMenu .obody{padding:2px 16px 20px;overscroll-behavior:contain}#mMenu .ohd{font-size:13px;font-weight:500;padding:14px 0 9px}#mMenu .obody>.ohd:first-child{padding-top:4px}
+#mMenu .ogrid{gap:8px}#mMenu .ogrid.g2{grid-template-columns:1fr 1fr}#mMenu .ogrid+.ogrid{margin-top:8px}
+#mMenu .otile{height:72px;border-radius:10px;gap:3px;background:var(--st)!important;color:var(--tvT);font-size:11px;font-weight:500;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}#mMenu .otile svg{width:28px;height:28px}#mMenu .otile span{font-size:11px}#mMenu .otile.on{background:var(--tvT)!important;color:var(--tvB)}
+#mMenu .ostar{top:6px;right:6px}#mMenu .ostar svg{width:14px!important;height:14px!important}#mMenu .ostar.on{color:#ff9800}
+#mMenu .ogrid.ol{padding-top:8px;gap:12px 8px}#mMenu .ol .otile{height:56px;background:none!important;border:1px solid color-mix(in srgb,var(--tvT) 9%,transparent)}#mMenu .oln{height:.5px;margin:22px -16px 4px;background:color-mix(in srgb,var(--tvT) 12%,transparent)}
+#mMenu .ofoot{flex:none;font-size:17px;font-weight:500;padding:18px 16px calc(22px + env(safe-area-inset-bottom));border-top:.5px solid color-mix(in srgb,var(--tvT) 12%,transparent)}#mMenu .ofoot svg{width:26px;height:26px}#mMenu .osw{width:60px;height:27px;border-radius:14px;background:color-mix(in srgb,var(--tvT) 28%,transparent)}#mMenu .osw::after{width:35px;height:23px;border-radius:12px;background:#fff}[data-th=dark] #mMenu .osw::after{background:#000}#mMenu .ofoot input:checked+.osw{background:var(--tvT)}#mMenu .ofoot input:checked+.osw::after{left:23px;background:var(--tvB)}
+#mMenu .arow{display:flex!important;flex-direction:row!important;align-items:center;width:100%;height:50px;padding:0 4px!important;border:0;border-bottom:.5px solid color-mix(in srgb,var(--tvT) 12%,transparent);border-radius:0!important;background:none!important;color:var(--tvT);font-size:17px!important;text-align:left}#mMenu .arow span{flex:1;font-size:17px!important}#mMenu .arow em{font-style:normal;color:#2962ff}#mMenu .arw{display:flex;align-items:center}#mMenu .ardl{width:44px;height:44px;background:none!important;color:var(--tvM);padding:0!important;display:grid!important;place-items:center}
+#mMenu .osh .oseg,#mMenu .osh .ochips{background:var(--st)}#mMenu .osh .ochips button,#mMenu .osh .oseg button{display:grid;place-items:center;padding:0 4px!important;height:34px}#mMenu .osh .oseg button,#mMenu .osh .ochips button{color:var(--tvT)}#mMenu .osh .oseg button.on,#mMenu .osh .ochips button.on{background:var(--tvT)!important;color:var(--tvB)}
+.suwm{left:12px}
+}
 </style>
 </head>
 <body>
@@ -1001,13 +1044,13 @@ body.side #bpBar{display:none}
  <p class="mu" style="font-size:12px;margin:10px 0 0">指標條件用你目前這張圖的週期計算。網頁要開著快訊才會檢查。</p>
 </div><div class="setf"><span class="sp"></span><button class="sec" data-close>取消</button><button class="pri" id="alGo">建立</button></div></div></div>
 <div id="mfc"><button class="mfr" id="mfDown" title="回到商品頁"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l7 7 7-7"/></svg></button><button class="mfr" id="mfUndo" title="復原"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
-<div class="mfb"><div class="mpill" id="mfSym"><div class="whl" id="whS"></div><div class="whl" id="whT"></div></div><div class="mpill"><button id="mfPen" title="畫線工具"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14.5 5.5l4 4L8 20H4v-4z"/><path d="M3 22c3-1 5-1 8 0"/></svg></button><button id="mfInd" title="技術指標"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 14l4-4 4 4 4-6 6 6"/><path d="M3 19l4-4 4 3 4-5 6 5"/></svg></button><button id="mfMore" title="更多">⋯</button></div></div></div>
+<div class="mfb"><div class="mpill" id="mfSym"><div class="whl" id="whS"></div><div class="whl" id="whT"></div></div><div class="mpill"><button id="mfPen" title="畫線工具"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M8 16.500L17.500 5.500l4 3.500L12 20l-5 1.200z"/><path d="M15.500 8l4 3.500M5.500 24.500c4-1.500 8-1.500 11 0"/></svg></button><button id="mfInd" title="技術指標"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M4.500 15l6-5.500 4.500 4 8-7.500M4.500 20.500l6-5.500 4.500 4 8-7.500"/></svg></button><button id="mfMore" title="分析中心"><svg viewBox="0 0 28 28" fill="currentColor"><circle cx="7" cy="14" r="1.700"/><circle cx="14" cy="14" r="1.700"/><circle cx="21" cy="14" r="1.700"/></svg></button></div></div></div>
 <div id="dhint" hidden><span id="dhT"></span><button id="dhX">取消</button></div><div id="mMenuBg" hidden></div><div id="mMenu" hidden></div>
-<div id="shBg" hidden></div><div id="sheet" hidden><div class="shH" id="shDrag"><i></i></div><div class="shTop"><span id="shIco"></span><div class="grow" style="min-width:0"><div id="shName" class="shN"></div><div id="shSub" class="mu"></div></div><button class="xb" id="shX">✕</button></div>
-<div class="shP"><b id="shPx" class="num"></b><span class="mu" id="shQ"></span></div><div id="shCh" class="num"></div><div id="shWk" class="num"></div>
-<div id="shC"></div><div class="shBtns"><button class="shRound" id="shAl" title="新增快訊"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="13" r="7"/><path d="M11 9v4l2.5 1.5M4 5l3-2M18 5l-3-2M19 17v6M16 20h6"/></svg></button><span class="sp"></span><button class="shRound" id="shK" title="開啟完整圖表"><svg class="i"><use href="#i-chart"/></svg></button></div>
-<div class="shR" id="shR"></div><button class="shTrade" id="shTr">交易</button>
-<div class="shTabs" id="shTabs"><button data-st="ov" class="on">概覽</button><button data-st="news">新聞</button><button data-st="ta">技術看法</button></div><div id="shBody"></div></div>
+<div id="shBg" hidden></div><div id="sheet" hidden><div class="shHd" id="shHd"><div class="shH" id="shDrag"><i></i></div><div class="shTop"><span id="shIco"></span><div class="grow" style="min-width:0"><div id="shName" class="shN"></div><div id="shSub"></div></div><button id="shMo" title="更多"><svg viewBox="0 0 28 28" fill="currentColor"><circle cx="7.5" cy="14" r="1.6"/><circle cx="14" cy="14" r="1.6"/><circle cx="20.5" cy="14" r="1.6"/></svg></button></div></div>
+<div class="shP"><b id="shPx" class="num"></b><span id="shQ"></span></div><div id="shCh" class="num"></div><div id="shWk" class="num"></div>
+<div id="shC"><canvas></canvas><div class="shBtns"><button class="shRound" id="shAl" title="新增快訊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M18.500 11.500A6.800 6.800 0 1 0 12.500 19.300"/><path d="M12 9v4h-2.500M4 6.500l3-2.600M20 6.500l-3-2.600M18.500 15v6M15.500 18h6"/></svg></button><button class="shRound" id="shK" title="K線／走勢"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.400"><path d="M8.500 5v2.500M8.500 16v3M15.500 6.500V9M15.500 15v2.500"/><rect x="6.500" y="7.500" width="4" height="8.500"/><rect x="13.500" y="9" width="4" height="6"/></svg></button></div></div>
+<div class="shR" id="shR"></div><button class="shGo" id="shGo">開啟圖表</button>
+<div class="shTabs" id="shTabs"><button data-st="ov" class="on">概覽</button><button data-st="news">新聞</button><button data-st="ta">技術分析</button></div><div id="shBody"></div></div>
 <div id="toast"></div><div id="ring" hidden><b id="ringT"></b><button class="pri" id="ringX">停止響鈴</button></div><button id="sndOn" hidden>點一下開啟快訊聲音</button><div id="hint"></div>
 
 <script src="https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
@@ -1552,8 +1595,9 @@ function legend(r,q){
  const ps=S.panes[r.i],k=ps.sym,fmt=(x,ref)=>fmtK(k,x,ref),d=vd(r),L=d[d.length-1],m=meta(k),cf=CF(),sl=cf.sl;
  let b=q&&q.time!=null?d.find(x=>x.time===q.time):null;if(!b)b=L;
  const ttl=sl.title==='none'||sl.titleOn===0?'':`<u class="lsym" title="變更商品">${sl.title==='ticker'?m.d:sl.title==='name'?(m.desc||m.d):m.d+' · '+m.desc}</u> · <u class="ltf" title="變更週期">${tfLeg(ps.tf)}</u> · ${EXN[ex(k)]}${sl.name&&sl.title==='ticker'?' · '+m.desc:''}`;
- let h=`<div class="l1">${sl.logo?coin(k):''}<span class="t">${ttl}</span>${ttl?`<button class="lfl${S.flags?.[k]?' on':''}" data-flag="${k}" title="${S.flags?.[k]?'取消標記商品':'標記商品'}" style="color:${S.flags?.[k]?flTV(S.flags[k]):'#6a6a6a'}">${FLG('currentColor',12,13)}</button>`:''}<span class="ts">${m.d} · ${TF[ps.tf][2]} · ${EXN[ex(k)]}</span><span class="lst" data-lst="${r.i}"${sl.mkt===0?' style="display:none"':''} title="${mktOpen(k)?'開市':'休市'}"><span class="dot" style="background:${r.err?'var(--dn)':r.rp?'#f7a600':mktOpen(k)?'var(--up)':'#9598a1'}"></span>${ex(k)==='YAHOO'?'<b class="dly">D</b>':'<b class="rt">≈</b>'}</span>`;
+ const mob=mobile();let h=mob?`<div class="l1 ml1">${coin(k)}<u class="ms1 lsym">${m.d}</u><u class="ms2">· ${tvDesc(k)}</u></div><div class="ml2">`:`<div class="l1">${sl.logo?coin(k):''}<span class="t">${ttl}</span>${ttl?`<button class="lfl${S.flags?.[k]?' on':''}" data-flag="${k}" title="${S.flags?.[k]?'取消標記商品':'標記商品'}" style="color:${S.flags?.[k]?flTV(S.flags[k]):'#6a6a6a'}">${FLG('currentColor',12,13)}</button>`:''}<span class="ts">${m.d} · ${TF[ps.tf][2]} · ${EXN[ex(k)]}</span><span class="lst" data-lst="${r.i}"${sl.mkt===0?' style="display:none"':''} title="${mktOpen(k)?'開市':'休市'}"><span class="dot" style="background:${r.err?'var(--dn)':r.rp?'#f7a600':mktOpen(k)?'var(--up)':'#9598a1'}"></span>${ex(k)==='YAHOO'?'<b class="dly">D</b>':'<b class="rt">≈</b>'}</span>`;
  if(r.err)h+=`<span class="dn">${r.err}</span>`;
+ else if(mob&&!(q&&q.time!=null)&&L)h+='';
  else if(b&&b.open!=null){const cl=b.close>=b.open?'up':'dn',ch=b.close-b.open;h+='<span class="ohg">';
   if(sl.ohlc)h+=`<span class="o"><i>開=</i><b class="${cl}">${fmt(b.open)}</b></span><span class="o"><i>高=</i><b class="${cl}">${fmt(b.high)}</b></span><span class="o"><i>低=</i><b class="${cl}">${fmt(b.low)}</b></span><span class="o"><i>收=</i><b class="${cl}">${fmt(b.close)}</b></span>`;
   h+=`<b class="cp ${cl}">${fmt(b.close)}</b>`;
@@ -1565,7 +1609,7 @@ function legend(r,q){
  if(0&&cf.tr.btn&&!r.rp&&L){const p=T[k]?.p||L.close;h+=`<div class="bsb"><button class="bsS" data-qb="${r.i}|-1">賣出<b>${fmt(p)}</b></button><button class="bsB" data-qb="${r.i}|1">買入<b>${fmt(p)}</b></button></div>`}
  if(!S.lgc){S.inds.forEach((x,j)=>{const I=IND[x.t];if(!I)return;
   const nmx=sl.indT?(LGN[x.t]||I.l.replace(/（.*?）/,''))+(x.t==='VOL'&&m.b?' · '+m.b:''):'',arg=sl.indA&&x.p.length&&(!TVIN[x.t]||tvO(x).sin)?' '+x.p.join(' '):'',val=sl.indV&&!x.hid?indVals(r,q,j):'';
-  const tfh=!x.hid&&!tvVisOK(x,ps.tf);h+=`<div class="ir2${x.hid?' hid':''}${tfh?' tfh':''}" data-ir="${j}"><span class="in2">${nmx}${arg}</span><span class="ib"><button data-ie="${j}" class="ie" title="${x.hid?'顯示':tfh?'顯示週期設定':'隱藏'}">${LGI.eye(x.hid||tfh)}</button><button data-ig="${j}" class="ig" title="設定">${LGI.gear}</button><button data-ix="${j}" class="ix" title="移除">${LGI.del}</button><button data-im="${j}" class="im" title="更多">${LGI.more}</button></span>${val}</div>`})}
+  const tfh=!x.hid&&!tvVisOK(x,ps.tf);h+=`<div class="ir2${x.hid?' hid':''}${tfh?' tfh':''}${mob&&r._irs===j?' sel':''}" data-ir="${j}"><span class="in2">${nmx}${arg}</span><span class="ib"><button data-ie="${j}" class="ie" title="${x.hid?'顯示':tfh?'顯示週期設定':'隱藏'}">${LGI.eye(x.hid||tfh)}</button><button data-ig="${j}" class="ig" title="設定">${LGI.gear}</button><button data-ix="${j}" class="ix" title="移除">${LGI.del}</button><button data-im="${j}" class="im" title="更多">${LGI.more}</button></span>${val}</div>`})}
  if(S.inds.length)h+=`<button class="lgc" data-lgc title="${S.lgc?'顯示':'隱藏'}指標圖例"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="${S.lgc?'M4.5 7l4.5 4.5L13.5 7':'M4.5 11L9 6.5l4.5 4.5'}"/></svg>${S.lgc?'<b>'+S.inds.length+'</b>':''}</button>`;
  for(const c of r.cmps||[])h+=`<div class="cmpl"><i class="xd" style="background:${c.col}"></i>${nm(c.k)} <span class="mu">${EXN[ex(c.k)]}</span><button class="cmpx" data-cx="${r.i}|${c.k}" title="移除比較">✕</button></div>`;
  if(r.rp)h+=`<div class="vl" style="color:#f7a600">重播中 · ${new Date((L.time-TZ)*1000).toLocaleString('zh-TW',{hour12:false})}</div>`;
@@ -3174,7 +3218,7 @@ $('#hmEx').innerHTML=EXO.filter(e=>e!=='KRAKEN').map(e=>`<option value="${e}"${e
 let NEWS=null,CAL=null,G13=null,newsCat='全部';
 async function renderNews(){if(!NEWS)NEWS=await loadJSON('news.json');const b=$('#newsL');if(!NEWS||!NEWS.rows){b.innerHTML='<p class="mu pad">新聞資料還沒準備好（排程每小時更新）</p>';return}
  const cats=['全部',...new Set(NEWS.rows.map(x=>x.cat))];$('#newsC').innerHTML=cats.map(c=>`<button class="chip${newsCat===c?' on':''}" data-nc="${c}">${c}</button>`).join('');
- b.innerHTML=NEWS.rows.filter(x=>newsCat==='全部'||x.cat===newsCat).slice(0,80).map(x=>`<a class="nw" href="${x.url}" target="_blank" rel="noopener"><span class="mu">${x.cat} · ${new Date(x.t*1000).toLocaleString('zh-TW',{hour12:false,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}</span><b>${String(x.title).replace(/[<>&]/g,'')}</b>${x.sum?`<span class="mu">${String(x.sum).replace(/[<>&]/g,'').slice(0,90)}…</span>`:''}</a>`).join('')+`<p class="mu pad">新聞來源：鉅亨網</p>`}
+ b.innerHTML=NEWS.rows.filter(x=>newsCat==='全部'||x.cat===newsCat).slice(0,80).map(x=>`<a class="nw" href="${x.url}" target="_blank" rel="noopener"><span class="mu">${x.cat} · ${new Date(x.t*1000).toLocaleString('zh-TW',{hour12:false,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}</span><b>${shTx(x.title)}</b>${x.sum?`<span class="mu">${shTx(String(x.sum).replace(/&#10;|\s+/g,' ').slice(0,90))}…</span>`:''}</a>`).join('')+`<p class="mu pad">新聞來源：鉅亨網</p>`}
 $('#newsC').onclick=e=>{const c=e.target.closest('[data-nc]');if(c){newsCat=c.dataset.nc;renderNews()}};
 const CALCC={USD:'US',EUR:'EU',GBP:'GB',JPY:'JP',AUD:'AU',NZD:'NZ',CAD:'CA',CHF:'CH',CNY:'CN',HKD:'HK',SGD:'SG',KRW:'KR',TWD:'TW',INR:'IN',MXN:'MX',ZAR:'ZA',TRY:'TR',SEK:'SE',NOK:'NO',BRL:'BR',RUB:'RU',ALL:'EU'};
 async function renderCal(){if(!CAL)CAL=await loadJSON('calendar.json');const b=$('#calL');if(!CAL||!CAL.rows){b.innerHTML='<p class="mu pad">經濟日曆資料還沒準備好（排程每小時更新）</p>';return}
@@ -3416,28 +3460,58 @@ $('#wImp').onclick=async()=>{let t='';try{t=await askP('貼上代碼，一行一
  S.wls[S.wl]=S.watch;save();renderLists();liveSync();toast(`已加入 ${n} 個`+(miss.length?`，找不到：${miss.slice(0,5).join('、')}`:''))};
 
 /* ---------- 手機版商品頁（像 TradingView App：大價格、走勢圖、交易按鈕、概覽／新聞／技術看法） ---------- */
-let shK=null,shChart=null,shSer=null,shRng='1w',shTab='ov',shTm=null;
-const SHR=[['1d','1天','5m',288],['1w','1週','1h',168],['1m','1月','4h',186],['3m','3月','1d',92],['ytd','YTD','1d',0],['1y','1年','1d',366],['5y','5年','1w',261],['all','全部','1w',1500]];
+let shK=null,shD=[],shRng='1w',shTab='ov',shTm=null,shCdl=0;
+const SHR=[['1d','1天','5m',288,'上一天'],['1w','1週','1h',168,'上週'],['1m','1月','4h',186,'上個月'],['3m','3月','1d',92,'過去 3 個月'],['ytd','YTD','1d',0,'今年以來'],['1y','1年','1d',366,'過去 1 年'],['5y','5年','1w',261,'過去 5 年'],['all','全部','1w',1500,'全部時間']];
 const ALIAS={BTC:['比特幣','BTC'],ETH:['以太','ETH'],SOL:['Solana','SOL'],XRP:['瑞波','XRP'],DOGE:['狗狗幣','DOGE'],BNB:['幣安幣','BNB'],TSLA:['特斯拉'],NVDA:['輝達','NVIDIA'],AAPL:['蘋果'],MSFT:['微軟'],AMZN:['亞馬遜'],GOOGL:['Google','谷歌','Alphabet'],META:['Meta','臉書'],AMD:['AMD','超微'],TSM:['台積電'],GOLD:['黃金','金價'],XAU:['黃金','金價'],MGC:['黃金'],SPCX:['SpaceX'],SPCH:['SpaceX'],MSTR:['微策略','MicroStrategy','Strategy'],MU:['美光'],XYZ100:['那斯達克','那指'],MNQ:['那斯達克','那指'],MES:['標普','S&P'],SP500:['標普','S&P'],DXY:['美元'],USDJPY:['日圓'],EURUSD:['歐元'],GBPUSD:['英鎊']};
-function shOpen(k){shK=k;const sv=document.body.classList.contains('side');setSym(k);if(mobile())setView('watch');const m=meta(k);$('#shIco').innerHTML=coin(k);$('#shName').textContent=m.zh||m.desc.replace(/\s*\/.*$/,'')+'';$('#shName').textContent=(m.zh?m.zh+' ':'')+m.desc;
- $('#shSub').innerHTML=`${m.d} · ${EXN[ex(k)].toUpperCase()} <i class="dot" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${isDl(k)?'#ff9800':'#089981'};margin-left:4px"></i>`;
- $('#shQ').textContent=m.q&&m.q!=='USD'?m.q:(m.cat==='tw'?'TWD':'USD');$('#shWk').textContent='';$('#sheet').hidden=false;$('#shBg').hidden=false;$('#sheet').scrollTop=0;
- $('#shR').innerHTML=SHR.map(([v,n])=>`<button data-r="${v}" class="${v===shRng?'on':''}">${n}</button>`).join('');shTick();shLoad();shWeek();shTabR();clearInterval(shTm);shTm=setInterval(shTick,1000)}
-function shClose(){$('#sheet').hidden=true;$('#shBg').hidden=true;clearInterval(shTm);shK=null}
-function shTick(){if(!shK)return;const t=T[shK];if(!t)return;$('#shPx').textContent=fmt(t.p);const up=t.c>=0;$('#shCh').innerHTML=`<span class="${up?'up':'dn'}">${up?'+':'−'}${fmt(Math.abs(t.ch),t.p)} ${up?'+':'−'}${Math.abs(t.c).toFixed(2)}%</span> <span class="${up?'up':'dn'}" style="font-size:13px">24 小時</span>`;
- if(shSer&&shK){try{const d=shSer.data();if(d.length){const L=d[d.length-1];shSer.update({time:L.time,value:t.p})}}catch(e){}}}
-async function shWeek(){const k=shK;try{const w=await kl(k,'1w',4);if(k!==shK||w.length<3)return;const a=w[w.length-3].close,b=w[w.length-2].close,c=b-a,p=c/a*100;$('#shWk').innerHTML=`<span class="${c>=0?'up':'dn'}">${c>=0?'+':'−'}${fmt(Math.abs(c),b)} ${c>=0?'+':'−'}${Math.abs(p).toFixed(2)}% 上週</span>`}catch(e){}}
-async function shLoad(){const k=shK,R0=SHR.find(x=>x[0]===shRng);let[_,__,tf,n]=R0;if(shRng==='ytd'){n=Math.ceil((Date.now()-Date.UTC(new Date().getFullYear(),0,1))/864e5)+1}
- let d=[];for(const t of[tf,'15m','1h','1d']){try{d=await kl(k,t,shRng==='1d'?Math.round(n*tfSec('5m')/tfSec(t)):t===tf?n:Math.round(n*tfSec(tf)/tfSec(t)));if(d.length)break}catch(e){}}
- if(k!==shK)return;const box=$('#shC');if(!shChart){shChart=LW.createChart(box,{layout:{background:{color:'transparent'},textColor:cssv('--mu'),attributionLogo:false,fontFamily:'-apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,"PingFang TC",sans-serif'},grid:{vertLines:{visible:false},horzLines:{visible:false}},rightPriceScale:{visible:false},leftPriceScale:{visible:true,borderVisible:false},timeScale:{borderVisible:false,timeVisible:true},handleScroll:false,handleScale:false,crosshair:{horzLine:{visible:false,labelVisible:false}}});new ResizeObserver(()=>shChart.resize(box.clientWidth,box.clientHeight)).observe(box)}
- if(shSer){shChart.removeSeries(shSer);shSer=null}if(!d.length)return;const up=d[d.length-1].close>=d[0].open,col=up?'#089981':'#f23645';
- shSer=shChart.addSeries(LW.AreaSeries,{lineColor:col,topColor:col+'88',bottomColor:col+'05',lineWidth:2,priceScaleId:'left',priceLineVisible:true,priceLineStyle:2,lastValueVisible:false,crosshairMarkerVisible:true});shSer.setData(d.map(b=>({time:b.time,value:b.close})));shChart.timeScale().fitContent()}
-async function shTabR(){$$('#shTabs button').forEach(b=>b.classList.toggle('on',b.dataset.st===shTab));const k=shK,b=$('#shBody');if(!k)return;
- if(shTab==='ov'){await renderDetail();const det=$('#det').cloneNode(true);det.removeAttribute('id');det.querySelectorAll('.big,.px,h3').forEach(x=>x.remove());b.innerHTML='';b.appendChild(det);det.style.display='block';return}
- if(shTab==='news'){if(!NEWS)NEWS=await loadJSON('news.json');const m=meta(k),keys=[...(ALIAS[m.b.toUpperCase()]||[]),m.zh,m.b.length>2?m.b:null].filter(Boolean);const all=(NEWS&&NEWS.rows)||[];let L=all.filter(x=>keys.some(w=>String(x.title).includes(w)));const rel=L.length;if(!L.length)L=all.filter(x=>x.cat===({crypto:'加密貨幣',stk:'美股',tw:'台股',fx:'外匯'}[m.cat]||'頭條'));
-  b.innerHTML=(rel?'':`<p class="mu">沒有直接提到這個商品的新聞，以下是相關市場新聞：</p>`)+L.slice(0,40).map(x=>`<a class="nw" style="padding:12px 0" href="${x.url}" target="_blank" rel="noopener"><span class="mu">${x.cat} · ${new Date(x.t*1000).toLocaleString('zh-TW',{hour12:false,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}</span><b>${String(x.title).replace(/[<>&]/g,'')}</b></a>`).join('')+'<p class="mu">新聞來源：鉅亨網</p>';return}
- if(shTab==='ta'){b.innerHTML='<p class="mu">計算中…</p>';const out=[];for(const[tf,n]of[['1h','1 小時'],['4h','4 小時'],['1d','日線'],['1w','週線']]){try{out.push([n,taRate(await kl(k,tf,300))])}catch(e){}}if(k!==shK)return;
-  b.innerHTML=out.map(([n,r])=>{const pos=(r.s+1)/2*100,lb=r.s>.5?'強力買入':r.s>.1?'買入':r.s<-.5?'強力賣出':r.s<-.1?'賣出':'中立',cl=r.s>.1?'up':r.s<-.1?'dn':'';return `<div style="margin-bottom:22px"><div style="display:flex;justify-content:space-between"><b>${n}</b><b class="${cl}">${lb}</b></div><div class="gauge"><i style="left:calc(${pos}% - 2px)"></i></div><div class="mu" style="font-size:12px">均線：買 ${r.mb}／賣 ${r.ms}／中立 ${r.mn}　·　震盪指標：買 ${r.ob}／賣 ${r.os}／中立 ${r.on}</div></div>`}).join('')}}
+const SHV='<svg viewBox="0 0 11 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.500 1.500l4 4 4-4"/></svg>',SHR1='<svg viewBox="0 0 9 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l5 5-5 5"/></svg>';
+const shEsc=s=>String(s??'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+function shOpen(k){shK=k;setSym(k);if(mobile())setView('watch');const m=meta(k);$('#shIco').innerHTML=coin(k);shHead();
+ $('#shSub').innerHTML=`${shEsc(m.d)} • ${shEsc((m.cat==='tw'?ex(k):EXN[ex(k)]||ex(k)).toUpperCase())}<i style="--dc:${isDl(k)?'#f48904':mktOpen(k)?'#22ab94':'#8c8c8c'}" title="${isDl(k)?'延遲報價':mktOpen(k)?'開市':'休市'}"></i>`;
+ $('#shQ').textContent=m.cat==='idx'||TWI[m.b]&&m.cat==='tw'?'POINT':m.cat==='tw'?'TWD':m.q||'USD';$('#shPx').innerHTML='<i class="tvm-sk" style="width:150px;height:28px"></i>';$('#shPx')._h='';$('#shCh').textContent='';$('#shWk').textContent='';shD=[];shDraw();$('#sheet').style.transform='';$('#sheet').hidden=false;$('#shBg').hidden=false;$('#sheet').scrollTop=0;
+ $('#shR').innerHTML=SHR.map(([v,n])=>`<button data-r="${v}" class="${v===shRng?'on':''}">${n}</button>`).join('')+`<button data-full="1" title="全螢幕圖表"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 6H8a2 2 0 0 0-2 2v2M18 6h2a2 2 0 0 1 2 2v2M10 22H8a2 2 0 0 1-2-2v-2M18 22h2a2 2 0 0 0 2-2v-2"/></svg></button>`;shTick();shLoad();shTabR();clearInterval(shTm);shTm=setInterval(shTick,1000)}
+function shClose(){$('#sheet').hidden=true;$('#shBg').hidden=true;$('#sheet').style.transform='';clearInterval(shTm);shK=null}
+/* 往下捲：標題換成價格＋漲跌（照 TV） */
+function shHead(){if(!shK)return;const sc=$('#sheet').scrollTop>70,t=T[shK];$('#shHd').classList.toggle('shsc',sc);const h=sc&&t?`<span>${fmtK(shK,t.p,t.p)}</span><span class="${t.c>=0?'up':'dn'}">${t.c>=0?'+':'−'}${Math.abs(t.c).toFixed(2)}%</span>`:`<span>${shEsc(tvDesc(shK))}</span>${SHV}`;const el=$('#shName');if(el._h!==h){el._h=h;el.innerHTML=h}}
+function shTick(){if(!shK)return;const t=T[shK];if(!t)return;const h=tvSup(shK,fmtK(shK,t.p,t.p)),px=$('#shPx');if(px._h!==h){px._h=h;px.innerHTML=h}
+ $('#shCh').innerHTML=`<span class="${t.c>=0?'up':'dn'}">${tvChg(shK,t)} <small>今天</small></span>`;shHead();
+ if(shD.length&&isFinite(t.p)){const L=shD[shD.length-1];if(L.close!==t.p){L.close=t.p;L.high=Math.max(L.high,t.p);L.low=Math.min(L.low,t.p);shDraw();shRngTx()}}}
+function shRngTx(){const el=$('#shWk');if(shD.length<2){el.textContent='';return}const a=shD[0].open||shD[0].close,b=shD[shD.length-1].close,c=b-a,p=c/a*100;el.innerHTML=`<span class="${c>=0?'up':'dn'}">${tvChg(shK,{ch:c,c:p,p:b})} <small>${SHR.find(x=>x[0]===shRng)[4]}</small></span>`}
+async function shLoad(){const k=shK,rg=shRng;let[,,tf,n]=SHR.find(x=>x[0]===rg);if(rg==='ytd')n=Math.ceil((Date.now()-Date.UTC(new Date().getFullYear(),0,1))/864e5)+1;
+ let d=[];for(const t of[tf,'15m','1h','1d']){try{d=await kl(k,t,rg==='1d'?Math.round(n*tfSec('5m')/tfSec(t)):t===tf?n:Math.round(n*tfSec(tf)/tfSec(t)));if(d.length)break}catch(e){}}
+ if(k!==shK||rg!==shRng)return;shD=d.map(b=>({...b}));shDraw();shRngTx()}
+/* 走勢圖：滿版面積／K線，價格標籤疊在左邊，現價虛線＋圓點，日期在底部 */
+let shX=null;
+function shDraw(){const cv=document.querySelector('#shC canvas'),w=cv.clientWidth||innerWidth,h=cv.clientHeight||384,dp=devicePixelRatio||1;cv.width=w*dp;cv.height=h*dp;const g=cv.getContext('2d');g.scale(dp,dp);const d=shD;if(d.length<2||!shK)return;
+ const css=getComputedStyle(document.documentElement),V=n=>css.getPropertyValue(n).trim(),bg=V('--tvB'),mu=V('--tvM'),U=V('--tvU'),D=V('--tvD');const L=d[d.length-1],up=L.close>=(d[0].open||d[0].close),col=up?U:D;
+ let lo=Infinity,hi=-Infinity;for(const b of d){lo=Math.min(lo,shCdl?b.low:b.close);hi=Math.max(hi,shCdl?b.high:b.close)}if(hi===lo){hi*=1.001;lo*=.999}
+ const y0=14,y1=h-112,X=i=>i/(d.length-1)*(w-6),Y=v=>y1-(v-lo)/(hi-lo)*(y1-y0);
+ if(shCdl){const st=(w-6)/d.length,bw=Math.max(1,Math.min(9,st*.7));d.forEach((b,i)=>{const x=(i+.5)*st,c=b.close>=b.open?U:D;g.fillStyle=c;g.fillRect(x-.5,Y(b.high),1,Math.max(1,Y(b.low)-Y(b.high)));const t=Math.min(Y(b.open),Y(b.close));g.fillRect(x-bw/2,t,bw,Math.max(1,Math.abs(Y(b.open)-Y(b.close))))})}
+ else{g.beginPath();d.forEach((b,i)=>i?g.lineTo(X(i),Y(b.close)):g.moveTo(X(i),Y(b.close)));g.lineWidth=2;g.lineJoin='round';g.strokeStyle=col;g.stroke();g.lineTo(X(d.length-1),h);g.lineTo(0,h);g.closePath();const gr=g.createLinearGradient(0,y0,0,h-24);gr.addColorStop(0,col+'8c');gr.addColorStop(1,col+'00');g.fillStyle=gr;g.fill()}
+ const yl=Y(L.close);g.setLineDash([5,6]);g.lineWidth=1;g.strokeStyle=mu;g.beginPath();g.moveTo(0,yl);g.lineTo(w,yl);g.stroke();g.setLineDash([]);if(!shCdl){g.beginPath();g.arc(X(d.length-1),yl,4,0,7);g.fillStyle=col;g.fill()}
+ const F='600 11.5px -apple-system,BlinkMacSystemFont,Inter,"PingFang TC",sans-serif';g.font=F;try{g.letterSpacing='.4px'}catch(e){}g.textBaseline='middle';const st=(()=>{const r=(hi-lo)/5.5,p=10**Math.floor(Math.log10(r));return [1,2,2.5,5,10].map(x=>x*p).find(x=>x>=r)})(),dg=Math.max(0,Math.min(8,-Math.floor(Math.log10(st)+1e-9)+(String(st/10**Math.floor(Math.log10(st))).startsWith('2.5')?1:0)));
+ for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st){const s=v.toLocaleString('en-US',{minimumFractionDigits:dg,maximumFractionDigits:dg}),tw=g.measureText(s).width,y=Y(v);g.globalAlpha=.55;g.fillStyle=bg;g.beginPath();if(g.roundRect)g.roundRect(14,y-9,tw+8,18,4);else g.rect(14,y-9,tw+8,18);g.fill();g.globalAlpha=1;g.fillStyle=mu;g.fillText(s,18,y)}
+ /* 日期：同一個單位只在換日／換月／換年時標一次 */
+ const sp=L.time-d[0].time,p2=x=>String(x).padStart(2,'0'),u=sp<2*86400?b=>{const q=new Date(b.time*1000);return[Math.floor(b.time/14400),p2(q.getUTCHours())+':00']}:sp<45*86400?b=>{const q=new Date(b.time*1000);return[Math.floor(b.time/86400),String(q.getUTCDate())]}:sp<500*86400?b=>{const q=new Date(b.time*1000);return[q.getUTCFullYear()*12+q.getUTCMonth(),q.getUTCMonth()+1+'月']}:b=>{const q=new Date(b.time*1000);return[q.getUTCFullYear(),String(q.getUTCFullYear())]};
+ g.fillStyle=mu;let pv=u(d[0])[0],lx=-99;d.forEach((b,i)=>{const[c,t]=u(b);if(c===pv)return;pv=c;const x=X(i),tw=g.measureText(t).width;if(x-tw/2<lx+26||x+tw/2>w-4||x-tw/2<4)return;g.fillText(t,x-tw/2,h-14);lx=x+tw/2});
+ if(shX!=null){const i=Math.max(0,Math.min(d.length-1,Math.round(shX/(w-6)*(d.length-1)))),b=d[i],x=X(i),q=new Date(b.time*1000),s=fmtK(shK,b.close,b.close)+'　'+`${q.getUTCMonth()+1}月${q.getUTCDate()}日`+(sp<45*86400?` ${p2(q.getUTCHours())}:${p2(q.getUTCMinutes())}`:sp>500*86400?' '+q.getUTCFullYear():''),tw=g.measureText(s).width,bx=Math.max(8,Math.min(w-tw-24,x-tw/2-8));g.strokeStyle=mu;g.beginPath();g.moveTo(x,20);g.lineTo(x,h-28);g.stroke();g.beginPath();g.arc(x,Y(b.close),4,0,7);g.fillStyle=col;g.fill();g.fillStyle=V('--tvK');g.beginPath();if(g.roundRect)g.roundRect(bx,-1,tw+16,22,6);else g.rect(bx,0,tw+16,22);g.fill();g.fillStyle=V('--tvT');g.fillText(s,bx+8,10)}}
+{const c=$('#shC');let on=false;c.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;on=true;shX=e.offsetX;shDraw()});c.addEventListener('pointermove',e=>{if(!on)return;shX=e.clientX;shDraw()});const x=()=>{if(!on)return;on=false;shX=null;shDraw()};for(const t of['pointerup','pointercancel','pointerleave'])c.addEventListener(t,x);addEventListener('resize',()=>{if(shK)shDraw()})}
+/* 技術分析儀表（半圓＋指針） */
+const TAL=s=>s>.5?'強力買進':s>.1?'買進':s<-.5?'強力賣出':s<-.1?'賣出':'中立';
+function shGauge(r){const s=Math.max(-1,Math.min(1,r.s)),lb=TAL(r.s),col=r.s>.1?'#2962ff':r.s<-.1?'var(--tvD)':'var(--tvM)',cx=165,cy=112,R0=80,P=(f,q=R0)=>{const a=Math.PI*(1-f);return[(cx+q*Math.cos(a)).toFixed(1),(cy-q*Math.sin(a)).toFixed(1)]},arc=(a,b,q=R0)=>`M${P(a,q)} A${q} ${q} 0 0 1 ${P(b,q)}`,pos=(s+1)/2;
+ const seg=lb==='中立'?[.4,.6]:r.s>0?[r.s>.5?.8:.6,1]:[0,r.s<-.5?.2:.4],N=P(pos,54);const tx=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle"${t===lb?' class="on"':''}>${t}</text>`;
+ return`<svg class="shGa" viewBox="0 0 330 150" style="--gc:${col}"><path d="${arc(0,1)}" fill="none" stroke="var(--tvK)" stroke-width="8"/><path d="${arc(seg[0],seg[1])}" fill="none" stroke="${col}" stroke-width="8"/><path d="${arc(seg[0],seg[1],72)}" fill="none" stroke="${col}" stroke-opacity=".3" stroke-width="8"/><path d="M${cx} ${cy}L${N}" stroke="var(--tvT)" stroke-width="2.500" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="4" fill="var(--tvT)"/>${tx(165,18,'中立')+tx(93,40,'賣出')+tx(237,40,'買進')+tx(47,90,'強力賣出')+tx(283,90,'強力買進')}<text class="big" x="165" y="143" text-anchor="middle">${lb}</text></svg>`}
+async function shNews(k){if(!NEWS)NEWS=await loadJSON('news.json');const m=meta(k),keys=[...(ALIAS[m.b.toUpperCase()]||[]),m.zh,m.b.length>2?m.b:null].filter(Boolean),all=((NEWS&&NEWS.rows)||[]).slice().sort((a,b)=>b.t-a.t);let L=all.filter(x=>keys.some(w=>String(x.title).includes(w)));const rel=L.length;if(!rel)L=all.filter(x=>x.cat===({crypto:'加密貨幣',stk:'美股',tw:'台股',fx:'外匯'}[m.cat]||'頭條'));return{L,rel}}
+const shUrl=u=>/^https:\/\//.test(u||'')?shEsc(u):'#',shTx=s=>shEsc(String(s||'').replace(/&amp;/g,'&').replace(/&#0?39;/g,"'").replace(/&quot;/g,'"')),shNT=t=>{const d=new Date(t*1000),p2=x=>String(x).padStart(2,'0');return`${p2(d.getHours())}:${p2(d.getMinutes())} · ${d.getMonth()+1}月${d.getDate()}日`};
+async function shTabR(){$$('#shTabs button').forEach(b=>b.classList.toggle('on',b.dataset.st===shTab));const k=shK,b=$('#shBody'),tab0=shTab;if(!k)return;const stale=()=>k!==shK||tab0!==shTab;
+ if(shTab==='ov'){b.innerHTML='<div id="shO1"></div><div id="shO2"></div><div id="shO3"></div><div id="shO4"></div>';const q=$('#shQ').textContent,put=(id,h)=>{if(!stale()&&$(id))$(id).innerHTML=h};
+  shNews(k).then(({L,rel})=>{if(rel)put('#shO1',`<a class="shNF" href="${shUrl(L[0].url)}" target="_blank" rel="noopener"><b><span class="z">⚡</span> ${shNT(L[0].t)} · ${shTx(L[0].title)}</b>${SHR1}</a>`)}).catch(()=>{});
+  kl(k,'1d',300).then(d=>{if(!d.length)return;const L=d[d.length-1],P=d[d.length-2],f=x=>fmtK(k,x,L.close),u=`<small>${shEsc(q)}</small>`,rw=(a,c)=>`<div class="k"><span>${a}</span><b>${c}</b></div>`;
+   put('#shO2',`<div class="shCd"><h4>關鍵數據點</h4>${L.volume?rw('成交量',ab(L.volume)):''}${P?rw('前一次收盤價',f(P.close)+u):''}${rw('開盤',f(L.open)+u)}${rw('一天的範圍',f(L.low)+' — '+f(L.high)+u)}</div>`);
+   if(d.length>30)put('#shO3',`<div class="shCd" data-ta="1" style="cursor:pointer"><h4 style="margin-bottom:14px">技術分析 ${SHR1}</h4>${shGauge(taRate(d))}</div>`)}).catch(()=>put('#shO2','<p class="mu">暫時讀不到這個商品的資料</p>'));
+  drvHtml(k).then(h=>{if(h)put('#shO4',`<div class="shCd"><h4>合約數據（Binance）</h4>${h}</div>`)}).catch(()=>{});return}
+ if(shTab==='news'){const{L,rel}=await shNews(k);if(stale())return;b.innerHTML=(rel?'':`<p style="color:var(--tvM);margin:0 0 18px">沒有直接提到這個商品的新聞，以下是相關市場新聞：</p>`)+L.slice(0,40).map(x=>`<a class="tvm-nw" style="padding-left:0;padding-right:0" href="${shUrl(x.url)}" target="_blank" rel="noopener"><i>${shNT(x.t)} · 鉅亨網</i><b>${shTx(x.title)}</b></a>`).join('');return}
+ if(shTab==='ta'){b.innerHTML='<p style="color:var(--tvM)">計算中…</p>';const out=[];for(const[tf,n]of[['1h','1 小時'],['4h','4 小時'],['1d','1 天'],['1w','1 週']]){try{const d=await kl(k,tf,300);if(d.length>30)out.push([n,taRate(d)])}catch(e){}}if(stale())return;
+  b.innerHTML=out.map(([n,r])=>`<div class="shCd"><h4 style="margin-bottom:14px">${n}</h4>${shGauge(r)}<div class="shTc">均線：買 ${r.mb}／賣 ${r.ms}／中立 ${r.mn}　·　震盪指標：買 ${r.ob}／賣 ${r.os}／中立 ${r.on}</div></div>`).join('')||'<p style="color:var(--tvM)">資料不足，算不出來</p>'}}
 function taRate(d){const c=d.map(b=>b.close),L=c.length-1,p=c[L];let mb=0,ms=0,mn=0,ob=0,os=0,on=0;
  for(const n of[10,20,30,50,100,200]){for(const v of[sma(c,n)[L],ema(c,n)[L]]){if(v==null||!isFinite(v)){mn++;continue}p>v?mb++:p<v?ms++:mn++}}
  const vote=(b,s)=>{if(b)ob++;else if(s)os++;else on++};const r=rsi(c,14);vote(r[L]<30&&r[L]>r[L-1],r[L]>70&&r[L]<r[L-1]);
@@ -3446,11 +3520,17 @@ function taRate(d){const c=d.map(b=>b.close),L=c.length-1,p=c[L];let mb=0,ms=0,m
  const e12=ema(c,12),e26=ema(c,26),mac=c.map((_,i)=>e12[i]-e26[i]),sg=ema(mac.map(x=>isFinite(x)?x:0),9);vote(mac[L]>sg[L],mac[L]<sg[L]);
  const wr=(hh-p)/((hh-ll)||1)*-100;vote(wr<-80,wr>-20);const mo=p-c[L-10];vote(mo>0,mo<0);
  const s=((mb-ms)/(mb+ms+mn||1)+(ob-os)/(ob+os+on||1))/2;return{s,mb,ms,mn,ob,os,on}}
-$('#shR').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;shRng=b.dataset.r;$$('#shR button').forEach(x=>x.classList.toggle('on',x===b));shLoad()};
+$('#shR').onclick=e=>{if(e.target.closest('[data-full]')){shClose();setView('chart');return}const b=e.target.closest('[data-r]');if(!b)return;shRng=b.dataset.r;$$('#shR [data-r]').forEach(x=>x.classList.toggle('on',x===b));shLoad()};
 $('#shTabs').onclick=e=>{const b=e.target.closest('[data-st]');if(b){shTab=b.dataset.st;shTabR()}};
-$('#shX').onclick=shClose;$('#shBg').onclick=shClose;$('#shDrag').onclick=shClose;
-{let y0=null;$('#sheet').addEventListener('touchstart',e=>{y0=$('#sheet').scrollTop<=0?e.touches[0].clientY:null},{passive:true});$('#sheet').addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>110)shClose();y0=null},{passive:true})}
-$('#shTr').onclick=()=>{shClose();setView('trade')};$('#shK').onclick=()=>{shClose();setView('chart')};$('#shAl').onclick=()=>{const k=shK;shClose();openAlert(k)};
+$('#shBody').addEventListener('click',e=>{if(e.target.closest('[data-ta]')){shTab='ta';shTabR();const s=$('#sheet');s.scrollTo({top:$('#shTabs').offsetTop-60,behavior:'smooth'})}});
+$('#shBg').onclick=shClose;$('#shDrag').onclick=shClose;$('#sheet').addEventListener('scroll',shHead,{passive:true});
+$('#shName').onclick=()=>{const s=$('#sheet');if(s.scrollTop>70)s.scrollTo({top:0,behavior:'smooth'});else{const k=shK;shClose();openSrch('',meta(k).b)}};
+/* 在頂端往下拉：整頁跟著手指走，拉過 110 就收起來 */
+{const s=$('#sheet');let y0=null,dy=0;s.addEventListener('touchstart',e=>{y0=s.scrollTop<=0||e.target.closest('#shHd')?e.touches[0].clientY:null;dy=0},{passive:true});s.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(s.scrollTop>0&&!e.target.closest('#shHd')){y0=null;return}if(dy>0)s.style.transform=`translateY(${dy}px)`},{passive:true});const end=()=>{if(y0==null)return;y0=null;if(dy>110){shClose();return}s.style.transition='transform .2s';s.style.transform='';setTimeout(()=>s.style.transition='',220)};s.addEventListener('touchend',end,{passive:true});s.addEventListener('touchcancel',end,{passive:true})}
+$('#shGo').onclick=()=>{shClose();setView('chart')};$('#shK').onclick=()=>{shCdl=shCdl?0:1;shDraw()};$('#shAl').onclick=()=>{const k=shK;shClose();openAlert(k)};
+$('#shMo').onclick=()=>{const k=shK,row=(v,t,r='')=>`<button data-v="${shEsc(v)}"><span>${shEsc(t)}</span>${r}</button>`;tv_pop(`<div class="hd">${shEsc(nm(k))}</div>${row('al','新增快訊')}${row('ch','開啟圖表')}<hr><div class="hd">觀察清單</div>${Object.keys(S.wls).map(n=>row('w:'+n,n,S.wls[n].includes(k)?'<em>✓</em>':'')).join('')}`,v=>{
+  if(v==='al'){shClose();openAlert(k);return}if(v==='ch'){shClose();setView('chart');return}
+  const n=v.slice(2),L=S.wls[n],i=L.indexOf(k);if(i>=0)L.splice(i,1);else L.push(k);save();try{renderLists();liveSync()}catch(e){}toast(i>=0?`已從「${n}」移除`:`已加入「${n}」`)},1)};
 ['#wl','#ml'].forEach(id=>{const el=$(id);el&&el.addEventListener('click',e=>{if(!mobile())return;if(e.target.closest('[data-flag],[data-wsec],[data-wrm],.star'))return;const r=e.target.closest('.row[data-k]');if(!r)return;e.stopImmediatePropagation();e.preventDefault();shOpen(r.dataset.k)},true)});
 /* 常用週期不放秒級（秒級在週期選單裡） */
 if(S.tvImp&&!S.tvImp4){S.ftf=S.ftf.filter(t=>!/s$/.test(t));S.tvImp4=1;save()}
@@ -3519,7 +3599,7 @@ function drawSheet(){const all=dTab==='all';let html='';
  <div class="lhd">設定</div><button class="lrow" data-mm2="mag">${ico('magnet')}<span>磁鐵模式</span><em>${['關閉','弱','強'][S.mag||0]} ›</em></button><button class="lrow" data-mm2="lock">${ico('lock')}<span>鎖定所有畫線</span></button><button class="lrow" data-mm2="hide">${ico('eye')}<span>隱藏所有畫線</span></button><button class="lrow" data-mm2="clr">${ico('trash')}<span>移除所有畫線</span></button></div></div>`)}
 const drow=k=>`<button class="lrow" data-dk="${k}">${tIco(k)}<span>${TL[k].l}</span><i class="st${S.favT.includes(k)?' on':''}" data-fv="${k}">${SV(S.favT.includes(k)?'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1-4.5-4.3 6.1-.8z" fill="currentColor"/>':'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1-4.5-4.3 6.1-.8z"/>')}</i></button>`;
 $('#mfPen').onclick=drawSheet;
-$('#mMenu').addEventListener('click',e=>{if(e.target.id==='dshX'||e.target.id==='mshX'){mMenuX();return}
+$('#mMenu').addEventListener('click',e=>{if(e.target.closest('#dshX,#mshX')){mMenuX();return}
  const fv=e.target.closest('[data-fv]');if(fv){e.stopPropagation();const k=fv.dataset.fv;S.favT=S.favT.includes(k)?S.favT.filter(x=>x!==k):[...S.favT,k];save();drawSheet();return}
  const dt=e.target.closest('[data-dt]');if(dt){dTab=dt.dataset.dt;drawSheet();return}
  const dk=e.target.closest('[data-dk]');if(dk){mMenuX();setMode(dk.dataset.dk);return}
@@ -3558,7 +3638,7 @@ function swpShow(w,dy){const r=w.el.closest('.mpill').getBoundingClientRect();if
  swp.classList.remove('snap');const W=Math.min(innerWidth-24,Math.max(w===WH.T?90:120,(+swp.dataset.mw||100)+28));swp.style.display='block';swp.style.width=W+'px';swp.style.left=((innerWidth-W)/2)+'px';swp.style.top=Math.max(60,(r.top-220)/2+10)+'px';swp.style.bottom='auto';document.body.classList.add('swping');swpPos(w,dy)}
 function swpPos(w,dy){const its=swp.querySelectorAll('.it'),f=dy/STEP*FS;its.forEach((it,j)=>{const pos=(j-w.cur)*FS+f,a=Math.abs(pos);if(a>FS*4){it.style.visibility='hidden';return}it.style.visibility='';it.style.transform=`translate3d(0,${pos}px,0)`;it.style.opacity=Math.max(.15,1-a/FS*.28);it.style.fontWeight=a<FS/2?700:500})}
 function swpHide(w){swp.classList.add('snap');swpPos(w,0);setTimeout(()=>{swp.style.display='none';swp.dataset.w='';document.body.classList.remove('swping')},260)}
-function whRender(w,dy){const items=w.el.children;for(let j=0;j<items.length;j++){const pos=(j-w.cur)*STEP+dy,a=Math.abs(pos);const it=items[j];if(a>STEP*2.2){it.style.visibility='hidden';continue}it.style.visibility='';it.style.transform=`translate3d(0,${pos}px,0)`;it.style.opacity=a<1?1:dy===0?0:Math.max(0,1-a/STEP*.7-(a>STEP?.3*(a-STEP)/STEP:0));const c=it.querySelector('.cn');if(c)c.style.opacity=a<STEP*.5?1:0}}
+function whRender(w,dy){const items=w.el.children;for(let j=0;j<items.length;j++){const pos=(j-w.cur)*STEP+dy,a=Math.abs(pos);const it=items[j];if(a>STEP*2.2){it.style.visibility='hidden';continue}it.style.visibility='';it.style.transform=`translate3d(0,${pos}px,0)`;it.style.opacity=a<1?1:dy===0?.3:Math.max(0,1-a/STEP*.7-(a>STEP?.3*(a-STEP)/STEP:0));const c=it.querySelector('.cn');if(c)c.style.opacity=a<STEP*.5?1:0}}
 function whBuild(){for(const w of Object.values(WH)){w.L=w.list();const g=w.get();if(!w.L.includes(g))w.L=[g,...w.L];w.cur=w.L.indexOf(g);w.el.innerHTML=w.L.map(x=>`<div class="wi">${w.lab(x)}</div>`).join('');whRender(w,0)}}
 for(const w of Object.values(WH)){let y0=null,dy=0,moved=false,t0=0;
  w.el.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;moved=false;t0=Date.now();w.el.classList.remove('snap');w.el.setPointerCapture(e.pointerId)});
@@ -3794,7 +3874,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797917484';
+const BUILD='1797918690';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4017,23 +4097,30 @@ document.addEventListener('mousemove',e=>{if(mode||pend||document.body.classList
 const NOTXT=['angle','crossl','reg','pf','pfs','pfm','pfi','fib','fibx','fibch','fibtz','fibfan','fibc','fibsp','fibarc','fibw','gbox','gsq','gfan','cyc','sine','tcyc','pfc','barsp','ghost','avwap','fvp','brush','hl','path','poly','triangle','arc','rrect','curve','dcurve','aup','adn','emoji','sticker','icon','img','long','short'];
 {const _s=selUI;selUI=function(){_s();const d=curD();const t=$('#dtbT');if(!d||!t)return;t.style.display=NOTXT.includes(d.k)?'none':'';const b=t.querySelector('.tcb');if(b)b.style.background=d.tc||d.c||'#b8b8b8'}}
 
-/* ---------- 手機繪圖面板：照 OX（分頁橫捲＋三欄方塊＋右上收藏星＋在圖表上顯示收藏） ---------- */
-const DTABS=[['fav','收藏'],['tools','工具'],['trend','趨勢線工具'],['fib','江恩和斐波那契'],['pat','形態'],['fc','預測和測量'],['shape','幾何形狀'],['note','註解工具'],['icon','圖示']];
-const ICONK=['emoji','sticker','icon','img'];
-const STAR='<svg viewBox="0 0 12 12" width="10" height="10"><path d="M6 .8l1.5 3.2 3.4.4-2.5 2.3.7 3.4L6 8.4 2.9 10.1l.7-3.4L1.1 4.4l3.4-.4z" fill="currentColor"/></svg>';
-let dTab2='fav';
-const dtile=k=>{const on=(TL[k]?.g==='cur'?!mode&&(S.cur||'cross')===k:mode===k);const fv=(S.favT||[]).includes(k);return `<button class="otile${on?' on':''}" data-dk="${k}">${tIco(k)}<span>${TL[k].l}</span>${TL[k].g==='cur'?'':`<i class="ostar${fv?' on':''}" data-fv="${k}">${STAR}</i>`}</button>`};
+/* ---------- 手機繪圖面板：照 TV App（先開半頁、搜尋、分頁籤、三欄方塊、長按收藏） ---------- */
+const DTABS=[['fav','收藏'],['tools','工具'],['trend','趨勢線工具'],['fib','江恩和斐波那契'],['pat','形態'],['fc','預測和測量'],['shape','幾何形狀'],['note','註解'],['icon','視覺效果']];
+const ICONK=['emoji','sticker','icon','img'],DNM={flat:'分離通道',fibx:'趨勢型斐波那契延伸',fibtt:'趨勢型斐波那契時間',sticker:'貼紙'},dNm=k=>DNM[k]||TL[k].l;
+const STAR='<svg viewBox="0 0 12 12" width="14" height="14"><path d="M6 .8l1.5 3.2 3.4.4-2.5 2.3.7 3.4L6 8.4 2.9 10.1l.7-3.4L1.1 4.4l3.4-.4z" fill="currentColor"/></svg>';
+let dTab2='fav',dQ='';
+const dtile=k=>{const on=(TL[k]?.g==='cur'?!mode&&(S.cur||'cross')===k:mode===k);const fv=(S.favT||[]).includes(k);return `<button class="otile${on?' on':''}" data-dk="${k}">${tIco(k)}<span>${dNm(k)}</span>${TL[k].g!=='cur'&&fv?`<i class="ostar on">${STAR}</i>`:''}</button>`};
 const atile=(id,ic,n,on)=>`<button class="otile${on?' on':''}" data-mm3="${id}">${ico(ic)}<span>${n}</span></button>`;
-function secOf(k){const t=TL[k];let s=null;for(const[kk,v]of Object.entries(TL)){if(v.g!==t.g)continue;if(v.sec)s=v.sec;if(kk===k)break}return s}
-function drawSheet(){let html='';const grid=ks=>`<div class="ogrid">${ks.map(dtile).join('')}</div>`;
- if(dTab2==='fav'){const ks=(S.favT||[]).filter(k=>TL[k]&&TL[k].g!=='cur');if(!ks.length)html='<p class="mu lpad">按工具右上角的星號加入收藏</p>';
-  for(const[g]of TGRP){if(g==='cur')continue;const gk=ks.filter(k=>TL[k].g===g);if(gk.length)html+=`<div class="ohd">${DTABS.find(d=>d[0]===g)?.[1]||''}</div>`+grid(gk)}}
- else if(dTab2==='tools'){const cur=Object.keys(TL).filter(k=>TL[k].g==='cur');html=`<div class="ogrid">${cur.map(dtile).join('')}${atile('meas','range','量測',mode==='meas')}${atile('mag','magnet','磁鐵：'+['關閉','弱','強'][S.mag||0],!!S.mag)}${atile('keep','pen','保持繪圖模式',!!S.keep)}${atile('lock','lock','鎖定所有繪圖',!!S.lockD)}${atile('hide','eye','隱藏所有繪圖',!!S.hide)}${atile('clr','trash','移除所有繪圖')}</div>`}
- else if(dTab2==='icon'){html=`<div class="ohd">表情符號</div>`+grid(ICONK.filter(k=>TL[k]))}
- else{const ks=Object.keys(TL).filter(k=>TL[k].g===dTab2&&!(dTab2==='note'&&ICONK.includes(k)));let cur=null,buf=[];const flush=()=>{if(buf.length)html+=(cur?`<div class="ohd">${cur}</div>`:'')+grid(buf);buf=[]};for(const k of ks){if(TL[k].sec){flush();cur=TL[k].sec}buf.push(k)}flush()}
- mMenu(`<div class="lsh osh"><div class="lttl">繪圖<button id="dshX" aria-label="關閉">${SV('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div><div class="otabs">${DTABS.map(([v,n])=>`<button data-dt2="${v}" class="${dTab2===v?'on':''}">${n}</button>`).join('')}</div><div class="odel"><button data-mm3="dsel">${ico('trash')}<span>刪除選取的繪圖</span></button><button data-mm3="dall">${ico('trash')}<span>刪除所有繪圖</span></button></div><div class="lbody obody">${html}</div><label class="ofoot">${SV('<path d="M5 19l4-1 10-10-3-3L6 15z"/><path d="M14 7l3 3"/>')}<span>在圖表上顯示收藏</span><input type="checkbox" id="oFavT" ${S.ui?.mFav?'checked':''}><i class="osw"></i></label></div>`);
- const on=document.querySelector('#mMenu .otabs .on');if(on)on.scrollIntoView({inline:'center',block:'nearest'})}
-$('#mfPen').onclick=drawSheet;
+const OX='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5.500 5.500l13 13M18.500 5.500l-13 13"/></svg>',OSR='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500l5 5"/></svg>';
+function drawBody(){const grid=ks=>`<div class="ogrid">${ks.map(dtile).join('')}</div>`,q=dQ.trim().toLowerCase();
+ if(q){const ks=Object.keys(TL).filter(k=>(dNm(k)+TL[k].l+k).toLowerCase().includes(q));return ks.length?grid(ks):'<p class="mu lpad">找不到這個工具</p>'}
+ if(dTab2==='fav'){const ks=(S.favT||[]).filter(k=>TL[k]&&TL[k].g!=='cur');let h=ks.length?'':'<p class="mu lpad">長按任何一個工具，就會加入收藏</p>';for(const[g]of TGRP){if(g==='cur')continue;const gk=ks.filter(k=>TL[k].g===g);if(gk.length)h+=`<div class="ohd">${g==='note'?'註釋':DTABS.find(d=>d[0]===g)?.[1]||''}</div>`+grid(gk)}return h}
+ if(dTab2==='tools')return`<div class="ogrid">${Object.keys(TL).filter(k=>TL[k].g==='cur').map(dtile).join('')}${atile('meas','range','量測',mode==='meas')}${atile('mag','magnet','磁鐵：'+['關閉','弱','強'][S.mag||0],!!S.mag)}${atile('keep','pen','保持繪圖模式',!!S.keep)}${atile('lock','lock','鎖定所有繪圖',!!S.lockD)}${atile('hide','eye','隱藏所有繪圖',!!S.hide)}${atile('dsel','trash','刪除選取的繪圖')}${atile('clr','trash','移除所有繪圖')}</div>`;
+ if(dTab2==='icon')return grid(ICONK.filter(k=>TL[k]));
+ return grid(Object.keys(TL).filter(k=>TL[k].g===dTab2&&!(dTab2==='note'&&ICONK.includes(k))))}
+function drawSheet(half){const M=$('#mMenu'),old=M.querySelector('.otabs')?.scrollLeft||0;
+ mMenu(`<div class="lsh osh"><div class="lttl">繪圖<button id="dshX" class="orb" aria-label="關閉">${OX}</button></div><label class="osr">${OSR}<input id="dshQ" type="search" placeholder="搜尋" value="${dQ.replace(/["<>&]/g,'')}" autocomplete="off"></label><div class="otabs"${dQ?' style="display:none"':''}>${DTABS.map(([v,n])=>`<button data-dt2="${v}" class="${dTab2===v?'on':''}">${n}</button>`).join('')}</div><div class="lbody obody">${drawBody()}</div><label class="ofoot">${SV('<path d="M6 19l1-5L17 4l3 3L10 17z"/><path d="M4 21l4-1M17.500 14l1.200 2.500 2.700.3-2 1.900.5 2.700-2.400-1.300"/>')}<span>在圖表上顯示收藏</span><input type="checkbox" id="oFavT" ${S.ui?.mFav?'checked':''}><i class="osw"></i></label></div>`);
+ if(half===true)M.classList.add('half');const T0=M.querySelector('.otabs'),on=T0.querySelector('.on');T0.scrollLeft=old;if(on){const l=on.offsetLeft-T0.offsetLeft;if(l<T0.scrollLeft+16||l+on.offsetWidth>T0.scrollLeft+T0.clientWidth-16)T0.scrollLeft=l-16}
+ const full=()=>M.classList.remove('half'),q=$('#dshQ');q.onfocus=full;q.oninput=()=>{dQ=q.value;M.querySelector('.obody').innerHTML=drawBody();T0.style.display=dQ?'none':''};M.querySelector('.obody').addEventListener('scroll',e=>{if(e.target.scrollTop>4)full()},{passive:true});M.querySelector('.lttl').addEventListener('click',e=>{if(!e.target.closest('button'))full()})}
+{const _m=mMenu;mMenu=function(h){const M=$('#mMenu');if(M.hidden||!/dshQ/.test(h))M.classList.remove('half');_m(h)}}
+$('#mfPen').onclick=()=>{dQ='';drawSheet(true)};
+/* 長按方塊：加入／移出收藏（照 TV 只有收藏的才顯示橘色星號） */
+{const M=$('#mMenu');let tm=0,hit=0,x0=0,y0=0;const go=b=>{const k=b.dataset.dk;if(!TL[k]||TL[k].g==='cur')return;hit=Date.now();const L=S.favT||[];S.favT=L.includes(k)?L.filter(x=>x!==k):[...L,k];save();try{renderFav();toolUI()}catch(e){}try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}toast(S.favT.includes(k)?'已加入收藏':'已移出收藏');const st=M.querySelector('.obody').scrollTop;drawSheet();M.querySelector('.obody').scrollTop=st};
+ M.addEventListener('pointerdown',e=>{const b=e.target.closest('.osh [data-dk]');clearTimeout(tm);if(!b)return;x0=e.clientX;y0=e.clientY;tm=setTimeout(()=>go(b),480)});M.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x0,e.clientY-y0)>8)clearTimeout(tm)});for(const t of['pointerup','pointercancel','scroll'])M.addEventListener(t,()=>clearTimeout(tm),true);
+ M.addEventListener('contextmenu',e=>{if(e.target.closest('.osh [data-dk]'))e.preventDefault()});M.addEventListener('click',e=>{if(Date.now()-hit<700&&e.target.closest('[data-dk]')){e.stopImmediatePropagation();e.preventDefault()}},true)}
 $('#mMenu').addEventListener('click',e=>{const t=e.target.closest('[data-dt2]');if(t){e.stopPropagation();dTab2=t.dataset.dt2;drawSheet();return}
  const m2=e.target.closest("[data-mm3]");if(m2){e.stopPropagation();const v=m2.dataset.mm3;mMenuX();({meas:()=>setMode(mode==='meas'?null:'meas'),mag:()=>magPickAt(e,m2),keep:()=>$('#bKeep').click(),lock:()=>$('#bLock').click(),hide:()=>{S.hide=!S.hide;save();R.forEach(sched);toolUI()},clr:()=>delAllD(),dall:()=>delAllD(),dsel:()=>{if(!delSel())toast('先點一下圖上的畫線選取它')}}[v])();return}},true);
 $('#mMenu').addEventListener('change',e=>{if(e.target.id==='oFavT'){S.ui=S.ui||{};S.ui.mFav=e.target.checked?1:0;save();renderFav()}});
@@ -4052,25 +4139,54 @@ function delAllD(){const k=S.panes[S.active].sym,n=(S.draws[k]||[]).length;if(!n
 S.ui=S.ui||{};if(!S.ui.mbtn)S.ui.mbtn=['pen','ind'];
 const MBTN=[['pen','畫線','<path d="M14.5 5.5l4 4L8 20H4v-4z"/><path d="M3 22c3-1 5-1 8 0"/>'],['ind','指標','<path d="M3 14l4-4 4 4 4-6 6 6"/><path d="M3 19l4-4 4 3 4-5 6 5"/>'],['rp','K線重播','<path d="M11 6L5 12l6 6M19 6l-6 6 6 6"/>'],['ct','K線樣式','<path d="M8 4v16M16 4v16"/><rect x="6" y="8" width="4" height="7"/><rect x="14" y="7" width="4" height="9"/>'],['tf','週期','<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>']];
 const MOPS=[['two','上下兩張圖'],['dbl','點兩下開設定'],['xcard','十字游標資訊卡'],['bar','圖下快捷列']];
-function moreSheet(){const ct=S.panes[S.active].ct||'candle',sm=+CF().sc.mode||0,u=S.ui;
- const tl=(v,i,n)=>`<button class="otile2" data-mm="${v}">${ico(i)}<span>${n}</span></button>`;
- const opOn=k=>k==='two'?S.layout===2:k==='bar'?u.mbar!==0:!!u[k];
- mMenu(`<div class="lsh osh"><div class="lttl">更多<button id="mshX" aria-label="關閉">${SV('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div><div class="lbody obody">
- <div class="ohd">工具</div><div class="ogrid4">${tl('al','alarm','快訊')+tl('pat','search','形態找幣')+tl('rp','replay','K線重播')+tl('cam','camera','分享圖片')+tl('cmp','compare','比較商品')+tl('go','cal','前往日期')+tl('set','gear','圖表設定')+tl('str','struct','自動結構')+tl('lay','layout','多圖版面')+tl('pine','code','Pine')+tl('scr','filter','選股器')}</div>
- <div class="ohd">K線樣式</div><div class="oct">${CTL.map(([v,i,n])=>`<button data-ct2="${v}" class="${ct===v?'on':''}">${ico(i)}<span>${n}</span></button>`).join('')}</div>
- <div class="ohd">價格座標</div><div class="oseg">${[[0,'一般'],[1,'對數'],[2,'百分比']].map(([v,n])=>`<button data-sm2="${v}" class="${sm===v?'on':''}">${n}</button>`).join('')}</div>
+/* 照 TV App 的「分析中心」 */
+const ACI={lay:'<rect x="5" y="6" width="14" height="12" rx="1"/>',man:'<path d="M18.500 10V6a1 1 0 0 0-1-1h-12a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h5"/><path d="M7 13l3-3 2.500 2 3-3.500"/><path d="M14.800 13.500h4.400l2.100 3.500-2.100 3.500h-4.400L12.700 17z"/><circle cx="17" cy="17" r="1.200"/>',set:'<path d="M8 4.500h8l4.300 7.500-4.300 7.500H8L3.700 12z"/><circle cx="12" cy="12" r="3"/>',nw:'<path d="M18.500 12V6a1 1 0 0 0-1-1h-12a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h7"/><path d="M7 13l3-3 2.500 2 3-3.500M18 15v6M15 18h6"/>',sav:'<path d="M8 18H7a4 4 0 0 1-.500-8 5.500 5.500 0 0 1 10.700-.500A4.300 4.300 0 0 1 17 18h-1"/><path d="M12 20v-8M9 14.500l3-3 3 3"/>',opn:'<path d="M3.500 18.500v-13h6l2 2.500h9v10.500zM3.500 10.500h17"/>',ind:'<path d="M4 12l4-4 3.500 3L18 4M14.500 4H18v3.500M5 20v-4h3.500v4zM11 20v-6h3.500v6zM17 20v-9h3.500v9z"/>',cmp:'<circle cx="12" cy="12" r="8.500"/><path d="M12 8v8M8 12h8"/>',tpl:'<rect x="4" y="4" width="6" height="6" rx="1.500"/><rect x="14" y="4" width="6" height="6" rx="1.500"/><rect x="4" y="14" width="6" height="6" rx="1.500"/><rect x="14" y="14" width="6" height="6" rx="1.500"/>',ct:'<path d="M8 3.500v3M8 16v4.500M16 5v4M16 15v3.500"/><rect x="6" y="6.500" width="4" height="9.500"/><rect x="14" y="9" width="4" height="6"/>',tree:'<path d="M12 4l8.500 5-8.500 5-8.500-5zM3.500 14l8.500 5 8.500-5"/>',inf:'<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5.500M12 7.500v.8"/>',ta:'<path d="M4.500 18a8.500 8.500 0 1 1 15 0M12 15l3.500-5"/><circle cx="12" cy="15.500" r="1"/>',pine:'<path d="M12 4l5 7h-3l4.500 6.500h-13L10 11H7zM12 17.500V21"/>',shr:'<path d="M12 15V3.500M8 7l4-4 4 4M7.500 10.500H5v10h14v-10h-2.500"/>',opt:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',rp:'<path d="M12 6.500L5 12l7 5.500zM19.500 6.500l-7 5.500 7 5.500z"/>'};
+const aci=(k,ic)=>ic?ico(ic):SV(ACI[k]);
+function moreSheet(){const sT=$('#mMenu .osh.anc .lbody')?.scrollTop||0,ln=String(S.lname||'未命名').replace(/[<>&]/g,''),tl=(v,n,ic,c='')=>`<button class="otile ${c}" data-an="${v}">${aci(v,ic)}<span>${n}</span></button>`;
+ mMenu(`<div class="lsh osh anc"><div class="lttl"><button class="orb l" data-an="shr" aria-label="分享圖片">${SV(ACI.shr)}</button>分析中心<button id="mshX" class="orb" aria-label="關閉">${OX}</button></div><div class="lbody obody">
+ <div class="ogrid ol">${tl('lay','版面設定')+tl('man','管理 '+ln.toUpperCase())+tl('set','圖表設定')+tl('nw','新')+tl('sav','儲存')+tl('opn','開啟')}</div><div class="oln"></div>
+ <div class="ohd">工具</div><div class="ogrid g2">${tl('ind','指標')+tl('cmp','比較')+tl('al','快訊','alarm')+tl('rp','K線重播')}</div><div class="ogrid">${tl('tpl','指標模板')+tl('ct','圖表類型')+tl('tree','物件樹')}</div>
+ <div class="ohd">資訊</div><div class="ogrid g2">${tl('inf','商品詳情')+tl('ta','技術分析')}</div>
+ <div class="ohd">更多</div><div class="ogrid g2">${tl('pine','Pine編輯器')+tl('opt','手機選項')}</div><div class="ogrid">${tl('pat','形態找幣','search')+tl('go','前往日期','cal')+tl('str','自動結構','struct')+tl('scr','選股器','filter')+tl('st','策略測試','strat')+tl('book','訂單簿','book')+tl('hm','熱力圖','heat')+tl('news','新聞','news')+tl('cal','日曆','cal')+tl('guru','名人持倉','bank')}</div>
+ </div></div>`);$('#mMenu .lbody').scrollTop=sT}
+/* 分析中心的下一層：清單列 */
+const anSub=(t,h)=>mMenu(`<div class="lsh osh anc"><div class="lttl"><button class="orb l" data-an="back" aria-label="返回">${SV('<path d="M15 5l-7 7 7 7"/>')}</button>${t}<button id="mshX" class="orb" aria-label="關閉">${OX}</button></div><div class="lbody obody">${h}</div></div>`);
+const anRow=(v,n,r='')=>`<button class="arow" data-an="${String(v).replace(/"/g,'&quot;')}"><span>${String(n).replace(/[<>&]/g,'')}</span>${r}</button>`,anCk='<em>✓</em>';
+function optSheet(){const sm=+CF().sc.mode||0,u=S.ui,opOn=k=>k==='two'?S.layout===2:k==='bar'?u.mbar!==0:!!u[k];
+ anSub('手機選項',`<div class="ohd">價格座標</div><div class="oseg">${[[0,'一般'],[1,'對數'],[2,'百分比']].map(([v,n])=>`<button data-sm2="${v}" class="${sm===v?'on':''}">${n}</button>`).join('')}</div>
  <div class="ohd">手機操作</div><div class="ochips">${MOPS.map(([k,n])=>`<button data-mop="${k}" class="${opOn(k)?'on':''}">${n}</button>`).join('')}</div>
- <div class="ohd">下方按鈕（點一下加入／拿掉）</div><div class="ochips">${MBTN.map(([k,n])=>`<button data-mbt="${k}" class="${u.mbtn.includes(k)?'on':''}">${u.mbtn.includes(k)?'✓ ':''}${n}</button>`).join('')}</div>
- <div class="ohd">更多功能</div><div class="ogrid4">${tl('news','news','新聞')+tl('cal','cal','經濟日曆')+tl('hm','heat','熱力圖')+tl('st','strat','策略測試')+tl('guru','bank','名人持倉')+tl('book','book','訂單簿')+tl('tree','tree','物件樹')+tl('laysave','save','儲存版面')}</div>
- </div></div>`)}
+ <div class="ohd">下方按鈕（點一下加入／拿掉）</div><div class="ochips">${MBTN.map(([k,n])=>`<button data-mbt="${k}" class="${u.mbtn.includes(k)?'on':''}">${u.mbtn.includes(k)?'✓ ':''}${n}</button>`).join('')}</div>`)}
+function ctSheet(){const ct=S.panes[S.active].ct||'candle';anSub('圖表類型',`<div class="ogrid">${CTL.map(([v,i,n])=>`<button class="otile${ct===v?' on':''}" data-ct2="${v}">${ico(i)}<span>${n}</span></button>`).join('')}</div>`)}
+const anClone=x=>JSON.parse(JSON.stringify(x)),anSnap=()=>({layout:S.layout,panes:anClone(S.panes),inds:anClone(S.inds),sy:S.sy,t:Date.now()});
+function anSetInds(L){S.inds=anClone(L);save();refreshAll()}
+$('#mMenu').addEventListener('click',async e=>{const b=e.target.closest('[data-an]');if(!b)return;e.stopImmediatePropagation();const v=b.dataset.an,clk=id=>{mMenuX();$(id).click()},vw=n=>{mMenuX();setView('watch');tv_openSub(n,1)},bp=n=>{mMenuX();bpTab(n)};
+ if(v.includes(':')){const c=v.slice(0,v.indexOf(':')),n=v.slice(v.indexOf(':')+1);
+  if(c==='o'){mMenuX();loadLayout(n)}
+  else if(c==='L'){mMenuX();setLayout(+n)}
+  else if(c==='sy'){S.sy=S.sy||{};S.sy[n]=!S.sy[n];if(n==='d')S.sy.t=S.sy.d;save();anLay()}
+  else if(c==='t'){const t=S.itpl[n];if(t){anSetInds(t);mMenuX();toast('已套用指標模板：'+n)}}
+  else if(c==='td'){delete S.itpl[n];save();anTpl();toast('已刪除模板')}return}
+ ({back:moreSheet,shr:async()=>{mMenuX();snapBlob(async(bl,n)=>{const f=new File([bl],n,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(x){}}else snapDl()})},
+  lay:anLay,man:()=>anSub('管理版面',anRow('ren','重新命名')+anRow('dup','建立副本')+anRow('csv','下載圖表數據')+(S.lname&&S.lays?.[S.lname]?anRow('del','刪除這個版面'):'')),
+  ren:async()=>{const o=S.lname||'';let n='';try{n=await askP('版面名稱',o||'我的版面')}catch(x){}n=(n||'').trim();if(!n||n===o)return;S.lays=S.lays||{};S.lays[n]=(o&&S.lays[o])||anSnap();if(o)delete S.lays[o];S.lname=n;save();$('#lnT').textContent=n;moreSheet();toast('已改名：'+n)},
+  dup:async()=>{let n='';try{n=await askP('副本名稱',(S.lname||'我的版面')+' 副本')}catch(x){}n=(n||'').trim();if(!n)return;S.lays=S.lays||{};S.lays[n]=anSnap();S.lname=n;save();$('#lnT').textContent=n;moreSheet();toast('已建立副本：'+n)},
+  del:()=>{const n=S.lname;anSub(`刪除「${String(n).replace(/[<>&]/g,'')}」？`,anRow('del2','刪除')+anRow('man','取消'))},del2:()=>{delete S.lays[S.lname];S.lname='';save();$('#lnT').textContent='未命名';moreSheet();toast('已刪除版面')},csv:()=>clk('#bCsv'),
+  set:()=>clk('#bSet'),nw:()=>{mMenuX();S.lname='';setLayout(1);save();$('#lnT').textContent='未命名';toast('已建立新版面')},
+  sav:async()=>{if(S.lname){S.lays=S.lays||{};S.lays[S.lname]=anSnap();save();mMenuX();toast('已儲存版面：'+S.lname)}else{mMenuX();saveLayout()}},
+  opn:()=>{const L=Object.keys(S.lays||{});anSub('開啟版面',L.map(n=>anRow('o:'+n,n,n===S.lname?anCk:'')).join('')||'<p class="mu lpad">還沒有儲存的版面</p>')},
+  ind:()=>clk('#mfInd'),cmp:()=>clk('#bCmp'),al:()=>{mMenuX();openAlert()},rp:()=>clk('#bRp'),tpl:anTpl,tsv:async()=>{let n='';try{n=await askP('模板名稱','我的指標')}catch(x){}n=(n||'').trim();if(!n)return;S.itpl=S.itpl||{};S.itpl[n]=anClone(S.inds);save();anTpl();toast('已儲存指標模板：'+n)},
+  ct:ctSheet,tree:()=>vw('tree'),inf:()=>{mMenuX();shTab='ov';shOpen(S.panes[S.active].sym)},ta:()=>{mMenuX();shTab='ta';shOpen(S.panes[S.active].sym);setTimeout(()=>{$('#sheet').scrollTop=$('#shTabs').offsetTop-60},60)},
+  pine:()=>bp('pine'),opt:optSheet,pat:()=>clk('#bPat'),go:()=>{mMenuX();$('#bGo').click()},str:()=>clk('#bStr'),scr:()=>bp('scr'),st:()=>bp('st'),hm:()=>bp('hm'),book:()=>vw('book'),news:()=>vw('news'),cal:()=>vw('cal'),guru:()=>vw('guru')}[v]||(()=>{}))()},true);
+function anLay(){S.sy=S.sy||{};anSub('版面設定',`<div class="ohd">圖表數量</div><div class="ochips">${LAYS.filter(([n])=>n<=4).map(([n])=>`<button data-an="L:${n}" class="${S.layout===n?'on':''}">${n} 張圖</button>`).join('')}</div><div class="ohd">同步所有圖表</div>${[['s','商品'],['i','週期'],['x','十字線'],['t','時間'],['d','日期範圍']].map(([k,n])=>anRow('sy:'+k,n,S.sy[k]?anCk:'')).join('')}`)}
+function anTpl(){const L=Object.keys(S.itpl||{});anSub('指標模板',anRow('tsv','儲存指標模板…')+(L.length?`<div class="ohd">我的模板</div>`+L.map(n=>`<div class="arw">${anRow('t:'+n,n)}<button class="ardl" data-an="td:${n.replace(/"/g,'&quot;')}" aria-label="刪除">${ico('trash')}</button></div>`).join(''):''))}
 $('#mfMore').onclick=moreSheet;
 $('#mMenu').addEventListener('click',e=>{const o=e.target.closest('[data-mop]');if(o){e.stopImmediatePropagation();const k=o.dataset.mop;
-  if(k==='two'){setLayout(S.layout===2?1:2)}else if(k==='bar'){S.ui.mbar=S.ui.mbar===0?1:0;mbarApply()}else S.ui[k]=S.ui[k]?0:1;save();moreSheet();return}
- const b=e.target.closest('[data-mbt]');if(b){e.stopImmediatePropagation();const k=b.dataset.mbt,L=S.ui.mbtn;S.ui.mbtn=L.includes(k)?L.filter(x=>x!==k):MBTN.map(z=>z[0]).filter(x=>L.includes(x)||x===k);save();mbarApply();moreSheet();return}
+  if(k==='two'){setLayout(S.layout===2?1:2)}else if(k==='bar'){S.ui.mbar=S.ui.mbar===0?1:0;mbarApply()}else S.ui[k]=S.ui[k]?0:1;save();optSheet();return}
+ const b=e.target.closest('[data-mbt]');if(b){e.stopImmediatePropagation();const k=b.dataset.mbt,L=S.ui.mbtn;S.ui.mbtn=L.includes(k)?L.filter(x=>x!==k):MBTN.map(z=>z[0]).filter(x=>L.includes(x)||x===k);save();mbarApply();optSheet();return}
  const t=e.target.closest('[data-mm="trade"]');if(t&&t.closest('.osh')){e.stopImmediatePropagation();mMenuX();setView('trade')}},true);
 /* 下方按鈕 */
 function mbarApply(){const pill=$('#mfPen').parentElement;pill.querySelectorAll('.mbx').forEach(x=>x.remove());const L=S.ui.mbtn||['pen','ind'];$('#mfPen').style.display=L.includes('pen')?'':'none';$('#mfInd').style.display=L.includes('ind')?'':'none';
- for(const[k,n,d]of MBTN){if(k==='pen'||k==='ind'||!L.includes(k))continue;const btn=document.createElement('button');btn.className='mbx';btn.title=n;btn.innerHTML=`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7">${d}</svg>`;btn.onclick=()=>{if(k==='rp')$('#bRp').click();else if(k==='ct'){moreSheet()}else if(k==='tf')tfPick()};pill.insertBefore(btn,$('#mfMore'))}
+ for(const[k,n,d]of MBTN){if(k==='pen'||k==='ind'||!L.includes(k))continue;const btn=document.createElement('button');btn.className='mbx';btn.title=n;btn.innerHTML=`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7">${d}</svg>`;btn.onclick=()=>{if(k==='rp')$('#bRp').click();else if(k==='ct'){ctSheet()}else if(k==='tf')tfPick()};pill.insertBefore(btn,$('#mfMore'))}
  document.body.classList.toggle('mnobar',S.ui.mbar===0)}
 setTimeout(mbarApply,600);
 /* 點兩下開設定 */
@@ -5022,7 +5138,7 @@ function tplSaveAs(title,lab,names){return new Promise(res=>{names=[...new Set((
 function pxLearn(k,vals){let mx=0;for(const v of vals)if(isFinite(v)&&Math.abs(v)>mx)mx=Math.abs(v);if(!(mx>0))return;const lim=Math.min(10,dec(mx)+3);let d=0;
  for(;d<=lim;d++){const f=10**d;if(vals.every(v=>!isFinite(v)||Math.abs(v*f-Math.round(v*f))<=1e-9*Math.abs(v*f)+1e-7))break}
  if(d>lim)return;if(PXD[k]==null||d>PXD[k])PXD[k]=d}
-function fmtK(k,x,ref){const d=PXD[k];if(d==null||x==null||!isFinite(x))return fmt(x,ref);return(+x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function fmtK(k,x,ref){const d=PXD[k]>2&&/^T(WSE|PEX)\|S\|(TAIEX|TWOI)$/.test(k)?2:PXD[k];if(d==null||x==null||!isFinite(x))return fmt(x,ref);return(+x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
 {const _kl=kl;kl=async function(k,tf,n){const b=await _kl.apply(this,arguments);try{if(b&&b.length){const v=[];for(const x of b.slice(-300))v.push(x.open,x.high,x.low,x.close);pxLearn(k,v)}}catch(e){}return b}}
 /* 復原／重做：沒有東西可復原時變灰（TV 一樣） */
 setInterval(()=>{try{const k=S.panes[S.active].sym;$('#bUndo').classList.toggle('dis',!(UND[k]&&UND[k].length));$('#bRedo').classList.toggle('dis',!(RED[k]&&RED[k].length))}catch(e){}},400);
@@ -5249,126 +5365,174 @@ document.addEventListener('click',e=>{const b=e.target.closest('.lmo');if(!b)ret
 function chSub(r){if(r._chs||!r.chart)return;r._chs=1;r.chart.subscribeCrosshairMove(q=>{const y=q&&q.point?q.point.y:null;if(y===r._chY)return;r._chY=y;try{updCd(r)}catch(e){}})}
 setInterval(()=>{try{R.forEach(chSub)}catch(e){}},1500);
 window.__tsuT={alPrice:(k,p)=>alPrice(k,p),wlAlert:()=>wlAlert()};
+/* ---- TV App 用的名稱：加密貨幣用全名（名稱取自 TradingView 幣種清單），說明格式照各交易所在 TV 的寫法 ---- */
+const tvCN=Object.fromEntries(`BTC:Bitcoin|ETH:Ethereum|SOL:Solana|TRX:TRON|HYPE:Hyperliquid|ZEC:Zcash|DOGE:Dogecoin|XMR:Monero|LINK:Chainlink|ADA:Cardano|XRP:XRP|BNB:Binance Coin|XLM:Stellar|BCH:Bitcoin Cash|CC:Canton|LTC:Litecoin|NEAR:NEAR Protocol|XAUT:Tether Gold|UNI:Uniswap|AVAX:Avalanche|SUI:Sui|GRAM:Gram (prev. Toncoin)|HBAR:Hedera|TAO:Bittensor|SHIB:Shiba Inu|CRO:Cronos|PEPE:Pepe|ENA:Ethena|PAXG:PAX Gold|VVV:Venice Token|AAVE:Aave|QNT:Quant|JST:JUST|M:MemeCore|RAIN:Rain|PIEVERSE:Pieverse|PUMP:Pump.fun|ASTER:Aster|MORPHO:Morpho|SKY:Sky|DOT:Polkadot|WLD:Worldcoin|ALGO:Algorand|BGB:Bitget Token|ICP:Internet Computer|ETC:Ethereum Classic|ARB:Arbitrum|ONDO:Ondo|GT:GateToken|NIGHT:Midnight|MNT:Mantle|JUP:Jupiter|PEARL:Pearl|POL:Polygon (prev. MATIC)|KAS:Kaspa|LIT:Lighter|RENDER:Render|XDC:XDC Network|CAKE:PancakeSwap|ZRO:LayerZero|INJ:Injective|ATOM:Cosmos|STRK:Starknet|BTT:BitTorrent-New|FIL:Filecoin|VET:VeChain|FLR:FLARE|DASH:Dash|STX:Stacks|ETHFI:ether.fi|RAY:Raydium|AERO:Aero|PYTH:Pyth Network|APT:Aptos|BSV:Bitcoin SV|TRUMP:OFFICIAL TRUMP|SUN:Sun (New)|SEI:Sei|SPX:SPX6900|TIA:Celestia|STABLE:Stable|CRV:Curve DAO Token|FET:Artificial Superintelligence Alliance|XTZ:Tezos|BEAM:Beam|LUNC:Terra Classic|PENGU:Pudgy Penguins|MON:Monad|UB:Unibase|VIRTUAL:Virtuals Protocol|SENT:Sentient|GNO:Gnosis|BONK:Bonk|KAIA:Kaia|KITE:Kite|LDO:Lido DAO|FF:Falcon Finance|WLFI:World Liberty Financial|PENDLE:Pendle|BP:Backpack|GRT:The Graph|CAP:Cap|CFX:Conflux|RUNE:THORChain|IMX:Immutable|OP:Optimism|DCR:Decred|AR:Arweave|JASMY:JasmyCoin|ENS:Ethereum Name Service|Q:Quack AI|USELESS:Useless Coin|XPL:Plasma|AGT:Alaya Governance Token|PREDICT:Predict.fun|THETA:Theta Network|WIF:dogwifhat|AKT:Akash Network|S:Sonic|TWT:Trust Wallet Token|XCN:Onyxcoin|KMNO:Kamino|BR:Bedrock|COMP:Compound|NEO:Neo|MANA:Decentraland|BAT:Basic Attention Token|FLUID:Fluid|A:Vaulta|SOSO:SoSoValue|PROS:Pharos|AXS:Axie Infinity|XEC:eCash|MET:Meteora|DIEM:Diem|EDGE:edgeX|CVX:Convex Finance|SAND:The Sandbox|AIOZ:AIOZ Network|B:BUILDon|ZAMA:Zama|TAG:Tagger|JTO:Jito|EIGEN:EigenCloud|SFP:SafePal|SYRUP:Maple Finance|EGLD:MultiversX|GLM:Golem|DEXE:DeXe|ARIA:AriaAI|GENIUS:Genius Terminal|1INCH:1inch|ZK:zkSync|CHZ:Chiliz|PROM:Prom|NMR:Numeraire|FARTCOIN:Fartcoin|MAGMA:Magma Finance|CKB:Nervos Network|CARDS:Collector Crypt|RSR:Reserve Rights|DEEP:DeepBook Protocol|COW:CoW Protocol|DOG:Dog (Bitcoin)|ORCA:Orca|SUPER:SuperVerse|ZEN:Horizen|QTUM:Qtum|GAS:Gas|PLUME:Plume|WAL:Walrus|ZRX:0x Protocol|SPK:Spark|ATH:Aethir|HOT:Holo|YFI:Yearn|RITUAL:Ritual|SKYAI:SKYAI`.split('|').map(x=>x.split(':')));
+const tvZN={XAU:'黃金',XAG:'白銀',XPT:'鉑金',XPD:'鈀金',NAS100:'那斯達克 100',SPX500:'標普 500',US30:'道瓊工業',US2000:'羅素 2000',JP225:'日經 225',USOIL:'WTI 原油',UKOIL:'布蘭特原油',NATGAS:'天然氣',COPPER:'銅',DXY:'美元指數'};
+const tvFN={MNQ:'Micro E-mini Nasdaq-100 Index Futures',NQ:'E-mini Nasdaq-100 Futures',MES:'Micro E-mini S&P 500 Index Futures',ES:'E-mini S&P 500 Futures',MGC:'Micro Gold Futures',BTC:'比特幣CME期貨'};
+function tvCoinN(b){const x=String(b||'').replace(/^(1000000|100000|10000|1000|1M)(?=[A-Z])/,'');return tvCN[x]||(x==='BNB'?'Binance Coin':x)}
+function tvDesc(k){const m=meta(k)||{},e=ex(k),P=mk(k)==='P',b=m.b||'',q=m.q||'';
+ if(e==='CME'&&tvFN[b])return tvFN[b];
+ if(m.cat==='crypto'&&e!=='CME'){const n=tvCoinN(b),pr=b+q;
+  if(e==='BINGX')return`${n}/USD Tether ${P?'Perpetual Contract':'Spot'}`;
+  if(e==='BINANCE')return`${n} / TetherUS${P?' PERPETUAL CONTRACT':''}`;
+  if(e==='BITGET')return P?`${pr}PERP PERPETUAL MIX CONTRACT`:`${pr} SPOT`;
+  if(e==='BYBIT'&&P)return pr+' Perpetual Contract';
+  if(e==='OKX'&&P)return pr+' Perpetual Swap Contract';
+  return`${n} / ${{USDT:'TetherUS',USD:'U.S. Dollar',USDC:'USD Coin'}[q]||q}${P?' 永續合約':''}`}
+ if((m.cat==='cmdty'||m.cat==='idx')&&tvZN[b])return tvZN[b]+(P?' 永續合約':'');
+ return String(m.desc||m.d||'').replace(/（[^）]*）$/,'')}
+const tvMin=t=>String(t).replace(/(^|\s)-(?=\d)/g,'$1−');
+/* 外匯報價照 TV：最後一位小數縮小上移 */
+const tvSup=(k,s)=>{const m=meta(k)||{},x=/\.(\d+)$/.exec(s);return x&&(x[1].length===5||x[1].length===3)&&(m.cat==='fx'||/^X(AU|AG)$/.test(m.b||''))?s.slice(0,-1)+`<sup>${s.slice(-1)}</sup>`:s};
+const tvChg=(k,t)=>{const s=v=>(v>=0?'+':'')+v;return tvMin(nzs((t.ch>=0?'+':'')+fmtK(k,t.ch,t.p))+' '+nzs((t.c>=0?'+':'')+t.c.toFixed(2)+'%'))};
+const tvListC=n=>{const c=(S.ui&&S.ui.wlCol||{})[n];return c?flTV(c):''};
 /* ===== 手機首頁照 TV App：觀察清單／探索／個人資料（社群不做）。手機 side 模式時蓋在舊的自選頁上 ===== */
 {
-document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&display=swap'}));
 const tvmCss=document.createElement('style');tvmCss.textContent=`
-#tvm,#tvmPop,#tvmSh,#tvmBack{font-family:Figtree,-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif!important}#tvm button,#tvmPop button,#tvmSh button{font-family:inherit!important}
-#tvm{display:none;position:fixed;inset:0;z-index:28;background:var(--bg);color:var(--tx);font-size:15px;line-height:1.3;-webkit-user-select:none;user-select:none}
+/* 尺寸與顏色都是從 TV iPhone App 錄影／截圖量的（單位 px） */
+#tvm,#tvmPop,#tvmSh,#tvmBack,#sheet,.tvm-f{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"PingFang TC","Microsoft JhengHei",sans-serif!important;font-variant-numeric:tabular-nums}#tvm button,#tvmPop button,#tvmSh button,#sheet button{font-family:inherit!important}
+:root{--tvT:#0f0f0f;--tvM:#8c8c8c;--tvU:#06806b;--tvD:#cc2f3c;--tvB:#ffffff;--tvH:#ffffff;--tvR:#f2f2f2;--tvC:#f4f4f4;--tvL:#e7e7e8;--tvK:#ebebeb;--tvE:#e7e7e8;--tvN:#f0ebf9;--tvG:rgba(255,255,255,.9)}
+:root[data-th=dark]{--tvT:#dbdbdb;--tvM:#8c8c8c;--tvU:#22ab94;--tvD:#f7525f;--tvB:#000000;--tvH:#0c0c0c;--tvR:#232323;--tvC:#1c1c1c;--tvL:#262626;--tvK:#282828;--tvE:#1c1c1c;--tvN:#21182d;--tvG:rgba(28,28,28,.92)}
+#tvm{display:none;position:fixed;inset:0;z-index:28;background:var(--tvB);color:var(--tvT);font-size:15px;line-height:1.3;-webkit-user-select:none;user-select:none}
 html.tvm-on #tvm{display:block}html.tvm-on body>#app>nav,html.tvm-sub body>#app>nav,html.tvm-on #hp,html.tvm-on #hpMenu{display:none!important}
-html.tvm-on #mPlay{z-index:31;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));border-radius:28px;height:54px}
 html.tvm-sub #mPlay{bottom:calc(14px + env(safe-area-inset-bottom));border-radius:28px}
-#tvm .tvm-pg{display:none;position:absolute;left:0;right:0;top:0;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+html.tvm-on #mPlay{display:none!important}
+#tvm .tvm-pg{display:none;position:absolute;left:0;right:0;top:0;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding-bottom:calc(160px + env(safe-area-inset-bottom));scrollbar-width:none}#tvm .tvm-pg::-webkit-scrollbar{display:none}
 #tvm .tvm-pg.on{display:block}
 #tvm button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.tvm-hd{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;height:60px;padding:calc(env(safe-area-inset-top)) 14px 0;background:var(--bg);border-bottom:1px solid var(--ln)}
-.tvm-rb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg)!important;border:1px solid var(--ln)!important;box-shadow:0 1px 5px rgba(0,0,0,.07);color:var(--tx)}.tvm-rb svg{width:25px;height:25px}
-.tvm-rb.txt{width:auto;padding:0 16px!important;border-radius:23px;font-size:16px!important;font-weight:700}
-.tvm-brand{height:36px;padding:0 16px!important;border-radius:18px;border:2.5px solid transparent!important;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#2962ff,#7b3fe4,#c13ad6) border-box!important;display:flex;align-items:center;gap:8px;font-size:16px!important;font-weight:800;color:var(--tx)}
-.tvm-brand svg.tvm-lg{width:30px;height:30px;margin:0 -2px 0 -6px}
+.tvm-hd{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;height:54px;box-sizing:content-box;padding:env(safe-area-inset-top) 16px 0;background:color-mix(in srgb,var(--tvH) 88%,transparent);-webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important}
+.tvm-rb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--tvR)!important;color:var(--tvT)}.tvm-rb svg{width:26px;height:26px}
+html:not([data-th=dark]) .tvm-rb{background:#fff!important;box-shadow:0 1px 6px rgba(0,0,0,.13)}
+.tvm-rb.txt{width:auto;padding:0 16px!important;border-radius:22px;font-size:16px!important;font-weight:600}
 .tvm-rb.gh{visibility:hidden}
-.tvm-ttl{flex:1;text-align:center;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
-.tvm-ttl .tvm-logo{width:30px;height:30px;border-radius:8px;background:var(--tx);color:var(--bg);display:grid;place-items:center;font-size:12px;font-weight:900;letter-spacing:-.3px}
-.tvm-pills{display:flex;gap:8px;overflow-x:auto;padding:12px 14px 4px;scrollbar-width:none}.tvm-pills::-webkit-scrollbar{display:none}
-.tvm-pill{flex:0 0 auto;height:36px;padding:0 15px!important;border-radius:18px;border:1px solid var(--ln)!important;font-size:15px;font-weight:700;white-space:nowrap}
-.tvm-pill.on{background:var(--tx)!important;color:var(--bg)!important;border-color:var(--tx)!important}
-html[data-th=dark] .tvm-pill.on{background:#fff!important;color:#000!important;border-color:#fff!important}
-.tvm-pill i{font-style:normal;font-weight:600;opacity:.55;margin-left:6px;font-size:13px}
-.tvm-sec{font-size:14px;font-weight:700;color:var(--mu);padding:22px 16px 10px}
-.tvm-row{display:flex;align-items:center;gap:11px;min-height:60px;margin:0 16px;padding:6px 0;border-bottom:1px solid var(--ln);cursor:pointer}
-#tvmEX .tvm-row{margin:0 16px}
-.tvm-row:active{opacity:.6}
-.tvm-ico{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;overflow:hidden;border-radius:50%}
-.tvm-ico>.cn{width:100%!important;height:100%!important;font-size:15px!important;margin:0!important}.tvm-ico>.cn.sm{font-size:11px!important}
+.tvm-brand{height:44px;padding:0 8px!important;display:flex;align-items:center;color:var(--tvT)}.tvm-brand svg{width:44px;height:44px}
+.tvm-ttl{flex:1;min-width:0;text-align:center;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.tvm-ttl>span{display:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 8px}.tvm-pg.scr .tvm-ttl>span{display:block}.tvm-pg.scr .tvm-brand{display:none}
+.tvm-pills{display:flex;gap:8px;overflow-x:auto;padding:9px 16px 13px;scrollbar-width:none;background:var(--tvH)}.tvm-pills::-webkit-scrollbar{display:none}
+.tvm-pill{flex:0 0 auto;height:33px;padding:0 13px!important;border-radius:17px;background:var(--tvR)!important;color:var(--tvM)!important;font-size:17px!important;font-weight:600!important;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.tvm-pill svg{flex:none;width:19px;height:20px}
+.tvm-pill.on{background:var(--tvT)!important;color:var(--tvB)!important}html[data-th=dark] .tvm-pill.on{background:#fff!important;color:#000!important}
+.tvm-sec{height:38px;display:flex;align-items:flex-end;box-sizing:border-box;font-size:13px;font-weight:600;color:var(--tvM);padding:0 16px 9px}
+.tvm-row{position:relative;display:flex;align-items:center;gap:12px;height:60px;margin:0;padding:0 16px;box-sizing:border-box;cursor:pointer}
+.tvm-row:after{content:'';position:absolute;left:16px;right:16px;bottom:0;height:.5px;background:var(--tvL)}
+.tvm-row:active{background:var(--tvR)}
+.tvm-row .fg{position:absolute;left:0;top:50%;margin-top:-6.5px;line-height:0}.tvm-row .fg svg{width:9.5px;height:13px}
+.tvm-ico{position:relative;flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center}
+.tvm-ico>.cn{width:100%!important;height:100%!important;font-size:14px!important;margin:0!important;border-radius:50%;overflow:hidden}.tvm-ico>.cn.sm{font-size:11px!important}
+.tvm-ico .ac{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:var(--tvB);display:grid;place-items:center;color:var(--tvT)}.tvm-ico .ac svg{width:13px;height:13px}
 .tvm-nm{flex:1;min-width:0}
-.tvm-nm b{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;letter-spacing:-.2px}
-.tvm-nm b u{flex:0 0 auto;width:12px;height:4px;border-radius:2px;background:var(--mu);text-decoration:none;opacity:.8}
-.tvm-nm b em{font-style:normal;font-size:16px;font-weight:700;color:#ff9800}
-.tvm-nm span{display:block;font-size:14.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
-.tvm-px{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.tvm-px b{display:block;font-size:17px;font-weight:700}
-.tvm-px span{display:block;font-size:14.5px;font-weight:600;margin-top:2px}
-#tvmEX .tvm-nm b{font-size:16px}#tvmEX .tvm-nm span{font-size:13px}#tvmEX .tvm-px b{font-size:16px}#tvmEX .tvm-px span{font-size:13px}
-#tvm .up{color:var(--up)}#tvm .dn{color:var(--dn)}
-.tvm-empty{padding:40px 20px;text-align:center;color:var(--mu);font-size:14px}
-.tvm-nav{position:absolute;left:16px;right:16px;bottom:calc(6px + env(safe-area-inset-bottom));height:60px;display:flex;padding:5px;border-radius:30px;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;border:1px solid var(--ln);box-shadow:0 4px 22px rgba(0,0,0,.12);z-index:5}
-.tvm-nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:25px!important;font-size:11.5px!important;font-weight:700;color:var(--tx)}
-.tvm-nav button.on{background:color-mix(in srgb,var(--tx) 11%,transparent)!important}
-.tvm-nav svg{width:25px;height:25px}.tvm-nav button.on .fl{fill:currentColor}.tvm-nav button.on .fl+path{stroke:var(--bg)}
-.tvm-mini{position:absolute;left:22px;right:22px;bottom:calc(74px + env(safe-area-inset-bottom));height:50px;display:none;align-items:center;gap:10px;padding:0 12px 0 6px;border-radius:25px;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;border:1px solid var(--ln);box-shadow:0 4px 22px rgba(0,0,0,.12);z-index:5;cursor:pointer}
-.tvm-mini.on{display:flex}.tvm-mini .tvm-ico{flex:0 0 38px;width:38px;height:38px}
-.tvm-mini .t{min-width:0;white-space:nowrap}.tvm-mini .t b{display:block;font-size:14.5px;font-weight:700}.tvm-mini .t b i{font-style:normal;color:var(--mu);margin:0 5px}.tvm-mini .t span{display:block;font-size:14px;font-weight:600}
-.tvm-mini svg.sp{flex:1;min-width:0;height:34px}.tvm-mini .u{width:30px;display:grid;place-items:center}
-html.tvm-on #mPlay{display:none!important}
-.tvm-pop{display:none;position:fixed;z-index:62;left:12px;top:calc(8px + env(safe-area-inset-top));width:min(255px,calc(100vw - 24px));border-radius:26px;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(20px)!important;backdrop-filter:blur(20px)!important;border:1px solid var(--ln);box-shadow:0 10px 40px rgba(0,0,0,.18);padding:12px 0 8px;color:var(--tx);transform-origin:12% 0;animation:tvmPop .18s ease-out}
+.tvm-nm b{display:flex;align-items:center;gap:6px;font-size:17px;line-height:22px;font-weight:600;letter-spacing:.35px;white-space:nowrap;overflow:hidden}
+.tvm-nm b u,.tvm-cd .t u{flex:0 0 auto;width:10px;height:3px;border-radius:1.5px;background:var(--tvM);text-decoration:none}
+.tvm-nm b em,.tvm-cd .t em{font-style:normal;font-size:14px;font-weight:600;color:#f48904;letter-spacing:0}
+.tvm-nm span{display:block;font-size:15px;line-height:19px;letter-spacing:.2px;color:var(--tvM);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.tvm-px{text-align:right;white-space:nowrap}
+.tvm-px b{display:block;font-size:17px;line-height:22px;font-weight:600;letter-spacing:.35px}.tvm-px b sup,#shPx sup{font-size:.62em;vertical-align:baseline;position:relative;top:-.5em;line-height:0}
+.tvm-px span{display:block;font-size:15px;line-height:19px;font-weight:500;letter-spacing:.2px;margin-top:1px}
+#tvm .up,#sheet .up,#tvmPop .up{color:var(--tvU)}#tvm .dn,#sheet .dn,#tvmPop .dn{color:var(--tvD)}
+.tvm-sk{display:inline-block!important;border-radius:4px;background:var(--tvR);height:13px;vertical-align:middle}
+.tvm-empty{padding:40px 20px;text-align:center;color:var(--tvM);font-size:15px}
+.tvm-nav{position:absolute;left:22px;right:22px;bottom:max(10px,calc(env(safe-area-inset-bottom) - 12px));height:61px;box-sizing:border-box;display:flex;padding:4px;border-radius:31px;background:var(--tvG);-webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;border:.5px solid color-mix(in srgb,var(--tvT) 14%,transparent);box-shadow:0 4px 22px rgba(0,0,0,.16);z-index:5}
+.tvm-nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:27px!important;font-size:11px!important;font-weight:600!important;color:var(--tvT)}
+.tvm-nav button.on{background:color-mix(in srgb,var(--tvT) 9%,transparent)!important}
+.tvm-nav svg{width:27px;height:27px}.tvm-nav button.on .fl{fill:currentColor}.tvm-nav button.on .fl~path{stroke:var(--tvC)}
+.tvm-nav img{width:24px;height:24px;margin:1.5px;border-radius:50%;object-fit:cover}
+.tvm-mini{position:absolute;left:22px;right:22px;bottom:calc(max(10px,env(safe-area-inset-bottom) - 12px) + 70px);height:47px;box-sizing:border-box;display:none;align-items:center;gap:9px;padding:0 10px 0 5px;border-radius:24px;background:var(--tvG);-webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;border:.5px solid color-mix(in srgb,var(--tvT) 14%,transparent);box-shadow:0 4px 22px rgba(0,0,0,.16);z-index:5;cursor:pointer;transition:left .22s,right .22s,bottom .22s}
+.tvm-mini.on{display:flex}
+.tvm-mini .t{min-width:0;white-space:nowrap;line-height:15.5px}.tvm-mini .t b{display:block;font-size:13px;font-weight:600;letter-spacing:.3px}.tvm-mini .t b i{font-style:normal;color:var(--tvM);margin:0 4px}.tvm-mini .t span{display:block;font-size:13px;font-weight:600}
+.tvm-mini svg.sp{flex:1;min-width:0;height:32px}.tvm-mini .u{width:26px;display:grid;place-items:center}.tvm-mini .u svg{width:24px;height:24px}
+/* 往下滑：分頁列縮成左邊一顆圓鈕，價格列移到右邊同一排 */
+#tvm.min .tvm-nav{left:29px;right:auto;width:47px;height:47px;padding:0;bottom:max(14px,calc(env(safe-area-inset-bottom) - 7px))}
+#tvm.min .tvm-nav button{display:none;font-size:0!important;gap:0}#tvm.min .tvm-nav button.on{display:flex;background:none!important}
+#tvm.min .tvm-mini{left:91px;right:29px;bottom:max(14px,calc(env(safe-area-inset-bottom) - 7px))}
+.tvm-pop{display:none;position:fixed;z-index:62;left:12px;top:calc(8px + env(safe-area-inset-top));width:min(255px,calc(100vw - 24px));max-height:70vh;overflow-y:auto;border-radius:26px;background:color-mix(in srgb,var(--tvC) 96%,transparent);-webkit-backdrop-filter:blur(20px)!important;backdrop-filter:blur(20px)!important;border:.5px solid color-mix(in srgb,var(--tvT) 14%,transparent);box-shadow:0 10px 40px rgba(0,0,0,.18);padding:12px 0 8px;color:var(--tvT);transform-origin:12% 0;animation:tvmPop .18s ease-out}
+.tvm-pop.r{left:auto;right:12px;transform-origin:88% 0}html:not([data-th=dark]) .tvm-pop{background:rgba(255,255,255,.96)}
 @keyframes tvmPop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
-.tvm-pop.on{display:block}.tvm-pop .hd{font-size:13px;font-weight:700;color:var(--mu);padding:6px 22px 6px}
-.tvm-pop button{width:100%;display:flex;align-items:center;gap:14px;height:42px;padding:0 20px;border:0;background:none;color:var(--tx);font-size:16.5px;font-weight:600;text-align:left;cursor:pointer}
+.tvm-pop.on{display:block}.tvm-pop .hd{font-size:13px;font-weight:600;color:var(--tvM);padding:6px 22px 6px}
+.tvm-pop button{width:100%;display:flex;align-items:center;gap:14px;height:42px;padding:0 20px;border:0;background:none;color:var(--tvT);font-size:17px;font-weight:400;text-align:left;cursor:pointer}
 .tvm-pop button svg{width:24px;height:24px;flex:0 0 auto}.tvm-pop button span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tvm-pop button em{font-style:normal;color:#2962ff}
-.tvm-pop hr{border:0;height:1px;background:var(--ln);margin:6px 20px}
+.tvm-pop hr{border:0;height:1px;background:var(--tvL);margin:6px 20px}
 #tvmPopBg{display:none;position:fixed;inset:0;z-index:61}#tvmPopBg.on{display:block}
 .tvm-row .rm,.tvm-row .dg{display:none}
-#tvmWL.ed .tvm-row .rm{display:grid;flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:#f23645;color:#fff;place-items:center;font-size:20px;font-weight:700;line-height:1}
-#tvmWL.ed .tvm-row .dg{display:grid;place-items:center;width:34px;height:44px;color:var(--mu);touch-action:none}
-#tvmWL.ed .tvm-row .tvm-px{display:none}#tvmWL.ed .tvm-row.drag{opacity:.5}
-.tvm-qb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 12px 4px}
-.tvm-qb button{height:58px;border-radius:14px;background:var(--pn2)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px!important;font-weight:600}
-.tvm-qb svg{width:22px;height:22px}
-.tvm-h2{display:flex;align-items:center;gap:4px;font-size:20px;font-weight:700;padding:24px 16px 10px}
-.tvm-seg{display:flex;gap:6px;padding:0 16px 10px}
-.tvm-seg button{height:30px;padding:0 12px!important;border-radius:8px;font-size:13px!important;font-weight:700;color:var(--mu)!important}
-.tvm-seg button.on{background:var(--pn2)!important;color:var(--tx)!important}
-.tvm-cards{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:calc((100% - 32px - 16px) / 3);gap:8px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
-.tvm-cards.r1{grid-template-rows:auto;grid-auto-columns:calc((100% - 32px - 8px) / 2.3)}
+#tvmWL.ed .tvm-row .rm{display:grid;flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#f23645;color:#fff;place-items:center;font-size:20px;font-weight:700;line-height:1}
+#tvmWL.ed .tvm-row .dg{display:grid;place-items:center;width:34px;height:44px;color:var(--tvM);touch-action:none}
+#tvmWL.ed .tvm-row .tvm-px,#tvmWL.ed .fg{display:none}#tvmWL.ed .tvm-row.drag{opacity:.5}
+/* 探索 */
+.tvm-qb{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:9px 16px 0}
+.tvm-qb button{height:64px;border-radius:10px;background:var(--tvK)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px!important;font-weight:600!important}
+.tvm-qb svg{width:26px;height:26px}
+.tvm-chs{display:flex;gap:9px;overflow-x:auto;padding:16px 16px 0;scrollbar-width:none}.tvm-chs::-webkit-scrollbar{display:none}
+.tvm-chs button{flex:none;height:32px;padding:0 12px!important;border-radius:16px;background:var(--tvK)!important;font-size:13px!important;font-weight:600!important}
+.tvm-h2{display:flex;align-items:center;gap:7px;font-size:19px;line-height:24px;font-weight:600;padding:32px 16px 12px;background:none}
+#tvm button.tvm-h2{font-size:19px;font-weight:600;padding:32px 16px 12px}.tvm-h2 .ch{width:9px;height:14px}.tvm-h2 .cd{width:13px;height:8px}.tvm-h2 .mk{width:24px;height:24px;border-radius:50%;overflow:hidden;font-size:22px;line-height:24px;text-align:center}
+.tvm-seg{display:flex;gap:4px;padding:0 16px 12px}
+.tvm-seg button{height:32px;padding:0 11px!important;border-radius:9px;font-size:15px!important;font-weight:600!important;color:var(--tvM)!important}
+.tvm-seg button.on{background:var(--tvK)!important;color:var(--tvT)!important}
+.tvm-cards{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,123px);grid-auto-columns:148px;gap:9px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.tvm-cards.ix{padding-top:20px}
 .tvm-cards::-webkit-scrollbar{display:none}
-.tvm-cd{border-radius:12px;background:var(--pn2);padding:9px 9px 6px;cursor:pointer;min-width:0}
-.tvm-cd .t{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
-.tvm-cd .t .tvm-ico{flex:0 0 18px;width:18px;height:18px}.tvm-cd .t .tvm-ico>.cn{font-size:8px!important}
-.tvm-cd .v{font-size:12.5px;margin-top:5px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tvm-cd .v small{color:var(--mu);font-size:10.5px}
-.tvm-cd .c{font-size:12px;margin-top:2px;font-variant-numeric:tabular-nums}.tvm-cd .c small{color:var(--mu);font-size:10.5px;margin-left:3px}
-.tvm-cd canvas{display:block;width:100%;height:34px;margin-top:4px}
-.tvm-prof{display:flex;align-items:center;gap:14px;margin:8px 12px 12px;padding:16px;border-radius:16px;background:var(--pn2)}
-.tvm-av{width:56px;height:56px;border-radius:14px;overflow:hidden;flex:0 0 auto;background:var(--ln);display:grid;place-items:center;font-size:22px;font-weight:800}
-.tvm-av img{width:100%;height:100%;object-fit:cover}
-.tvm-prof b{display:block;font-size:18px;font-weight:700}.tvm-prof em{display:block;font-style:normal;color:var(--mu);font-size:13px;margin-top:3px;word-break:break-all}
-.tvm-gbtn{margin:0 12px 12px;width:calc(100% - 24px);height:46px;border-radius:23px;background:var(--tx)!important;color:var(--bg)!important;font-weight:700!important;display:flex;align-items:center;justify-content:center;gap:8px}
-.tvm-card{margin:0 12px 12px;border-radius:16px;background:var(--pn2);overflow:hidden}
-.tvm-mi{width:100%;display:flex;align-items:center;gap:14px;height:50px;padding:0 16px!important;font-size:16px!important;text-align:left;position:relative}
-.tvm-mi+.tvm-mi:before{content:'';position:absolute;left:52px;right:0;top:0;height:1px;background:var(--ln)}
-.tvm-mi svg{width:22px;height:22px;flex:0 0 auto}.tvm-mi span{flex:1}.tvm-mi em{font-style:normal;color:var(--mu)}
-.tvm-tg{width:44px;height:26px;border-radius:13px;background:var(--ln);position:relative;transition:.2s}.tvm-tg:after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
-.tvm-tg.on{background:#2962ff}.tvm-tg.on:after{left:21px}
-#tvmSh{display:none;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45)}#tvmSh.on{display:block}
-#tvmSh .bx{position:absolute;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));border-radius:20px;background:var(--pn2);color:var(--tx);padding:8px 0;animation:shUp .22s ease-out}
-#tvmSh .hd{font-size:13px;color:var(--mu);font-weight:700;padding:8px 18px 6px}
-#tvmSh button{width:100%;display:flex;align-items:center;gap:14px;height:48px;padding:0 18px;font-size:16px;color:var(--tx);border:0;background:none;text-align:left}
-#tvmSh button.on{font-weight:700}#tvmSh button.on:after{content:'✓';margin-left:auto;color:#2962ff}
-#tvmSh button.red{color:var(--dn)}
-#tvmBack{display:none;position:fixed;z-index:40;top:calc(8px + env(safe-area-inset-top));right:10px;width:40px;height:40px;border-radius:50%;border:0;background:var(--pn2);color:var(--tx);place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.tvm-cd{border-radius:10px;border:1px solid var(--tvE);box-sizing:border-box;padding:8px 0 0;cursor:pointer;min-width:0;position:relative;overflow:hidden}
+.tvm-cd .t{display:flex;align-items:center;gap:5px;font-size:15px;line-height:19px;font-weight:600;white-space:nowrap;padding:0 8px}.tvm-cd .t>s{text-decoration:none;overflow:hidden;text-overflow:ellipsis}.tvm-cd .t em{font-size:11px}
+.tvm-cd .t .tvm-ico{flex:0 0 19px;width:19px;height:19px}.tvm-cd .t .tvm-ico>.cn{font-size:9px!important}
+.tvm-cd .v{font-size:13px;line-height:17px;font-weight:600;letter-spacing:.3px;margin-top:4px;padding:0 8px;white-space:nowrap}
+.tvm-cd .v small,.tvm-fr small{font-size:10.5px;font-weight:600;letter-spacing:.4px}
+.tvm-cd .c{font-size:13px;line-height:17px;font-weight:600;letter-spacing:.2px;margin-top:5px;padding:0 8px}.tvm-cd .c small{font-size:11px;margin-left:4px}
+.tvm-cd canvas{position:absolute;left:0;bottom:0;width:100%;height:42px}
+.tvm-fut{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,56px);grid-auto-columns:calc(100% - 28px);column-gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;padding:0 16px;scrollbar-width:none}.tvm-fut::-webkit-scrollbar{display:none}
+.tvm-fr{scroll-snap-align:start;position:relative;display:flex;align-items:center;gap:12px;cursor:pointer;min-width:0}.tvm-fr:nth-child(3n+1):after,.tvm-fr:nth-child(3n+2):after{content:'';position:absolute;left:0;right:0;bottom:0;height:.5px;background:var(--tvL)}
+.tvm-fr .tvm-ico{flex:0 0 40px;width:40px;height:40px}.tvm-fr .tvm-nm b{font-size:15px;line-height:19px}.tvm-fr .tvm-nm code{display:inline-block;font:600 11px/15px inherit;font-family:inherit;font-size:11px;line-height:16px;font-weight:600;padding:0 4px;border-radius:4px;background:var(--tvK);margin-top:3px}.tvm-fr .tvm-px b{font-size:15px;line-height:19px}.tvm-fr .tvm-px span{font-size:13px;line-height:17px}
+.tvm-nw{display:block;padding:0 16px 26px;color:inherit;text-decoration:none}.tvm-nw i{display:block;font-style:normal;font-size:13px;color:var(--tvM);letter-spacing:.2px;margin-bottom:6px}.tvm-nw b{display:block;font-size:17px;line-height:21.5px;font-weight:600;letter-spacing:.2px}
+.tvm-cal{position:relative;margin:0 16px;padding:14px 0 16px;border-bottom:.5px solid var(--tvL);cursor:pointer}.tvm-cal:last-child{border:0}.tvm-cal .a{display:flex;gap:8px;font-size:13px;line-height:17px;font-weight:500}.tvm-cal .a span{padding:0 4px;border-radius:4px;background:var(--tvK)}.tvm-cal .a .r{background:#e5203c;color:#fff}.tvm-cal .a svg{margin-left:auto;width:14px;height:14px}
+.tvm-cal .n{display:flex;align-items:center;gap:8px;font-size:16px;line-height:24px;font-weight:600;margin:10px 0 7px}.tvm-cal .n>span:first-child{width:24px;height:24px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center}.tvm-cal .n .cn{width:24px!important;height:24px!important;margin:0!important;font-size:10px!important}.tvm-cal .g{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:15px;font-weight:600}.tvm-cal .g i{display:block;font-style:normal;font-weight:400;font-size:12.5px;color:var(--tvM);margin-bottom:3px}
+/* 個人資料 */
+.tvm-prof{display:block;width:calc(100% - 32px);margin:12px 16px 17px;padding:15px 16px 24px!important;border-radius:16px;background:var(--tvC)!important;text-align:left}
+.tvm-prof .r{display:flex;align-items:center;gap:16px}.tvm-prof .r b{flex:1;min-width:0;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tvm-prof .r>svg,.tvm-mi>svg.ch{width:8px;height:13px;color:var(--tvM);flex:none}
+.tvm-av{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:0 0 auto;background:var(--tvK);display:grid;place-items:center;font-size:19px;font-weight:600}
+.tvm-av svg{width:28px;height:28px}.tvm-av img{width:100%;height:100%;object-fit:cover}
+.tvm-st{display:flex;justify-content:space-between;margin-top:14px}.tvm-st span{font-size:12.5px;line-height:17px;color:var(--tvM)}.tvm-st b{display:block;font-size:14.5px;line-height:18px;color:var(--tvT);font-weight:600}
+.tvm-syn{margin:0 16px 17px;font-size:13px;color:var(--tvM);line-height:18px}
+.tvm-gbtn{margin:0 16px 17px;width:calc(100% - 32px);height:44px;border-radius:22px;background:var(--tvT)!important;color:var(--tvB)!important;font-size:16px!important;font-weight:600!important;display:flex;align-items:center;justify-content:center;gap:8px}html[data-th=dark] .tvm-gbtn{background:#fff!important;color:#000!important}
+.tvm-card{margin:0 16px 17px;padding:4px 0;border-radius:16px;background:var(--tvC);overflow:hidden}
+.tvm-mi{width:100%;display:flex;align-items:center;gap:16px;height:48px;padding:0 16px!important;font-size:17px!important;font-weight:500!important;text-align:left;position:relative}
+.tvm-mi+.tvm-mi:before{content:'';position:absolute;left:56px;right:0;top:0;height:.5px;background:color-mix(in srgb,var(--tvT) 13%,transparent)}
+.tvm-mi>svg{width:26px;height:26px;margin:0 -1px;flex:0 0 auto}.tvm-mi span{flex:1}
+.tvm-tg{width:46px;height:26px;border-radius:13px;background:color-mix(in srgb,var(--tvT) 22%,transparent);position:relative;transition:.2s}.tvm-tg:after{content:'';position:absolute;left:2px;top:2px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.tvm-tg.on{background:var(--tvT)}.tvm-tg.on:after{left:22px;background:var(--tvB)}
+#tvmSh{display:none;position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.45)}#tvmSh.on{display:block}
+#tvmSh .bx{position:absolute;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));border-radius:20px;background:var(--tvC);color:var(--tvT);padding:8px 0;animation:shUp .22s ease-out}
+#tvmSh .hd{font-size:13px;color:var(--tvM);font-weight:600;padding:8px 18px 6px}
+#tvmSh button{width:100%;display:flex;align-items:center;gap:14px;height:48px;padding:0 18px;font-size:16px;color:var(--tvT);border:0;background:none;text-align:left}
+#tvmSh button.on{font-weight:600}#tvmSh button.on:after{content:'✓';margin-left:auto;color:#2962ff}
+#tvmSh button.red{color:var(--tvD)}
+#tvmBack{display:none;position:fixed;z-index:40;top:calc(8px + env(safe-area-inset-top));right:10px;width:40px;height:40px;border-radius:50%;border:0;background:var(--tvR);color:var(--tvT);place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 html.tvm-sub #tvmBack{display:grid}
 `;document.head.appendChild(tvmCss);
 const I=(d,w=1.5)=>`<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-const IC={list:'<path class="fl" d="M7 4.5h14v19H7z"/><path d="M10.5 9.5h7M10.5 13.5h7M10.5 17.5h4"/>',
+const CHV='<svg class="ch" viewBox="0 0 9 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l5 5-5 5"/></svg>',CHD='<svg class="cd" viewBox="0 0 13 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5 5-5"/></svg>';
+const ALC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l3 1.5M3.5 5.5l3-2.6M20.5 5.5l-3-2.6"/></svg>';
+const IC={list:'<path class="fl" d="M7.5 4.5h13v19l-6.5-3.6-6.5 3.6z"/><path d="M10.5 9h7M10.5 12.5h7M10.5 16h7"/>',
  edit:'<path d="M17.5 5.5l5 5L11 22H6v-5z"/><path d="M15 8l5 5"/>',sort:'<path d="M9 5v18M5 19l4 4 4-4M19 23V5M15 9l4-4 4 4"/>',wnews:'<path d="M5 6h14v15H7a2 2 0 0 1-2-2z"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4"/><path d="M19 15h4v8l-2-1.5-2 1.5z" fill="currentColor"/>',all:'<path d="M7 4.5h14v19H7z"/><path d="M10.5 9.5h7M10.5 13.5h7M10.5 17.5h7"/>',plus:'<path d="M14 5v18M5 14h18"/>',chev:'<path d="M11 8l6 6-6 6"/>',
- exp:'<circle cx="14" cy="14" r="9.5"/><path d="M17.8 10.2l-2.3 5.3-5.3 2.3 2.3-5.3z"/>',
- me:'<circle cx="14" cy="10" r="4.2"/><path d="M5.5 23c1.2-4.4 4.5-6.6 8.5-6.6s7.3 2.2 8.5 6.6"/>',
- more:'<circle cx="8" cy="14" r="1.3" fill="currentColor"/><circle cx="14" cy="14" r="1.3" fill="currentColor"/><circle cx="20" cy="14" r="1.3" fill="currentColor"/>',
- srch:'<circle cx="12.5" cy="12.5" r="6.5"/><path d="M17.5 17.5l5 5"/>',
- news:'<path d="M6 6.5h13v15H8a2 2 0 0 1-2-2z"/><path d="M19 10.5h3v9a2 2 0 0 1-2 2"/><path d="M9.5 10.5h6M9.5 14h6M9.5 17.5h4"/>',
- cal:'<rect x="5.5" y="7" width="17" height="15" rx="2"/><path d="M5.5 11.5h17M10 4.5v4M18 4.5v4"/>',
- guru:'<circle cx="11" cy="11" r="3.5"/><path d="M4.5 21.5c.9-3.4 3.4-5.2 6.5-5.2s5.6 1.8 6.5 5.2"/><path d="M17.5 7.5a3.3 3.3 0 0 1 0 6.5M20 16.6c1.7.7 2.9 2.4 3.5 4.9"/>',
- bell:'<path d="M8 19h12l-1.6-2.2V12a4.4 4.4 0 0 0-8.8 0v4.8z"/><path d="M12.3 21.5a1.8 1.8 0 0 0 3.4 0"/>',
- gear:'<circle cx="14" cy="14" r="3"/><path d="M14 4.5l1.8 2.6 3-.9.6 3.1 2.9 1.3-1.4 2.8 1.4 2.8-2.9 1.3-.6 3.1-3-.9L14 23.5l-1.8-2.6-3 .9-.6-3.1-2.9-1.3 1.4-2.8-1.4-2.8 2.9-1.3.6-3.1 3 .9z"/>',
- moon:'<path d="M20.5 17.5A8 8 0 0 1 10.5 7.5a8 8 0 1 0 10 10z"/>',
- out:'<path d="M12 6.5H7v15h5"/><path d="M16 10l4 4-4 4M20 14h-9"/>',
+ exp:'<circle class="fl" cx="14" cy="14" r="9.5"/><path d="M17.8 10.2l-2.3 5.3-5.3 2.3 2.3-5.3z"/>',
+ me:'<circle class="fl" cx="14" cy="10" r="4.2"/><path d="M5.5 23c1.2-4.4 4.5-6.6 8.5-6.6s7.3 2.2 8.5 6.6"/>',
+ more:'<circle cx="8.5" cy="14" r="1.2" fill="currentColor"/><circle cx="14" cy="14" r="1.2" fill="currentColor"/><circle cx="19.5" cy="14" r="1.2" fill="currentColor"/>',
+ srch:'<circle cx="12.5" cy="12.5" r="7"/><path d="M17.8 17.8l5.7 5.7"/>',
+ news:'<path d="M5.5 6.5h14v15h-12a2 2 0 0 1-2-2z"/><path d="M19.5 9.5h3v10a2 2 0 0 1-4 0"/><path d="M9 10.5h7M9 14h7M9 17.5h7"/>',
+ cal:'<rect x="5.5" y="6.5" width="17" height="16" rx="2"/><path d="M5.5 11.5h17M10 4v4M18 4v4"/>',
+ guru:'<circle cx="12" cy="9.5" r="4"/><path d="M4.5 22.5c.9-4 3.9-6 7.5-6"/><path d="M15.500 22.500v-3M19 22.500v-6M22.500 22.500v-4"/>',
+ bell:'<circle cx="14" cy="15" r="8"/><path d="M14 10.500v5l3 1.500M5 8l3.500-3M23 8l-3.500-3"/>',
+ gear:'<path d="M10.200 5.500h7.600l4.700 8.500-4.700 8.500h-7.600L5.500 14z"/><circle cx="14" cy="14" r="3.500"/>',
+ inv:'<circle cx="12" cy="9.500" r="4"/><path d="M4.500 22.500c.9-4 3.900-6 7.500-6 1.500 0 2.800.3 4 1"/><path d="M16.500 21h7M20.500 18l3 3-3 3"/>',
+ moon:'<path d="M21.500 16.500A8.500 8.500 0 0 1 11.500 6.500a8.500 8.500 0 1 0 10 10z"/>',
+ out:'<path d="M16.500 9V5.500h-10v17h10V19"/><path d="M19.500 10.500L23 14l-3.500 3.500M23 14H12"/>',
+ star:'<path d="M14 4.500l2.900 6 6.600.9-4.800 4.600 1.200 6.500-5.900-3.200-5.900 3.200 1.200-6.500-4.800-4.600 6.600-.9z"/>',
+ cht:'<path d="M9 5v18M19 5v18"/><rect x="6.500" y="9" width="5" height="9"/><rect x="16.500" y="8" width="5" height="11"/>',
  back:'<path d="M17 7l-7 7 7 7"/>'};
 const box=document.createElement('div');box.id='tvm';
-box.innerHTML=`<div class="tvm-pg on" data-p="wl"><div class="tvm-hd"><button class="tvm-rb" data-a="wmore" title="清單選單" id="tvmMoreB">${I(IC.more)}</button><div class="tvm-ttl" id="tvmWT"><button class="tvm-brand" data-a="brand"><svg class="tvm-lg" viewBox="10 14 48 47"><text x="32" y="35" text-anchor="middle" font-family="Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-weight="700" font-size="24" fill="currentColor">SU</text><polyline points="12.00,57.50 30.00,42.39 36.50,51.89 51.29,39.49" fill="none" stroke="#22c55e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M54.50,36.79 L52.11,43.89 L47.09,37.92 Z" fill="#22c55e" stroke="#22c55e" stroke-width="1.2" stroke-linejoin="round"/></svg>Trading</button></div><button class="tvm-rb" data-a="srch" title="搜尋">${I(IC.srch,1.8)}</button></div><div class="tvm-pills" id="tvmPills"></div><div id="tvmWL"></div></div>
-<div class="tvm-pg" data-p="ex"><div class="tvm-hd"><span class="tvm-rb gh"></span><div class="tvm-ttl">探索</div><button class="tvm-rb" data-a="srch" title="搜尋">${I(IC.srch,1.8)}</button></div>
- <div class="tvm-qb"><button data-sub="news">${I(IC.news)}新聞</button><button data-sub="cal">${I(IC.cal)}日曆</button><button data-sub="guru">${I(IC.guru)}名人持倉</button></div><div id="tvmEX"></div></div>
+box.innerHTML=`<div class="tvm-pg on" data-p="wl"><div class="tvm-hd"><button class="tvm-rb" data-a="wmore" title="清單選單" id="tvmMoreB">${I(IC.more)}</button><div class="tvm-ttl" id="tvmWT"><button class="tvm-brand" data-a="brand" title="商品搜尋"><svg viewBox="10 14 48 47"><text x="32" y="35" text-anchor="middle" font-family="Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-weight="700" font-size="24" fill="currentColor">SU</text><polyline points="12.00,57.50 30.00,42.39 36.50,51.89 51.29,39.49" fill="none" stroke="#22c55e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M54.50,36.79 L52.11,43.89 L47.09,37.92 Z" fill="#22c55e" stroke="#22c55e" stroke-width="1.2" stroke-linejoin="round"/></svg></button><span id="tvmWN"></span></div><button class="tvm-rb" data-a="srch" title="搜尋">${I(IC.srch)}</button></div><div class="tvm-pills" id="tvmPills"></div><div id="tvmWL"></div></div>
+<div class="tvm-pg" data-p="ex"><div class="tvm-hd"><span class="tvm-rb gh"></span><div class="tvm-ttl">探索</div><button class="tvm-rb" data-a="srch" title="搜尋">${I(IC.srch)}</button></div>
+ <div class="tvm-qb"><button data-sub="news">${I(IC.news)}新聞</button><button data-sub="cal">${I(IC.cal)}日曆</button><button data-sub="guru">${I(IC.guru)}名人持倉</button></div>
+ <div class="tvm-chs">${[['stk','股票'],['cry','加密貨幣'],['fut','期貨'],['fx','外匯'],['bond','債券'],['etf','ETF'],['cal','財經日曆']].map(([v,n])=>`<button data-jump="${v}">${n}</button>`).join('')}</div><div id="tvmEX"></div></div>
 <div class="tvm-pg" data-p="me"><div class="tvm-hd"><span class="tvm-rb gh"></span><div class="tvm-ttl">個人資料</div><span class="tvm-rb gh"></span></div><div id="tvmME"></div></div>
-<div class="tvm-mini" id="tvmMini"></div><div class="tvm-nav"><button data-n="wl" class="on">${I(IC.list)}觀察清單</button><button data-n="ex">${I(IC.exp)}探索</button><button data-n="me">${I(IC.me)}個人資料</button></div>`;
+<div class="tvm-mini" id="tvmMini"></div><div class="tvm-nav"><button data-n="wl" class="on">${I(IC.list)}觀察清單</button><button data-n="ex">${I(IC.exp)}探索</button><button data-n="me"><i id="tvmNavMe" style="display:contents">${I(IC.me)}</i>個人資料</button></div>`;
 document.body.appendChild(box);
 const sh=document.body.appendChild(Object.assign(document.createElement('div'),{id:'tvmSh'}));
 const bk=document.body.appendChild(Object.assign(document.createElement('button'),{id:'tvmBack',title:'返回',innerHTML:I(IC.back,2)}));
@@ -5377,28 +5541,34 @@ let pg='wl',sub=null;
 const isOn=()=>H.classList.contains('tvm-on');
 function tvmSync(){const on=mobile()&&document.body.classList.contains('side');H.classList.toggle('tvm-on',on&&!sub);if(!on&&sub){sub=null;H.classList.remove('tvm-sub')}if(on&&!sub)tv_renderPg()}
 new MutationObserver(tvmSync).observe(document.body,{attributes:true,attributeFilter:['class']});addEventListener('resize',tvmSync);
-function tv_go(p){pg=p;box.querySelectorAll('.tvm-pg').forEach(x=>x.classList.toggle('on',x.dataset.p===p));box.querySelectorAll('.tvm-nav button').forEach(b=>b.classList.toggle('on',b.dataset.n===p));tv_renderPg()}
+function tv_go(p){pg=p;box.classList.remove('min');box.querySelectorAll('.tvm-pg').forEach(x=>x.classList.toggle('on',x.dataset.p===p));box.querySelectorAll('.tvm-nav button').forEach(b=>b.classList.toggle('on',b.dataset.n===p));tv_renderPg()}
 function tv_renderPg(){if(!isOn())return;if(pg==='wl')tv_renderWL();else if(pg==='ex')tv_renderEX();else tv_renderME()}
+/* 捲動：標題換成清單名稱；往下滑收起分頁列，往上滑展開 */
+box.querySelectorAll('.tvm-pg').forEach(P=>{let y0=0;P.addEventListener('scroll',()=>{const y=Math.max(0,Math.min(P.scrollTop,P.scrollHeight-P.clientHeight)),d=y-y0;P.classList.toggle('scr',y>40);if(Math.abs(d)<6)return;y0=y;if(ed)return;if(d>0&&y>60)box.classList.add('min');else if(d<0)box.classList.remove('min')},{passive:true})});
 /* ---- 觀察清單 ---- */
-function tv_wlSwitch(n){if(!S.wls[n])return;S.wl=n;S.watch=S.wls[n];save();try{wlName();renderLists();liveSync()}catch(e){}tv_renderWL(true)}
+function tv_wlSwitch(n){if(!S.wls[n])return;S.wl=n;S.watch=S.wls[n];save();try{wlName();renderLists();liveSync()}catch(e){}tv_renderWL(true);const P=$('#tvmWL').parentElement;P.scrollTop=0}
 let ed=false;
-function tv_wrow(k,i){const t=T[k],up=t&&t.c>=0,cl=t?(up?'up':'dn'):'',f=x=>fmtK(k,x,t&&t.p),m=meta(k)||{},dl=isDl(k);
- return `<div class="tvm-row" data-k="${esc(k)}" data-i="${i}"><button class="rm" data-rm="${i}">−</button><span class="tvm-ico">${coin(k)}</span><span class="tvm-nm"><b>${esc(nm(k))}${m.cat!=='crypto'?'<u></u>':''}${dl?'<em>D</em>':''}</b><span>${esc((m.desc||m.d||'').replace(/（[^）]*）$/,''))}</span></span><span class="tvm-px"><b>${t?f(t.p):'—'}</b><span class="${cl}">${t?nzs((t.ch>=0?'+':'')+f(t.ch))+' '+nzs((up?'+':'')+t.c.toFixed(2)+'%'):'—'}</span></span><span class="dg" data-dg="${i}">${I('<path d="M7 10h14M7 14h14M7 18h14"/>',1.8)}</span></div>`}
+const SKL=(w,h)=>`<i class="tvm-sk" style="width:${w}px;height:${h}px"></i>`;
+/* 列左邊的旗標：清單有顏色用清單的顏色，沒有就看這個商品自己有沒有標記 */
+function tv_rowC(k){const L=tvListC(S.wl);if(L)return L;return S.flags&&S.flags[k]?flTV(S.flags[k]):''}
+function tv_wrow(k,i){const t=T[k],up=t&&t.c>=0,cl=t?(up?'up':'dn'):'',fc=tv_rowC(k),al=(S.alerts||[]).some(a=>a.k===k&&a.on);
+ return `<div class="tvm-row" data-k="${esc(k)}" data-i="${i}">${fc?`<i class="fg" style="color:${fc}">${FLG('currentColor',10,13)}</i>`:''}<button class="rm" data-rm="${i}">−</button><span class="tvm-ico">${coin(k)}${al?`<i class="ac">${ALC}</i>`:''}</span><span class="tvm-nm"><b>${esc(nm(k))}${mktOpen(k)?'':'<u title="休市"></u>'}${isDl(k)?'<em>D</em>':''}</b><span>${esc(tvDesc(k))}</span></span><span class="tvm-px"><b>${t?tvSup(k,fmtK(k,t.p,t.p)):SKL(76,14)}</b><span class="${cl}">${t?tvChg(k,t):SKL(104,12)}</span></span><span class="dg" data-dg="${i}">${I('<path d="M7 10h14M7 14h14M7 18h14"/>',1.8)}</span></div>`}
 const SORTS=[['','手動排序'],['sym','代號'],['chg','漲跌幅 %'],['px','價格']];
 function tv_order(){const W=(S.watch||[]).map((k,i)=>[k,i]),so=(S.ui&&S.ui.tvmSort)||'';if(!so||ed)return W;
  const out=[];let grp=[];const fl=()=>{grp.sort((x,y)=>{const a=T[x[0]],b2=T[y[0]];if(so==='sym')return nm(x[0]).localeCompare(nm(y[0]));const va=a?(so==='chg'?a.c:a.p):-1e18,vb=b2?(so==='chg'?b2.c:b2.p):-1e18;return vb-va});out.push(...grp);grp=[]};
  for(const e of W){if(e[0][0]==='#'){fl();out.push(e)}else grp.push(e)}fl();return out}
 function tv_renderWL(force){const P=$('#tvmPills'),ns=Object.keys(S.wls||{});
- const ph=ns.length>1&&!ed?ns.map(n=>`<button class="tvm-pill${n===S.wl?' on':''}" data-wl="${esc(n)}">${esc(n)}</button>`).join(''):'';if(P._h!==ph){P._h=ph;P.innerHTML=ph;P.style.display=ph?'':'none';const a=P.querySelector('.on');if(a)a.scrollIntoView({inline:'center',block:'nearest'})}
+ const ph=ns.length>1&&!ed?ns.map(n=>{const c=tvListC(n);return `<button class="tvm-pill${n===S.wl?' on':''}" data-wl="${esc(n)}">${c?`<i style="color:${c};line-height:0">${FLG('currentColor',19,20)}</i>`:''}${esc(n)}</button>`}).join(''):'';if(P._h!==ph){P._h=ph;P.innerHTML=ph;P.style.display=ph?'':'none';const a=P.querySelector('.on');if(a)P.scrollLeft=a.offsetLeft-P.clientWidth/2+a.offsetWidth/2}
+ const wn=$('#tvmWN');if(wn.textContent!==S.wl)wn.textContent=S.wl;
  const mb=$('#tvmMoreB'),mh=ed?'完成':I(IC.more);if(mb._h!==mh){mb._h=mh;mb.innerHTML=mh;mb.classList.toggle('txt',ed)}
  const O=tv_order();const h=O.length?O.map(([k,i])=>k[0]==='#'?`<div class="tvm-sec" data-i="${i}">${esc(k.slice(1))}</div>`:tv_wrow(k,i)).join(''):'<div class="tvm-empty">這個清單還沒有商品<br><br>按右上角搜尋，把商品加進來</div>';
  const L2=$('#tvmWL');L2.classList.toggle('ed',ed);if(force||L2._h!==h){L2._h=h;L2.innerHTML=h}}
 /* 底部目前商品列（照 TV：圖示、代號 • 價格、今天漲跌、面積走勢＋圓點） */
 function tv_mini(){const M=$('#tvmMini');if(!isOn()||ed){M.classList.remove('on');return}let k,r,t;try{k=S.panes[S.active].sym;r=R[S.active];t=T[k]}catch(e){return}
- const d=(r&&r.data||[]).slice(-60).map(b=>b.close),p=t?.p??d[d.length-1],c=t?.c??0,up=c>=0,col=up?'#089981':'#f23645';let sp='';
- if(d.length>1){const W=200,Hh=40,lo=Math.min(...d),hi=Math.max(...d),X=i=>(i/(d.length-1)*(W-6)).toFixed(1),Y=v=>(Hh-4-(v-lo)/((hi-lo)||1)*(Hh-10)).toFixed(1),pts=d.map((v,i)=>X(i)+','+Y(v)).join(' ');
-  sp=`<svg class="sp" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none"><defs><linearGradient id="tvmG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".22"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><polygon fill="url(#tvmG)" points="0,${Hh} ${pts} ${X(d.length-1)},${Hh}"/><polyline fill="none" stroke="${col}" stroke-width="1.6" vector-effect="non-scaling-stroke" points="${pts}"/><circle cx="${X(d.length-1)}" cy="${Y(d[d.length-1])}" r="3.6" fill="${col}"/></svg>`}
- const h=`<span class="tvm-ico">${coin(k)}</span><span class="t"><b>${esc(nm(k))}<i>•</i>${fmt(p)}</b><span class="${up?'up':'dn'}">${up?'+':''}${(+c).toFixed(2)}% 今天</span></span>${sp||'<span style="flex:1"></span>'}<span class="u">${I('<path d="M8 17l6-6 6 6"/>',2)}</span>`;
+ const d=(r&&r.data||[]).slice(-60).map(b=>b.close),p=t?.p??d[d.length-1],c=t?.c??0,up=c>=0,col=up?'var(--tvU)':'var(--tvD)';let sp='';
+ if(d.length>1){const W=200,Hh=40,lo=Math.min(...d),hi=Math.max(...d),X=i=>(i/(d.length-1)*W).toFixed(1),Y=v=>(Hh-5-(v-lo)/((hi-lo)||1)*(Hh-10)).toFixed(1),pts=d.map((v,i)=>X(i)+','+Y(v)).join(' '),yl=+Y(d[d.length-1]);
+  sp=`<span style="flex:1;min-width:0;position:relative;height:32px;margin-right:5px"><svg class="sp" style="width:100%;height:32px;display:block" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none"><defs><linearGradient id="tvmG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${up?'#22ab94':'#f7525f'}" stop-opacity=".3"/><stop offset="1" stop-color="${up?'#22ab94':'#f7525f'}" stop-opacity="0"/></linearGradient></defs><polygon fill="url(#tvmG)" points="0,${Hh} ${pts} ${W},${Hh}"/><polyline fill="none" style="stroke:${col}" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="${pts}"/></svg><i style="position:absolute;right:-3px;top:${(yl/Hh*32-3).toFixed(1)}px;width:6px;height:6px;border-radius:50%;background:${col}"></i></span>`}
+ const h=`<span class="tvm-ico">${coin(k)}</span><span class="t"><b>${esc(nm(k))}<i>•</i>${fmtK(k,p,p)}</b><span class="${up?'up':'dn'}">${up?'+':'−'}${Math.abs(+c).toFixed(2)}% 今天</span></span>${sp||'<span style="flex:1"></span>'}<span class="u">${I('<path d="M8 17l6-6 6 6"/>',2)}</span>`;
  if(M._h!==h){M._h=h;M.innerHTML=h}M.classList.add('on')}
 $('#tvmMini').onclick=()=>setView('chart');
 /* 編輯模式：⊖ 移除、拖右邊三條線排順序 */
@@ -5407,57 +5577,83 @@ $('#tvmMini').onclick=()=>setView('chart');
   const to=+over.dataset.i;if(to===dr.i||!isFinite(to))return;const W=S.watch,[k]=W.splice(dr.i,1);W.splice(to,0,k);dr.i=to;tv_renderWL(true);const nr=$(`#tvmWL .tvm-row[data-i="${to}"]`);if(nr)nr.classList.add('drag')});
  addEventListener('pointerup',()=>{if(!dr)return;dr=null;save();try{renderLists();liveSync()}catch(x){}tv_renderWL(true)})}
 
-/* ---- 探索：Bitget 永續即時報價 ---- */
+/* ---- 探索 ---- */
 const BG='https://api.bitget.com/api/v2/mix/market/';
-const EX={idx:[['NDX100USDT','那斯達克 100'],['JP225USDT','日經 225'],['DXYUSDT','美元指數']],
- stk:[['NVDAUSDT','輝達'],['TSLAUSDT','特斯拉'],['AAPLUSDT','蘋果'],['MSFTUSDT','微軟'],['AMZNUSDT','亞馬遜'],['METAUSDT','Meta'],['GOOGLUSDT','Google'],['COINUSDT','Coinbase'],['MSTRUSDT','MicroStrategy'],['JPMUSDT','摩根大通']],
- cmd:[['XAUUSDT','黃金'],['XAGUSDT','白銀'],['CLUSDT','原油'],['NATGASUSDT','天然氣'],['COPPERUSDT','銅']],
- fx:[['EURUSDUSDT','歐元／美元'],['USDJPYUSDT','美元／日圓'],['GBPUSDUSDT','英鎊／美元']]};
-const ALL=new Set(Object.values(EX).flat().map(a=>a[0]));
-let TK={},tkT=0,segS='w',segC='w',spk={};
-const fp=v=>{if(!isFinite(v))return'—';const a=Math.abs(v),d=a>=1?2:a>=.01?4:6;return v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
-const pc=v=>isFinite(v)?(v>=0?'+':'')+v.toFixed(2)+'%':'—';
+const bk2=s=>'BITGET|P|'+s,NQ=(s,n,u)=>[bk2(s),n,u];
+const EX={idx:[['TWSE|S|TAIEX','TSEC 加權','POINT'],['TPEX|S|TWOI','櫃買指數','POINT'],NQ('NDX100USDT','那斯達克 100','POINT'),NQ('SP500USDT','標普 500','POINT'),NQ('SPXUSD','標普 500','POINT'),NQ('JP225USDT','日經 225','POINT'),NQ('DXYUSDT','美元指數','POINT')],
+ stk:[['NVDAUSDT','輝達'],['TSLAUSDT','特斯拉'],['AAPLUSDT','蘋果'],['MSFTUSDT','微軟'],['AMZNUSDT','亞馬遜'],['METAUSDT','Meta'],['GOOGLUSDT','Google'],['COINUSDT','Coinbase'],['MSTRUSDT','MicroStrategy'],['JPMUSDT','摩根大通'],['INTCUSDT','英特爾'],['HOODUSDT','Robinhood'],['PLTRUSDT','Palantir'],['CRCLUSDT','Circle'],['ORCLUSDT','甲骨文'],['MUUSDT','美光'],['TSMUSDT','台積電 ADR'],['AMDUSDT','超微']],
+ etf:[['QQQUSDT','那斯達克 100 ETF'],['SPYUSDT','標普 500 ETF'],['TQQQUSDT','那斯達克三倍做多'],['SOXLUSDT','半導體三倍做多'],['EWYUSDT','南韓 ETF'],['EWJUSDT','日本 ETF']],
+ eng:[['CLUSDT','原油','USD/BLL'],['BZUSDT','布蘭特原油','USD/BLL'],['NATGASUSDT','天然氣','USD/MMBTU']],
+ met:[['XAUUSDT','黃金','USD/APOZ'],['XAGUSDT','銀','USD/APOZ'],['XPTUSDT','鉑金','USD/APOZ'],['XPDUSDT','鈀金','USD/APOZ'],['COPPERUSDT','銅','USD/LBR']],
+ fx:[['EURUSDUSDT','歐元／美元','USD'],['USDJPYUSDT','美元／日圓','JPY'],['GBPUSDUSDT','英鎊／美元','USD'],['AUDUSDUSDT','澳幣／美元','USD'],['USDCHFUSDT','美元／瑞郎','CHF'],['USDCADUSDT','美元／加幣','CAD']],
+ bond:[['UST|D|US10Y','美國 10 年期公債','%'],['UST|D|US02Y','美國 2 年期公債','%'],['UST|D|US05Y','美國 5 年期公債','%'],['UST|D|US30Y','美國 30 年期公債','%'],['UST|D|US03M','美國 3 個月期公債','%']]};
+const ALL=new Set([...EX.stk,...EX.etf,...EX.eng,...EX.met,...EX.fx].map(a=>a[0]).concat(EX.idx.map(a=>sy(a[0]))));
+let TK={},tkT=0,segS='w',segC='w',segM='us',spk={},XQ={},NW=null,CD=null,TWX=null;
+const fp=v=>{if(!isFinite(v))return'—';const a=Math.abs(v),d=a>=100?2:a>=1?3:a>=.1?4:a>=.01?5:7;let s=v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:d});return s};
+const pc=v=>isFinite(v)?(v>=0?'+':'−')+Math.abs(v).toFixed(2)+'%':'—';
 async function tv_tickers(){if(Date.now()-tkT<8000)return;tkT=Date.now();try{const j=await(await fetch(BG+'tickers?productType=USDT-FUTURES')).json();const m={};for(const d of j.data||[])m[d.symbol]=d;if(Object.keys(m).length)TK=m}catch(e){}}
-const bk2=s=>'BITGET|P|'+s;
-function tv_card(s,n){const t=TK[s]||{},c=+t.change24h*100;return `<div class="tvm-cd" data-bk="${s}"><div class="t"><span class="tvm-ico">${coin(bk2(s))}</span>${esc(n)}</div><div class="v">${fp(+t.lastPr)} <small>USD</small></div><div class="c ${c>=0?'up':'dn'}">${pc(c)}<small>今天</small></div><canvas data-sp="${s}"></canvas></div>`}
-function tv_lrow(s,n){const t=TK[s]||{},c=+t.change24h*100;return `<div class="tvm-row" data-bk="${s}"><span class="tvm-ico">${coin(bk2(s))}</span><span class="tvm-nm"><b>${esc(n)}</b><span>${esc(s.replace(/USDT$/,''))}</span></span><span class="tvm-px"><b>${fp(+t.lastPr)}</b><span class="${c>=0?'up':'dn'}">${pc(c)}</span></span></div>`}
-const ch24=s=>+(TK[s]||{}).change24h||0;
-async function tv_renderEX(){const E=$('#tvmEX');await tv_tickers();if(pg!=='ex'||!isOn())return;
- if(!Object.keys(TK).length){E.innerHTML='<div class="tvm-empty">行情讀取中…</div>';tkT=0;setTimeout(()=>{if(pg==='ex')tv_renderEX()},4000);return}
- const stk=EX.stk.filter(a=>TK[a[0]]).sort((a,b)=>segS==='w'?ch24(b[0])-ch24(a[0]):ch24(a[0])-ch24(b[0]));
- const cry=Object.values(TK).filter(t=>/USDT$/.test(t.symbol)&&+t.usdtVolume>2e7&&!ALL.has(t.symbol)).sort((a,b)=>segC==='w'?b.change24h-a.change24h:a.change24h-b.change24h).slice(0,9).map(t=>[t.symbol,t.symbol.replace(/USDT$/,'')]);
+/* 台股、美債報價：跟觀察清單同一個來源（只在探索頁讀，30 秒一次） */
+let xqT=0,xqB=0;async function tv_xq(){if(xqB||Date.now()-xqT<30000)return;xqB=1;try{const g=async(e,a)=>{try{for(const x of await a.lst())if(x.p>0)XQ[e+x.s]={p:+x.p,c:x.o24>0?(x.p/x.o24-1)*100:NaN,v:+x.v||0}}catch(z){}};await Promise.all([g('TWSE|S|',ADP.TWSES),g('TPEX|S|',ADP.TPEXS),g('UST|D|',ADP.USTD)]);xqT=Date.now()}finally{xqB=0}if(pg==='ex'&&isOn())tv_renderEX()}
+const qOf=k=>{if(k.startsWith('BITGET|P|')){const t=TK[sy(k)];return t?{p:+t.lastPr,c:+(t.changeUtc24h||t.change24h)*100}:null}return XQ[k]||(T[k]?{p:T[k].p,c:T[k].c}:null)};
+const bdg=k=>(mktOpen(k)?'':'<u></u>')+(isDl(k)||ex(k)==='UST'?'<em>D</em>':'');
+function tv_card([k,n,u]){const t=qOf(k)||{};return `<div class="tvm-cd" data-bk="${esc(k)}"><div class="t"><span class="tvm-ico">${coin(k)}</span><s>${esc(n)}</s>${bdg(k)}</div><div class="v"><span>${fp(t.p)}</span> <small>${u||'USD'}</small></div><div class="c ${t.c>=0?'up':'dn'}"><span>${pc(t.c)}</span><small>今天</small></div><canvas data-sp="${esc(k)}"></canvas></div>`}
+const cards=(L,c='')=>`<div class="tvm-cards ${c}"${L.length<4?' style="grid-template-rows:123px"':''}>${L.map(tv_card).join('')}</div>`;
+function tv_frow([k,n,u]){const t=qOf(k)||{},m=meta(k)||{};return `<div class="tvm-fr" data-bk="${esc(k)}"><span class="tvm-ico">${coin(k)}</span><span class="tvm-nm"><b>${esc(n)}${bdg(k)}</b><code>${esc(nm(k))}</code></span><span class="tvm-px"><b><span style="display:inline;font:inherit;margin:0">${fp(t.p)}</span> <small>${u||'USD'}</small></b><span class="c ${t.c>=0?'up':'dn'}">${pc(t.c)}</span></span></div>`}
+const futs=L=>`<div class="tvm-fut"${L.length<3?` style="grid-template-rows:repeat(${L.length},56px)"`:''}>${L.map(tv_frow).join('')}</div>`;
+const nwT=t=>{const d=new Date(t*1000),p2=x=>String(x).padStart(2,'0');return`${p2(d.getHours())}:${p2(d.getMinutes())} · ${d.getMonth()+1}月${d.getDate()}日`};
+const unE=s=>{const t=document.createElement('textarea');t.innerHTML=String(s||'').replace(/</g,'&lt;');return t.value};
+function tv_newsH(L){return L.map(x=>`<a class="tvm-nw" href="${esc(/^https:/.test(x.url)?x.url:'#')}" target="_blank" rel="noopener"><i>${nwT(x.t)} · 鉅亨網</i><b>${esc(unE(x.title))}</b></a>`).join('')}
+const IMP=n=>`<svg viewBox="0 0 14 14">${[[1,9,4],[5.5,5.5,7.5],[10,1.500,11.500]].map(([x,y,h],i)=>`<rect x="${x}" y="${y}" width="3" height="${h}" rx=".6" fill="currentColor" opacity="${i<n?1:.25}"/>`).join('')}</svg>`;
+function tv_calH(){const now=Date.now(),L=((CD&&CD.rows)||[]).filter(r=>+new Date(r.d)>now-36e5&&r.imp>=1).sort((a,b)=>new Date(a.d)-new Date(b.d));const big=L.filter(r=>r.imp>=2),U=(big.length>=3?big:L).slice(0,3),p2=x=>String(x).padStart(2,'0');
+ return U.map(r=>{const d=new Date(r.d),cc=CCY[r.c];return`<div class="tvm-cal" data-sub="cal"><div class="a"><span>${d.getMonth()+1}月${d.getDate()}日</span><span class="r">${p2(d.getHours())}:${p2(d.getMinutes())}</span>${IMP(r.imp)}</div><div class="n"><span>${cc?`<img src="${TVU('country/'+cc)}" alt="" width="24" height="24">`:esc(r.c)}</span>${esc(r.zh||r.en)}</div><div class="g"><span><i>實際：</i>${r.a!=null&&r.a!==''?esc(r.a):'<em class="dn" style="font-style:normal">很快</em>'}</span><span><i>預測：</i>${tvMin(esc(r.f||'—'))}</span><span><i>之前：</i>${tvMin(esc(r.p||'—'))}</span></div></div>`}).join('')}
+async function tv_exData(){const j=[];if(!NW||Date.now()-NW._t>3e5)j.push(loadJSON('news.json').then(d=>{if(d){d._t=Date.now();NW=d}}));if(!CD||Date.now()-CD._t>3e5)j.push(loadJSON('calendar.json').then(d=>{if(d){d._t=Date.now();CD=d}}));await Promise.all(j)}
+const hasTK=L=>L.filter(a=>TK[a[0]]).map(a=>[bk2(a[0]),a[1],a[2]]);
+async function tv_renderEX(){const E=$('#tvmEX');tv_xq();await Promise.all([tv_tickers(),tv_exData()]);if(pg!=='ex'||!isOn())return;
+ if(!Object.keys(TK).length){tkT=0;setTimeout(()=>{if(pg==='ex')tv_renderEX()},4000)}
+ const sg=(v,a,b)=>v==='w'?b-a:a-b;let stk;
+ if(segM==='tw')stk=Object.entries(XQ).filter(([k,t])=>/^(TWSE|TPEX)\|S\|\d{4}$/.test(k)&&isFinite(t.c)&&t.v>1e6).sort((a,b)=>sg(segS,a[1].c,b[1].c)).slice(0,9).map(([k])=>[k,(TWN[sy(k)]||[sy(k)])[0],'TWD']);
+ else stk=hasTK(EX.stk).sort((a,b)=>sg(segS,qOf(a[0]).c,qOf(b[0]).c)).slice(0,9);
+ const cry=Object.values(TK).filter(t=>/USDT$/.test(t.symbol)&&+t.usdtVolume>2e6&&tvCN[t.symbol.replace(/USDT$/,'').replace(/^1000+/,'')]&&!ALL.has(t.symbol)).sort((a,b)=>sg(segC,+(a.changeUtc24h||a.change24h),+(b.changeUtc24h||b.change24h))).slice(0,9).map(t=>[bk2(t.symbol),tvCoinN(t.symbol.replace(/USDT$/,'')),'USD']);
+ const idx=EX.idx.filter(a=>qOf(a[0]));
  const seg=(k,v)=>`<div class="tvm-seg"><button data-seg="${k}w" class="${v==='w'?'on':''}">贏家</button><button data-seg="${k}l" class="${v==='l'?'on':''}">輸家</button></div>`;
- E.innerHTML=`<div class="tvm-h2">指數</div><div class="tvm-cards r1">${EX.idx.filter(a=>TK[a[0]]).map(a=>tv_card(...a)).join('')}</div>
- <div class="tvm-h2">美股</div>${seg('s',segS)}<div class="tvm-cards">${stk.slice(0,6).map(a=>tv_card(...a)).join('')}</div>
- <div class="tvm-h2">加密貨幣</div>${seg('c',segC)}<div class="tvm-cards">${cry.slice(0,6).map(a=>tv_card(...a)).join('')}</div>
- <div class="tvm-h2">期貨和商品</div>${EX.cmd.filter(a=>TK[a[0]]).map(a=>tv_lrow(...a)).join('')}
- <div class="tvm-h2">外匯</div>${EX.fx.filter(a=>TK[a[0]]).map(a=>tv_lrow(...a)).join('')}
- <div class="tvm-sec" style="padding:20px 16px">報價：Bitget 永續合約，即時</div>`;tv_sparks()}
-async function tv_candles(s){const j=await(await fetch(`${BG}candles?symbol=${s}&productType=USDT-FUTURES&granularity=1H&limit=24`)).json();return(j.data||[]).map(r=>+r[4])}
-function tv_sparks(){$$('#tvmEX canvas[data-sp]').forEach(async cv=>{const s=cv.dataset.sp;try{if(!spk[s]||Date.now()-spk[s].t>120000)spk[s]={t:Date.now(),d:await tv_candles(s)};const p=spk[s].d;if(p.length<2||!cv.isConnected)return;
- const w=cv.clientWidth,h=34,dp=devicePixelRatio||1;cv.width=w*dp;cv.height=h*dp;const g=cv.getContext('2d');g.scale(dp,dp);const mn=Math.min(...p),mx=Math.max(...p),r=mx-mn||1,X=i=>i/(p.length-1)*w,Y=v=>h-3-(v-mn)/r*(h-6),up=p[p.length-1]>=p[0],col=up?'#089981':'#f23645';
- g.beginPath();p.forEach((v,i)=>i?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v)));g.strokeStyle=col;g.lineWidth=1.4;g.stroke();g.lineTo(w,h);g.lineTo(0,h);g.closePath();const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,up?'rgba(8,153,129,.3)':'rgba(242,54,69,.3)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fill()}catch(e){}})}
-function tv_exTick(){if(pg!=='ex'||!isOn())return;tv_tickers().then(()=>{$$('#tvmEX [data-bk]').forEach(r=>{const t=TK[r.dataset.bk];if(!t)return;const c=+t.change24h*100,p=r.querySelector('.v,.tvm-px b'),q=r.querySelector('.c,.tvm-px span');if(p)p.firstChild.textContent=fp(+t.lastPr)+(p.classList.contains('v')?' ':'');if(q){q.firstChild.textContent=pc(c);q.classList.toggle('up',c>=0);q.classList.toggle('dn',c<0)}})})}
+ const sec=(id,h,body)=>body?`<div data-sec="${id}">${h}${body}</div>`:'';const h2=n=>`<div class="tvm-h2">${n}</div>`;
+ const nws=((NW&&NW.rows)||[]).slice().sort((a,b)=>b.t-a.t).slice(0,3),eng=hasTK(EX.eng),met=hasTK(EX.met),fx=hasTK(EX.fx),etf=hasTK(EX.etf),bond=EX.bond.filter(a=>qOf(a[0])),cal=tv_calH();
+ const sk=`<div class="tvm-cards">${`<div class="tvm-cd"><div class="t">${SKL(90,12)}</div><div class="v">${SKL(72,10)}</div><div class="c">${SKL(56,10)}</div></div>`.repeat(6)}</div>`;
+ const sl=[...E.querySelectorAll('.tvm-cards,.tvm-fut')].map(x=>x.scrollLeft);
+ E.innerHTML=(idx.length?cards(idx,'ix'):'')+sec('news',`<button class="tvm-h2" data-sub="news">新聞流${CHV}</button>`,tv_newsH(nws))+
+  sec('stk',`<button class="tvm-h2" data-mkt="1" style="padding-top:18px"><span class="mk">${segM==='tw'?`<img src="${TVU('country/TW')}" width="24" height="24" alt="">`:`<img src="${TVU('country/US')}" width="24" height="24" alt="">`}</span>股票${CHD}</button>${seg('s',segS)}`,stk.length?cards(stk):sk)+
+  sec('cry',h2('加密貨幣')+seg('c',segC),cry.length?cards(cry):sk)+(eng.length||met.length?`<div data-sec="fut">${eng.length?h2('能源期貨')+futs(eng):''}${met.length?h2('金屬期貨')+futs(met):''}</div>`:'')+
+  sec('fx',h2('外匯'),fx.length?futs(fx):'')+sec('bond',h2('債券'),bond.length?futs(bond):'')+sec('etf',h2('ETF'),etf.length?futs(etf):'')+
+  sec('cal',`<button class="tvm-h2" data-sub="cal">財經日曆${CHV}</button>`,cal);
+ E.querySelectorAll('.tvm-cards,.tvm-fut').forEach((x,i)=>{if(sl[i])x.scrollLeft=sl[i]});
+ box.querySelectorAll('[data-jump]').forEach(b=>b.style.display=E.querySelector(`[data-sec="${b.dataset.jump}"]`)?'':'none');tv_sparks()}
+async function tv_candles(k){if(k.startsWith('BITGET|P|')){const j=await(await fetch(`${BG}candles?symbol=${sy(k)}&productType=USDT-FUTURES&granularity=1H&limit=24`)).json();return(j.data||[]).map(r=>+r[4])}return(await kl(k,ex(k)==='UST'?'1d':'5m',ex(k)==='UST'?30:54)).map(b=>b.close)}
+function tv_sparks(){$$('#tvmEX canvas[data-sp]').forEach(async cv=>{const s=cv.dataset.sp;try{if(!spk[s]||Date.now()-spk[s].t>120000)spk[s]={t:Date.now(),d:await tv_candles(s)};const p=spk[s].d;if(!p||p.length<2||!cv.isConnected)return;
+ const w=cv.clientWidth,h=42,dp=devicePixelRatio||1;cv.width=w*dp;cv.height=h*dp;const g=cv.getContext('2d');g.scale(dp,dp);const mn=Math.min(...p),mx=Math.max(...p),r=mx-mn||1,x1=w-7,X=i=>i/(p.length-1)*x1,Y=v=>h-9-(v-mn)/r*(h-14),up=p[p.length-1]>=p[0],col=getComputedStyle(document.documentElement).getPropertyValue(up?'--tvU':'--tvD').trim();
+ g.beginPath();p.forEach((v,i)=>i?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v)));g.strokeStyle=col;g.lineWidth=1.4;g.lineJoin='round';g.stroke();g.lineTo(x1,h);g.lineTo(0,h);g.closePath();const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,col+'55');gr.addColorStop(1,col+'00');g.fillStyle=gr;g.fill();g.beginPath();g.arc(x1,Y(p[p.length-1]),3,0,7);g.fillStyle=col;g.fill()}catch(e){spk[s]&&(spk[s].t=0)}})}
+function tv_exTick(){if(pg!=='ex'||!isOn())return;tv_xq();tv_tickers().then(()=>{$$('#tvmEX [data-bk]').forEach(r=>{const t=qOf(r.dataset.bk);if(!t)return;const p=r.querySelector('.v>span,.tvm-px b>span'),q=r.querySelector('.c');if(p)p.textContent=fp(t.p);if(q){(q.querySelector('span')||q).textContent=pc(t.c);q.classList.toggle('up',t.c>=0);q.classList.toggle('dn',t.c<0)}})})}
 /* ---- 個人資料 ---- */
 function tv_cloudTxt(){const c=window.SUAUTH&&SUAUTH.cloud;if(!c)return'';if(c.none)return' · 雲端還沒有資料';if(c.fac)return' · 雲端目前是原廠設定';return` · 雲端：${c.wls} 個清單、${c.draws} 條畫線`}
-function tv_renderME(){const u=window.SUAUTH&&SUAUTH.user,M=$('#tvmME');let pr=null;try{pr=suProf()}catch(e){}
- const name=(pr&&pr.name)||(u&&(u.displayName||u.email))||'尚未登入',ph=(pr&&pr.photo)||(u&&u.photoURL);
+function tv_who(){const u=window.SUAUTH&&SUAUTH.user;let pr=null;try{pr=suProf()}catch(e){}return{u,name:(pr&&pr.name)||(u&&(u.displayName||u.email))||'尚未登入',ph:(pr&&pr.photo)||(u&&u.photoURL)}}
+function tv_navMe(){const w=tv_who(),el=$('#tvmNavMe'),h=w.ph?`<img src="${esc(w.ph)}" referrerpolicy="no-referrer" alt="">`:I(IC.me);if(el._h!==h){el._h=h;el.innerHTML=h}}
+function tv_renderME(){const {u,name,ph}=tv_who(),M=$('#tvmME');
  const mi=(a,ic,t,r='')=>`<button class="tvm-mi" data-me="${a}">${I(ic)}<span>${t}</span>${r}</button>`;
- const h=`<div class="tvm-prof"><div class="tvm-av">${ph?`<img src="${esc(ph)}" referrerpolicy="no-referrer" alt="">`:esc((u?name:'?').slice(0,1))}</div><div style="min-width:0"><b>${esc(name)}</b><em>${u?esc(u.email||''):'登入後自選、畫線、設定會跨裝置同步'}</em>${u?`<em>${esc(SUAUTH.status||'')}${tv_cloudTxt()}</em>`:''}</div></div>
- ${u?'':'<button class="tvm-gbtn" data-me="in"><b style="font-size:17px">G</b>用 Google 登入</button>'}
- <div class="tvm-card">${mi('alert',IC.bell,'快訊','<em>›</em>')}${mi('set',IC.gear,'圖表設定','<em>›</em>')}${mi('dark',IC.moon,'深色主題',`<i class="tvm-tg${S.th==='dark'?' on':''}"></i>`)}</div>
- ${u?`<div class="tvm-card">${mi('out',IC.out,'登出')}</div>`:''}`;
+ const nW=Object.keys(S.wls||{}).length,nD=Object.values(S.draws||{}).reduce((a,x)=>a+(x&&x.length||0),0),nA=(S.alerts||[]).filter(a=>a.on).length;
+ const h=`<button class="tvm-prof" data-me="prof"><span class="r"><span class="tvm-av">${ph?`<img src="${esc(ph)}" referrerpolicy="no-referrer" alt="">`:u?esc(name.slice(0,1)):I(IC.me)}</span><b>${esc(name)}</b>${CHV}</span><span class="tvm-st"><span><b>${nW}</b>觀察清單</span><span><b>${nD}</b>畫線</span><span><b>${nA}</b>快訊</span></span></button>
+ ${u?'':'<button class="tvm-gbtn" data-me="in"><b style="font-size:17px">G</b>用 Google 登入</button><div class="tvm-syn">登入後自選、畫線、設定會跨裝置同步</div>'}
+ <div class="tvm-card">${mi('alert',IC.bell,'快訊',CHV)}${mi('set',IC.gear,'設定',CHV)}${mi('share',IC.inv,'推薦給朋友')}${mi('dark',IC.moon,'深色主題',`<i class="tvm-tg${S.th==='dark'?' on':''}"></i>`)}</div>
+ ${u?`<div class="tvm-card">${mi('out',IC.out,'登出')}</div><div class="tvm-syn">${esc(u.email||'')}<br>${esc(SUAUTH.status||'')}${tv_cloudTxt()}</div>`:''}`;
  if(M._h!==h){M._h=h;M.innerHTML=h}}
 /* ---- 子頁（新聞、日曆、名人持倉、快訊）：用原本的頁面，右上角返回 ---- */
-function tv_openSub(t){sub=t;H.classList.remove('tvm-on');H.classList.add('tvm-sub');setTab(t)}
-function tv_closeSub(){sub=null;H.classList.remove('tvm-sub');tvmSync()}
+let subCh=0;function tv_openSub(t,ch){sub=t;subCh=ch?1:0;H.classList.remove('tvm-on');H.classList.add('tvm-sub');setTab(t)}
+function tv_closeSub(){sub=null;H.classList.remove('tvm-sub');if(subCh){subCh=0;setView('chart')}tvmSync()}
 bk.onclick=tv_closeSub;
 /* ---- 清單選單 ---- */
 function tv_sheet(hd,items,cb){sh.innerHTML=`<div class="bx">${hd?`<div class="hd">${esc(hd)}</div>`:''}${items.map(([v,t,c])=>`<button data-v="${esc(v)}" class="${c||''}">${esc(t)}</button>`).join('')}</div>`;sh.classList.add('on');
  sh.onclick=e=>{const b=e.target.closest('[data-v]');if(!b&&e.target.closest('.bx'))return;sh.classList.remove('on');if(b)cb(b.dataset.v)}}
 const pop=document.body.appendChild(Object.assign(document.createElement('div'),{className:'tvm-pop',id:'tvmPop'})),popBg=document.body.appendChild(Object.assign(document.createElement('div'),{id:'tvmPopBg'}));
 function tv_popX(){pop.classList.remove('on');popBg.classList.remove('on')}popBg.onclick=tv_popX;
-function tv_pop(html,cb){pop.innerHTML=html;pop.classList.remove('on');void pop.offsetWidth;pop.classList.add('on');popBg.classList.add('on');pop.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;tv_popX();cb(b.dataset.v)}}
+function tv_pop(html,cb,right){pop.innerHTML=html;pop.classList.toggle('r',!!right);pop.classList.remove('on');void pop.offsetWidth;pop.classList.add('on');popBg.classList.add('on');pop.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;tv_popX();cb(b.dataset.v)}}
 const pi=(v,ic,t,r='')=>`<button data-v="${esc(v)}">${ic?I(ic,1.6):'<svg></svg>'}<span>${esc(t)}</span>${r}</button>`;
 function tv_wMore(){tv_pop(`<div class="hd">${esc(S.wl)}</div>${pi('edit',IC.edit,'編輯')}${pi('sort',IC.sort,'排序',I(IC.chev,1.6))}${pi('news',IC.wnews,'觀察清單的新聞')}<hr><div class="hd">觀察清單</div>${pi('all',IC.all,'所有觀察清單',I(IC.chev,1.6))}${pi('new',IC.plus,'建立新清單')}`,async v=>{
  if(v==='edit'){ed=true;tv_renderWL(true);tv_mini();return}
@@ -5471,26 +5667,39 @@ function tv_wMore(){tv_pop(`<div class="hd">${esc(S.wl)}</div>${pi('edit',IC.edi
  if(v==='new'){let n='';try{n=await askP('清單名稱','新清單')}catch(x){}if(!n||S.wls[n])return;S.wls[n]=[];tv_wlSwitch(n)}})}
 /* ---- 事件 ---- */
 box.addEventListener('click',e=>{const t=e.target;let b;
- if(b=t.closest('.tvm-nav [data-n]'))return tv_go(b.dataset.n);
+ if(b=t.closest('.tvm-nav [data-n]')){if(box.classList.contains('min')){box.classList.remove('min');return}if(b.dataset.n===pg){box.querySelector('.tvm-pg.on').scrollTo({top:0,behavior:'smooth'});return}return tv_go(b.dataset.n)}
  if(b=t.closest('[data-wl]'))return tv_wlSwitch(b.dataset.wl);
  if(b=t.closest('[data-rm]')){const i=+b.dataset.rm;S.watch.splice(i,1);save();try{renderLists();liveSync()}catch(x){}tv_renderWL(true);return}
  if(b=t.closest('[data-a]')){const a=b.dataset.a;if(a==='srch')openSrch('','');else if(a==='wmore'){if(ed){ed=false;tv_renderWL(true);tv_mini()}else tv_wMore()}else if(a==='brand')openSrch('','');return}
  if(ed)return;
- if(b=t.closest('[data-k]')){setSym(b.dataset.k);setView('chart');return}
- if(b=t.closest('[data-bk]')){setSym(bk2(b.dataset.bk));setView('chart');return}
+ if(b=t.closest('[data-k]'))return shOpen(b.dataset.k);
+ if(b=t.closest('[data-bk]'))return shOpen(b.dataset.bk);
+ if(b=t.closest('[data-jump]')){const s=box.querySelector(`#tvmEX [data-sec="${b.dataset.jump}"]`),P=b.closest('.tvm-pg');if(s)P.scrollTo({top:P.scrollTop+s.getBoundingClientRect().top-P.querySelector('.tvm-hd').getBoundingClientRect().bottom,behavior:'smooth'});return}
+ if(b=t.closest('[data-mkt]')){tv_pop('<div class="hd">股票市場</div>'+pi('us','','美股',segM==='us'?'<em>✓</em>':'')+pi('tw','','台股',segM==='tw'?'<em>✓</em>':''),v=>{segM=v;tv_renderEX()});return}
  if(b=t.closest('[data-sub]'))return tv_openSub(b.dataset.sub);
  if(b=t.closest('[data-seg]')){const v=b.dataset.seg;if(v[0]==='s')segS=v[1];else segC=v[1];tv_renderEX();return}
  if(b=t.closest('[data-me]')){const a=b.dataset.me;
   if(a==='alert')return tv_openSub('alert');
   if(a==='set'){openSet();return}
+  if(a==='prof'){if(tv_who().u)suProfOpen();else $('#tvmME [data-me=in]')?.click();return}
+  if(a==='share'){const url=location.origin+location.pathname;if(navigator.share)navigator.share({title:'Trading Su',url}).catch(()=>{});else navigator.clipboard.writeText(url).then(()=>toast('已複製網址')).catch(()=>toast(url));return}
   if(a==='dark'){S.th=S.th==='dark'?'light':'dark';save();applyCf();M_h();return}
   if(a==='in'){if(!window.SUAUTH){toast('登入元件載入中，請稍後再試');return}SUAUTH.signIn().then(()=>tv_renderME()).catch(err=>toast('登入失敗：'+(err&&err.code||err)));return}
   if(a==='out'){tv_sheet('確定登出？',[['y','登出','red'],['n','取消']],async v=>{if(v!=='y'||!window.SUAUTH)return;try{await SUAUTH.signOut()}catch(_){}/* 同 SU 選單：登出＝回到原廠設定，帳號資料留在雲端 */try{for(const k of ['tradingsu','tradingsu_uid','tradingsu_prefac'])localStorage.removeItem(k);for(const k of Object.keys(localStorage))if(/^tradingsu_sync/.test(k))localStorage.removeItem(k)}catch(_){}toast('已登出');setTimeout(()=>location.reload(),300)});return}}});
 const M_h=()=>{$('#tvmME')._h='';tv_renderME()};
-setInterval(()=>{tv_mini();if(!isOn())return;if(pg==='wl')tv_renderWL();else if(pg==='me')tv_renderME()},1000);
+setInterval(()=>{tv_mini();if(!isOn())return;tv_navMe();if(pg==='wl')tv_renderWL();else if(pg==='me')tv_renderME()},1000);
 setInterval(tv_exTick,10000);
 tvmSync();
 }
+
+/* ===== 手機圖表照 TV App：標題只留「圖示 代號 · 說明」、指標列點了才出現按鈕、價格有千分位、週期大寫 ===== */
+function tvPxFmt(r){if(!mobile())return;try{const o=r.cs.options().priceFormat;if(!o||o.type!=='price')return;const p=o.precision;r.cs.applyOptions({priceFormat:{type:'custom',minMove:o.minMove,formatter:v=>(+v).toLocaleString('en-US',{minimumFractionDigits:p,maximumFractionDigits:p})}})}catch(e){}}
+{const _a=applyData;applyData=function(r){const x=_a.apply(this,arguments);if(mobile()){tvPxFmt(r);try{r.chart.applyOptions({rightPriceScale:{borderVisible:false},leftPriceScale:{borderVisible:false},timeScale:{borderVisible:false,tickMarkFormatter:tvTick}})}catch(e){}}return x}}
+/* 指標列：點名稱顯示／收起按鈕 */
+document.addEventListener('click',e=>{if(!mobile())return;const w=e.target.closest('.lg .ir2');const r=w&&R.find(z=>z.lgEl.contains(w));if(!r){for(const z of R)if(z._irs!=null&&!e.target.closest('.lg')){z._irs=null;z._lgh=null;try{legend(z)}catch(x){}}return}if(e.target.closest('.ib'))return;e.stopPropagation();const j=+w.dataset.ir;r._irs=r._irs===j?null:j;r._lgh=null;legend(r)},true);
+WH.S.lab=k=>coin(k)+'<span>'+nm(k).replace(/\.P$/,'')+'</span>';
+WH.T.lab=t=>'<span>'+tfLab(t).replace('分','m').replace('秒','s').toUpperCase().replace(/^(\d+)M$/,(x,n)=>/m$/.test(t)?n+'m':x)+'</span>';
+whBuild();
 
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(()=>{if(!document.hidden)pollAll()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollAll()})}
