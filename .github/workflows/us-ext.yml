@@ -1,0 +1,52 @@
+name: 美股盤前盤後
+# 觀察清單「延長時段」欄的資料：盤前（04:00–09:30）、盤後（16:00–20:00，紐約時間）每分鐘抓一次 → us-ext 分支的 ext.json。
+# 跟 live.yml 一樣是一個 job 自己迴圈，結束前觸發下一輪；同一時間只會有一輪（concurrency），改了程式會馬上換新的一輪。
+on:
+  schedule:
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/us_ext.py', '.github/workflows/us-ext.yml']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: us-ext
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 迴圈更新
+        continue-on-error: true
+        timeout-minutes: 345
+        run: |
+          END=$(( $(date +%s) + 335 * 60 ))
+          REPO="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          mkdir -p /tmp/ext && cd /tmp/ext
+          while [ "$(date +%s)" -lt "$END" ]; do
+            t0=$(date +%s)
+            if timeout 240 python "$GITHUB_WORKSPACE/scripts/us_ext.py" /tmp/ext/ext.json; then
+              # 每次都重開單一 commit，分支不會變大
+              rm -rf .git && git init -q -b us-ext && git config user.name trading-su-bot \
+                && git config user.email trading-su-bot@users.noreply.github.com \
+                && git add ext.json && git commit -q -m "盤前盤後 $(date -u +%H:%M)" && git push -qf "$REPO" us-ext || echo "推送失敗"
+            fi
+            d=$(TZ=America/New_York date +%u); m=$((10#$(TZ=America/New_York date +%H) * 60 + 10#$(TZ=America/New_York date +%M)))
+            if [ "$d" -le 5 ] && { { [ "$m" -ge 239 ] && [ "$m" -lt 572 ]; } || { [ "$m" -ge 779 ] && [ "$m" -lt 1206 ]; }; }; then w=60; else w=300; fi
+            s=$(( t0 + w - $(date +%s) )); [ "$s" -gt 0 ] && sleep "$s"
+          done
+          true
+      - name: 接力下一輪
+        if: ${{ !cancelled() }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/us-ext.yml/dispatches" -f ref=main
