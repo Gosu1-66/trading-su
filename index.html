@@ -1723,24 +1723,27 @@ function updCd(r){if(!r.cdEl)return;const d=r.data,L=d[d.length-1],sc=CF().sc;co
  /* 圖表元件自己的價格標籤會跟著「畫面上最後一根」跳，手機改成只留我們畫的這一塊 */
  const own=v=>{if(r.cs&&r.cs._own!==v&&(v||r.cs._own!=null)){r.cs._own=v;try{r.cs.applyOptions({lastValueVisible:!v&&!!sc.lastLbl})}catch(e){}}};
  const off=()=>{own(false);r.cdEl.style.display='none';if(r.cdM)r.cdM.forEach(m=>m.style.display='none');if(r.chart&&r.chart._cdMW){r.chart._cdMW=0;try{r.chart.priceScale(PS()).applyOptions({minimumWidth:0})}catch(e){}}};
- if(!L||r.rp||!r.chart||(!sc.cd&&!pct)||!sc.lastLbl)return off();
+ const mob=mobile();if(!L||r.rp||!r.chart||(!sc.cd&&!pct&&!mob)||!sc.lastLbl)return off();
  const B=TFS[S.panes[r.i].tf],now=Date.now()/1000+TZ,left=Math.max(0,Math.floor(L.time+B-now));
  const y=r.cs.priceToCoordinate(L.close);let w=0;try{w=r.chart.priceScale(PS()).width()}catch(e){}
  if(y==null||!w){r.cdEl.style.display='none';if(r.cdM)r.cdM.forEach(m=>m.style.display='none');return}
  const hh=Math.floor(left/3600),mm=Math.floor(left%3600/60),ss=left%60,p2=x=>String(x).padStart(2,'0');
  const ext=[];if(pct){const dc=dayChg(r);if(dc)ext.push((dc.c>=0?'+':'')+dc.p.toFixed(2)+'%')}
- if(sc.cd&&left<=B)ext.push((hh?p2(hh)+':':'')+p2(mm)+':'+p2(ss));
- if(!ext.length)return off();
+ /* 延遲報價：這根早就該收了，倒數沒有意義，手機不顯示卡住的 00:00 */
+ if(sc.cd&&left<=B&&!(mob&&now-L.time-B>10))ext.push((hh?p2(hh)+':':'')+p2(mm)+':'+p2(ss));
+ if(!ext.length&&!mob)return off();
  /* 照 TV：價格＋倒數是同一塊標籤（同底色、同字色、同字型、左邊對齊），整塊自己畫，蓋住圖表元件原本的價格標籤 */
  let pt='';try{pt=r.cs.priceFormatter().format(L.close)}catch(e){pt=String(L.close)}
  const ln=[pt,...ext],tx=ln.join('\n');if(r.cdEl.textContent!==tx)r.cdEl.textContent=tx;
  const fs=+CF().cv.fs||11,lh=fs+2,st=r.cdEl.style,ff='-apple-system, sans-serif';let bg=lblColor(r,L);
  const boxH=lh*ln.length+3,boxT=Math.round(y)-Math.round(lh/2)-1,chN=r._chY!=null&&r._chY>boxT-lh&&r._chY<boxT+boxH+lh;
- const mob=mobile();own(mob);
+ own(mob);
  try{if(mob);else if(chN&&r._lblC)bg=r._lblC;else{const sm=lblSample(r,y,w);if(sm&&sm.c)bg=sm.c;r._lblC=bg}}catch(e){}
- const mc=(updCd._m=updCd._m||document.createElement('canvas').getContext('2d'));mc.font=fs+'px '+ff;const need=Math.ceil(Math.max(...ln.map(t=>mc.measureText(t).width)));
- const mw=need+18;if(mw>w&&r.chart._cdMW!==mw){r.chart._cdMW=mw;try{r.chart.priceScale(PS()).applyOptions({minimumWidth:mw})}catch(e){}}
- const lf=PS()==='left',bw=mob?need+12:Math.max(need+11,w);
+ const mc=(updCd._m=updCd._m||document.createElement('canvas').getContext('2d'));mc.font=fs+'px '+ff;let need=Math.ceil(Math.max(...ln.map(t=>mc.measureText(t).width)));
+ /* 手機：標籤用等寬數字，比上面估的寬，直接量實際寬度（位數變了才重量）。留白照 TV：左 8、右 6 */
+ if(mob){const kk=fs+tx.replace(/\d/g,'0');if(r._cdK!==kk){st.display='block';st.fontFamily=ff;st.fontSize=fs+'px';st.whiteSpace='pre';st.width='max-content';st.padding='0';const n=r.cdEl.getBoundingClientRect().width;if(n){r._cdN=Math.ceil(n);r._cdK=kk}}if(r._cdK===kk)need=r._cdN}
+ const mw=need+(mob?19:18);if(mw>w&&r.chart._cdMW!==mw){r.chart._cdMW=mw;try{r.chart.priceScale(PS()).applyOptions({minimumWidth:mw})}catch(e){}}
+ const lf=PS()==='left',bw=mob?need+14:Math.max(need+11,w);
  st.display='block';st.fontFamily=ff;st.fontSize=fs+'px';st.lineHeight=lh+'px';st.whiteSpace='pre';st.textAlign='left';st.boxSizing='border-box';
  st.top=(Math.round(y)-Math.round(lh/2)-1)+'px';st.width=bw+'px';
  if(lf){st.left=(w-bw)+'px';st.right='auto';st.padding='2px 8px 1px 0';st.textAlign='right';st.borderRadius='2px 0 0 2px'}
@@ -3918,7 +3921,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797949972';
+const BUILD='1797954197';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
