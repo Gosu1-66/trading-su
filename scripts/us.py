@@ -50,7 +50,12 @@ def chart(s, rng, iv):
         o, h, l, c, v = (q[k][i] for k in ('open', 'high', 'low', 'close', 'volume'))
         if None in (o, h, l, c):
             continue
-        bars.append([ts, round(o, 4), round(h, 4), round(l, 4), round(c, 4), v or 0])
+        if iv != '1d':  # Yahoo 會多一根 16:00 收盤價（量 0），TV 沒有；只留 9:30–15:59
+            d = datetime.datetime.fromtimestamp(ts, NY)
+            if not (570 <= d.hour * 60 + d.minute < 960):
+                continue
+        n = 2 if c >= 1 else 4  # 跟 TV 一樣到分（Yahoo 的浮點數會變成 342.0100）
+        bars.append([ts, round(o, n), round(h, n), round(l, n), round(c, n), v or 0])
     return r.get('meta') or {}, bars
 
 
@@ -107,6 +112,7 @@ def row(s, m):
     d = load(s, '1d')
     o = info(s, m)
     p = m.get('regularMarketPrice') or (d[-1][4] if d else None)
+    p = p and round(p, 2 if p >= 1 else 4)
     if not p:
         return None
     last = d[-1] if d else None
