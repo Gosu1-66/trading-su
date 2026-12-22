@@ -3915,7 +3915,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797932013';
+const BUILD='1797932175';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -5362,9 +5362,13 @@ const ADVC={p:[['p','最新價'],['pct','漲跌%'],['ch','漲跌'],['vol','成�
 function advVal(k,c){const t=T[k];if(advTab==='f'){const r=ADVP[k];return r?r[c]:null}if(c==='ext')return extOf(k)?.c??null;if(!t)return null;return c==='p'?t.p:c==='pct'?t.c:c==='ch'?t.ch:c==='vol'?(t.vs!=null?t.vs:t.v/t.p):t[c]}
 function advTxt(k,c){const v=advVal(k,c);if(v==null||!isFinite(v))return advTab==='f'&&!ADVP[k]?'…':'—';const u=meta(k).q;if(c==='vol')return volS(k);if(['p','hi','lo'].includes(c))return fmtK(k,v,T[k]?.p)+(u&&u!=='%'?`<small>${u}</small>`:'');
  if(c==='ch')return`<span class="${v>=0?'up':'dn'}">${nzs(fmtK(k,v,T[k].p))}</span>`;return`<span class="${v>=0?'up':'dn'}">${nzs(v.toFixed(2)+'%')}</span>`}
-/* 績效：最新價比 N 天前（含）最後一根日 K 的收盤；K 線不夠長就顯示 — */
-async function advPerf(){const L=S.watch.filter(k=>k[0]!=='#'&&!ADVP[k]);let i=0;const one=async()=>{while(i<L.length&&$('#wlAdv')){const k=L[i++],o={};try{const d=await kl(k,'1d',420),w=await kl(k,'1w',300).catch(()=>[]);const p=T[k]?.p||d[d.length-1]?.close,n=new Date(),at=(a,t)=>{let r=null;for(const b of a){if(b.time<=t)r=b;else break}return r&&p?(p/r.close-1)*100:null},D=(y,m,x)=>Date.UTC(n.getUTCFullYear()-y,n.getUTCMonth()-m,n.getUTCDate()-x)/1e3+86399;
-  o.w1=at(d,D(0,0,7));o.m1=at(d,D(0,1,0));o.m3=at(d,D(0,3,0));o.ytd=at(d,Date.UTC(n.getUTCFullYear(),0,1)/1e3-1);o.y1=at(d,D(1,0,0));o.y5=at(w,D(5,0,7))}catch(e){}ADVP[k]=o;advCells(k)}};await Promise.all([1,2,3,4].map(one));if(advSo)advDraw()}
+const SPL={'00631L':22};/* 比例太大、猜不準的分割才寫在這裡；其他猜不出來就顯示 — */
+/* 績效照 TV 的算法（拿 TSLA／QLD／NVDA 的日 K 反推驗證過）：最新價比「起算日那根日 K 的開盤價」；起算日＝最後一根日 K 往前 7／30／90 天、1／5 年（休市就取前一根），YTD＝今年第一根。K 線不夠長就顯示 — */
+async function advPerf(){const L=S.watch.filter(k=>k[0]!=='#'&&!ADVP[k]);let i=0;const one=async()=>{while(i<L.length&&$('#wlAdv')){const k=L[i++],o={};try{const tw=/^(TWSE|TPEX)\|/.test(k),d=(await kl(k,'1d',tw?1600:1400)).map(b=>({d:Math.floor((b.time+(tw?28800:0))/86400),o:b.open,c:b.close}));
+  /* 台股分割（例：正2 一拆二十二）鉅亨網沒有還原：台股一天最多漲跌 10%（正2 20%），跳空超過 30% 就是分割 */
+  if(tw){let f=1;for(let j=d.length-1;j>0;j--){d[j].o*=f;const r=d[j].o/f/d[j-1].c;if(r<.7||r>1.45){const n=r<1?1/r:r,q=SPL[sy(k)]||(n<10&&Math.abs(n-Math.round(n))<.25&&n>1.75?Math.round(n):NaN);f*=r<1?1/q:q}}if(d[0])d[0].o*=f}
+  const N=d.length,p=T[k]?.p||(N&&d[N-1].c);if(N){const Z=d[N-1].d,z=new Date(Z*864e5),yr=n=>Date.UTC(z.getUTCFullYear()-n,z.getUTCMonth(),z.getUTCDate())/864e5,at=t=>{if(d[0].d>t)return null;let r=d[0];for(const b of d){if(b.d<=t)r=b;else break}return(p/r.o-1)*100},y0=Date.UTC(z.getUTCFullYear(),0,1)/864e5,f=d.find(b=>b.d>=y0);
+  o.w1=at(Z-7);o.m1=at(Z-30);o.m3=at(Z-90);o.ytd=f&&d[0].d<y0?(p/f.o-1)*100:null;o.y1=at(yr(1));o.y5=at(yr(5))}}catch(e){}ADVP[k]=o;advCells(k)}};await Promise.all([1,2,3,4].map(one));if(advSo)advDraw()}
 function advCells(k){const r=document.querySelector(`#wlAdv tr[data-k="${CSS.escape(k)}"]`);if(!r)return;ADVC[advTab].forEach(([c],i)=>{const h=advTxt(k,c),td=r.children[i+1];if(td&&td._h!==h){td._h=h;td.innerHTML=h}})}
 const advNm=k=>(USX.has(ex(k))&&USN[sy(k)])||meta(k).zh||meta(k).desc||'';
 function advGroups(){const g=WU.grp,W=S.watch,all=W.filter(k=>k[0]!=='#');if(g==='none')return[['',all]];if(g==='custom'){const o=[];let c=['',[]];for(const k of W){if(k[0]==='#'){if(c[0]||c[1].length)o.push(c);c=[k.slice(1),[]]}else c[1].push(k)}o.push(c);return o}
@@ -7786,6 +7790,7 @@ body #dtb .dtb-d{display:none!important}
 #wl .row>span{box-sizing:border-box;min-width:0;padding-right:8px;white-space:nowrap;text-align:right;overflow:visible!important}
 #wl .row>.s{margin-left:16px;text-align:left;gap:0;overflow:hidden!important;height:21px}
 #wl .row .s .cn{margin-right:6px}#wl .row .s em{color:var(--wT);font-size:14px;line-height:17px;flex:0 1 auto;min-width:0}
+#v-watch #wl .row .p{color:var(--wT)}
 #wl .row .dly{flex:none;margin:0 0 0 4px;font-size:10px;font-weight:700;line-height:12px;color:#ff9800;align-self:flex-start}
 #wl .row .s .mkd{margin:0 0 0 4px;background:#9c9c9c}#wl .row .s .mkd.pre{background:#ff9800}#wl .row .s .mkd.post{background:#3179f5}
 #wl .row:hover{background:var(--wH)}
