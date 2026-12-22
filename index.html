@@ -1747,7 +1747,7 @@ function updCd(r){if(!r.cdEl)return;const d=r.data,L=d[d.length-1],sc=CF().sc;co
  st.display='block';st.fontFamily=ff;st.fontSize=fs+'px';st.lineHeight=lh+'px';st.whiteSpace='pre';st.textAlign='left';st.boxSizing='border-box';
  st.top=(Math.round(y)-Math.round(lh/2)-1)+'px';st.width=bw+'px';
  if(lf){st.left=(w-bw)+'px';st.right='auto';st.padding='2px 8px 1px 0';st.textAlign='right';st.borderRadius='2px 0 0 2px'}
- else{st.right=(w-bw)+'px';st.left='auto';st.padding='2px 0 1px 8px';st.borderRadius=mob?'2px':'0 2px 2px 0'}
+ else{st.right=(w-bw)+'px';st.left='auto';st.padding='2px 0 1px 8px';st.borderRadius='0 2px 2px 0'}
  st.background=bg;st.color=lblFg(bg);
  /* 照 TV：十字線的價格標籤在最上層；十字線碰到這塊標籤時先讓開，露出十字線標籤 */
  const chHit=r._chY!=null&&r._chY>boxT-lh/2-2&&r._chY<boxT+boxH+lh/2+2;st.visibility='visible';
@@ -3921,7 +3921,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797954197';
+const BUILD='1797954263';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
