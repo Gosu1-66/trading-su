@@ -2,7 +2,7 @@
 # 常駐更新：GitHub 的 cron 實際一天只跑約 2 次，所以改成一個 job 自己迴圈，跑滿 RUN_MIN 分鐘後
 # 由 live.yml 最後一步觸發下一輪接力。
 #   BingX：每 60 秒抓各週期最後 90 根（<代號>_t.json），每 30 分鐘抓一次完整歷史
-#   CME：每 5 分鐘　　名人持股：每 10 分鐘
+#   CME：每 5 分鐘　　美股（Yahoo 延遲）：完整每 2 小時、盤中每 3 分鐘　　名人持股：每 10 分鐘
 # 各自推到 *-data 分支。完整更新時重開單一 commit；中間的小更新疊在上面（git 只送差異，分支不會無限長大）。
 set -u
 END=$(( $(date +%s) + ${RUN_MIN:-340} * 60 ))
@@ -51,6 +51,21 @@ while [ "$(date +%s)" -lt "$END" ]; do
     ( timeout 1500 python scripts/insider.py /tmp/ins/ins && ok_json /tmp/ins/ins/insider.json p \
       && push /tmp/ins insider-data "insider $(date -u +'%Y-%m-%d %H:%M')" new ) &
     ipid=$!
+  fi
+  # 美股延遲 K 線（Yahoo，NASDAQ／NYSE…）：完整每 2 小時；美股盤中每 3 分鐘接今天的 1 分 K。背景跑
+  if [ -z "${upid:-}" ] || ! kill -0 "$upid" 2>/dev/null; then
+    nyd=$(TZ=America/New_York date +%u); nym=$((10#$(TZ=America/New_York date +%H) * 60 + 10#$(TZ=America/New_York date +%M)))
+    if [ "$now" -ge "${nuf:-0}" ]; then
+      nuf=$((now + 7200)); nut=$((now + 180))
+      ( mkdir -p /tmp/us/us && timeout 1500 python scripts/us.py /tmp/us/us && ok_json /tmp/us/us/list.json rows \
+        && push /tmp/us us-data "美股 完整 $(date -u +%H:%M)" new ) &
+      upid=$!
+    elif [ "$now" -ge "${nut:-0}" ] && [ "$nyd" -le 5 ] && [ "$nym" -ge 565 ] && [ "$nym" -le 980 ]; then
+      nut=$((now + 180))
+      ( timeout 600 python scripts/us.py /tmp/us/us tail && ok_json /tmp/us/us/list.json rows \
+        && push /tmp/us us-data "美股 $(date -u +%H:%M)" ) &
+      upid=$!
+    fi
   fi
   # 台股 60 分 K 歷史：收盤後（UTC 6 點後）一天跑一次，在背景跑
   if [ "$now" -ge "${ntw:-0}" ] && { [ -z "${tpid:-}" ] || ! kill -0 "$tpid" 2>/dev/null; }; then
