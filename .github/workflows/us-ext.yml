@@ -37,10 +37,11 @@ jobs:
           while [ "$(date +%s)" -lt "$END" ]; do
             t0=$(date +%s)
             if timeout 240 python "$GITHUB_WORKSPACE/scripts/us_ext.py" /tmp/ext/ext.json; then
+              # raw.githubusercontent 每個網址快取 5 分鐘：放 6 份一樣的，網站每分鐘輪流讀，才拿得到最新的
               # 每次都重開單一 commit，分支不會變大
               rm -rf .git && git init -q -b us-ext && git config user.name trading-su-bot \
                 && git config user.email trading-su-bot@users.noreply.github.com \
-                && git add ext.json && git commit -q -m "盤前盤後 $(date -u +%H:%M)" && git push -qf "$REPO" us-ext || echo "推送失敗"
+                && for i in 0 1 2 3 4 5; do cp ext.json ext$i.json; done && git add ext.json ext?.json && git commit -q -m "盤前盤後 $(date -u +%H:%M)" && git push -qf "$REPO" us-ext || echo "推送失敗"
             fi
             d=$(TZ=America/New_York date +%u); m=$((10#$(TZ=America/New_York date +%H) * 60 + 10#$(TZ=America/New_York date +%M)))
             if [ "$d" -le 5 ] && { { [ "$m" -ge 239 ] && [ "$m" -lt 572 ]; } || { [ "$m" -ge 779 ] && [ "$m" -lt 1206 ]; }; }; then w=60; else w=300; fi
