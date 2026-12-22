@@ -3915,7 +3915,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797932175';
+const BUILD='1797932298';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4507,7 +4507,7 @@ const WLF='-apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,sans-se
 function volS(k){const t=T[k];if(!t)return'—';const v=t.vs!=null?t.vs:t.v&&t.p?t.v/t.p:null;if(v==null)return'—';return v>=1e9?(v/1e9).toFixed(2)+'\u202fB':v>=1e6?(v/1e6).toFixed(2)+'\u202fM':v>=1e3?(v/1e3).toFixed(2)+'\u202fK':v.toFixed(v<10&&v%1?2:0)}
 /* 延長時段（盤前／盤後）：us-ext 分支每分鐘更新，來源 Yahoo。跟 TV 一樣只在盤前、盤後有數字，盤中和休市空白 */
 var EXT=null,extT=0;
-async function extLoad(f){if(!f&&(document.hidden||Date.now()-extT<55e3))return;if(!WU.cols.ext&&!S.watch.some(k=>USX.has(ex(k))))return;extT=Date.now();try{EXT=await J('https://raw.githubusercontent.com/Gosu1-66/trading-su/us-ext/ext.json?t='+Math.floor(Date.now()/3e4));extAll()}catch(e){}}
+async function extLoad(f){if(!f&&(document.hidden||Date.now()-extT<55e3))return;if(!WU.cols.ext&&!S.watch.some(k=>USX.has(ex(k))))return;extT=Date.now();try{EXT=await J('https://raw.githubusercontent.com/Gosu1-66/trading-su/us-ext/ext'+Math.floor(Date.now()/6e4)%6+'.json')/* 每分鐘換一份，避開 5 分鐘快取 */;extAll()}catch(e){}}
 function usSes(){const n=Date.now()/1e3,p=EXT&&EXT.tp;if(p&&n<p[3]&&n>p[0]-4*86400)return n<p[0]?'closed':n<p[1]?'pre':n<p[2]?'open':'post';if(p&&n-EXT.t<1800)return'closed';
  const ny=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'})),d=ny.getDay(),m=ny.getHours()*60+ny.getMinutes();if(d<1||d>5)return'closed';return m>=570&&m<960?'open':m>=240&&m<570?'pre':m>=960&&m<1200?'post':'closed'}
 /* 股票永續沒有自己的盤前盤後，顯示它追蹤的那檔美股 */
