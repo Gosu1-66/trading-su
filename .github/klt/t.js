@@ -6,7 +6,7 @@ await p.goto('http://localhost:8123/index.html',{waitUntil:'domcontentloaded'});
 for(const id of process.env.ID.split(' ')[0].split(','))await p.evaluate(async([id,sh,ns])=>{
  const a=TSU.ADP[id],small=/^(BINGX|KRAKEN|UST|CME|YAHOO|NASDAQ|NYSE|AMEX|CBOE)/.test(id),TF=small?['1d','1h','5m','1m','1w','4h']:['1d','1h'];
  let L=[],le='';for(let i=0;i<4&&!L.length;i++){try{L=await a.lst()}catch(e){le=String(e)}if(!L.length)await new Promise(r=>setTimeout(r,2000))}
- if(id==='USTD')TF.splice(0,9,'1d','1w');console.log('@@LIST',id,L.length,le);
+ if(id==='BITGETS'&&ns<20)TF.splice(0,9,'1d','1w');if(ns>=20)TF.splice(0,9,...Object.keys(a.g).filter(x=>x!=='1s'),'2h','2d','3M');if(id==='USTD')TF.splice(0,9,'1d','1w');console.log('@@LIST',id,L.length,le);
  const con=/^BITGET/.test(id)?6:/^(KRAKEN|HL)/.test(id)?1:/^(OKX|CDC|HTX)/.test(id)?3:8,gap=/^(HL)/.test(id)?250:/^(OKX|CDC)/.test(id)?100:20;
  const Q=[];L=L.filter((_,i)=>i%ns===sh);for(const t of L)for(const tf of TF)Q.push([t.s,tf,t.v]);const bad={},n0=Q.length,st={};
  const one=async(s,tf,v)=>{let er='';for(let i=0;i<3;i++){try{const d=await Promise.race([TSU.kl(id.slice(0,-1)+'|'+id.slice(-1)+'|'+s,tf,300),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),20000))]);if(d.length){st[tf]=(st[tf]||0)+1;const age=(Date.now()/1e3-d[d.length-1].time)/86400;if(d.length<3||age>6)(st.warn=st.warn||[]).push(s+' '+tf+' n'+d.length+' '+age.toFixed(0)+'d');return}er='0 bars'}catch(e){er=String(e.message||e)}await new Promise(r=>setTimeout(r,/429|fetch/.test(er)?2500*(i+1):300))}

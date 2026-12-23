@@ -1193,6 +1193,11 @@ const byWs=c=>({url:'wss://stream.bybit.com/v5/public/'+c,sub:(s,tf)=>({op:'subs
  parse:d=>{if(!d.topic||!Array.isArray(d.data))return null;const p=d.topic.split('.');return{s:p[2],tf:inv(G_BY)[p[1]],bars:d.data.map(x=>bar([x.start,x.open,x.high,x.low,x.close,x.volume]))}},ping:[20000,'{"op":"ping"}']});
 async function bgKl(base,params,n){let out=(await J(base+'candles?'+params+'&limit='+Math.min(n,1000))).data||[];let g=0;
  while(out.length&&out.length<n&&g<4){const end=Math.min(...out.map(r=>+r[0]))-1;let more=[];try{more=(await J(base+'history-candles?'+params+'&endTime='+end+'&limit=200')).data||[]}catch(e){break}const add=more.filter(r=>+r[0]<=end);if(!add.length)break;out=add.concat(out);g++}return out.map(bar)}
+/* Bitget 的股票代幣（RNVDA、RTSLA…約 3,000 檔）沒有 UTC 日線等長週期（回 400）：用 4 小時（6 小時週期用 1 小時）的真 K 線合成，切日跟其他商品一樣是 UTC */
+const BGNO=new Set(),bgUtc=tf=>/utc$/.test(G_BGS[tf]||'');
+async function bgsKl(s,tf,n){const f=(t,m)=>bgKl('https://api.bitget.com/api/v2/spot/market/',`symbol=${s}&granularity=${G_BGS[t]}`,m);
+ if(!bgUtc(tf)||!BGNO.has(s))try{return await f(tf,n)}catch(e){if(!bgUtc(tf)||e.message!=='400')throw e;BGNO.add(s)}
+ const b=tf==='6h'?'1h':'4h';return aggr((await f(b,Math.min(1800,Math.ceil(n*tfSec(tf)/tfSec(b))))).sort((x,y)=>x.time-y.time),tf)}
 /* ---------- 歷史 K 線：左側自動補載（可無限往回） ---------- */
 async function klb(k,tf,before,n){
  n=n||600;const a=ADP[ex(k)+mk(k)];if(!a)return[];
@@ -1250,8 +1255,8 @@ const CMER='https://raw.githubusercontent.com/Gosu1-66/trading-su/cme-data/cme/'
 const ADP={
  BITGETP:{lst:async()=>(await J('https://api.bitget.com/api/v2/mix/market/tickers?productType=USDT-FUTURES')).data.map(t=>({s:t.symbol,p:+t.lastPr,o24:+t.open24h,v:+t.usdtVolume,hi:+t.high24h,lo:+t.low24h,fr:+t.fundingRate,oi:+t.holdingAmount*+t.lastPr})),
   kl:(s,tf,n)=>bgKl('https://api.bitget.com/api/v2/mix/market/',`symbol=${s}&productType=USDT-FUTURES&granularity=${G_BG[tf]}`,n),ws:bgWs('USDT-FUTURES')},
- BITGETS:{lst:async()=>(await J('https://api.bitget.com/api/v2/spot/market/tickers')).data.filter(t=>/USDT$/.test(t.symbol)).map(t=>({s:t.symbol,p:+t.lastPr,o24:+t.open,v:+t.usdtVolume,hi:+t.high24h,lo:+t.low24h})),
-  kl:(s,tf,n)=>bgKl('https://api.bitget.com/api/v2/spot/market/',`symbol=${s}&granularity=${G_BGS[tf]}`,n),ws:bgWs('SPOT')},
+ BITGETS:{lst:async()=>(await J('https://api.bitget.com/api/v2/spot/market/tickers')).data.filter(t=>/USDT$/.test(t.symbol)&&+t.usdtVolume>0).map(t=>({s:t.symbol,p:+t.lastPr,o24:+t.open,v:+t.usdtVolume,hi:+t.high24h,lo:+t.low24h})),
+  kl:bgsKl,ws:bgWs('SPOT')},
  BINANCEP:{lst:async()=>(await J('https://fapi.binance.com/fapi/v1/ticker/24hr')).filter(t=>/USDT$/.test(t.symbol)).map(t=>({s:t.symbol,p:+t.lastPrice,o24:+t.openPrice,v:+t.quoteVolume,hi:+t.highPrice,lo:+t.lowPrice})),
   kl:async(s,tf,n)=>(await J(`https://fapi.binance.com/fapi/v1/klines?symbol=${s}&interval=${G_BN[tf]}&limit=${Math.min(n,1500)}`)).map(bar),ws:bnWs('wss://fstream.binance.com/market/ws')},
  BINANCES:{lst:async()=>(await J('https://data-api.binance.vision/api/v3/ticker/24hr')).filter(t=>/USDT$/.test(t.symbol)&&+t.quoteVolume>0&&!(t.closeTime<Date.now()-2592e5)/* 下架的還留在清單裡，最後成交停在當時 */).map(t=>({s:t.symbol,p:+t.lastPrice,o24:+t.openPrice,v:+t.quoteVolume,hi:+t.highPrice,lo:+t.lowPrice})),
@@ -1389,7 +1394,8 @@ const natTF=(k,tf)=>{const a=ADP[ex(k)+mk(k)];return!!(a&&a.g&&a.g[tf]!=null)};
 function secK(k,tf){if(!/s$/.test(tf))return k;const a=ADP[ex(k)+mk(k)];if(a&&a.g&&(a.g[tf]!=null||baseTF(a,tf)))return k;const b=meta(k).b.replace(/^1000(?=[A-Z])/,''),k2='BINANCE|S|'+b+'USDT';if(T[k2])return k2;return k}
 function subK(k,tf,cb){k=secK(k,tf);
  const id=ex(k)+mk(k),s=sy(k),a=ADP[id];if(!a)return()=>{};
- if(a.g&&(a.g[tf]==null||(a.wsAgg&&a.wsAgg[tf]))){const base=(a.wsAgg&&a.wsAgg[tf])||baseTF(a,tf);if(!base)return()=>{};let cur=null;return subK(k,base,b=>{const t=bucket(tf,b.time);if(!cur||cur.time!==t)cur={time:t,open:b.open,high:b.high,low:b.low,close:b.close,vb:{}};else{cur.high=Math.max(cur.high,b.high);cur.low=Math.min(cur.low,b.low);cur.close=b.close}cur.vb[b.time]=b.volume||0;cb({time:t,open:cur.open,high:cur.high,low:cur.low,close:cur.close,volume:Object.values(cur.vb).reduce((x,y)=>x+y,0),agg:1})})}
+ const noU=id==='BITGETS'&&BGNO.has(s)&&bgUtc(tf);
+ if(a.g&&(a.g[tf]==null||noU||(a.wsAgg&&a.wsAgg[tf]))){const base=noU?'1h':(a.wsAgg&&a.wsAgg[tf])||baseTF(a,tf);if(!base)return()=>{};let cur=null;return subK(k,base,b=>{const t=bucket(tf,b.time);if(!cur||cur.time!==t)cur={time:t,open:b.open,high:b.high,low:b.low,close:b.close,vb:{}};else{cur.high=Math.max(cur.high,b.high);cur.low=Math.min(cur.low,b.low);cur.close=b.close}cur.vb[b.time]=b.volume||0;cb({time:t,open:cur.open,high:cur.high,low:cur.low,close:cur.close,volume:Object.values(cur.vb).reduce((x,y)=>x+y,0),agg:1})})}
  let h=HUB[id];if(!h){h=HUB[id]={a,subs:new Map()};if(a.ws)hubConnect(h)}
  const key=s+'|'+tf;let set=h.subs.get(key);
  if(!set){set=new Set();h.subs.set(key,set);
@@ -3940,7 +3946,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797990999';
+const BUILD='1797993420';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
