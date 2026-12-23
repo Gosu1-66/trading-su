@@ -1,0 +1,19 @@
+name: 暫時：逐一測 K 線
+on:
+  push:
+    branches: ['claude/project-thread-xfe1fb']
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [BITGETP, BITGETS, BINANCEP, BINANCES, OKXP, OKXS, BYBITP, BYBITS, BINGXP, BINGXS, GATEP, GATES, HLP, HTXP, CDCP, CDCS, TWSES, TPEXS, 'KRAKENF,USTD,CMED,YAHOOD,NASDAQD,NYSED,AMEXD,CBOED']
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p /tmp/w && cd /tmp/w && npm init -y >/dev/null && npm i --silent playwright-core
+      - run: node .github/klt/t.js
+        env: { ID: '${{ matrix.id }}', NODE_PATH: /tmp/w/node_modules }
