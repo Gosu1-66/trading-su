@@ -1,0 +1,51 @@
+name: BingX 全部商品＋Yahoo 短週期
+# BingX 其餘商品的 K 線 → bingx-all 分支（scripts/bx_all.py）；Yahoo 延遲商品的 1／5／15 分等 K 線 → yk-data 分支（scripts/cme.py yk）。
+# 跟 us-ext.yml 一樣是一個 job 自己迴圈，結束前觸發下一輪；同一時間只會有一輪，改了程式會馬上換新的一輪。
+# 跟 live.yml 分開跑：BingX 照 IP 限制次數，放在一起會拖慢每分鐘更新的自選商品。
+on:
+  schedule:
+    - cron: '41 */2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/bx_all.py', 'scripts/cme.py', '.github/workflows/bx-all.yml']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: bx-all
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 迴圈更新
+        continue-on-error: true
+        timeout-minutes: 345
+        run: |
+          export REPO="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          END=$(( $(date +%s) + 330 * 60 ))
+          ( mkdir -p /tmp/yk && cd /tmp/yk
+            while [ "$(date +%s)" -lt "$END" ]; do
+              t0=$(date +%s)
+              if timeout 280 python "$GITHUB_WORKSPACE/scripts/cme.py" /tmp/yk/yk yk; then
+                rm -rf .git && git init -q -b yk-data && git config user.name trading-su-bot \
+                  && git config user.email trading-su-bot@users.noreply.github.com \
+                  && git add yk && git commit -q -m "Yahoo $(date -u +%H:%M)" && git push -qf "$REPO" yk-data || echo "推 yk-data 失敗"
+              fi
+              s=$(( t0 + 300 - $(date +%s) )); [ "$s" -gt 0 ] && sleep "$s"
+            done ) &
+          python scripts/bx_all.py /tmp/bxall 330
+          wait
+      - name: 接力下一輪
+        if: ${{ !cancelled() }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/bx-all.yml/dispatches" -f ref=main

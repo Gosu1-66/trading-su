@@ -1,5 +1,6 @@
 """CME 期貨（延遲報價，來源 Yahoo Finance）：每 5 分鐘抓一次，存到 cme-data 分支。
 
+第二個參數給 yk：改抓 fetch.py 的 YH 清單（指數、外匯、槓桿 ETF…），由 bx-all.yml 推到 yk-data 分支。
 輸出 sys.argv[1]/list.json 與 <代號>_<週期>.json（[秒, 開, 高, 低, 收, 量]）。
 """
 import json, os, sys, time, urllib.parse, urllib.request
@@ -20,6 +21,11 @@ FUT = [
     ('BTC', 'BTC=F', 'CME 比特幣期貨', 'crypto'), ('MBT', 'MBT=F', 'CME 微型比特幣期貨', 'crypto'), ('ETH', 'ETH=F', 'CME 以太幣期貨', 'crypto'),
 ]
 TFS = (('1m', '5d', '1m'), ('5m', '60d', '5m'), ('15m', '60d', '15m'), ('1h', '730d', '60m'), ('1d', '10y', '1d'))
+# 日 K 有時候 Yahoo 用 10 年只回 1 根（MCL、MBT），依序換短一點的範圍
+DAY = ('10y', '5y', '2y', '1y', '6mo')
+if len(sys.argv) > 2 and sys.argv[2] == 'yk':
+    from fetch import YH as FUT
+    TFS = (('1m', '2d', '1m'), ('5m', '5d', '5m'), ('15m', '1mo', '15m'), ('1h', '90d', '60m'), ('1d', '5y', '1d'))
 
 
 def get(u):
@@ -39,10 +45,18 @@ def main():
     for sid, ys, name, cat in FUT:
         meta = None
         for tf, rng, itv in TFS:
-            j = get(f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ys)}?range={rng}&interval={itv}&includePrePost=true')
-            try:
-                r = j['chart']['result'][0]
-            except Exception:
+            r = None
+            for g in (DAY[DAY.index(rng):] if tf == '1d' else (rng,)):
+                j = get(f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ys)}?range={g}&interval={itv}&includePrePost=true')
+                try:
+                    x = j['chart']['result'][0]
+                except Exception:
+                    continue
+                if r is None or len(x.get('timestamp') or []) > len(r.get('timestamp') or []):
+                    r = x
+                if len(r.get('timestamp') or []) >= 30:
+                    break
+            if r is None:
                 continue
             q = r['indicators']['quote'][0]
             bars = []

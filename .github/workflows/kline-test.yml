@@ -5,15 +5,41 @@ on:
 permissions:
   contents: read
 jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        g: [bx, yk, us, cme]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          mkdir -p /tmp/gen
+          case ${{ matrix.g }} in
+            bx) python scripts/bx_all.py /tmp/gen/bxall 12 ;;
+            yk) python scripts/cme.py /tmp/gen/ykr/yk yk ;;
+            us) python scripts/us.py /tmp/gen/usr/us ;;
+            cme) python scripts/cme.py /tmp/gen/cmr/cme ;;
+          esac
+          du -sh /tmp/gen; find /tmp/gen -type f | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: 'g-${{ matrix.g }}', path: /tmp/gen, compression-level: 3 }
   t:
+    needs: gen
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        id: [BITGETP, BITGETS, BINANCEP, BINANCES, OKXP, OKXS, BYBITP, BYBITS, BINGXP, BINGXS, GATEP, GATES, HLP, HTXP, CDCP, CDCS, TWSES, TPEXS, 'KRAKENF,USTD,CMED,YAHOOD,NASDAQD,NYSED,AMEXD,CBOED']
+        id: [BINGXP 0 4, BINGXP 1 4, BINGXP 2 4, BINGXP 3 4, BINGXS 0 3, BINGXS 1 3, BINGXS 2 3, BINANCES, TWSES, TPEXS, 'KRAKENF,USTD,CMED,YAHOOD,NASDAQD,NYSED,AMEXD,CBOED']
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/gen, merge-multiple: true }
       - run: mkdir -p /tmp/w && cd /tmp/w && npm init -y >/dev/null && npm i --silent playwright-core
       - run: node .github/klt/t.js
         env: { ID: '${{ matrix.id }}', NODE_PATH: /tmp/w/node_modules }

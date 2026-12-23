@@ -21,7 +21,8 @@ JPM V UNH HD PG JNJ MRK KO CVX WMT DIS CRM IBM CAT GS MCD AXP BA MMM NKE TRV VZ 
 BRK-B LLY XOM ORCL UBER COIN HOOD SMCI TSM BABA NIO RIVN SOFI RBLX SNOW PFE T BAC WFC C
 SPY QQQ VOO IVV DIA IWM VTI TLT GLD SLV USO SMH SOXX XLK XLF XLE ARKK TQQQ SQQQ QLD SOXL SOXS UVXY
 TSLL NVDL GGLL MSFU AMZU CONL MSTU
-RKLB SPCX SPCH CRCL RDDT DELL NOW GME NBIS CRWV OKLO IONQ IREN SNDK'''.split()
+RKLB SPCX SPCH CRCL RDDT DELL NOW GME NBIS CRWV OKLO IONQ IREN SNDK
+MA MCO SE OXY QSR DHR MLM GE WEN FERG DE CNI BRK-A CB DVA KR SPGI ICE BN CP TMO ABT BMY'''.split()
 SYMS = list(dict.fromkeys(SYMS))
 EXM = {'NMS': 'NASDAQ', 'NGM': 'NASDAQ', 'NCM': 'NASDAQ', 'NAS': 'NASDAQ', 'NYQ': 'NYSE', 'NYS': 'NYSE',
        'PCX': 'AMEX', 'ASE': 'AMEX', 'BTS': 'CBOE', 'BZX': 'CBOE'}
@@ -101,6 +102,10 @@ def full(s):
     dump(s, '1m', b1)
     for tf, rng, iv in (('5m', '1mo', '5m'), ('1h', '730d', '60m'), ('1d', '10y', '1d')):
         mm, b = chart(s, rng, iv)
+        for r2 in ('1y', '6mo', '3mo', '1mo') if tf == '1h' and not b else ():  # 上市不到 2 年的，Yahoo 不給 730d
+            mm, b = chart(s, r2, iv)
+            if b:
+                break
         if b:
             dump(s, tf, b)
             if tf == '1d':
