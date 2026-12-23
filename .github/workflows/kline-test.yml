@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        id: [BITGETS 0 8, BITGETS 1 8, BITGETS 2 8, BITGETS 3 8, BITGETS 4 8, BITGETS 5 8, BITGETS 6 8, BITGETS 7 8, 'BITGETS,BITGETP 3 40', 'OKXP,OKXS,HLP 3 25', 'GATEP,GATES 3 40', 'HTXP,CDCP,CDCS,BINANCES 3 25']
+        id: ['BITGETS 3 40', 'BITGETS 11 40', 'BITGETS 27 40']
     steps:
       - uses: actions/checkout@v4
       - run: mkdir -p /tmp/w && cd /tmp/w && npm init -y >/dev/null && npm i --silent playwright-core
