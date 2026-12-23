@@ -1182,7 +1182,7 @@ async function bxKl(m,s,tf,n){const q='?t='+Math.floor(Date.now()/6e4);
  /* 其餘商品（冷門美股、外匯、指數合約…）的歷史在 bingx-all 分支（scripts/bx_all.py，約 5 分鐘更新） */
  if(!mp.size){const[d2,t2]=await Promise.all([J(`${BXA}${m}/${s}_${tf}.json${q}`).catch(()=>[]),J(`${BXA}${m}/${s}_t.json${q}`).catch(()=>null)]);for(const x of d2)mp.set(x[0],x);for(const x of(t2&&t2[tf])||[])mp.set(x[0],x)}
  /* 還是沒有：加密幣改用 Bitget／Binance 同一交易對的真實 K 線當歷史，即時跳動仍是 BingX；美股／外匯等 NC 合約沒有別的來源 */
- if(!mp.size){if(!/^NC/.test(s)){const p=s.replace('-','');for(const[id,f]of[[m==='P'?'BITGETP':'BITGETS',x=>x],[m==='P'?'BINANCEP':'BINANCES',x=>x]]){try{const b=await ADP[id].kl(f(p),tf,n);if(b&&b.length)return b.sort((x,y)=>x.time-y.time).slice(-n)}catch(e){}}}throw new Error('no data')}
+ if(!mp.size){if(!/^NC/.test(s)){const p=s.replace('-','');for(const[id,f]of[[m==='P'?'BITGETP':'BITGETS',x=>x],[m==='P'?'BINANCEP':'BINANCES',x=>x]]){try{const b=await ADP[id].kl(f(p),tf,n);/* 那一家已經下架（最後一根是很久以前）就不能拿來接 */if(b&&b.length&&Math.max(...b.map(x=>x.time))-TZ>Date.now()/1e3-Math.max(3*86400,2*tfSec(tf)))return b.sort((x,y)=>x.time-y.time).slice(-n)}catch(e){}}}throw new Error('no data')}
  return[...mp.values()].sort((x,y)=>x[0]-y[0]).slice(-n).map(x=>bar([x[0]*1000,x[1],x[2],x[3],x[4],x[5]]))}
 const G_BNS={'1s':'1s',...G_BN};
 const bnWs=(u,G=G_BN)=>({url:u,sub:(s,tf)=>({method:'SUBSCRIBE',params:[s.toLowerCase()+'@kline_'+G[tf]],id:sid++}),unsub:(s,tf)=>({method:'UNSUBSCRIBE',params:[s.toLowerCase()+'@kline_'+G[tf]],id:sid++}),
@@ -1315,7 +1315,9 @@ const G_TW={'1m':'1','5m':'5','1h':'60','1d':'D','1w':'W','1M':'M'},TWH='https:/
 const TWHC={};function twHist(s,sub){const k=sub+s,d=Math.floor(Date.now()/36e5);const c=TWHC[k];if(c&&c.d===d)return c.p;const p=J(`${TWH}${sub}${s}.json?d=${d}`).then(a=>a.map(x=>bar([x[0]*1000,x[1],x[2],x[3],x[4],x[5]]))).catch(()=>[]);TWHC[k]={d,p};return p}
 async function twKl(s,tf,n){if(tf==='1h'){const td=aggr(await twKl0(s,'5m',300),'1h');if(n<=5)return td.slice(-n);const h=await twHist(s,'');const t0=td.length?td[0].time:Infinity;return h.filter(b=>b.time<t0).concat(td).slice(-n)}
  const td=await twKl0(s,tf,n);if((tf!=='1m'&&tf!=='5m')||n<=5)return td;const h=await twHist(s,tf==='1m'?'m1/':'m5/');if(!h.length)return td;const t0=td.length?td[0].time:Infinity;return h.filter(b=>b.time<t0).concat(td).slice(-n)}
-async function twKl0(s,tf,n){
+/* 鉅亨網偶爾會回空的（太多人同時抓），等一下再抓一次 */
+async function twKl0(s,tf,n){const d=await twKl1(s,tf,n);if(d.length)return d;await new Promise(r=>setTimeout(r,800));return twKl1(s,tf,n)}
+async function twKl1(s,tf,n){
 const now=Math.floor(Date.now()/1000),sec=tf==='1M'?2678400:tf==='1w'?604800:86400,to=now-Math.min(n,5000)*sec*1.5;
  const j=await J(`${CNY}charting/history?resolution=${G_TW[tf]}&symbol=${cnSym(s)}&from=${now}&to=${Math.floor(to)}`);const d=j.data||{};if(!d.t)return[];
  const vm=TWI[s]?1:1000,out=[];for(let i=d.t.length-1;i>=0;i--)out.push(bar([d.t[i]*1000,d.o[i],d.h[i],d.l[i],d.c[i],(d.v?.[i]||0)*vm]));return out.slice(-n)}
@@ -3938,7 +3940,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797989863';
+const BUILD='1797990999';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}

@@ -55,6 +55,7 @@ scripts/tw_hist.py 台股 60 分 K 歷史 → tw-data 分支（live.sh 每天一
 8. **實際在瀏覽器點過**再回報。手機版用 390×780 的 iframe 或瀏覽器手機模式測。
 
 ### 很容易踩的坑
+- **商品代號一定要完整**（`交易所|類型|代號`）。只有股票代號（`NVDA`）時先用 `await symFix('NVDA')` 換成有 K 線的商品再開；直接存會變成「USD · / U.S. Dollar」空白圖。`setSym`、`load` 都有擋。
 - **`#hp`（手機首頁容器）在電腦版是 `display:none`**。放在它裡面的視窗電腦上永遠打不開。已把 `mSym`（商品搜尋）、`mKey`（快捷鍵）、`mScr`（選股器）、`hps` 搬到 body。新做的視窗**不要放進 #hp**。
 - **class／id 撞名**：全站很多短名字（`.cd`、`.r`、`#shC`…）已經被用掉。新元件請加前綴（例如首頁用 `h-`、`#suHome`）。
 - **`prompt()` 在 App 內瀏覽器（Claude 桌面版等）不能用** → 一律用 `await askP(標題, 預設值)`（網頁內輸入框，已做好），呼叫它的函式要改成 `async`。
@@ -90,6 +91,7 @@ scripts/tw_hist.py 台股 60 分 K 歷史 → tw-data 分支（live.sh 每天一
 | 來源 | 用途 |
 |---|---|
 | **BingX**（使用者首選） | 加密幣、美股永續（`NCSK...2USD-USDT`）、指數（`NCSI...`）、商品（`NCCO...`）、外匯（`NCFX...`）。即時走 WebSocket；歷史 K 線來自 `bingx-data` 分支（GitHub Actions 每 5 分鐘抓）。**新加 BingX 商品要把代號加進 `scripts/bingx.py` 的 `MY_PX` / `MY_P` / `MY_S`**，不然沒有歷史 K 線。 |
+| BingX 其餘商品 | `bingx.py` 沒抓的（冷門美股、外匯、指數合約，和 Bitget／Binance 沒有同名交易對的幣，約 680 檔）由 `scripts/bx_all.py`（`bx-all.yml` 自己迴圈）→ `bingx-all` 分支，約 5 分鐘更新；同名交易對的幣直接用 Bitget／Binance 的歷史。 |
 | Bitget | 首頁報價（`/api/v2/mix/market/tickers`）、資金費率、熱門清單 |
 | Binance / OKX / Bybit / Gate / Hyperliquid / Kraken | 各自商品的 K 線與即時 |
 | CoinGecko `/api/v3/global` | 加密貨幣總市值、BTC/ETH 市佔 |
@@ -97,7 +99,7 @@ scripts/tw_hist.py 台股 60 分 K 歷史 → tw-data 分支（live.sh 每天一
 | **上市／上櫃**（`TWSE|S|代號`、`TPEX|S|代號`，指數 `TAIEX`、`TWOI`） | 鉅亨網 `ws.api.cnyes.com`（瀏覽器可直接連、即時）：報價、1/5 分（只有當天）、日週月 K。清單名稱來自 `data/tw.json`。60 分歷史（約 3 個月）由 `scripts/tw_hist.py`（Yahoo）在 live 迴圈收盤後每天跑一次 → `tw-data` 分支，網頁把它和當天即時拼起來。成交量統一成「股」（鉅亨網是張 ×1000）。 |
 | **美債**（`UST|D|US10Y` 等 6 檔） | 美國財政部每日殖利率（`fetch.py` 的 `treasury()` → `data/ust/`），**收盤後資料**，跟 OX 一樣標示。日 K 開盤用前一天收盤。 |
 | Pionex 派網 | **還沒做**：REST 和 WebSocket 都擋瀏覽器（CORS），Actions 一次只能打約 13 次/秒，780 個商品的 K 線沒辦法即時。要像 OX 一樣即時需要一個中繼站（OX 用 Supabase 函式）。按鈕先不放。 |
-| Yahoo（data/yk） | **延遲**，只剩台股等 BingX 沒有的商品在用 |
+| Yahoo（`yk-data` 分支，每 5 分鐘，含 1／5／15 分；抓不到才用 data/yk） | **延遲**，只剩台股等 BingX 沒有的商品在用 |
 
 BingX 代號顯示：`meta()` 已把 `NCSKNVDA2USD-USDT` 顯示成 `NVDAUSD.P`、`NCSINASDAQ1002USD` → `NAS100`、`NCCOGOLD2USD` → `XAUUSD` 等。
 

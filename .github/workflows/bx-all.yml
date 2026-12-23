@@ -44,7 +44,10 @@ jobs:
               fi
               s=$(( t0 + 300 - $(date +%s) )); [ "$s" -gt 0 ] && sleep "$s"
             done ) &
-          python scripts/bx_all.py /tmp/bxall 330
+          # 中途出錯就等 5 分鐘重來，不要整輪停掉
+          while m=$(( (END - $(date +%s)) / 60 )); [ "$m" -gt 3 ]; do
+            python scripts/bx_all.py /tmp/bxall "$m" || sleep 300
+          done
           wait
       - name: 接力下一輪
         if: ${{ !cancelled() }}
