@@ -1,8 +1,10 @@
 """CME 期貨（延遲報價，來源 Yahoo Finance）：每 5 分鐘抓一次，存到 cme-data 分支。
 
+第二個參數給 yk：改抓 fetch.py 的 YH 清單（指數、外匯、槓桿 ETF…），由 bx-all.yml 推到 yk-data 分支。
 輸出 sys.argv[1]/list.json 與 <代號>_<週期>.json（[秒, 開, 高, 低, 收, 量]）。
 """
-import json, os, sys, time, urllib.parse, urllib.request
+import datetime, json, os, sys, time, urllib.parse, urllib.request
+from zoneinfo import ZoneInfo
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'cme'
 UA = {'User-Agent': 'Mozilla/5.0'}
@@ -20,6 +22,10 @@ FUT = [
     ('BTC', 'BTC=F', 'CME 比特幣期貨', 'crypto'), ('MBT', 'MBT=F', 'CME 微型比特幣期貨', 'crypto'), ('ETH', 'ETH=F', 'CME 以太幣期貨', 'crypto'),
 ]
 TFS = (('1m', '5d', '1m'), ('5m', '60d', '5m'), ('15m', '60d', '15m'), ('1h', '730d', '60m'), ('1d', '10y', '1d'))
+NY = ZoneInfo('America/New_York')
+if len(sys.argv) > 2 and sys.argv[2] == 'yk':
+    from fetch import YH as FUT
+    TFS = (('1m', '2d', '1m'), ('5m', '5d', '5m'), ('15m', '1mo', '15m'), ('1h', '90d', '60m'), ('1d', '5y', '1d'))
 
 
 def get(u):
@@ -33,11 +39,25 @@ def get(u):
     return None
 
 
+def daily(h1):
+    """60 分 K 合成日 K：期貨的一天從紐約前一天 18:00 開始，時間標在當天 0 點（跟 Yahoo 其他期貨一樣）"""
+    out = []
+    for t, o, h, l, c, v in h1:
+        d = (datetime.datetime.fromtimestamp(t, NY) + datetime.timedelta(hours=6)).date()
+        k = int(datetime.datetime(d.year, d.month, d.day, tzinfo=NY).timestamp())
+        if out and out[-1][0] == k:
+            x = out[-1]
+            x[2], x[3], x[4], x[5] = max(x[2], h), min(x[3], l), c, x[5] + v
+        else:
+            out.append([k, o, h, l, c, v])
+    return out
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     rows = []
     for sid, ys, name, cat in FUT:
-        meta = None
+        meta, h1 = None, []
         for tf, rng, itv in TFS:
             j = get(f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ys)}?range={rng}&interval={itv}&includePrePost=true')
             try:
@@ -51,6 +71,10 @@ def main():
                 if None in (o, h, l, c):
                     continue
                 bars.append([ts, round(o, 6), round(h, 6), round(l, 6), round(c, 6), v or 0])
+            if tf == '1h':
+                h1 = bars
+            if tf == '1d' and len(bars) < 30 and len(h1) > 200:
+                bars = daily(h1)  # Yahoo 的 MCL、MBT 日 K 只回 1 根
             json.dump(bars, open(os.path.join(OUT, f'{sid}_{tf}.json'), 'w'), separators=(',', ':'))
             if tf == '1d':
                 meta = (r['meta'], bars)
