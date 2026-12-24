@@ -95,6 +95,7 @@ html.pc #ct{inset:5vh auto auto 50%;width:min(1280px,94vw);max-height:90vh;grid-
 #lm{color:#ffb7bd!important;min-height:0}#lm:empty{display:none}#res .rt{background:#392f20}
 
 /* ---------- 電腦版開頭：黑金「金線」。地面在 --fl 的高度，畫布裡的 heroPC() 也用同一個比例（62%） ---------- */
+#hs{display:none}html.pc #hs{display:block}
 html.pc{--hm:clamp(28px,4vw,104px);--th:clamp(58px,6svh,80px);--fl:62svh;--pt:max(17svh,142px)}
 html.pc .bar{height:74px;padding:0 var(--hm)}html.pc .bar>a svg{width:44px;height:44px}html.pc .bar .pn{gap:clamp(16px,2vw,48px)}html.pc .pn a:not(.op){font-size:clamp(16px,.82vw,20px);color:#f1eee2}
 html.pc .pn .fs{width:clamp(150px,15vw,340px);height:46px;font-size:clamp(15px,.8vw,17px);border-radius:0;background:none;box-shadow:inset 0 -1px 0 #78623c}html.pc .pn kbd{background:none}html.pc .pn .op{font-size:17px;padding:12px 22px}
@@ -112,11 +113,11 @@ html.pc #res .no{grid-column:1/-1;opacity:1!important;font-size:22px;color:#fff;
 .tk a{display:flex;flex-direction:column;justify-content:center;white-space:nowrap}.tk a:hover b{color:#f2d27a}.tk b{font-size:clamp(15px,.78vw,19px)}.tk span{display:flex;gap:9px;margin-top:2px;font:400 clamp(13px,.68vw,16px) Mono,monospace}.tk i{font-style:normal;stroke:none}
 @media(max-width:1340px){.tk{grid-template-columns:repeat(6,minmax(0,1fr))}.tk a:nth-child(n+7){display:none}}
 @media(max-width:1000px){.tk{grid-template-columns:repeat(4,minmax(0,1fr))}.tk a:nth-child(n+5){display:none}html.pc #tip{top:-14px!important}html.pc #res canvas{top:48px;height:calc(100% - 92px)}html.pc #A .s0>p{white-space:normal;width:32vw;font-size:14px}html.pc .pn a:not(.op){font-size:15px}}
-#A .s0 h1{background:linear-gradient(105deg,#fff6dc 0%,#f3d083 26%,#a8741f 44%,#fff3cc 52%,#e2b04a 64%,#8f5f16 82%,#f6dc9a 100%) 100% 0/240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+#A .s0 h1{background:linear-gradient(105deg,#fff6dc 0%,#f3d083 26%,#a8741f 44%,#fff3cc 52%,#e2b04a 64%,#8f5f16 82%,#f6dc9a 100%) 62% 0/240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .go:not(.b):not(.gg),.pn .op{background:linear-gradient(100deg,#f7dc9a,#d9a441 55%,#b57d22);color:#0b0703}html.pc .go:not(.b):not(.gg):hover,html.pc .op:hover{background:linear-gradient(100deg,#ffeab8,#eab955 55%,#c98f2c)}.sheet .go{color:#0b0703}
 #res button.on,.chips button.on,#ct #sm button.on{color:#120b02!important}html.pc #res button.on{color:inherit!important}.find b{color:#120b02}
 </style></head><body>
-<canvas id="gl"></canvas><canvas id="cv"></canvas>
+<canvas id="gl"></canvas><canvas id="hs"></canvas><canvas id="cv"></canvas>
 <main id="A" class="on">
 <div class="bar"><a href="#top" data-j="top" aria-label="回到最上面" style="padding:4px 0"><svg viewBox="0 0 64 64" width="32" height="32"><rect x="1" y="1" width="62" height="62" rx="14" fill="#0b0f0e" stroke="#2b3531" stroke-width="2"/><text x="32" y="35" text-anchor="middle" font-family="Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-weight="700" font-size="24" fill="#ffffff">SU</text><polyline points="12.00,57.50 30.00,42.39 36.50,51.89 51.29,39.49" fill="none" stroke="#22c55e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M54.50,36.79 L52.11,43.89 L47.09,37.92 Z" fill="#22c55e" stroke="#22c55e" stroke-width="1.2" stroke-linejoin="round"/></svg></a><div class="pn po"><a href="#s1" data-j="s1">圖表</a><a href="#s2" data-j="s2">型態</a><a href="#s3" data-j="s3">16 張圖</a><a href="#s4" data-j="s4">重播</a><a href="#s6" data-j="s6">登入同步</a><button class="fs" data-o="se"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>搜尋商品<kbd>/</kbd></button><a class="op" href="./?open=1">打開圖表</a></div><nav><button class="ib" data-o="se" aria-label="搜尋商品"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button class="ib" data-o="mn" aria-label="選單"><svg viewBox="0 0 24 24"><path d="M4 8.5h16M4 15.5h16"/></svg></button></nav><i id="pg"></i></div>
 <section class="s0"><div class="pad" id="pad" aria-label="在這裡畫一筆"><span class="lab" id="tip" style="left:22px;top:0;color:#a69777">用手指在這裡畫，放開還能接著畫</span></div><button id="rd">重畫</button>
@@ -153,7 +154,10 @@ const CH=[['加密貨幣','BTC-USDT'],['美股','NCSKNVDA2USD-USDT'],['黃金','
 const LV={}; // 即時價：商品 → {p 最新價, o 24 小時前}
 const main=D=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const cg=$('#gl'),cv=$('#cv'),gl=cg.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'}),x=cv.getContext('2d');let W,H,DPR,GD,Y=0,now=0;const SHOT=/shot/.test(location.hash),CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cg=$('#gl'),cv=$('#cv'),gl=cg.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'}),hs=$('#hs'),hx=hs.getContext('2d');let x=cv.getContext('2d'),used=1;
+// 最上層畫布這一格有沒有畫東西：沒有就不用清，瀏覽器也不用重新合成整張
+for(const m of['fillRect','fill','stroke','fillText','drawImage']){const f=x[m];x[m]=function(){used=1;return f.apply(x,arguments)}}
+let W,H,DPR,GD,Y=0,now=0;const SHOT=/shot/.test(location.hash),CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const dec=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 D.S.forEach(s=>s.q=Float32Array.from(dec(s[2]),v=>s[4]+(s[5]-s[4])*v/255));D.W.forEach(s=>s.q=dec(s[2]));
 const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)};
@@ -215,25 +219,48 @@ $('#rd').onclick=()=>{st=[];hits=[];fit1=null;mine=false;$('#res').innerHTML='';
 const rc=id=>{const r=$(id).getBoundingClientRect();return{x:r.left,y:r.top+scrollY,w:r.width,h:r.height}};
 let PC=false;const HTML=document.documentElement;
 /* ---------- 電腦版開頭：你畫的線往整個畫面盪開成金線，配到的商品用真的 4 小時 K 線疊在上面 ---------- */
-const UPC='#fff4d8',DNC='#b9791f',mk=()=>{const c=document.createElement('canvas');return[c,c.getContext('2d')]},[lc,lg]=mk(),[bc,bg]=mk(),p2=v=>String(v).padStart(2,'0');let lk='',bT=0,shX=-1;
+const UPC='#fff4d8',DNC='#b9791f',mk=()=>{const c=document.createElement('canvas');return[c,c.getContext('2d')]},[lc,lg]=mk(),[bc,bg]=mk(),p2=v=>String(v).padStart(2,'0');let lk='',bT=0;
 const nice=v=>{const e=10**Math.floor(Math.log10(v)),f=v/e;return(f<1.5?1:f<3?2:f<7?5:10)*e};
 // K 棒：漲米白、跌金；al(x) 決定每一根多亮
 const bar=(g,b,X,y,bw,al=()=>1)=>{b.forEach((q,i)=>{const c=X(i),a=al(c);if(a<=0)return;const w=Math.max(1.2,bw*.5),t=y(Math.max(q[1],q[4])),e=y(Math.min(q[1],q[4])),l=Math.max(1,bw*.09);g.globalAlpha=a;g.fillStyle=q[4]>=q[1]?UPC:DNC;g.fillRect(c-l/2,y(q[2]),l,Math.max(0,y(q[3])-y(q[2])));g.fillRect(c-w/2,t,w,Math.max(1.5,e-t))});g.globalAlpha=1};
 // 手畫的線佔的範圍 → 價格和時間的座標
 function geo(h){const[X0,X1]=xr(st),ys=st.map(p=>p[1]);let a=Math.min(...ys),b=Math.max(...ys);if(b-a<60){const m=(a+b)/2;a=m-30;b=m+30}const all=bars(h.s),cs=all.slice(-h.w).map(q=>q[4]),lo=Math.min(...cs),hi=Math.max(...cs),k=(hi-lo)||hi*.001||1,bw=(X1-X0)/(h.w-1);return{X0,X1,a,b,all,bw,y:v=>b+(a-b)*(v-lo)/k,iv:Q=>lo+(Q-b)/(a-b)*k,X:i=>X1-(all.length-1-i)*bw}}
-function flow(S,ok,fl){const N=30,pd=RC.pad,yc=pd.y+pd.h*.5,t=CALM?0:now,dx=Math.max(14,W/120),n=Math.ceil(W/dx)+1,f=[],[a,b]=ok?xr(st):[0,1];let j=1;
- // 每個左右位置的高度：線的範圍內照線走，兩邊慢慢回到中間
- const P=ok?st.slice().sort((u,v)=>u[0]-v[0]):null;for(let i=0;i<n;i++){const X=i*dx;if(!P)f.push(yc);else if(X<=a)f.push(mix(yc,P[0][1],Math.exp(-(a-X)/(W*.16))));else if(X>=b)f.push(mix(yc,P.at(-1)[1],Math.exp(-(X-b)/(W*.16))));else{while(j<P.length-1&&P[j][0]<X)j++;const u=P[j-1],v=P[j];f.push(mix(u[1],v[1],cl((X-u[0])/((v[0]-u[0])||1))))}}
+/* 背景 30 條金線、線上的流星、地面那道光都在顯示卡上算，網頁每一格只送幾個數字過去 */
+const FS=`#version 300 es
+precision highp float;`,prog=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,FS+v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS+f));gl.linkProgram(p);return[p,new Proxy({},{get:(o,k)=>k in o?o[k]:o[k]=gl.getUniformLocation(p,k)})]},M=120;
+const[PF,UF]=prog(`uniform sampler2D F;uniform vec2 R;uniform float O,S,T,B,C;out float d,s;out float py;flat out float k,q;
+float at(int i){return texelFetch(F,ivec2(clamp(i,0,${M}),0),0).r;}
+float hy(float u){float i=floor(u),t=u-i;int n=int(i);float a=at(n-1),b=at(n),c=at(n+1),e=at(n+2);return b+.5*t*(c-a+t*(2.*a-5.*b+4.*c-e+t*(3.*(b-c)+e-a)));}
+float Y(float X){float o=abs(k),m=B<0.?0.:exp(-o/13.)*smoothstep(o*45.,o*45.+900.,B);return mix(C,hy(X/R.x*${M}.),m)+k*30.*S+sin(X*.0031/S+T*.55+k*.42)*(5.+o*1.1)*S;}
+void main(){q=float(gl_InstanceID);k=q-15.;float X=float(gl_VertexID>>1)/480.*R.x,w=S*1.1+1.5;d=(gl_VertexID&1)==1?w:-w;vec2 n=normalize(vec2(Y(X-2.)-Y(X+2.),4.)),P=vec2(X,Y(X))+n*d;s=P.x;py=P.y;gl_Position=vec4(P.x/R.x*2.-1.,1.-(P.y-O)/R.y*2.,0.,1.);}`,
+`in float d,s;in float py;flat in float k,q;uniform vec2 R;uniform float S,T,L,G,D;out vec4 o;
+float ln(float w){return clamp((w*.5-abs(d))*D+.5,0.,1.)*min(1.,w*D);}
+void main(){if(py<74.||py>L)discard;float al=.30*exp(-abs(k)/15.);vec3 v=vec3(1.,.745,.15)*al*ln(S);
+for(int i=0;i<2;i++){float c=float(i),sp=.075+mod(q*37.+c*53.,17.)/17.*.09,len=(.10+mod(q*13.+c*7.,9.)/9.*.12)*R.x,hd=(fract(T*sp+mod(q*61.+c*97.,100.)/100.)*1.35-.1)*R.x,b=hd-s,a=1.-b/len;
+if(a>0.&&a<1.)v+=mix(vec3(.84,.59,.20),vec3(1.,.95,.80),a)*a*(.25+al*2.)*ln((1.+a)*S)*smoothstep(0.,3.*S,b)*G;}
+o=vec4(v,1.);}`);
+const[PE,UE]=prog(`uniform vec2 R;uniform float O,L,B;out vec2 P;void main(){P=vec2(gl_VertexID&1,(gl_VertexID>>1)*2-1)*vec2(R.x,B)+vec2(0.,L);gl_Position=vec4(P.x/R.x*2.-1.,1.-(P.y-O)/R.y*2.,0.,1.);}`,
+`in vec2 P;uniform vec2 R;uniform float L,S,T,X,G,D;out vec4 o;
+float ln(float w){return clamp((w*.5-abs(P.y-L))*D+.5,0.,1.);}
+void main(){vec3 c=vec3(.024,.018,.012);float u=abs(P.x-X)/(R.x*.42);vec4 g=u<.5?mix(vec4(.863,.588,.063,.55),vec4(.549,.361,.039,.16),u*2.):vec4(.4,.27,.03,.16*max(0.,2.-u*2.));c=mix(c,g.rgb,g.a);
+float e=P.x<X?P.x/X:(R.x-P.x)/(R.x-X);c=mix(c,mix(vec3(1.,.78,.35),vec3(1.,.894,.667),e),.95*clamp(e,0.,1.)*ln(1.5));
+for(int i=0;i<7;i++){float f=float(i),z=fract(T*.11*(1.+mod(f,3.)*.35)+f/7.),x=R.x*(mod(f,2.)>.5?z:1.-z),a=max(0.,1.-abs(P.x-x)/(R.x*.09));c=mix(c,mix(vec3(1.,.80,.47),vec3(1.,.953,.824),a),a*.95*sin(z*3.1416)*ln(3.*S)*G);}
+o=vec4(c,1.);}`);
+const v0=gl.createVertexArray(),FT=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,FT);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);let fk='';
+// 每個左右位置的高度：線的範圍內照線走，兩邊慢慢回到中間。線沒變就不重算
+function shape(yc){const[a,b]=xr(st),n=M+1,f=new Float32Array(n),P=st.slice().sort((u,v)=>u[0]-v[0]);let j=1;for(let i=0;i<n;i++){const X=i*W/M;if(X<=a)f[i]=mix(yc,P[0][1],Math.exp(-(a-X)/(W*.16)));else if(X>=b)f[i]=mix(yc,P.at(-1)[1],Math.exp(-(X-b)/(W*.16)));else{while(j<P.length-1&&P[j][0]<X)j++;const u=P[j-1],v=P[j];f[i]=mix(u[1],v[1],cl((X-u[0])/((v[0]-u[0])||1)))}}
  for(let z=0;z<3;z++){const g=f.slice();for(let i=0;i<n;i++){let s=0,c=0;for(let u=-3;u<=3;u++)if(g[i+u]!==undefined){s+=g[i+u];c++}f[i]=s/c}}
- x.save();x.beginPath();x.rect(0,74,W,fl-74);x.clip();x.globalCompositeOperation='lighter';x.lineJoin='round';
- for(let q=0;q<N;q++){const k=q-15,o=Math.abs(k),am=ok?Math.exp(-o/13)*ss(o*45,o*45+900,now-bT):0,al=.30*Math.exp(-o/15),Y=i=>mix(yc,f[i],am)+k*30*S+Math.sin(i*dx*.0031/S+t*.00055+k*.42)*(5+o*1.1)*S;
-  x.strokeStyle=`rgba(255,190,38,${al})`;x.lineWidth=S;x.beginPath();for(let i=0;i<n;i++)i?x.lineTo(i*dx,Y(i)):x.moveTo(0,Y(0));x.stroke();
-  // 每條線上兩道光，速度和長度都不一樣
-  if(!CALM)for(let c=0;c<2;c++){const sp=.075+((q*37+c*53)%17)/17*.09,len=Math.round(n*(.10+((q*13+c*7)%9)/9*.12)),hd=(((t*.001*sp+((q*61+c*97)%100)/100)%1)*1.35-.1)*n,at=i=>{i=cl(i,0,n-1.001);const u=i|0;return[i*dx,mix(Y(u),Y(u+1),i-u)]};for(let s=0;s<8;s++){const i0=hd-len*(1-s/8),i1=hd-len*(1-(s+1)/8);if(i1<0||i0>n-1)continue;x.strokeStyle=`rgba(${215+s*5},${150+s*12},${50+s*19},${(s+1)/8*(.25+al*2)})`;x.lineWidth=(1+s*.13)*S;x.beginPath();x.moveTo(...at(i0));for(let e=Math.ceil(i0+.01);e<i1;e++)x.lineTo(...at(e));x.lineTo(...at(i1));x.stroke()}}}
- x.restore()}
-function heroPC(h){const S=Math.max(1,W/1900),fl=H*.62,D=DPR,pd=RC.pad,R0=W-RC.hm,T=ss(0,900,now-hitT),ok=!!h&&st.length>1,q=(w,s)=>`${w} ${Math.round(s*S)}px Sans`,yT=pd.y-22*S,t=CALM?0:now;
- if(!CALM){const s=Math.round(1000-(now*.12)%2400)/10;if(s!==shX){shX=s;$('.s0 h1').style.backgroundPosition=s+'% 0'}}
- flow(S,ok,fl);const o=ok?geo(h):null,cx=o?(o.X0+o.X1)/2:pd.x+pd.w/2;
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.R32F,n,1,0,gl.RED,gl.FLOAT,f)}
+function flow(S,ok,fl,cx,sk){const pd=RC.pad,yc=pd.y+pd.h*.5,t=CALM?0:now/1000,D=cg.width/W;if(ok&&sk!==fk){fk=sk;shape(yc)}
+ gl.bindVertexArray(v0);gl.useProgram(PF);for(const[k,v]of[['O',Y],['S',S],['T',t],['B',ok?now-bT:-1],['C',yc],['L',fl],['G',CALM?0:1],['D',D]])gl.uniform1f(UF[k],v);gl.uniform2f(UF.R,W,H);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,962,30);
+ gl.disable(gl.BLEND);gl.useProgram(PE);for(const[k,v]of[['O',Y],['S',S],['T',t],['L',fl],['B',bandH(S)],['X',cx],['G',CALM?0:1],['D',D]])gl.uniform1f(UE[k],v);gl.uniform2f(UE.R,W,H);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+ gl.enable(gl.BLEND);gl.bindVertexArray(null);gl.useProgram(PG)}
+const bandH=S=>Math.ceil(2*S);let hk='';
+function heroPC(h){const S=Math.max(1,W/1900),fl=Math.round(H*.62),D=DPR,pd=RC.pad,R0=W-RC.hm,T=ss(0,900,now-hitT),ok=!!h&&st.length>1,q=(w,s)=>`${w} ${Math.round(s*S)}px Sans`,yT=pd.y-22*S,sk=ok?[st.length,st[0],st[st.length>>1],st.at(-1),W,H].join():'',[a0,a1]=ok?xr(st):[pd.x,pd.x+pd.w],cx=(a0+a1)/2;
+ flow(S,ok,fl,cx,sk);hs.style.transform=`translateY(${-Y}px)`;
+ // K 線、價格、地面的光畫在自己的一層，內容有變才重畫
+ const z=ok?bars(h.s).at(-1):0,nk=[W,H,D,pd.y,ok?[h.s,h.w,T,sk,z,LV[h.s]?.o].join():!drawing&&st.length<2].join();if(nk===hk)return;hk=nk;const x0=x;x=hx;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);still(h,S,fl,D,pd,R0,T,ok,q,yT,cx);x=x0}
+function still(h,S,fl,D,pd,R0,T,ok,q,yT,cx){const o=ok?geo(h):null;
  if(o){const{all,X,y,bw,X0,X1}=o,key=[h.s,h.w,X0,X1,o.a,o.b,W,H,T,...all.at(-1)].join();
   if(key!==lk){lk=key;for(const[c,k]of[[lc,D],[bc,.25]]){const w=Math.round(W*k),e=Math.round(H*k);if(c.width!==w||c.height!==e){c.width=w;c.height=e}}lg.setTransform(D,0,0,D,0,0);lg.clearRect(0,0,W,H);
    bar(lg,all,X,y,bw,c=>c<pd.x-bw*4?0:c<X0-bw?cl((c-pd.x+bw*4)/(X0-pd.x+bw*4))*.5:cl((X0+(X1-X0)*T*1.15-c)/60));bg.clearRect(0,0,bc.width,bc.height);bg.filter=`blur(${3.5*S}px)`;bg.drawImage(lc,0,0,bc.width,bc.height);bg.filter='none'}
@@ -244,8 +271,7 @@ function heroPC(h){const S=Math.max(1,W/1900),fl=H*.62,D=DPR,pd=RC.pad,R0=W-RC.h
   // 倒影
   x.save();x.beginPath();x.rect(0,fl,W,H*.12);x.clip();x.translate(0,fl*2);x.scale(1,-1);x.globalAlpha=.2;x.drawImage(lc,0,0,W,H);x.globalAlpha=.4;x.drawImage(bc,0,0,W,H);x.lineJoin=x.lineCap='round';x.strokeStyle='#e0a030';for(const[w,a]of[[16,.10],[7,.2],[3,.4]]){x.globalAlpha=a;x.lineWidth=w*S;x.beginPath();st.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke()}x.restore()}
  const fd=x.createLinearGradient(0,fl,0,fl+H*.115);fd.addColorStop(0,'rgba(6,5,3,0)');fd.addColorStop(1,'rgba(6,5,3,1)');x.fillStyle=fd;x.fillRect(0,fl,W,H-fl);
- const ed=x.createLinearGradient(0,0,W,0);ed.addColorStop(0,'rgba(255,200,90,0)');ed.addColorStop(cl(cx/W),'rgba(255,228,170,.95)');ed.addColorStop(1,'rgba(255,200,90,0)');x.fillStyle=ed;x.fillRect(0,fl-.75,W,1.5);
- if(!CALM)for(let i=0;i<7;i++){const u=(t*.00011*(1+i%3*.35)+i/7)%1,X=W*(i%2?u:1-u),w=W*.09,g=x.createLinearGradient(X-w,0,X+w,0);g.addColorStop(0,'rgba(255,205,120,0)');g.addColorStop(.5,`rgba(255,243,210,${.95*Math.sin(u*3.1416)})`);g.addColorStop(1,'rgba(255,205,120,0)');x.fillStyle=g;x.fillRect(X-w,fl-1.5*S,w*2,3*S)}
+ x.clearRect(0,fl-bandH(S),W,bandH(S)*2);
  if(!o){if(!drawing&&st.length<2)txt('按住滑鼠，在這裡畫一筆',pd.x,yT,q(900,26),'#f6e3b4',1);return}
  const n=nmz(h.s),c=o.all.at(-1)[4],d=chg(h.s,c,o.all);let k=pd.x;const put=(s,f,c,g)=>{x.font=f;x.fillStyle=c;x.fillText(s,k,yT);k+=x.measureText(s).width+g*S};put(n[0],q(900,30),'#fff',12);if(n[1]&&W>1250)put(n[1],q(400,16),'#c9ae7c',14);put('4 小時',q(700,16),'#fff',22);put(pf(c),q(300,28),'#fff',10);put((d>0?'+':'')+d.toFixed(2)+'%',q(700,17),d<0?'#ff5a67':'#2fd0a2',8);
  const s=nice((o.iv(pd.y)-o.iv(fl))/5),fm1=`400 ${Math.round(14*S)}px Mono`;for(let i=0,v=Math.ceil(o.iv(fl-14*S)/s)*s;i<20&&o.y(v)>pd.y-6;i++,v+=s)if(Math.abs(o.y(v)-o.y(c))>20*S)txt(pf(v),R0,o.y(v)+5,fm1,'#b99c66',1,'right');txt(pf(c),R0,cl(o.y(c),pd.y,fl-10)+6,q(700,18),'#fff',1,'right')}
@@ -277,9 +303,9 @@ function cut(p,a,b){let on=0;for(let i=1;i<p.length;i++){const u=p[i-1],v=p[i];i
 const at=(p,L)=>{for(let i=1;i<p.length;i++)if(p[i][2]>=L){const u=p[i-1],v=p[i],t=(L-u[2])/((v[2]-u[2])||1);return[mix(u[0],v[0],t),mix(u[1],v[1],t)]}return p[p.length-1]};
 function spark(q,X,Yy,w,h,n=q.length){for(let i=0;i<n;i++){const a=X+w*i/(q.length-1),b=Yy+h*(1-q[i]/255);i?x.lineTo(a,b):x.moveTo(a,b)}}
 let VE=0,pL=0,boom=0;const txt=(s,X,Q,f,c,al,a='left')=>{if(al<.02)return;x.globalAlpha=al;x.font=f;x.fillStyle=c;x.textAlign=a;x.fillText(s,X,Q);x.textAlign='left';x.globalAlpha=1};
-const stL=()=>{let L=0;return st.map((p,i)=>{if(i)L+=Math.hypot(p[0]-st[i-1][0],p[1]-st[i-1][1]);return[p[0],p[1],L]})};let sT=-1e9;
+const stL=()=>{let L=0,l=st[0];return(PC?st.filter((p,i)=>!i||i===st.length-1||Math.hypot(p[0]-l[0],p[1]-l[1])>5&&(l=p)):st).map((p,i,a)=>{if(i)L+=Math.hypot(p[0]-a[i-1][0],p[1]-a[i-1][1]);return[p[0],p[1],L]})};let sT=-1e9;
 function drawA(){gl.viewport(0,0,cg.width,cg.height);gl.clearColor(.024,.018,.012,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendEquation(gl.MAX);gl.useProgram(PG);gl.uniform2f(U.R,W,H);gl.uniform1f(U.O,Y);gl.uniform1f(U.T,CALM?0:now/1000);
- x.clearRect(0,0,W,H);x.save();x.translate(0,-Y);
+ if(used){x.clearRect(0,0,W,H);used=0}x.save();x.translate(0,-Y);if(PC&&Y>=H&&hs.style.transform!=='translateY(-200vh)')hs.style.transform='translateY(-200vh)';
  // 開頭：手畫
  const pd=RC.pad;if(Y<H){x.fillStyle='#2a2319';const g=26;if(!PC)for(let a=pd.x+g/2;a<pd.x+pd.w;a+=g)for(let b=pd.y+g/2;b<pd.y+pd.h;b+=g)x.fillRect(a,b,1.5,1.5);
   if(PC&&mY+Y>pd.y&&mX>pd.x&&mY+Y<pd.y+pd.h&&!$('.sheet.on')){const R=130;x.fillStyle='#f2d37c';for(let a=pd.x+g/2+Math.max(0,Math.floor((mX-R-pd.x)/g))*g;a<Math.min(pd.x+pd.w,mX+R);a+=g)for(let b=pd.y+g/2+Math.max(0,Math.floor((mY+Y-R-pd.y)/g))*g;b<Math.min(pd.y+pd.h,mY+Y+R);b+=g){const d=1-Math.hypot(a-mX,b-mY-Y)/R;if(d>0){x.globalAlpha=d;x.fillRect(a-.4,b-.4,2.3,2.3)}}x.globalAlpha=1}
@@ -409,11 +435,13 @@ addEventListener('keydown',e=>{const se=$('#se').classList.contains('on'),ct=$('
  else if(se&&PC&&/^Arrow(Up|Down)$/.test(e.key)){e.preventDefault();sk=cl(sk+(e.key==='ArrowDown'?1:-1),0,$$('#sl a').length-1);mark()}
  else if(ct&&kL.length&&/^Arrow/.test(e.key)){e.preventDefault();const i=kL.indexOf(kH)+(/Down|Right/.test(e.key)?1:-1);if(kL[i])kgo(i)}});
 document.addEventListener('pointerdown',e=>{if(PC&&$('.sheet.on')&&!e.target.closest('.sheet')){e.preventDefault();e.stopPropagation();shut()}},true);
-function size(){const o=RC.pad,wasPC=PC;W=innerWidth;PC=W>=780;HTML.classList.toggle('pc',PC);H=cv.clientHeight||innerHeight;const d=devicePixelRatio||1;DPR=Math.min(d,2);GD=Math.min(d,2.5,Math.sqrt(9e6/(W*H)));cv.width=W*DPR;cv.height=H*DPR;cg.width=W*GD;cg.height=H*GD;tip();buildA();const n=RC.pad;if(o&&o.w&&st.length){settle();st=st.map(p=>[n.x+(p[0]-o.x)/o.w*n.w,n.y+(p[1]-o.y)/o.h*n.h])}if(hits.length&&(PC||wasPC)){PC?cards():showHits();hitT=bT=-1e5}}
+// 電腦太慢時自動把線的解析度降一點，先求順
+let GQ=1,pT=0,sl=0,sn=0;const pace=t=>{const d=t-pT;pT=t;if(d>200||d<=0)return;sl+=d;if(++sn<60)return;const a=sl/sn;sl=sn=0;if(a>22&&GQ>.5&&PC){GQ=Math.max(.5,GQ-.25);GD=GD*GQ/(GQ+.25);cg.width=W*GD;cg.height=H*GD}};
+function size(){const o=RC.pad,wasPC=PC;W=innerWidth;PC=W>=780;HTML.classList.toggle('pc',PC);H=cv.clientHeight||innerHeight;const d=devicePixelRatio||1;DPR=Math.min(d,2);GD=Math.min(d,2.5,Math.sqrt(9e6/(W*H)))*GQ;hs.width=PC?W*DPR:1;hs.height=PC?Math.ceil(H*.76)*DPR:1;hs.style.height=Math.ceil(H*.76)+'px';hk='';cv.width=W*DPR;cv.height=H*DPR;cg.width=W*GD;cg.height=H*GD;tip();buildA();const n=RC.pad;if(o&&o.w&&st.length){settle();st=st.map(p=>[n.x+(p[0]-o.x)/o.w*n.w,n.y+(p[1]-o.y)/o.h*n.h])}if(hits.length&&(PC||wasPC)){PC?cards():showHits();hitT=bT=-1e5}}
 const tip=()=>{const f=matchMedia('(pointer:fine)').matches;$('#tip').textContent=(f?'按住滑鼠在這裡畫':'用手指在這裡畫')+(PC?'':'，放開還能接著畫')};
-function frame(t){now=t;Y=scrollY;if($('#ct').classList.contains('on')){kdraw();return}x.setTransform(DPR,0,0,DPR,0,0);drawA()}
+function frame(t){now=t;Y=scrollY;if($('#ct').classList.contains('on')){kdraw();return}x.setTransform(DPR,0,0,DPR,0,0);drawA();const v=used?'':'hidden';if(v!==cv.style.visibility)cv.style.visibility=v}
 let rw=0;addEventListener('resize',()=>{if(innerWidth!==rw||Math.abs(innerHeight-H)>(PC?1:140)){rw=innerWidth;size()}});
-document.fonts.load('900 20px Sans').then(()=>document.fonts.ready).then(()=>{rw=innerWidth;scrollTo(0,0);size();all();cal();want();window.frame=frame;if(!SHOT){const L=t=>{frame(t);requestAnimationFrame(L)};requestAnimationFrame(L)}window.READY=1});
+document.fonts.load('900 20px Sans').then(()=>document.fonts.ready).then(()=>{rw=innerWidth;scrollTo(0,0);size();all();cal();want();window.frame=frame;if(!SHOT){const L=t=>{pace(t);frame(t);requestAnimationFrame(L)};requestAnimationFrame(L)}window.READY=1});
 };
 // 分支上暫時沒有就用網站上的備份，超過 12 小時的不用
 const boot=()=>J(BX+'intro.json'+mn(5)).catch(()=>J('data/intro.json'+mn(5)).then(o=>{if(Date.now()/1e3-o.t>43200)throw Error('old');return o})).then(o=>{const row=s=>[nmc(s),ZH[nmc(s)]||'',s];
