@@ -25,6 +25,8 @@
 ```
 index.html        主程式（單一檔案，約 6,500 行；HTML + CSS + 15 段 <script>）
 privacy.html      隱私權政策（Google 品牌驗證需要）
+intro.html        介紹首頁（第一次來的人先看到；手機和電腦兩種排版在同一個檔）
+intro/            介紹首頁的字型（只含頁面用到的字）
 manifest.json     PWA 設定（名稱 Trading SU）
 sw.js             Service Worker（PWA）
 icon-192/512.png  圖示
@@ -38,6 +40,14 @@ scripts/tw_hist.py 台股 60 分 K 歷史 → tw-data 分支（live.sh 每天一
 ```
 
 另一個倉庫 **Gosu1-66/Gosu1-66.github.io**：只放 Google Search Console 驗證檔 `google2e606869ca9d16f1.html` 和一個轉址到 /trading-su/ 的 index.html。**不要刪**，Google 品牌驗證靠它。
+
+### 介紹首頁（intro.html，2026-12-24 上線）
+- **誰會看到**：`index.html` 最上面的小段程式把第一次來的人（沒有 `localStorage.tradingsu`）轉去 `intro.html`。用過的人、裝成 App 的、帶參數的網址都直接進圖表。右下角「介紹」可以再打開。
+- **連到圖表的網址**：`?open=1` 直接看圖、`?s=交易所|類型|代號&tf=4h` 開指定商品、`?q=文字` 打開商品搜尋。這三種在手機上不會自動跳出首頁。
+- **行情**：`scripts/bingx.py` 完整更新時寫 `bingx-data` 分支的 `bx/intro.json`（約 30 分鐘一次）；最新價接 `list.json` 和 BingX WebSocket；點開的圖另外抓 `_t.json`。改 `INTRO_16`／`INTRO_WL` 可以換 16 張圖和清單的商品。
+- **排版**：寬 780 以上是電腦版（`html.pc`），以下是手機版。藍線的路線在 `buildA()`，跟著區塊位置算，改版面後它會自己對齊。
+- **字型**：`intro/*.woff2` 只含頁面上有的字（Noto Sans TC、DM Mono，都是 OFL 授權）。改文案用到新的字，要用 `pyftsubset` 重新產生，不然新字會變成系統字型。
+- Gosu 的要求：不要學 OX 的樣子、不要 3D；沒有的東西（會員方案、社群連結、教學影片…）不要放假的。
 
 ---
 
