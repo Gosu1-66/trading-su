@@ -436,7 +436,9 @@ addEventListener('keydown',e=>{const se=$('#se').classList.contains('on'),ct=$('
  else if(ct&&kL.length&&/^Arrow/.test(e.key)){e.preventDefault();const i=kL.indexOf(kH)+(/Down|Right/.test(e.key)?1:-1);if(kL[i])kgo(i)}});
 document.addEventListener('pointerdown',e=>{if(PC&&$('.sheet.on')&&!e.target.closest('.sheet')){e.preventDefault();e.stopPropagation();shut()}},true);
 // 電腦太慢時自動把線的解析度降一點，先求順
-let GQ=1,pT=0,sl=0,sn=0;const pace=t=>{const d=t-pT;pT=t;if(d>200||d<=0)return;sl+=d;if(++sn<60)return;const a=sl/sn;sl=sn=0;if(a>22&&GQ>.5&&PC){GQ=Math.max(.5,GQ-.25);GD=GD*GQ/(GQ+.25);cg.width=W*GD;cg.height=H*GD}};
+let GQ=1,pT=0,sl=0,sn=0,pA=0;const setQ=q=>{GD*=q/GQ;GQ=q;cg.width=W*GD;cg.height=H*GD},pace=t=>{const d=t-pT;pT=t;if(t<5e3||d>200||d<=0||pA<0||!PC||Y>=H)return;sl+=d;if(++sn<60)return;const a=sl/sn;sl=sn=0;
+ if(pA&&a>pA*.88){setQ(1);pA=-1;return} // 降了也沒比較順，問題不在解析度，還原
+ if(a>22&&GQ>.5){pA=a;setQ(GQ-.25)}else pA=a>22?-1:0};
 function size(){const o=RC.pad,wasPC=PC;W=innerWidth;PC=W>=780;HTML.classList.toggle('pc',PC);H=cv.clientHeight||innerHeight;const d=devicePixelRatio||1;DPR=Math.min(d,2);GD=Math.min(d,2.5,Math.sqrt(9e6/(W*H)))*GQ;hs.width=PC?W*DPR:1;hs.height=PC?Math.ceil(H*.76)*DPR:1;hs.style.height=Math.ceil(H*.76)+'px';hk='';cv.width=W*DPR;cv.height=H*DPR;cg.width=W*GD;cg.height=H*GD;tip();buildA();const n=RC.pad;if(o&&o.w&&st.length){settle();st=st.map(p=>[n.x+(p[0]-o.x)/o.w*n.w,n.y+(p[1]-o.y)/o.h*n.h])}if(hits.length&&(PC||wasPC)){PC?cards():showHits();hitT=bT=-1e5}}
 const tip=()=>{const f=matchMedia('(pointer:fine)').matches;$('#tip').textContent=(f?'按住滑鼠在這裡畫':'用手指在這裡畫')+(PC?'':'，放開還能接著畫')};
 function frame(t){now=t;Y=scrollY;if($('#ct').classList.contains('on')){kdraw();return}x.setTransform(DPR,0,0,DPR,0,0);drawA();const v=used?'':'hidden';if(v!==cv.style.visibility)cv.style.visibility=v}
