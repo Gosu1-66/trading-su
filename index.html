@@ -1519,7 +1519,8 @@ const ctOf=r=>S.panes[r.i].ct||'candle';
 const vd=r=>r.rp?r.data.slice(0,r.rp.i+1):r.data;
 function haOf(d){const o=[];for(let i=0;i<d.length;i++){const b=d[i],c=(b.open+b.high+b.low+b.close)/4,op=i?(o[i-1].open+o[i-1].close)/2:(b.open+b.close)/2;o.push({time:b.time,open:op,high:Math.max(b.high,op,c),low:Math.min(b.low,op,c),close:c,volume:b.volume})}return o}
 function boxSz(d){const a=atr({h:d.map(b=>b.high),l:d.map(b=>b.low),c:d.map(b=>b.close)},14);const v=(a[a.length-1]||d[d.length-1].close*.01)*.5;const p=10**Math.floor(Math.log10(v));return Math.max(p,Math.round(v/p)*p)}
-function uniq(o){for(let i=1;i<o.length;i++)if(o[i].time<=o[i-1].time)o[i].time=o[i-1].time+1;return o}
+/* _t＝這塊磚來自哪一根 K 棒（time 會為了不重複往後推） */
+function uniq(o){for(const b of o)b._t=b.time;for(let i=1;i<o.length;i++)if(o[i].time<=o[i-1].time)o[i].time=o[i-1].time+1;return o}
 function renkoOf(d){const bx=boxSz(d),o=[];let last=Math.round(d[0].close/bx)*bx;for(const b of d){while(b.close>=last+bx){o.push({time:b.time,open:last,high:last+bx,low:last,close:last+bx});last+=bx}while(b.close<=last-bx){o.push({time:b.time,open:last,high:last,low:last-bx,close:last-bx});last-=bx}}return uniq(o)}
 function rangeOf(d){const R0=boxSz(d),o=[];let c=null;const step=(t,p)=>{if(!c){c={time:t,open:p,high:p,low:p,close:p};return}for(let g=0;g<5000;g++){if(p>c.high){if(p-c.low>=R0){const tp=c.low+R0;c.high=tp;c.close=tp;o.push(c);c={time:t,open:tp,high:tp,low:tp,close:tp};continue}c.high=p}else if(p<c.low){if(c.high-p>=R0){const bt=c.high-R0;c.low=bt;c.close=bt;o.push(c);c={time:t,open:bt,high:bt,low:bt,close:bt};continue}c.low=p}c.close=p;break}};
  for(const b of d){const up=b.close>=b.open;for(const p of[b.open,up?b.low:b.high,up?b.high:b.low,b.close])step(b.time,p)}if(c)o.push({...c});return uniq(o)}
@@ -1718,8 +1719,12 @@ function syncTime(r){if(!S.sy?.t||syncing||S.layout<2||!r.data.length)return;con
  for(const o of R){if(o===r||!o.data.length||S.panes[o.i].tf!==S.panes[r.i].tf)continue;try{o.chart.timeScale().setVisibleRange(rg)}catch(e){}}syncing=false}
 
 /* ---------- K 線重播 ---------- */
+/* 磚形圖、範圍圖等一根 K 棒可能畫好幾塊（或好幾根才一塊），點的位置要換回原本的 K 棒 */
+function rpIdx(r,x){const ts=r.chart.timeScale(),lg=Math.round(ts.coordinateToLogical(x));if(!XFORM.has(ctOf(r)))return lg;
+ const o=toS(r,r.data),e=ts.coordinateToTime(x);if(!o.length)return lg;if(e==null)return lg<0?0:r.data.length-1;let b=o[0];for(const z of o){if(z.time>e)break;b=z}
+ const t=b.time===e?b._t:Math.max(b._t,Math.min(e,r.data[r.data.length-1].time));let i=0;for(let j=0;j<r.data.length&&r.data[j].time<=t;j++)i=j;return i}
 function startRp(r,i){stopRp(r,true);r.rp={i:Math.max(20,Math.min(i,r.data.length-2)),sp:1,play:false};applyData(r);
- r.chart.timeScale().setVisibleLogicalRange({from:r.rp.i-120,to:r.rp.i+20});rpUI()}
+ if(XFORM.has(ctOf(r)))r.chart.timeScale().scrollToPosition(20,false);else r.chart.timeScale().setVisibleLogicalRange({from:r.rp.i-120,to:r.rp.i+20});rpUI()}
 function stepRp(r){if(!r.rp)return;if(r.rp.i>=r.data.length-1){toast('已經播到最新一根');pauseRp(r);return}r.rp.i++;
  try{const pt=ptS(r);if(!pt){applyData(r);rpUI();return}r.cs.update(pt);r.vol&&r.vol.update(vb(r.data[r.rp.i]))}catch(e){}
  for(const c of r.cmps||[]){const b=c.data.find(x=>x.time===r.data[r.rp.i].time);if(b&&c.s)try{c.s.update({time:b.time,value:b.close})}catch(e){}}
@@ -1972,7 +1977,7 @@ const TOOLN=Object.fromEntries(Object.entries(TL).map(([k,v])=>[k,v.l]));
 S.tg=S.tg||{};let curC='cross';
 function onClick(r,q){
  if(!q.point)return;
- if(mode==='rp'){const lg=Math.round(r.chart.timeScale().coordinateToLogical(q.point.x));setMode(null);startRp(r,lg);return}
+ if(mode==='rp'){const lg=rpIdx(r,q.point.x);setMode(null);startRp(r,lg);return}
  if(mode==='erase'){const h=hitD(r,q.point.x,q.point.y);if(h){const k=S.panes[r.i].sym;snap(k);S.draws[k]=S.draws[k].filter(z=>z.id!==h.d.id);save();redrawSym(k)}return}
  if(!mode||!TL[mode]||TL[mode].n===0)return;
  const k=S.panes[r.i].sym,pt=ptAt(r,q.point.x,q.point.y);if(!pt)return;
@@ -3044,7 +3049,7 @@ plotshape(ta.crossover(dir, 0), "賣", location=location.abovebar, color=color.r
 const PCOL={blue:'#2962ff',red:'#f23645',green:'#089981',orange:'#ff9800',purple:'#9c27b0',gray:'#787b86',white:'#ffffff',black:'#131722',yellow:'#ffeb3b',aqua:'#00bcd4',lime:'#00e676',fuchsia:'#e040fb',maroon:'#880e4f',navy:'#311b92',olive:'#827717',silver:'#b2b5be',teal:'#00897b'};
 class KW{constructor(k,v){this.k=k;this.v=v}}
 function pineCompile(src){
- const lines=src.replace(/\r/g,'').split('\n');const out=[];const stack=[];const inputs=[];let sid=0,decl={title:'腳本',overlay:true,strat:false,opt:{}};
+ const lines=src.replace(/\r/g,'').split('\n');const out=[];const stack=[];const inputs=[];let sid=0,secN=0,decl={title:'腳本',overlay:true,strat:false,opt:{}};
  const ident=/^[A-Za-z_][A-Za-z0-9_.]*/;
  const BUILT=new Set(['open','high','low','close','volume','hl2','hlc3','ohlc4','time','bar_index','last_bar_index']);
  const KEEP=new Set(['true','false','na','and','or','not','if','else','for','to','by','var','varip','int','float','bool','string','color','series','simple','const']);
@@ -3059,18 +3064,20 @@ function pineCompile(src){
     if(s==='and'){o+='&&';continue}if(s==='or'){o+='||';continue}if(s==='not'){o+='!';continue}if(s==='true'||s==='false'){o+=s;continue}if(s==='na'&&!(nx&&nx.s==='(')){o+='NaN';continue}
     if(nx&&nx.s==='('&&!(pv&&pv.s==='.')){ // 函式呼叫
      if(s.startsWith('ta.')||s==='plot'||s==='plotshape'||s==='plotchar'||s==='hline'){o+=`F["${s}"](${sid++},`;depth.push(1);i++;continue}
+     if(s==='request.security'){const u=`@SEC${sid++}@`;o+=`F["${s}"](${u},`;depth.push(u);i++;continue}
      if(s.startsWith('input')){o+=`F.input(${inputs.length},`;inputs.push({i:inputs.length});depth.push(1);i++;continue}
      o+=`F["${s}"](`;depth.push(0);i++;continue}
     if(s.startsWith('color.')){o+=JSON.stringify(PCOL[s.slice(6)]||'#2962ff');continue}
     if(s==='strategy.long'){o+='1';continue}if(['strategy.percent_of_equity','strategy.cash','strategy.fixed'].includes(s)){o+=JSON.stringify(s.slice(9));continue}if(s==='strategy.short'){o+='-1';continue}
     if(s.startsWith('strategy.')){o+=`F.sv("${s.slice(9)}")`;continue}if(s.startsWith('location.')||s.startsWith('shape.')||s.startsWith('size.')||s.startsWith('position.')||s.startsWith('extend.')){o+=JSON.stringify(s.split('.')[1]);continue}
     if(s.startsWith('math.')&&!(nx&&nx.s==='(')){o+=s==='math.pi'?'Math.PI':s==='math.e'?'Math.E':'NaN';continue}
+    if(s==='timeframe.period'){o+='""';continue}if(s.startsWith('barmerge.')){o+=JSON.stringify(s.slice(9));continue}
     if(s.startsWith('syminfo.')){o+=s==='syminfo.mintick'?'F.mintick()':'""';continue}
     if(nx&&nx.s==='['){ // 歷史值
      let j=i+2,d=1;const ix=[];while(j<t.length){if(t[j].s==='[')d++;if(t[j].s===']'){d--;if(!d)break}ix.push(t[j]);j++}
      o+=`H("${s}",${expr(ix)})`;i=j;continue}
     o+=BUILT.has(s)?`B.${s}`:`V["${s}"]`;continue}
-   if(x.k==='op'){if(x.s==='('){depth.push(-1);o+='(';continue}if(x.s===')'){depth.pop();o+=')';continue}
+   if(x.k==='op'){if(x.s==='('){depth.push(-1);o+='(';continue}if(x.s===')'){const u=depth.pop();if(typeof u==='string')o=o.replace(u,secN++);o+=')';continue}
     if(x.s==='='&&pv&&pv.k==='id'&&(t[i-2]?.s==='('||t[i-2]?.s===',')&&depth.length){o=o.slice(0,o.length-(BUILT.has(pv.s)?('B.'+pv.s).length:('V["'+pv.s+'"]').length))+`new KW("${pv.s}",`;let j=i+1,d=0;const sub=[];while(j<t.length){if(t[j].s==='('||t[j].s==='[')d++;if(t[j].s===')'||t[j].s===']'){if(!d)break;d--}if(t[j].s===','&&!d)break;sub.push(t[j]);j++}o+=expr(sub)+')';i=j-1;continue}
     if(x.s==='==')o+='===';else if(x.s==='!=')o+='!==';else if(x.s===','&&o.endsWith('('))continue;else o+=x.s;continue}
    o+=x.s}
@@ -3094,7 +3101,24 @@ function pineCompile(src){
  while(stack.length){stack.pop();out.push('}')}
  const code=out.join('\n');let fn;try{fn=new Function('B','V','H','F','KW',code)}catch(e){throw new Error('語法錯誤：'+e.message)}
  return{fn,inputs:inputs.length,code}}
-function pineRun(src,d,ovr){
+/* request.security：真的用指定週期的 K 線算（照 TV）。整份腳本在那個週期跑一次，取出該行的值，再對回目前週期：
+   沒收盤的大週期 K 棒，歷史上只給前一根已收盤的值（不偷看未來），最新一根給目前的值；lookahead_on 則直接給當根。 */
+const PSEC={};
+function secTf(v,cur){v=String(v??'').trim();if(!v)return cur;let m;if(/^\d+$/.test(v)){const n=+v;if(n>0)return n%1440===0?n/1440+'d':n%60===0?n/60+'h':n+'m'}
+ if(m=/^(\d*)([DWMS])$/.exec(v))return(m[1]||'1')+{D:'d',W:'w',M:'M',S:'s'}[m[2]];throw new Error('request.security 看不懂的週期「'+v+'」')}
+function secGet(k,tf){const key=k+'|'+tf,c=PSEC[key]=PSEC[key]||{};
+ if(!c.p&&(!c.d||Date.now()-c.t>3e5))c.p=kl(k,tf,1000).then(d=>{if(!d.length)throw 0;c.d=d;c.t=Date.now();c.p=null},()=>{throw 0}).catch(()=>{c.p=null;if(!c.d)throw new Error('抓不到'+tfLab(tf)+'的 K 線');c.t=Date.now()});
+ if(c.d){c.p&&c.p.catch(()=>{});return c.d}const e=new Error('正在抓'+tfLab(tf)+'的 K 線…');e.sec=c.p;throw e}
+function secBars(raw,d,tf,cur,rp){const lt=d[d.length-1].time,sc=tfSec(cur),st=tfSec(tf);if(st<sc)return raw.filter(b=>b.time<lt+sc);
+ const H=raw.filter(b=>b.time<=lt).map(b=>({...b}));if(!H.length)return aggr(d,tf);
+ const L=H[H.length-1],nx=b=>tf.endsWith('M')?bucket(tf,b.time)>L.time:b.time>=L.time+st,part=d.filter(b=>b.time>=L.time&&!nx(b));
+ if(part.length){let h=-Infinity,l=Infinity,v=0;for(const b of part){h=Math.max(h,b.high);l=Math.min(l,b.low);v+=b.volume||0}
+  if(rp){L.high=Math.max(h,L.open);L.low=Math.min(l,L.open);L.volume=v}else{L.high=Math.max(L.high,h);L.low=Math.min(L.low,l)}L.close=part[part.length-1].close}
+ return aggr(d.filter(b=>b.time<H[0].time),tf).filter(b=>b.time<H[0].time).concat(H,aggr(d.filter(nx),tf).filter(b=>b.time>L.time))}
+function secMap(H,out,d,tf,cur,ahead){const lo=tfSec(tf)<tfSec(cur),sc=tfSec(cur),ix=[];let j=-1;for(const b of d){while(j+1<H.length&&(lo?H[j+1].time<b.time+sc:H[j+1].time<=b.time))j++;ix.push(j)}
+ return ix.map((h,i)=>{const z=lo||ahead||i===ix.length-1||ix[i+1]!==h?h:h-1;return z<0?NaN:out[z]??NaN})}
+function pineRun(src,d,ovr,ctx){
+ ctx=ctx||{};const secV={};
  const c=pineCompile(src),n=d.length,V={},HV={},st={},plots={},shapes=[],hl=[],INP=[];let decl={title:'腳本',overlay:true,strat:false,cap:10000,qt:'fixed',qv:1,com:0};
  const kw=a=>{const o={},p=[];for(const x of a)(x instanceof KW)?o[x.k]=x.v:p.push(x);return[p,o]};
  let i=0;const B={};const bar=j=>d[Math.max(0,Math.min(n-1,j))];
@@ -3143,7 +3167,14 @@ function pineRun(src,d,ovr){
   nz:(v,r=0)=>nn(v)?r:v,na:v=>nn(v),fixnan:v=>v,
   'math.abs':Math.abs,'math.max':Math.max,'math.min':Math.min,'math.round':(v,p)=>p?Math.round(v*10**p)/10**p:Math.round(v),'math.floor':Math.floor,'math.ceil':Math.ceil,'math.sqrt':Math.sqrt,'math.pow':Math.pow,'math.log':Math.log,'math.exp':Math.exp,'math.sign':Math.sign,'math.avg':(...a)=>a.reduce((x,y)=>x+y,0)/a.length,
   'str.tostring':v=>String(v),'color.new':(c)=>c,'color.rgb':(r2,g,b)=>`rgb(${r2},${g},${b})`,mintick:()=>10**-dec(B.close),
-  'request.security':(...a)=>{const[p]=kw(a);return p[2]},timeframe:{},
+  'request.security':(site,...a)=>{const[p,o]=kw(a),x=p[2]??o.expression,sm=p[0]??o.symbol,la=p[4]??o.lookahead;
+   if(typeof sm==='string'&&sm)throw new Error('request.security 目前只能用這張圖的商品（syminfo.tickerid）');
+   const base=ctx.base||ctx.tf;if(!base)return x;const tf=secTf(p[1]??o.timeframe,base);
+   if(ctx.site===site&&tf===ctx.tf){if(i in ctx.out)throw new Error('同一行 request.security 在一根 K 棒裡用了兩次，請分開寫');ctx.out[i]=x;return x}
+   if(ctx.site!=null&&site>=ctx.site)return NaN;if(tf===ctx.tf)return x;
+   const key=site+'|'+tf;if(!secV[key]){const M=ctx.memo=ctx.memo||{};if(!M[key]){const H=secBars(secGet(ctx.k,tf),ctx.d||d,tf,base,ctx.rp),out=[];pineRun(src,H,ovr,{k:ctx.k,rp:ctx.rp,base,tf,site,out,memo:M,d:ctx.d||d});M[key]={H,out}}
+    secV[key]=secMap(M[key].H,M[key].out,d,tf,ctx.tf,la==='lookahead_on'||la===true)}
+   return secV[key][i]},timeframe:{},
   sv:(k)=>k==='position_size'?ST.pos:k==='position_avg_price'?(ST.pos?ST.avg:NaN):k==='equity'?ST.cap+(ST.pos?(B.close-ST.avg)*ST.pos:0):k==='netprofit'?ST.cap-decl.cap:k==='opentrades'?(ST.pos?1:0):k==='closedtrades'?ST.trades.length:NaN,
   'strategy.entry':(...a)=>{const[p,o]=kw(a);const dir=p[1]??o.direction;ST.orders.push({t:'entry',id:p[0],dir,q:p[2]??o.qty,lim:o.limit,stp:o.stop})},
   'strategy.order':(...a)=>F['strategy.entry'](...a),
@@ -3161,7 +3192,7 @@ function pineRun(src,d,ovr){
    for(const o of ST.orders.slice()){if(o.t!=='entry')continue;if(o.lim&&(o.dir>0?b.low<=o.lim:b.high>=o.lim)){openPos(o.dir,o.lim,o.q,o.id);ST.orders=ST.orders.filter(z=>z!==o)}else if(o.stp&&(o.dir>0?b.high>=o.stp:b.low<=o.stp)){openPos(o.dir,o.stp,o.q,o.id);ST.orders=ST.orders.filter(z=>z!==o)}}
    if(ST.pos&&ST.ex){const e=ST.ex,L2=ST.pos>0;let sp=e.stop,lp=e.limit;if(e.loss!=null)sp=ST.avg-(L2?1:-1)*e.loss*F.mintick();if(e.profit!=null)lp=ST.avg+(L2?1:-1)*e.profit*F.mintick();
     if(sp!=null&&!nn(sp)&&(L2?b.low<=sp:b.high>=sp))closePos(sp,'停損');else if(lp!=null&&!nn(lp)&&(L2?b.high>=lp:b.low<=lp))closePos(lp,'停利')}}
-  try{c.fn(B,V,hist,F,KW)}catch(e){throw new Error('執行錯誤（第 '+(i+1)+' 根 K 棒）：'+e.message)}
+  try{c.fn(B,V,hist,F,KW)}catch(e){if(e.sec)throw e;throw new Error('執行錯誤（第 '+(i+1)+' 根 K 棒）：'+e.message)}
   for(const k in V){(HV[k]=HV[k]||[])[i]=V[k]}
   eqc.push(ST.cap+(ST.pos?(b.close-ST.avg)*ST.pos:0))}
  return{decl,plots:Object.values(plots),shapes,hl,trades:ST.trades,open:ST.open?{...ST.open,cur:d[n-1].close,pnl:(d[n-1].close-ST.avg)*ST.pos}:null,eq:eqc,inputs:INP,times:d.map(b=>b.time)}}
@@ -3178,9 +3209,10 @@ function pineApply(r,res){pineClear(r);const ser=[],pane=res.decl.overlay?0:(r.c
  M.sort((a,b)=>a.time-b.time);const mk=LW.createSeriesMarkers(r.cs,M);r.pine={ser,mk,res}}
 /* 編輯器與回測面板 */
 S.pines=S.pines||{};let pineRes=null,pineOvr=[];
-function pineGo(){const r=R[S.active],src=$('#pnCode').value;S.pineCur=src;save();$('#pnErr').textContent='';
- try{const t0=performance.now();const res=pineRun(src,vd(r),pineOvr);pineRes=res;pineApply(r,res);S.panes[S.active].pine=src;save();renderST();$('#pnErr').textContent=`已加到圖上（${res.decl.title}，${Math.round(performance.now()-t0)} 毫秒）`;if(res.decl.strat)bpTab('st')}
- catch(e){$('#pnErr').textContent='錯誤：'+e.message}}
+const pineCtx=r=>({k:S.panes[r.i].sym,tf:S.panes[r.i].tf,rp:!!r.rp});let pineN=0;
+function pineGo(again){const r=R[S.active],src=again?again.src:$('#pnCode').value,my=again?again.my:++pineN;if(!again){S.pineCur=src;save()}$('#pnErr').textContent='';
+ try{const t0=performance.now();const res=pineRun(src,vd(r),pineOvr,pineCtx(r));pineRes=res;pineApply(r,res);S.panes[S.active].pine=src;save();renderST();$('#pnErr').textContent=`已加到圖上（${res.decl.title}，${Math.round(performance.now()-t0)} 毫秒）`;if(res.decl.strat)bpTab('st')}
+ catch(e){if(e.sec){$('#pnErr').textContent=e.message;const k=pineCtx(r).k;e.sec.then(()=>{if(my===pineN&&R[S.active]===r&&pineCtx(r).k===k)pineGo({src,my})},x=>{if(my===pineN)$('#pnErr').textContent='錯誤：'+x.message});return}$('#pnErr').textContent='錯誤：'+e.message}}
 function pineSty(r){if(!r.plots.length)return'';const PC=S.panes[S.active].pineC||{};return `<h4 class="sh4" style="margin:8px 10px 0">線條顏色／樣式</h4><div class="sinp">${r.plots.map((p,k)=>`<label>${String(p.t).replace(/[<>&]/g,'')}<span style="display:flex;gap:4px;align-items:center"><input type="checkbox" data-pv="${k}" ${(PC[k]||{}).v===false?'':'checked'}><input type="color" data-pc="${k}" value="${String(p.c).slice(0,7)}"><select class="sec" data-pw="${k}" style="height:28px">${[1,2,3,4].map(w=>`<option value="${w}" ${p.w==w?'selected':''}>${w}px</option>`).join('')}</select><select class="sec" data-pl="${k}" style="height:28px">${[['0','實線'],['2','虛線'],['1','點線']].map(([v,n])=>`<option value="${v}" ${String(p.ls||0)===v?'selected':''}>${n}</option>`).join('')}</select></span></label>`).join('')}</div>`}
 function renderST(){const box=$('#stBody');if(!pineRes){box.innerHTML='<p class="mu pad">在「Pine 編輯器」寫好策略，按「加到圖上」就會在這裡看到回測結果。</p>';return}const r=pineRes;
  if(!r.decl.strat){box.innerHTML=`<p class="mu pad">「${r.decl.title}」是指標（indicator），沒有策略回測。要回測請用 strategy(...)。</p>`+pineSty(r);return}
@@ -3194,7 +3226,7 @@ function renderST(){const box=$('#stBody');if(!pineRes){box.innerHTML='<p class=
  const cv=$('#stEq'),k=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*k;cv.height=H*k;const c=cv.getContext('2d');c.scale(k,k);const e=r.eq,mn=Math.min(...e),mx=Math.max(...e);c.strokeStyle=net>=0?'#089981':'#f23645';c.lineWidth=1.5;c.beginPath();e.forEach((v,j)=>{const x=j/(e.length-1)*W,y=H-6-(v-mn)/((mx-mn)||1)*(H-12);j?c.lineTo(x,y):c.moveTo(x,y)});c.stroke();c.fillStyle=cssv('--mu');c.font='11px -apple-system,BlinkMacSystemFont,Roboto,sans-serif';c.fillText('資金曲線 '+mx.toFixed(0)+' / '+mn.toFixed(0),6,14)}
 $('#stBody').addEventListener('change',e=>{const t=e.target,ds=t.dataset,k=ds.pc??ds.pw??ds.pl??ds.pv;if(k==null)return;const P=S.panes[S.active].pineC=S.panes[S.active].pineC||{},o=P[k]=P[k]||{};if(ds.pc!=null)o.c=t.value;if(ds.pw!=null)o.w=+t.value;if(ds.pl!=null)o.ls=+t.value;if(ds.pv!=null)o.v=t.checked;save();const rr=R[S.active];if(pineRes)pineApply(rr,pineRes)});
 $('#stBody').addEventListener('click',e=>{if(e.target.id==='stCsv'&&pineRes){dlFile('策略交易明細.csv','方向,進場時間,進場價,出場時間,出場價,原因,損益,報酬%\n'+pineRes.trades.map(t=>[t.dir>0?'多':'空',new Date((t.et-TZ)*1000).toISOString(),t.ep,new Date((t.xt-TZ)*1000).toISOString(),t.xp,t.why,t.pnl.toFixed(4),t.pct.toFixed(3)].join(',')).join('\n'));return}if(e.target.id==='stRe'){pineOvr=[...$$('#stBody [data-pi]')].map(x=>+x.value);pineGo()}});
-$('#pnRun').onclick=pineGo;
+$('#pnRun').onclick=()=>pineGo();
 $('#pnEx').innerHTML='<option value="">範例腳本…</option>'+Object.keys(PINE_EX).map(n=>`<option>${n}</option>`).join('')+Object.keys(S.pines).map(n=>`<option value="my:${n.replace(/"/g,'')}">${n.replace(/[<>&]/g,'')}</option>`).join('');
 $('#pnEx').onchange=e=>{const v=e.target.value;if(!v)return;$('#pnCode').value=v.startsWith('my:')?S.pines[v.slice(3)]:PINE_EX[v];pineOvr=[];e.target.value=''};
 $('#pnSave').onclick=async()=>{let n='';try{n=await askP('腳本名稱','我的策略')}catch(e){}if(!n)return;S.pines[n]=$('#pnCode').value;save();toast('已儲存腳本：'+n)};
@@ -3295,7 +3327,7 @@ $('#guruL').onclick=e=>{const c=e.target.closest('[data-gcat]');if(c){guCat=c.da
 function ecoMarks(r,c,pw,ph){if(!CF().ev.eco||!CAL||!CAL.rows||XFORM.has(ctOf(r)))return;const B=TFS[S.panes[r.i].tf];if(B>86400)return;c.font='10px -apple-system,BlinkMacSystemFont,Roboto,sans-serif';
  const EV=CF().ev||{},nowT=Date.now()/1000+TZ;for(const x of CAL.rows){if(x.imp<3)continue;const t=x._t!=null?x._t:(x._t=Date.parse(x.d)/1000+TZ),xx=xOf(r,t);if(xx==null||xx<0||xx>pw)continue;if(+EV.fut&&t<nowT)continue;if(+EV.line){c.save();c.strokeStyle=x.c==='USD'?'rgba(247,166,0,.55)':'rgba(149,152,161,.55)';c.setLineDash([4,4]);c.lineWidth=1;c.beginPath();c.moveTo(xx+.5,0);c.lineTo(xx+.5,ph-20);c.stroke();c.restore()}c.fillStyle=x.c==='USD'?'#f7a600':'#9598a1';c.beginPath();c.arc(xx,ph-14,6,0,7);c.fill();c.fillStyle='#fff';c.fillText('E',xx-3,ph-10.5);
   if(r.mouse&&Math.abs(r.mouse.x-xx)<7&&r.mouse.y>ph-24){const s=`${x.cz} ${x.zh||x.en}`;c.font='12px -apple-system,BlinkMacSystemFont,"PingFang TC"';const w=c.measureText(s).width+10;c.fillStyle=cssv('--pn');c.fillRect(Math.min(xx,pw-w),ph-46,w,20);c.fillStyle=cssv('--tx');c.fillText(s,Math.min(xx,pw-w)+5,ph-32);c.font='10px -apple-system,BlinkMacSystemFont,Roboto,sans-serif'}}}
-{const _ad=applyData;applyData=function(r,...a){const x=_ad(r,...a);try{r.chart.applyOptions({timeScale:{secondsVisible:tfSec(S.panes[r.i].tf)<60}})}catch(e){}const src=S.panes[r.i]&&S.panes[r.i].pine;if(src&&r.data.length){try{const res=pineRun(src,vd(r));pineApply(r,res);if(r.i===S.active)pineRes=res}catch(e){}}return x}}
+{const _ad=applyData;applyData=function(r,...a){const x=_ad(r,...a);try{r.chart.applyOptions({timeScale:{secondsVisible:tfSec(S.panes[r.i].tf)<60}})}catch(e){}const src=S.panes[r.i]&&S.panes[r.i].pine;if(src&&r.data.length){const k=S.panes[r.i].sym,tf=S.panes[r.i].tf,go=()=>{try{const res=pineRun(src,vd(r),null,pineCtx(r));pineApply(r,res);if(r.i===S.active)pineRes=res}catch(e){if(!e.sec)return;pineClear(r);e.sec.then(()=>{const p=S.panes[r.i];if(R[r.i]===r&&p&&p.sym===k&&p.tf===tf&&p.pine===src&&r.data.length)go()},()=>{})}};go()}return x}}
 {const _od=ovDraw;ovDraw=function(r){_od(r);try{if(!r.ov||!r.data.length)return;const o=r._ovk||{x:1,y:1},c=r.ov.getContext('2d');c.setTransform(o.x,0,0,o.y,0,0);let pw=r.chart.timeScale().width(),ph=r.chart.panes()[0].getHeight();ecoMarks(r,c,pw,ph)}catch(e){}}}
 loadJSON('calendar.json').then(j=>{CAL=j;R.forEach(sched)});
 
@@ -3943,7 +3975,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1798081064';
+const BUILD='1798104843';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
