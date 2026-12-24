@@ -315,7 +315,6 @@ nav{display:none}
 #mAl h3{font-size:20px;font-weight:600;color:var(--kt,#dbdbdb);padding:18px 20px 10px;margin:0;display:flex;justify-content:space-between;align-items:center}#mAl h3 b{font-size:14px;font-weight:600;color:var(--kt,#dbdbdb);margin-left:10px}
 #mAl .bd{padding:6px 20px 14px}#mAl .alr{display:grid;grid-template-columns:90px 1fr;align-items:start;gap:10px;margin:8px 0;font-size:14px;color:var(--km,#b8b8b8)}#mAl .alr>span{line-height:34px}
 #mAl .alc{display:flex;flex-direction:column;gap:8px}#mAl .alc select,#mAl .alc .in{height:34px;border:1px solid var(--k3,#3a3a3a);border-radius:8px;background:var(--k0,#131313);color:var(--kt,#dbdbdb);padding:0 10px;font-size:14px;width:100%}
-#mAl #alAdd{height:34px;border-radius:8px}#mAl .alcR{display:flex;gap:8px}#mAl .alcR select{flex:1;min-width:0}#mAl .alcR .xb{flex:none;width:34px;height:34px}
 #mAl .alv{display:flex;gap:8px;align-items:center}#mAl .alvL{flex:none;width:96px;height:34px;line-height:34px;border:1px solid var(--k3,#3a3a3a);border-radius:8px;padding:0 10px;color:var(--kt,#dbdbdb)}#mAl .alv .in{flex:1;min-width:0}#mAl .alv select{flex:1;min-width:0}#mAl #alTry{height:34px;border-radius:8px;padding:0 12px}
 #mAl .alsep{height:1px;background:var(--k2,#2e2e2e);margin:12px 0}#mAl .alck{display:flex;align-items:center;gap:8px;height:24px;color:var(--kt,#dbdbdb)}#mAl .alck input{width:18px;height:18px;accent-color:var(--kt,#dbdbdb)}
 #mAl .setf{border-top:1px solid var(--k2,#2e2e2e);padding:14px 20px;display:flex;gap:10px}#mAl .setf .sec{height:34px;border-radius:8px;padding:0 16px;background:none;border:1px solid var(--k3,#3a3a3a);color:var(--kt,#dbdbdb)}#mAl .setf .pri{height:34px;border-radius:8px;padding:0 16px;background:var(--kt,#dbdbdb)!important;color:var(--k0,#131313)!important;font-weight:600;border:0}
@@ -1051,8 +1050,6 @@ body:not(.side) #center{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)
 <div class="modal" id="mQS"><div class="box sbox" style="height:min(560px,90dvh)"><div class="qsH">搜尋工具或功能</div><div class="sh"><svg class="i"><use href="#i-search"/></svg><input id="qsI" placeholder="搜尋功能、畫圖工具、指標、週期、設定…" autocomplete="off"></div><div id="qsL" class="slist"></div></div></div>
 <div class="modal" id="mAl"><div class="box al2"><h3><span>建立的快訊 <b id="alSym"></b></span><button class="xb" data-close>✕</button></h3><div class="bd">
  <div class="alr"><span>條件</span><div class="alc"><select class="sec" id="alSrc"></select><select class="sec" id="alOp"></select><div class="alv"><span class="alvL">價格</span><input class="in num" id="alV" type="number" step="any"><input class="in num" id="alV2" type="number" step="any" placeholder="通道另一邊" style="display:none"></div></div></div>
- <div id="alCs"></div>
- <div class="alr"><span></span><div class="alc"><button class="sec" id="alAdd" type="button">＋ 新增條件</button><span class="mu" id="alAnd" style="font-size:12px" hidden>所有條件同時成立才會通知（最多 5 個）</span></div></div>
  <div class="alsep"></div>
  <div class="alr"><span>觸發</span><div class="alc"><select class="sec" id="alTr"></select></div></div>
  <div class="alr"><span>到期</span><div class="alc"><input class="in" id="alX" type="date"></div></div>
@@ -2918,49 +2915,28 @@ $('#bLn').onclick=e=>{e.stopPropagation();const L=S.lays||{};fly($('#bLn'),`<but
 /* ---------- 建立快訊視窗（條件） ---------- */
 const AOP=[['cross','交叉'],['up','向上交叉'],['dn','向下交叉'],['gt','大於'],['lt','小於'],['enter','進入通道'],['exit','離開通道'],['in','在通道內'],['out','在通道外'],['mup','移動向上 %'],['mdn','移動向下 %']];
 const ATR2=[['every','每次'],['once','僅一次'],['bar','每根K棒一次'],['close','K棒收盤時一次']];
-const alSrcs=()=>`<option value="price">價格</option>`+S.inds.map((d,j)=>IND[d.t]?.f?(IND[d.t].s||[]).map((s,i)=>`<option value="${j}:${i}">${IND[d.t].l}${IND[d.t].s.length>1?' 線'+(i+1):''}</option>`).join(''):'').join('');
-/* 多條件快訊（照 TV：最多 5 個條件，同一個商品，全部同時成立才通知）。第一個條件存在快訊本身，其他存在 a.cs */
-const alTwo=o=>['enter','exit','in','out'].includes(o);
-function alRowUI(){const n=$$('#alCs .alx').length;$('#alAdd').style.display=n>=4?'none':'';$('#alAnd').hidden=!n}
-function alAddRow(c){const d=document.createElement('div');d.className='alr alx';d.innerHTML=`<span>而且</span><div class="alc"><div class="alcR"><select class="sec xS">${alSrcs()}</select><button class="xb" type="button" aria-label="移除條件">✕</button></div><select class="sec xO">${AOP.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select><div class="alv"><input class="in num xV" type="number" step="any" placeholder="數值"><input class="in num xW" type="number" step="any" placeholder="通道另一邊"></div></div>`;
- const q=x=>d.querySelector(x),ui=()=>{q('.xW').style.display=alTwo(q('.xO').value)?'':'none';q('.xV').placeholder=/^m(up|dn)$/.test(q('.xO').value)?'百分比，例如 5':'數值'};
- q('.xO').value=c?.op||'gt';if(c){const v=alSrcV(c);if(v)q('.xS').value=v;q('.xV').value=c.p;q('.xW').value=c.v2||''}q('.xO').onchange=ui;ui();q('.xb').onclick=()=>{d.remove();alRowUI()};$("#alCs").appendChild(d);alRowUI()}
-/* 指標換過順序時，用指標的 id 找回現在的位置 */
-function alSrcV(c){if(c.src==='price'||!c.src)return 'price';const[j0,i]=c.src.split(':').map(Number),j=alJ(c,j0);return j>=0&&S.inds[j]?j+':'+i:''}
-$('#alAdd').onclick=()=>alAddRow();
-/* 編輯快訊：把原本的設定全部帶回來 */
-function alFill(a){if(a.op){const v=alSrcV(a);if(v)$('#alSrc').value=v;$('#alOp').value=a.op;$('#alV').value=a.p;$('#alV2').value=a.v2||'';if(a.tr)$('#alTr').value=a.tr}else{$('#alOp').value=a.dir==='up'?'up':'dn';$('#alV').value=a.p;$('#alTr').value='once'}
- $('#alX').value=a.exp?new Date(a.exp).toISOString().slice(0,10):'';$('#alN').value=a.nm||'';$('#alM').value=a.msg||'';$('#alP').checked=a.pop!==false;$('#alS').checked=a.snd!==false;if(a.sk)$('#alSnd').value=a.sk;if(a.sd!=null)$('#alDur').value=a.sd;alOpUI();for(const c of a.cs||[])alAddRow(c)}
-function openAlert(k,p){window._alEdit=null;$("#alCs").innerHTML='';alRowUI();$('#alP').checked=$('#alS').checked=true;k=k||S.panes[S.active].sym;const cur=T[k]?.p||0;$('#alSym').textContent=nm(k);$('#alSym').dataset.k=k;
- $('#alSrc').innerHTML=alSrcs();
+function openAlert(k,p){k=k||S.panes[S.active].sym;const cur=T[k]?.p||0;$('#alSym').textContent=nm(k);$('#alSym').dataset.k=k;
+ $('#alSrc').innerHTML=`<option value="price">價格</option>`+S.inds.map((d,j)=>IND[d.t]?.f?(IND[d.t].s||[]).map((s,i)=>`<option value="${j}:${i}">${IND[d.t].l}${IND[d.t].s.length>1?' 線'+(i+1):''}</option>`).join(''):'').join('');
  $('#alSnd').innerHTML=SNDS.map(([v,n])=>`<option value="${v}" ${v===(S.alSnd||'alarm')?'selected':''}>${n}</option>`).join('');$('#alDur').innerHTML=DURS.map(([v,n])=>`<option value="${v}" ${v==(S.alDur??15)?'selected':''}>${n}</option>`).join('');
  $('#alOp').innerHTML=AOP.map(([v,n])=>`<option value="${v}">${n}</option>`).join('');$('#alTr').innerHTML=ATR2.map(([v,n])=>`<option value="${v}">${n}</option>`).join('');
  $('#alV').value=+(p||cur).toFixed(dec(p||cur||1));$('#alV2').value='';$('#alN').value='';$('#alM').value='';const ex2=new Date(Date.now()+30*864e5);$('#alX').value=ex2.toISOString().slice(0,10);alOpUI();$('#mAl').classList.add('on')}
 function alOpUI(){const o=$('#alOp').value;$('#alV2').style.display=['enter','exit','in','out'].includes(o)?'':'none';$('#alV').placeholder=o==='mup'||o==='mdn'?'百分比，例如 5':'數值'}
 $('#alOp').onchange=alOpUI;
 $('#alGo').onclick=()=>{const k=$('#alSym').dataset.k,src=$('#alSrc').value,op=$('#alOp').value,v=+$('#alV').value,v2=+$('#alV2').value;if(!isFinite(v)){toast('請輸入數值');return}
- const cs=[];for(const d of $$('#alCs .alx')){const q=x=>d.querySelector(x),c={src:q('.xS').value,op:q('.xO').value,p:+q('.xV').value,v2:+q('.xW').value||0};if(q('.xV').value===''||!isFinite(c.p)||(alTwo(c.op)&&q('.xW').value==='')){toast('每個條件都要填數值');return}c.iid=alIid(c.src);cs.push(c)}
- const a={id:Date.now()+''+Math.random(),k,p:v,v2,op,src,tf:S.panes[S.active].tf,tr:$('#alTr').value,iid:alIid(src),exp:Date.parse($('#alX').value)||0,nm:$('#alN').value.trim(),msg:$('#alM').value.trim(),snd:$('#alS').checked,sk:$('#alSnd').value,sd:+$('#alDur').value,pop:$('#alP').checked,on:true,base:T[k]?.p,dir:v>=(T[k]?.p||0)?'up':'dn',t0:Date.now()};if(cs.length)a.cs=cs;
+ const a={id:Date.now()+''+Math.random(),k,p:v,v2,op,src,tf:S.panes[S.active].tf,tr:$('#alTr').value,iid:alIid(src),exp:Date.parse($('#alX').value)||0,nm:$('#alN').value.trim(),msg:$('#alM').value.trim(),snd:$('#alS').checked,sk:$('#alSnd').value,sd:+$('#alDur').value,pop:$('#alP').checked,on:true,base:T[k]?.p,dir:v>=(T[k]?.p||0)?'up':'dn',t0:Date.now()};
  S.alerts.push(a);save();$('#mAl').classList.remove('on');renderAlerts();redrawSym(k);alFeed(a);toast('已建立快訊：'+alDesc(a))};
-function alDesc(a){return alDesc1(a)+(a.cs||[]).map(c=>' 而且 '+alDesc1({...c,k:a.k,tf:a.tf}).replace(nm(a.k)+' ','')).join('')}
-function alDesc1(a){if(a.wl)return `任一商品漲跌超過 ${a.pct}%`;if(!a.op)return `${nm(a.k)} ${a.dir==='up'?'漲到':'跌到'} ${fmt(a.p)}`;const s=a.src==='price'?'價格':(()=>{const[j0]=a.src.split(':').map(Number),j=alJ(a,j0);return IND[S.inds[j]?.t]?.l||'指標'})();return `${nm(a.k)} ${s} ${AOP.find(x=>x[0]===a.op)[1]} ${a.op==='mup'||a.op==='mdn'?a.p+'%':fmt(a.p)}${a.v2?'~'+fmt(a.v2):''}${a.src!=='price'?'（'+tfLab(a.tf)+'）':''}`}
+function alDesc(a){if(a.wl)return `任一商品漲跌超過 ${a.pct}%`;if(!a.op)return `${nm(a.k)} ${a.dir==='up'?'漲到':'跌到'} ${fmt(a.p)}`;const s=a.src==='price'?'價格':(()=>{const[j0]=a.src.split(':').map(Number),j=alJ(a,j0);return IND[S.inds[j]?.t]?.l||'指標'})();return `${nm(a.k)} ${s} ${AOP.find(x=>x[0]===a.op)[1]} ${a.op==='mup'||a.op==='mdn'?a.p+'%':fmt(a.p)}${a.v2?'~'+fmt(a.v2):''}${a.src!=='price'?'（'+tfLab(a.tf)+'）':''}`}
 const AFEED={};
-/* 只看價格、只有一個條件、不等收盤的快訊走報價（alPrice）；其他都用 K 線算 */
-const alBar=a=>!!a.op&&(a.src!=='price'||a.tr==='close'||!!a.cs?.length);
-function alFeed(a){if(!alBar(a))return;const key=a.k+'|'+a.tf;if(AFEED[key])return;const f=AFEED[key]={d:[]};kl(a.k,a.tf,500).then(d=>{f.d=d}).catch(()=>{});f.un=subK(a.k,a.tf,b=>{const L=f.d[f.d.length-1];if(!L||b.time<L.time)return;if(b.time>L.time){f.d.push(b);f.closed=L}else f.d[f.d.length-1]=b;clearTimeout(f.tm);f.tm=setTimeout(()=>alEval(key),300)})}
+function alFeed(a){if(!a.op||(a.src==='price'&&a.tr!=='close'))return;const key=a.k+'|'+a.tf;if(AFEED[key])return;const f=AFEED[key]={d:[]};kl(a.k,a.tf,500).then(d=>{f.d=d}).catch(()=>{});f.un=subK(a.k,a.tf,b=>{const L=f.d[f.d.length-1];if(!L||b.time<L.time)return;if(b.time>L.time){f.d.push(b);f.closed=L}else f.d[f.d.length-1]=b;clearTimeout(f.tm);f.tm=setTimeout(()=>alEval(key),300)})}
 function alJ(a,j0){if(a.iid){const j=S.inds.findIndex(d=>d.id===a.iid);return j}return j0}
 function alVal(a,d){if(a.src==='price')return d.map(b=>b.close);const[j0,i]=a.src.split(':').map(Number),j=alJ(a,j0),x=S.inds[j];if(!x||!IND[x.t]?.f)return null;const o={t:d.map(b=>b.time),o:d.map(b=>b.open),h:d.map(b=>b.high),l:d.map(b=>b.low),c:d.map(b=>b.close),v:d.map(b=>b.volume||0)};return IND[x.t].f(o,x.p)[i]}
 function alHit(a,prev,cur){const v=a.p,v2=a.v2,lo=Math.min(v,v2),hi=Math.max(v,v2);switch(a.op){case 'cross':return(prev<v&&cur>=v)||(prev>v&&cur<=v);case 'up':return prev<v&&cur>=v;case 'dn':return prev>v&&cur<=v;case 'gt':return cur>v;case 'lt':return cur<v;
  case 'enter':return(prev<lo||prev>hi)&&cur>=lo&&cur<=hi;case 'exit':return prev>=lo&&prev<=hi&&(cur<lo||cur>hi);case 'in':return cur>=lo&&cur<=hi;case 'out':return cur<lo||cur>hi;case 'mup':return a.base&&(cur/a.base-1)*100>=v;case 'mdn':return a.base&&(1-cur/a.base)*100>=v}return false}
-function alEval(key){const f=AFEED[key];if(!f||f.d.length<3)return;const now=Date.now(),n=f.d.length;
- for(const a of S.alerts){if(!a.on||!alBar(a)||a.k+'|'+a.tf!==key)continue;if(a.exp&&now>a.exp+864e5){a.on=false;continue}
-  const e=a.tr==='close'?n-2:n-1,bt=f.d[e].time;
-  /* 收盤觸發：每則快訊各自記住看過哪一根；建立之前就收盤的不算 */
-  if(a.tr==='close'){if(a.lc===bt)continue;const first=a.lc==null;a.lc=bt;if(first&&f.d[n-1].time-TZ<=(a.t0||0)/1e3)continue}
-  if(a.tr==='bar'&&a.lb===bt)continue;
-  if([a,...(a.cs||[])].every(c=>{const s=alVal(c,f.d);if(!s)return false;const cur=s[e],prev=s[e-1];return cur!=null&&prev!=null&&isFinite(cur)&&isFinite(prev)&&alHit(c===a?a:{...c,base:a.base},prev,cur)})){a.lb=bt;alFire(a,f.d[e].close)}}}
+function alEval(key){const f=AFEED[key];if(!f||f.d.length<3)return;for(const a of S.alerts){if(!a.on||!a.op||a.k+'|'+a.tf!==key||(a.src==='price'&&a.tr!=='close'))continue;const s=alVal(a,f.d);if(!s)continue;const n=s.length,cur=s[n-1],prev=s[n-2];if(cur==null||prev==null)continue;const bt=f.d[n-1].time;
+  if(a.tr==='close'){const cs=s[n-2],ps=s[n-3];if(f.lastClose===f.d[n-2].time||cs==null||ps==null)continue;if(alHit(a,ps,cs)){a.lb=bt;alFire(a,f.d[n-2].close)}f.lastClose=f.d[n-2].time;continue}
+  if(a.tr==='bar'&&a.lb===bt)continue;if(alHit(a,prev,cur)){a.lb=bt;alFire(a,f.d[n-1].close)}}}
 function alFire(a,p){if(a.tr==='every'){const nw=Date.now();if(a._lf&&nw-a._lf<60000)return;a._lf=nw}const _sticky=CF().al&&!CF().al.hide;const m=(a.nm?a.nm+'：':'')+alDesc(a)+`（現價 ${fmt(p)}）`+(a.msg?'\n'+a.msg:'');if(a.tr==='once'||!a.tr)a.on=false;if(a.pop!==false){if(_sticky){const d=document.createElement('div');d.className='alStick';d.innerHTML='<b>🔔 快訊</b><span></span><button title="關閉">✕</button>';d.querySelector('span').textContent=m;d.querySelector('button').onclick=()=>d.remove();(document.getElementById('alStk')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'alStk'}))).appendChild(d)}else toast(m)}if(a.snd!==false)beep(a.sk||'alarm',a.sd??15,m);S.log.unshift({t:Date.now(),m});S.log=S.log.slice(0,100);try{if(window.Notification&&Notification.permission==='granted')new Notification('Trading SU 快訊',{body:m})}catch(e){}save();renderAlerts();redrawSym(a.k)}
-function alPrice(k,p){let hit=false;const now=Date.now();for(const a of S.alerts){if(!a.on||a.k!==k||alBar(a))continue;if(a.exp&&now>a.exp+864e5){a.on=false;continue}
+function alPrice(k,p){let hit=false;const now=Date.now();for(const a of S.alerts){if(!a.on||a.k!==k||(a.op&&(a.src!=='price'||a.tr==='close')))continue;if(a.exp&&now>a.exp+864e5){a.on=false;continue}
   if(!a.op){if(a.dir==='up'?p>=a.p:p<=a.p){alFire(a,p);hit=true}continue}
   const prev=a.lp??a.base??p;a.lp=p;if(a.tr==='bar'&&a.lb&&now-a.lb<TFS[a.tf]*1000)continue;if(alHit(a,prev,p)){a.lb=now;alFire(a,p);hit=true}}return hit}
 
@@ -3999,7 +3975,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1798104821';
+const BUILD='1798104576';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4772,8 +4748,8 @@ $('#wl').addEventListener('contextmenu',e=>{const rw=e.target.closest('.row[data
   {i:mi('trash'),t:`從清單移除${n}`,k:'Del',f:()=>{const i=S.watch.indexOf(k);if(i>=0){S.watch.splice(i,1);save();renderLists();toast('已移除 '+n)}}}]);
  tvMenuEl.querySelectorAll('[data-wfc]').forEach(x=>x.onclick=ev=>{ev.stopPropagation();const c=x.dataset.wfc;tvMenuHide();flDone(flSet(k,S.flags?.[k]===c?null:c))})});
 $('#aList').addEventListener('click',e=>{const ro=e.target.closest('[data-reon]');if(ro){e.stopPropagation();const a=S.alerts.find(z=>z.id==ro.dataset.reon);if(a){a.on=true;delete a.lb;delete a.lp;if(a.exp&&a.exp<Date.now())delete a.exp;save();renderAlerts();toast('快訊已重新啟動')}return}
- if(e.target.closest('[data-del]'))return;const it=e.target.closest('[data-aid]');if(!it)return;const a=S.alerts.find(z=>z.id==it.dataset.aid);if(!a)return;if(a.wl)return;openAlert(a.k,a.p);window._alEdit=a.id;try{alFill(a)}catch(x){}},true);
-$('#alGo').addEventListener('click',()=>{const id=window._alEdit;if(id==null||$('#mAl').classList.contains('on'))return;window._alEdit=null;setTimeout(()=>{const i=S.alerts.findIndex(z=>z.id==id);if(i>=0&&S.alerts.length>1){S.alerts.splice(i,1);save();renderAlerts();R.forEach(r=>redrawSym(S.panes[r.i].sym))}},0)});
+ if(e.target.closest('[data-del]'))return;const it=e.target.closest('[data-aid]');if(!it)return;const a=S.alerts.find(z=>z.id==it.dataset.aid);if(!a)return;window._alEdit=a.id;openAlert(a.k,a.p);try{if(a.nm&&$('#alNm'))$('#alNm').value=a.nm;if(a.msg&&$('#alMsg'))$('#alMsg').value=a.msg}catch(x){}},true);
+$('#alGo').addEventListener('click',()=>{const id=window._alEdit;if(id==null)return;window._alEdit=null;setTimeout(()=>{const i=S.alerts.findIndex(z=>z.id==id);if(i>=0&&S.alerts.length>1){S.alerts.splice(i,1);save();renderAlerts();R.forEach(r=>redrawSym(S.panes[r.i].sym))}},0)});
 
 /* ===== OX 補齊：熱門清單、資金費率、恐懼貪婪、廣場、彈幕、生成圖卡（全部真實即時資料） ===== */
 const abv=v=>{v=+v||0;const a=Math.abs(v);return a>=1e9?(v/1e9).toFixed(2)+'B':a>=1e6?(v/1e6).toFixed(2)+'M':a>=1e3?(v/1e3).toFixed(2)+'K':v.toFixed(0)};
