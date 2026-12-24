@@ -862,6 +862,7 @@ body:not(.side) #center{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)
 <div id="app">
 <header id="top">
  <span class="brand" aria-label="Trading SU" title="Trading SU"><svg viewBox="0 0 64 64" width="32" height="32"><rect x="1" y="1" width="62" height="62" rx="14" fill="#0b0f0e" stroke="#2b3531" stroke-width="2"/><text x="32" y="35" text-anchor="middle" font-family="Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-weight="700" font-size="24" fill="#ffffff">SU</text><polyline points="12.00,57.50 30.00,42.39 36.50,51.89 51.29,39.49" fill="none" stroke="#22c55e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M54.50,36.79 L52.11,43.89 L47.09,37.92 Z" fill="#22c55e" stroke="#22c55e" stroke-width="1.2" stroke-linejoin="round"/></svg></span>
+ <a class="tb" id="bIntro" href="intro.html" title="回到介紹首頁"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M4 11.5l8-6.5 8 6.5"/><path d="M6.500 10v9.500h11V10"/><path d="M10 19.500v-5h4v5"/></svg><span>首頁</span></a>
  <button class="tb sym" id="bSym"><b id="symT">BTCUSDT</b></button>
  <button class="tb" id="bCmp" title="比較商品"><svg class="i"><use href="#i-cmp"/></svg></button>
  <span class="dv"></span>
@@ -4240,14 +4241,14 @@ S.ui=S.ui||{};if(!S.ui.mbtn)S.ui.mbtn=['pen','ind'];
 const MBTN=[['pen','畫線','<path d="M14.5 5.5l4 4L8 20H4v-4z"/><path d="M3 22c3-1 5-1 8 0"/>'],['ind','指標','<path d="M3 14l4-4 4 4 4-6 6 6"/><path d="M3 19l4-4 4 3 4-5 6 5"/>'],['rp','K線重播','<path d="M11 6L5 12l6 6M19 6l-6 6 6 6"/>'],['ct','K線樣式','<path d="M8 4v16M16 4v16"/><rect x="6" y="8" width="4" height="7"/><rect x="14" y="7" width="4" height="9"/>'],['tf','週期','<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>']];
 const MOPS=[['two','上下兩張圖'],['dbl','點兩下開設定'],['xcard','十字游標資訊卡'],['bar','圖下快捷列']];
 /* 照 TV App 的「分析中心」 */
-const ACI={lay:'<rect x="5" y="6" width="14" height="12" rx="1"/>',man:'<path d="M18.500 10V6a1 1 0 0 0-1-1h-12a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h5"/><path d="M7 13l3-3 2.500 2 3-3.500"/><path d="M14.800 13.500h4.400l2.100 3.500-2.100 3.500h-4.400L12.700 17z"/><circle cx="17" cy="17" r="1.200"/>',set:'<path d="M8 4.500h8l4.300 7.500-4.300 7.500H8L3.700 12z"/><circle cx="12" cy="12" r="3"/>',nw:'<path d="M18.500 12V6a1 1 0 0 0-1-1h-12a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h7"/><path d="M7 13l3-3 2.500 2 3-3.500M18 15v6M15 18h6"/>',sav:'<path d="M8 18H7a4 4 0 0 1-.500-8 5.500 5.500 0 0 1 10.700-.500A4.300 4.300 0 0 1 17 18h-1"/><path d="M12 20v-8M9 14.500l3-3 3 3"/>',opn:'<path d="M3.500 18.500v-13h6l2 2.500h9v10.500zM3.500 10.500h17"/>',ind:'<path d="M4 12l4-4 3.500 3L18 4M14.500 4H18v3.500M5 20v-4h3.500v4zM11 20v-6h3.500v6zM17 20v-9h3.500v9z"/>',cmp:'<circle cx="12" cy="12" r="8.500"/><path d="M12 8v8M8 12h8"/>',tpl:'<rect x="4" y="4" width="6" height="6" rx="1.500"/><rect x="14" y="4" width="6" height="6" rx="1.500"/><rect x="4" y="14" width="6" height="6" rx="1.500"/><rect x="14" y="14" width="6" height="6" rx="1.500"/>',ct:'<path d="M8 3.500v3M8 16v4.500M16 5v4M16 15v3.500"/><rect x="6" y="6.500" width="4" height="9.500"/><rect x="14" y="9" width="4" height="6"/>',tree:'<path d="M12 4l8.500 5-8.500 5-8.500-5zM3.500 14l8.500 5 8.500-5"/>',inf:'<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5.500M12 7.500v.8"/>',ta:'<path d="M4.500 18a8.500 8.500 0 1 1 15 0M12 15l3.500-5"/><circle cx="12" cy="15.500" r="1"/>',pine:'<path d="M12 4l5 7h-3l4.500 6.500h-13L10 11H7zM12 17.500V21"/>',shr:'<path d="M12 15V3.500M8 7l4-4 4 4M7.500 10.500H5v10h14v-10h-2.500"/>',opt:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',rp:'<path d="M12 6.500L5 12l7 5.500zM19.500 6.500l-7 5.500 7 5.500z"/>'};
+const ACI={intro:'<path d="M4 11.5l8-6.5 8 6.5"/><path d="M6.500 10v9.500h11V10"/><path d="M10 19.500v-5h4v5"/>',lay:'<rect x="5" y="6" width="14" height="12" rx="1"/>',man:'<path d="M18.500 10V6a1 1 0 0 0-1-1h-12a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h5"/><path d="M7 13l3-3 2.500 2 3-3.500"/><path d="M14.800 13.500h4.400l2.100 3.500-2.100 3.500h-4.400L12.700 17z"/><circle cx="17" cy="17" r="1.200"/>',set:'<path d="M8 4.500h8l4.300 7.500-4.300 7.500H8L3.700 12z"/><circle cx="12" cy="12" r="3"/>',nw:'<path d="M18.500 12V6a1 1 0 0 0-1-1h-12a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h7"/><path d="M7 13l3-3 2.500 2 3-3.500M18 15v6M15 18h6"/>',sav:'<path d="M8 18H7a4 4 0 0 1-.500-8 5.500 5.500 0 0 1 10.700-.500A4.300 4.300 0 0 1 17 18h-1"/><path d="M12 20v-8M9 14.500l3-3 3 3"/>',opn:'<path d="M3.500 18.500v-13h6l2 2.500h9v10.500zM3.500 10.500h17"/>',ind:'<path d="M4 12l4-4 3.500 3L18 4M14.500 4H18v3.500M5 20v-4h3.500v4zM11 20v-6h3.500v6zM17 20v-9h3.500v9z"/>',cmp:'<circle cx="12" cy="12" r="8.500"/><path d="M12 8v8M8 12h8"/>',tpl:'<rect x="4" y="4" width="6" height="6" rx="1.500"/><rect x="14" y="4" width="6" height="6" rx="1.500"/><rect x="4" y="14" width="6" height="6" rx="1.500"/><rect x="14" y="14" width="6" height="6" rx="1.500"/>',ct:'<path d="M8 3.500v3M8 16v4.500M16 5v4M16 15v3.500"/><rect x="6" y="6.500" width="4" height="9.500"/><rect x="14" y="9" width="4" height="6"/>',tree:'<path d="M12 4l8.500 5-8.500 5-8.500-5zM3.500 14l8.500 5 8.500-5"/>',inf:'<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5.500M12 7.500v.8"/>',ta:'<path d="M4.500 18a8.500 8.500 0 1 1 15 0M12 15l3.500-5"/><circle cx="12" cy="15.500" r="1"/>',pine:'<path d="M12 4l5 7h-3l4.500 6.500h-13L10 11H7zM12 17.500V21"/>',shr:'<path d="M12 15V3.500M8 7l4-4 4 4M7.500 10.500H5v10h14v-10h-2.500"/>',opt:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',rp:'<path d="M12 6.500L5 12l7 5.500zM19.500 6.500l-7 5.500 7 5.500z"/>'};
 const aci=(k,ic)=>ic?ico(ic):SV(ACI[k]);
 function moreSheet(){const sT=$('#mMenu .osh.anc .lbody')?.scrollTop||0,ln=String(S.lname||'未命名').replace(/[<>&]/g,''),tl=(v,n,ic,c='')=>`<button class="otile ${c}" data-an="${v}">${aci(v,ic)}<span>${n}</span></button>`;
  mMenu(`<div class="lsh osh anc"><div class="lttl"><button class="orb l" data-an="shr" aria-label="分享圖片">${SV(ACI.shr)}</button>分析中心<button id="mshX" class="orb" aria-label="關閉">${OX}</button></div><div class="lbody obody">
  <div class="ogrid ol">${tl('lay','版面設定')+tl('man','管理 '+ln.toUpperCase())+tl('set','圖表設定')+tl('nw','新')+tl('sav','儲存')+tl('opn','開啟')}</div><div class="oln"></div>
  <div class="ohd">工具</div><div class="ogrid g2">${tl('ind','指標')+tl('cmp','比較')+tl('al','快訊','alarm')+tl('rp','K線重播')}</div><div class="ogrid">${tl('tpl','指標模板')+tl('ct','圖表類型')+tl('tree','物件樹')}</div>
  <div class="ohd">資訊</div><div class="ogrid g2">${tl('inf','商品詳情')+tl('ta','技術分析')}</div>
- <div class="ohd">更多</div><div class="ogrid g2">${tl('pine','Pine編輯器')+tl('opt','手機選項')}</div><div class="ogrid">${tl('pat','形態找幣','search')+tl('go','前往日期','cal')+tl('str','自動結構','struct')+tl('scr','選股器','filter')+tl('st','策略測試','strat')+tl('book','訂單簿','book')+tl('hm','熱力圖','heat')+tl('news','新聞','news')+tl('cal','日曆','cal')+tl('guru','名人持倉','bank')}</div>
+ <div class="ohd">更多</div><div class="ogrid g2">${tl('intro','介紹首頁')+tl('opt','手機選項')}</div><div class="ogrid">${tl('pine','Pine編輯器')+tl('pat','形態找幣','search')+tl('go','前往日期','cal')+tl('str','自動結構','struct')+tl('scr','選股器','filter')+tl('st','策略測試','strat')+tl('book','訂單簿','book')+tl('hm','熱力圖','heat')+tl('news','新聞','news')+tl('cal','日曆','cal')+tl('guru','名人持倉','bank')}</div>
  </div></div>`);$('#mMenu .lbody').scrollTop=sT}
 /* 分析中心的下一層：清單列 */
 const anSub=(t,h)=>mMenu(`<div class="lsh osh anc"><div class="lttl"><button class="orb l" data-an="back" aria-label="返回">${SV('<path d="M15 5l-7 7 7 7"/>')}</button>${t}<button id="mshX" class="orb" aria-label="關閉">${OX}</button></div><div class="lbody obody">${h}</div></div>`);
@@ -4259,7 +4260,7 @@ function optSheet(){const sm=+CF().sc.mode||0,u=S.ui,opOn=k=>k==='two'?S.layout=
 function ctSheet(){const ct=S.panes[S.active].ct||'candle';anSub('圖表類型',`<div class="ogrid">${CTL.map(([v,i,n])=>`<button class="otile${ct===v?' on':''}" data-ct2="${v}">${ico(i)}<span>${n}</span></button>`).join('')}</div>`)}
 const anClone=x=>JSON.parse(JSON.stringify(x)),anSnap=()=>({layout:S.layout,panes:anClone(S.panes),inds:anClone(S.inds),sy:S.sy,t:Date.now()});
 function anSetInds(L){S.inds=anClone(L);save();refreshAll()}
-$('#mMenu').addEventListener('click',async e=>{const b=e.target.closest('[data-an]');if(!b)return;e.stopImmediatePropagation();const v=b.dataset.an,clk=id=>{mMenuX();$(id).click()},vw=n=>{mMenuX();tv_openSub(n,1)},bp=n=>{mMenuX();bpTab(n)};
+$('#mMenu').addEventListener('click',async e=>{const b=e.target.closest('[data-an]');if(!b)return;e.stopImmediatePropagation();const v=b.dataset.an;if(v==='intro'){location.href='intro.html';return}const clk=id=>{mMenuX();$(id).click()},vw=n=>{mMenuX();tv_openSub(n,1)},bp=n=>{mMenuX();bpTab(n)};
  if(v.includes(':')){const c=v.slice(0,v.indexOf(':')),n=v.slice(v.indexOf(':')+1);
   if(c==='o'){mMenuX();loadLayout(n)}
   else if(c==='L'){mMenuX();setLayout(+n)}
@@ -4946,7 +4947,7 @@ function suMainMenu(anchor){let m=$('#suMM');if(!m){m=document.createElement('di
  const row=(v,k,t,r='')=>`<button class="su-i" data-su="${v}">${ic(k)}<span>${t}</span>${r}</button>`,tg=on=>`<i class="tg${on?' on':''}"></i>`;
  const pf=suProf();m.innerHTML=(pf?`<button class="su-i su-me" data-su="prof">${suAvHTML(pf,22)}<span>${esc(pf.n)}</span><svg viewBox="0 0 18 18" width="18" height="18" style="width:18px;height:18px" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M7 4.5l4.5 4.5L7 13.5"/></svg></button><div class="su-s"></div>`:'')+
   
-  row('home','home','首頁')+'<div class="su-s"></div>'+row('dark','moon','暗色主題',tg(S.th==='dark'))+row('lt','pen','繪圖面板',tg(!(S.ui&&S.ui.ltOff)))+row('lang','lang','語言','<em>繁體中文</em>')+row('kb','kb','鍵盤快捷鍵','<em>Ctrl + /</em>')+row('pc','pc','獲取電腦版')+'<div class="su-s"></div>'+
+  row('intro','home','介紹首頁')+row('home','pc','市場摘要')+'<div class="su-s"></div>'+row('dark','moon','暗色主題',tg(S.th==='dark'))+row('lt','pen','繪圖面板',tg(!(S.ui&&S.ui.ltOff)))+row('lang','lang','語言','<em>繁體中文</em>')+row('kb','kb','鍵盤快捷鍵','<em>Ctrl + /</em>')+row('pc','pc','獲取電腦版')+'<div class="su-s"></div>'+
   (u?row('out','out','登出'):row('in','in','登入'));
  const r=anchor.getBoundingClientRect();m.style.left=(mobile()?Math.max(4,r.left):r.right+4)+'px';m.style.top=(mobile()?r.bottom+4:4)+'px';m.style.display='block';
  m.onclick=async e=>{const b=e.target.closest('[data-su]');if(!b)return;const v=b.dataset.su;
@@ -4954,6 +4955,7 @@ function suMainMenu(anchor){let m=$('#suMM');if(!m){m=document.createElement('di
   if(v==='lt'){S.ui=S.ui||{};S.ui.ltOff=!S.ui.ltOff;save();uiApply();try{refreshAll()}catch(_){}b.querySelector('.tg').classList.toggle('on',!S.ui.ltOff);return}
   m.style.display='none';
   if(v==='prof')suProfOpen();
+  else if(v==='intro')location.href='intro.html';
   else if(v==='home'){if(window.suHomeOpen)suHomeOpen()}
   else if(v==='help'){window.open('https://tw.tradingview.com/support/','_blank','noopener')}
   else if(v==='news')suNews();
@@ -5042,7 +5044,7 @@ function layout(){
  const movers=Object.values(TK).filter(t=>/USDT$/.test(t.symbol)&&+t.usdtVolume>2e7&&!all.some(a=>a[0]===t.symbol)).sort((a,b)=>b.change24h-a.change24h);
  const mrow=t=>{const c=+t.change24h*100;return `<div class="h-r" data-go="${t.symbol}">${ic2(t.symbol)}<b>${t.symbol.replace('USDT','')}</b><i>成交 ${fb(+t.usdtVolume)} USDT</i><span class="h-p">${fp(+t.lastPr)}</span><span class="h-c ${c>=0?'h-up':'h-dn'}">${pc(c)}</span></div>`};
  const g=GL||{},mc=g.total_market_cap?.usd,vol=g.total_volume?.usd,mcc=g.market_cap_change_percentage_24h_usd,bd=g.market_cap_percentage?.btc,ed=g.market_cap_percentage?.eth;
- el.innerHTML=`<div class="h-hbar"><b>Trading SU</b><span class="h-live" id="suhT">即時</span><span class="h-sp"></span><input id="suhQ" placeholder="搜尋商品，例如 BTC、NVDA、黃金"><button class="h-hbtn" id="suhX">回到圖表</button></div>
+ el.innerHTML=`<div class="h-hbar"><b>Trading SU</b><span class="h-live" id="suhT">即時</span><span class="h-sp"></span><input id="suhQ" placeholder="搜尋商品，例如 BTC、NVDA、黃金"><a href="intro.html" style="color:inherit;text-decoration:none;font-size:max(14px,calc(16*var(--u)));white-space:nowrap">介紹首頁</a><button class="h-hbtn" id="suhX">回到圖表</button></div>
  <div class="h-hero"><canvas id="suhC"></canvas><div class="h-l"><div class="h-n"></div><div class="h-big"></div><div class="h-bc"></div><div class="h-rgs">${RG.map((x,i)=>`<button data-rg="${i}" class="${i===rg?'on':''}">${x[0]}</button>`).join('')}</div></div>
   <div class="h-tabs">${HI.idx.map(x=>`<button data-cur="${x[0]}">${x[1]}</button>`).join('')}</div><div class="h-x"><u></u><span></span></div><div class="h-strip"></div></div>
  <div class="h-sec"><h2>美股<small>美股永續合約，24 小時即時報價</small></h2><div class="h-cards">${HI.stk.map(card).join('')}</div></div>
@@ -5857,7 +5859,7 @@ html.tvm-sub #aList>p.mu{padding:60px 20px;text-align:center;font-size:15px;colo
 const I=(d,w=1.5)=>`<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const CHV='<svg class="ch" viewBox="0 0 9 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l5 5-5 5"/></svg>',CHD='<svg class="cd" viewBox="0 0 13 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5 5-5"/></svg>';
 const ALC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l3 1.5M3.5 5.5l3-2.6M20.5 5.5l-3-2.6"/></svg>';
-const IC={list:'<path class="fl" d="M7.5 4.5h13v19l-6.5-3.6-6.5 3.6z"/><path d="M10.5 9h7M10.5 12.5h7M10.5 16h7"/>',
+const IC={home:'<path d="M5 13.500l9-7.500 9 7.500"/><path d="M7.500 11.500V22h13V11.500"/><path d="M12 22v-6h4v6"/>',list:'<path class="fl" d="M7.5 4.5h13v19l-6.5-3.6-6.5 3.6z"/><path d="M10.5 9h7M10.5 12.5h7M10.5 16h7"/>',
  edit:'<path d="M17.5 5.5l5 5L11 22H6v-5z"/><path d="M15 8l5 5"/>',sort:'<path d="M9 5v18M5 19l4 4 4-4M19 23V5M15 9l4-4 4 4"/>',wnews:'<path d="M5 6h14v15H7a2 2 0 0 1-2-2z"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4"/><path d="M19 15h4v8l-2-1.5-2 1.5z" fill="currentColor"/>',all:'<path d="M7 4.5h14v19H7z"/><path d="M10.5 9.5h7M10.5 13.5h7M10.5 17.5h7"/>',plus:'<path d="M14 5v18M5 14h18"/>',chev:'<path d="M11 8l6 6-6 6"/>',
  exp:'<circle class="fl" cx="14" cy="14" r="9.5"/><path d="M17.8 10.2l-2.3 5.3-5.3 2.3 2.3-5.3z"/>',
  me:'<circle class="fl" cx="14" cy="10" r="4.2"/><path d="M5.5 23c1.2-4.4 4.5-6.6 8.5-6.6s7.3 2.2 8.5 6.6"/>',
@@ -5993,7 +5995,7 @@ function tv_renderME(){const {u,name,ph}=tv_who(),M=$('#tvmME');
  const nW=Object.keys(S.wls||{}).length,nD=Object.values(S.draws||{}).reduce((a,x)=>a+(x&&x.length||0),0),nA=(S.alerts||[]).filter(a=>a.on).length;
  const h=`<button class="tvm-prof" data-me="prof"><span class="r"><span class="tvm-av">${ph?`<img src="${esc(ph)}" referrerpolicy="no-referrer" alt="">`:u?esc(name.slice(0,1)):I(IC.me)}</span><b>${esc(name)}</b>${CHV}</span><span class="tvm-st"><span><b>${nW}</b>觀察清單</span><span><b>${nD}</b>畫線</span><span><b>${nA}</b>快訊</span></span></button>
  ${u?'':'<button class="tvm-gbtn" data-me="in"><b style="font-size:17px">G</b>用 Google 登入</button><div class="tvm-syn">登入後自選、畫線、設定會跨裝置同步</div>'}
- <div class="tvm-card">${mi('alert',IC.bell,'快訊',CHV)}${mi('set',IC.gear,'設定',CHV)}${mi('share',IC.inv,'推薦給朋友')}${mi('dark',IC.moon,'深色主題',`<i class="tvm-tg${S.th==='dark'?' on':''}"></i>`)}</div>
+ <div class="tvm-card">${mi('intro',IC.home,'介紹首頁',CHV)}${mi('alert',IC.bell,'快訊',CHV)}${mi('set',IC.gear,'設定',CHV)}${mi('share',IC.inv,'推薦給朋友')}${mi('dark',IC.moon,'深色主題',`<i class="tvm-tg${S.th==='dark'?' on':''}"></i>`)}</div>
  ${u?`<div class="tvm-card">${mi('out',IC.out,'登出')}</div><div class="tvm-syn">${esc(u.email||'')}<br>${esc(SUAUTH.status||'')}${tv_cloudTxt()}</div>`:''}`;
  if(M._h!==h){M._h=h;M.innerHTML=h}}
 /* ---- 子頁（新聞、日曆、名人持倉、快訊）：用原本的頁面，右上角返回 ---- */
@@ -6057,6 +6059,7 @@ box.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('[data-sub]'))return tv_openSub(b.dataset.sub);
  if(b=t.closest('[data-seg]')){const v=b.dataset.seg;if(v[0]==='s')segS=v[1];else segC=v[1];tv_renderEX();return}
  if(b=t.closest('[data-me]')){const a=b.dataset.me;
+  if(a==='intro'){location.href='intro.html';return}
   if(a==='alert')return tv_openSub('alert');
   if(a==='set'){openSet();return}
   if(a==='prof'){if(tv_who().u)suProfOpen();else $('#tvmME [data-me=in]')?.click();return}
@@ -7393,7 +7396,7 @@ function hpMQAll(){
 
 <style>
 #hpBtn{display:none!important}
-#top .brand{cursor:pointer}
+#top .brand{cursor:pointer}#bIntro{display:flex;align-items:center;text-decoration:none;color:inherit;flex:none}@media(max-width:1500px){#bIntro span{display:none}}
 #top .brand:hover{opacity:.75}
 </style>
 <script>
