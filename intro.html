@@ -167,6 +167,8 @@ D.S.forEach(s=>s.q=Float32Array.from(dec(s[2]),v=>s[4]+(s[5]-s[4])*v/255));D.W.f
 const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)};
 const UP='#0a9c86',DN='#f23645';
 const DEEP='#e9a820';
+/* 瀏覽器沒有用到顯示卡（圖形加速沒開）時，任何動畫都只有十幾格。LOW＝背景停住不動，有操作才重畫 */
+let LOW=(()=>{const e=gl&&gl.getExtension('WEBGL_debug_renderer_info');return!!e&&/Basic Render|SwiftShader|llvmpipe|Software/i.test(gl.getParameter(e.UNMASKED_RENDERER_WEBGL))})()&&!/motion/.test(location.hash);
 /* ---------- 發光線：每一段算到線的距離，光從線往外平滑變淡，所以沒有一層一層的色帶 ---------- */
 const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
 const PG=gl.createProgram();gl.attachShader(PG,sh(gl.VERTEX_SHADER,`#version 300 es
@@ -240,8 +242,8 @@ void main(){q=float(gl_InstanceID);k=q-15.;float X=float(gl_VertexID>>1)/480.*R.
 `in float d,s;in float py;flat in float k,q;uniform vec2 R;uniform float S,T,L,G,D;out vec4 o;
 float ln(float w){return clamp((w*.5-abs(d))*D+.5,0.,1.)*min(1.,w*D);}
 void main(){if(py<74.||py>L)discard;float al=.30*exp(-abs(k)/15.);vec3 v=vec3(1.,.745,.15)*al*ln(S);
-for(int i=0;i<2;i++){float c=float(i),sp=.075+mod(q*37.+c*53.,17.)/17.*.09,len=(.10+mod(q*13.+c*7.,9.)/9.*.12)*R.x,hd=(fract(T*sp+mod(q*61.+c*97.,100.)/100.)*1.35-.1)*R.x,b=hd-s,a=1.-b/len;
-if(a>0.&&a<1.)v+=mix(vec3(.84,.59,.20),vec3(1.,.95,.80),a)*a*(.25+al*2.)*ln((1.+a)*S)*smoothstep(0.,3.*S,b)*G;}
+for(int i=0;i<2;i++){float c=float(i),sp=.045+mod(q*37.+c*53.,17.)/17.*.05,len=(.10+mod(q*13.+c*7.,9.)/9.*.12)*R.x,hd=(fract(T*sp+mod(q*61.+c*97.,100.)/100.)*1.35-.1)*R.x,b=hd-s,a=1.-b/len;
+if(a>0.&&a<1.)v+=mix(vec3(.84,.59,.20),vec3(1.,.95,.80),a)*a*(.25+al*2.)*ln((1.+a)*S)*smoothstep(0.,46.*S,b)*G;}
 o=vec4(v,1.);}`);
 const[PE,UE]=prog(`uniform vec2 R;uniform float O,L,B;out vec2 P;void main(){P=vec2(gl_VertexID&1,(gl_VertexID>>1)*2-1)*vec2(R.x,B)+vec2(0.,L);gl_Position=vec4(P.x/R.x*2.-1.,1.-(P.y-O)/R.y*2.,0.,1.);}`,
 `in vec2 P;uniform vec2 R;uniform float L,S,T,X,G,D;out vec4 o;
@@ -255,15 +257,15 @@ const v0=gl.createVertexArray(),FT=gl.createTexture();gl.bindTexture(gl.TEXTURE_
 function shape(yc){const[a,b]=xr(st),n=M+1,f=new Float32Array(n),P=st.slice().sort((u,v)=>u[0]-v[0]);let j=1;for(let i=0;i<n;i++){const X=i*W/M;if(X<=a)f[i]=mix(yc,P[0][1],Math.exp(-(a-X)/(W*.16)));else if(X>=b)f[i]=mix(yc,P.at(-1)[1],Math.exp(-(X-b)/(W*.16)));else{while(j<P.length-1&&P[j][0]<X)j++;const u=P[j-1],v=P[j];f[i]=mix(u[1],v[1],cl((X-u[0])/((v[0]-u[0])||1)))}}
  for(let z=0;z<3;z++){const g=f.slice();for(let i=0;i<n;i++){let s=0,c=0;for(let u=-3;u<=3;u++)if(g[i+u]!==undefined){s+=g[i+u];c++}f[i]=s/c}}
  gl.texImage2D(gl.TEXTURE_2D,0,gl.R32F,n,1,0,gl.RED,gl.FLOAT,f)}
-function flow(S,ok,fl,cx,sk){const pd=RC.pad,yc=pd.y+pd.h*.5,t=CALM?0:now/1000,D=cg.width/W;if(ok&&sk!==fk){fk=sk;shape(yc)}
- gl.bindVertexArray(v0);gl.useProgram(PF);for(const[k,v]of[['O',Y],['S',S],['T',t],['B',ok?now-bT:-1],['C',yc],['L',fl],['G',CALM?0:1],['D',D]])gl.uniform1f(UF[k],v);gl.uniform2f(UF.R,W,H);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,962,30);
- gl.disable(gl.BLEND);gl.useProgram(PE);for(const[k,v]of[['O',Y],['S',S],['T',t],['L',fl],['B',bandH(S)],['X',cx],['G',CALM?0:1],['D',D]])gl.uniform1f(UE[k],v);gl.uniform2f(UE.R,W,H);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+function flow(S,ok,fl,cx,sk){const pd=RC.pad,yc=pd.y+pd.h*.5,still0=CALM||LOW,t=still0?0:now/1000,D=cg.width/W;if(ok&&sk!==fk){fk=sk;shape(yc)}
+ gl.bindVertexArray(v0);gl.useProgram(PF);for(const[k,v]of[['O',Y],['S',S],['T',t],['B',ok?now-bT:-1],['C',yc],['L',fl],['G',still0?0:1],['D',D]])gl.uniform1f(UF[k],v);gl.uniform2f(UF.R,W,H);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,962,30);
+ gl.disable(gl.BLEND);gl.useProgram(PE);for(const[k,v]of[['O',Y],['S',S],['T',t],['L',fl],['B',bandH(S)],['X',cx],['G',still0?0:1],['D',D]])gl.uniform1f(UE[k],v);gl.uniform2f(UE.R,W,H);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
  gl.enable(gl.BLEND);gl.bindVertexArray(null);gl.useProgram(PG)}
-const bandH=S=>Math.ceil(2*S);let hk='';
+const bandH=S=>Math.ceil(2*S);let hk='',hb='',ht=0;
 function heroPC(h){const S=Math.max(1,W/1900),fl=Math.round(H*.62),D=DPR,pd=RC.pad,R0=W-RC.hm,T=ss(0,900,now-hitT),ok=!!h&&st.length>1,q=(w,s)=>`${w} ${Math.round(s*S)}px Sans`,yT=pd.y-22*S,sk=ok?[st.length,st[0],st[st.length>>1],st.at(-1),W,H].join():'',[a0,a1]=ok?xr(st):[pd.x,pd.x+pd.w],cx=(a0+a1)/2;
  flow(S,ok,fl,cx,sk);hs.style.transform=`translateY(${-Y}px)`;
  // K 線、價格、地面的光畫在自己的一層，內容有變才重畫
- const z=ok?bars(h.s).at(-1):0,nk=[W,H,D,pd.y,ok?[h.s,h.w,T,sk,z,LV[h.s]?.o].join():!drawing&&st.length<2].join();if(nk===hk)return;hk=nk;const x0=x;x=hx;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);still(h,S,fl,D,pd,R0,T,ok,q,yT,cx);x=x0}
+ const z=ok?bars(h.s).at(-1):0,nk=[W,H,D,pd.y,ok?[h.s,h.w,T,sk,z,LV[h.s]?.o].join():!drawing&&st.length<2].join();if(nk===hk)return;const nb=ok?[W,H,D,h.s,h.w,T,sk].join():'';if(nb&&nb===hb&&now-ht<1000)returnhk=nk;hb=nb;ht=now;const x0=x;x=hx;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);still(h,S,fl,D,pd,R0,T,ok,q,yT,cx);x=x0}
 function still(h,S,fl,D,pd,R0,T,ok,q,yT,cx){const o=ok?geo(h):null;
  if(o){const{all,X,y,bw,X0,X1}=o,key=[h.s,h.w,X0,X1,o.a,o.b,W,H,T,...all.at(-1)].join();
   if(key!==lk){lk=key;for(const[c,k]of[[lc,D],[bc,.25]]){const w=Math.round(W*k),e=Math.round(H*k);if(c.width!==w||c.height!==e){c.width=w;c.height=e}}lg.setTransform(D,0,0,D,0,0);lg.clearRect(0,0,W,H);
@@ -308,11 +310,11 @@ const at=(p,L)=>{for(let i=1;i<p.length;i++)if(p[i][2]>=L){const u=p[i-1],v=p[i]
 function spark(q,X,Yy,w,h,n=q.length){for(let i=0;i<n;i++){const a=X+w*i/(q.length-1),b=Yy+h*(1-q[i]/255);i?x.lineTo(a,b):x.moveTo(a,b)}}
 let VE=0,pL=0,boom=0;const txt=(s,X,Q,f,c,al,a='left')=>{if(al<.02)return;x.globalAlpha=al;x.font=f;x.fillStyle=c;x.textAlign=a;x.fillText(s,X,Q);x.textAlign='left';x.globalAlpha=1};
 const stL=()=>{let L=0,l=st[0];return(PC?st.filter((p,i)=>!i||i===st.length-1||Math.hypot(p[0]-l[0],p[1]-l[1])>5&&(l=p)):st).map((p,i,a)=>{if(i)L+=Math.hypot(p[0]-a[i-1][0],p[1]-a[i-1][1]);return[p[0],p[1],L]})};let sT=-1e9;
-function drawA(){gl.viewport(0,0,cg.width,cg.height);gl.clearColor(.024,.018,.012,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendEquation(gl.MAX);gl.useProgram(PG);gl.uniform2f(U.R,W,H);gl.uniform1f(U.O,Y);gl.uniform1f(U.T,CALM?0:now/1000);
+function drawA(){gl.viewport(0,0,cg.width,cg.height);gl.clearColor(.024,.018,.012,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendEquation(gl.MAX);gl.useProgram(PG);gl.uniform2f(U.R,W,H);gl.uniform1f(U.O,Y);gl.uniform1f(U.T,CALM||LOW?0:now/1000);
  if(used){x.clearRect(0,0,W,H);used=0}x.save();x.translate(0,-Y);if(PC&&Y>=H&&hs.style.transform!=='translateY(-200vh)')hs.style.transform='translateY(-200vh)';
  // 開頭：手畫
  const pd=RC.pad;if(Y<H){x.fillStyle='#2a2319';const g=26;if(!PC)for(let a=pd.x+g/2;a<pd.x+pd.w;a+=g)for(let b=pd.y+g/2;b<pd.y+pd.h;b+=g)x.fillRect(a,b,1.5,1.5);
-  if(PC&&mY+Y>pd.y&&mX>pd.x&&mY+Y<pd.y+pd.h&&!$('.sheet.on')){const R=130;x.fillStyle='#f2d37c';for(let a=pd.x+g/2+Math.max(0,Math.floor((mX-R-pd.x)/g))*g;a<Math.min(pd.x+pd.w,mX+R);a+=g)for(let b=pd.y+g/2+Math.max(0,Math.floor((mY+Y-R-pd.y)/g))*g;b<Math.min(pd.y+pd.h,mY+Y+R);b+=g){const d=1-Math.hypot(a-mX,b-mY-Y)/R;if(d>0){x.globalAlpha=d;x.fillRect(a-.4,b-.4,2.3,2.3)}}x.globalAlpha=1}
+  if(PC&&!LOW&&mY+Y>pd.y&&mX>pd.x&&mY+Y<pd.y+pd.h&&!$('.sheet.on')){const R=130;x.fillStyle='#f2d37c';for(let a=pd.x+g/2+Math.max(0,Math.floor((mX-R-pd.x)/g))*g;a<Math.min(pd.x+pd.w,mX+R);a+=g)for(let b=pd.y+g/2+Math.max(0,Math.floor((mY+Y-R-pd.y)/g))*g;b<Math.min(pd.y+pd.h,mY+Y+R);b+=g){const d=1-Math.hypot(a-mX,b-mY-Y)/R;if(d>0){x.globalAlpha=d;x.fillRect(a-.4,b-.4,2.3,2.3)}}x.globalAlpha=1}
   if(demo===0){demo=1;t0=now}if(demo===1){const T=cl((now-t0-300)/1500),a=PC?D.P['杯柄'].map(v=>(v-.25)/.7):D.P['杯柄'],n=60;st=[];const e=T*T*(3-2*T);for(let i=0;i<=n*e;i++){const f=i/n*(a.length-1),k=Math.min(f|0,a.length-2);const u=f-k,s=u*u*(3-2*u)*.5+u*.5;st.push([pd.x+pd.w*(.1+.78*i/n),pd.y+pd.h*(1-mix(a[k],a[k+1],s))*.86+pd.h*.07])}if(T>=1){demo=2;showHits();done()}}
   if(fit1){const k=ss(0,260,now-fit1.t);st.forEach((p,i)=>{p[1]=mix(fit1.a[i],fit1.b[i],k);if(fit1.v)p[0]=mix(fit1.u[i],fit1.v[i],k)});if(k>=1)fit1=null}
   const h=hits[sel];if(PC)heroPC(h);else if(h&&st.length>1){const T=ss(0,900,now-hitT),[X0,X1]=xr(st),ys=st.map(p=>p[1]),a=Math.min(...ys),b=Math.max(...ys),lo=Math.min(...h.q),hi=Math.max(...h.q);x.strokeStyle='#f7f4ec';x.globalAlpha=.8;x.lineWidth=1.4;x.lineJoin='round';x.beginPath();const n=h.q.length;for(let i=0;i<n*T;i++){const px=mix(X0,X1,i/(n-1)),py=mix(b,a,(h.q[i]-lo)/((hi-lo)||1));i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.globalAlpha=1;txt(h.n+'，4 小時',pd.x+(PC?26:22),pd.y+(PC?74:46),'700 14px Sans','#f7f4ec',T)}
@@ -364,7 +366,7 @@ function chart(){const[g,w,h]=fit(cc),c=pcC(),b=c[4],n=b.length,lo=Math.min(...b
  const i=cx>=0&&cx<pw?cl(cx/bw|0,0,n-1):n-1,q=b[i];if(cx>=0&&cx<pw){const X=bw*(i+.5);g.strokeStyle='#af9d75';g.lineWidth=1;g.setLineDash([3,4]);g.beginPath();g.moveTo(X,40);g.lineTo(X,h);g.moveTo(0,y(q[4]));g.lineTo(pw,y(q[4]));g.stroke();g.setLineDash([])}
  g.fillStyle='#e9aa25';g.fillRect(pw+2,y(q[4])-9,66,18);g.fillStyle='#fff';g.font='400 11px Mono';g.fillText(fm(q[4]),pw+8,y(q[4])+4);
  g.font='900 17px Sans';g.fillText(c[1],0,17);const m=g.measureText(c[1]).width;g.font='700 13px Sans';g.fillStyle='#bcb093';g.fillText(c[2],m+8,17);const m2=c[2]?g.measureText(c[2]).width+8:0;g.font='700 14px Sans';g.fillStyle='#f7f4ec';g.fillText('4 小時',m+m2+10,17);const d=new Date(q[0]*1000+288e5),p2=v=>String(v).padStart(2,'0');g.font='400 11px Mono';g.fillStyle=q[4]>=q[1]?'#1fc7a8':'#ff5a67';const tx=`${p2(d.getUTCMonth()+1)}/${p2(d.getUTCDate())} ${p2(d.getUTCHours())}:00  開${fm(q[1])} 高${fm(q[2])} 低${fm(q[3])} 收${fm(q[4])}`;const mw=g.measureText(tx).width;if(mw>w)g.font=`400 ${11*w/mw}px Mono`;g.fillText(tx,0,34)}
-function alert2(){const[g,w,h]=fit(al),b=bars('BTC-USDT').slice(-56),n=b.length,q=b.map(v=>v[4]),lo=Math.min(...q),hi=Math.max(...q),lv=mix(lo,hi,.62),y=v=>62+(h-80)*(hi-v)/(hi-lo),T=CALM?1:((now-cT)%6500)/4200,L=cl(T)*(n-1);let hit=-1;for(let i=1;i<n;i++)if((q[i-1]<lv)!==(q[i]<lv)&&i>n*.35){hit=i;break}
+function alert2(){const[g,w,h]=fit(al),b=bars('BTC-USDT').slice(-56),n=b.length,q=b.map(v=>v[4]),lo=Math.min(...q),hi=Math.max(...q),lv=mix(lo,hi,.62),y=v=>62+(h-80)*(hi-v)/(hi-lo),T=CALM||LOW?1:((now-cT)%6500)/4200,L=cl(T)*(n-1);let hit=-1;for(let i=1;i<n;i++)if((q[i-1]<lv)!==(q[i]<lv)&&i>n*.35){hit=i;break}
  g.strokeStyle='#ffb020';g.lineWidth=1.3;g.setLineDash([6,5]);g.beginPath();g.moveTo(0,y(lv));g.lineTo(w-66,y(lv));g.stroke();g.setLineDash([]);g.fillStyle='#ffb020';g.fillRect(w-64,y(lv)-10,64,20);g.fillStyle='#1a1200';g.font='400 12px Mono';g.fillText(fm(lv),w-58,y(lv)+4);
  g.strokeStyle='#eec050';g.lineWidth=2;g.lineJoin='round';g.beginPath();const X=i=>(w-74)*i/(n-1);for(let i=0;i<=L;i++)i?g.lineTo(X(i),y(q[i])):g.moveTo(0,y(q[0]));const i=L|0,f=L-i,v=mix(q[i],q[Math.min(n-1,i+1)],f);g.lineTo(X(L),y(v));g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(X(L),y(v),4,0,7);g.fill();
  if(hit>0&&L>=hit){const e=ss(0,1.6,L-hit);g.globalAlpha=e;g.fillStyle='#251e15';g.beginPath();g.roundRect(0,(e-1)*14,Math.min(w,300),46,10);g.fill();g.fillStyle='#ffb020';g.beginPath();g.arc(22,23+(e-1)*14,5,0,7);g.fill();g.fillStyle='#fff';g.font='700 15px Sans';g.fillText('BTC 碰到 '+fm(lv),38,28+(e-1)*14);g.globalAlpha=1}}
@@ -441,13 +443,15 @@ addEventListener('keydown',e=>{const se=$('#se').classList.contains('on'),ct=$('
 document.addEventListener('pointerdown',e=>{if(PC&&$('.sheet.on')&&!e.target.closest('.sheet')){e.preventDefault();e.stopPropagation();shut()}},true);
 // 電腦太慢時自動把線的解析度降一點，先求順
 let GQ=1,pT=0,sl=0,sn=0,pA=0;const setQ=q=>{GD*=q/GQ;GQ=q;cg.width=W*GD;cg.height=H*GD},pace=t=>{const d=t-pT;pT=t;if(t<5e3||d>200||d<=0||pA<0||!PC||Y>=H)return;sl+=d;if(++sn<60)return;const a=sl/sn;sl=sn=0;
- if(pA&&a>pA*.88){setQ(1);pA=-1;return} // 降了也沒比較順，問題不在解析度，還原
+ if(pA&&a>pA*.88){setQ(1);pA=-1;if(a>45)LOW=true;return} // 降了也沒比較順，問題不在解析度，還原
  if(a>22&&GQ>.5){pA=a;setQ(GQ-.25)}else pA=a>22?-1:0};
 function size(){const o=RC.pad,wasPC=PC;W=innerWidth;PC=W>=780;HTML.classList.toggle('pc',PC);H=cv.clientHeight||innerHeight;const d=devicePixelRatio||1;DPR=Math.min(d,2);GD=Math.min(d,2.5,Math.sqrt(9e6/(W*H)))*GQ;hs.width=PC?W*DPR:1;hs.height=PC?Math.ceil(H*.76)*DPR:1;hs.style.height=Math.ceil(H*.76)+'px';hk='';cv.width=W*DPR;cv.height=H*DPR;cg.width=W*GD;cg.height=H*GD;tip();buildA();const n=RC.pad;if(o&&o.w&&st.length){settle();st=st.map(p=>[n.x+(p[0]-o.x)/o.w*n.w,n.y+(p[1]-o.y)/o.h*n.h])}if(hits.length&&(PC||wasPC)){PC?cards():showHits();hitT=bT=-1e5}}
 const tip=()=>{const f=matchMedia('(pointer:fine)').matches;$('#tip').textContent=(f?'按住滑鼠在這裡畫':'用手指在這裡畫')+(PC?'':'，放開還能接著畫')};
 function frame(t){now=t;Y=scrollY;if($('#ct').classList.contains('on')){kdraw();return}x.setTransform(DPR,0,0,DPR,0,0);drawA();const v=used?'':'hidden';if(v!==cv.style.visibility)cv.style.visibility=v}
 let rw=0;addEventListener('resize',()=>{if(innerWidth!==rw||Math.abs(innerHeight-H)>(PC?1:140)){rw=innerWidth;size()}});
-document.fonts.load('900 20px Sans').then(()=>document.fonts.ready).then(()=>{rw=innerWidth;scrollTo(0,0);size();all();cal();want();window.frame=frame;if(!SHOT){const L=t=>{pace(t);frame(t);requestAnimationFrame(L)};requestAnimationFrame(L)}window.READY=1});
+document.fonts.load('900 20px Sans').then(()=>document.fonts.ready).then(()=>{rw=innerWidth;scrollTo(0,0);size();all();cal();want();window.frame=frame;if(!SHOT){// 沒有顯示卡：操作後 2.5 秒內才畫（用一半解析度），停下來補一張清楚的
+ let act=performance.now()+4000,rest=0;const wake=()=>{act=performance.now()+2500};for(const e of['scroll','wheel','pointerdown','pointerup','keydown','click','resize'])addEventListener(e,wake,{passive:true,capture:true});addEventListener('pointermove',e=>{if(drawing||e.target.closest?.('#res,#a2,#a3,#cc,#kc'))wake()},{passive:true});let lp=0;
+ const L=t=>{if(LOW){if(t<act){if(PC&&GQ!==.5)setQ(.5);rest=0;frame(t)}else if(!rest||t-lp>5000){if(GQ!==1)setQ(1);rest=1;lp=t;frame(t)}requestAnimationFrame(L);return}pace(t);frame(t);requestAnimationFrame(L)};requestAnimationFrame(L)}window.READY=1});
 };
 // 分支上暫時沒有就用網站上的備份，超過 12 小時的不用
 const boot=()=>J(BX+'intro.json'+mn(5)).catch(()=>J('data/intro.json'+mn(5)).then(o=>{if(Date.now()/1e3-o.t>43200)throw Error('old');return o})).then(o=>{const row=s=>[nmc(s),ZH[nmc(s)]||'',s];
