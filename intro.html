@@ -265,7 +265,7 @@ const bandH=S=>Math.ceil(2*S);let hk='',hb='',ht=0;
 function heroPC(h){const S=Math.max(1,W/1900),fl=Math.round(H*.62),D=DPR,pd=RC.pad,R0=W-RC.hm,T=ss(0,900,now-hitT),ok=!!h&&st.length>1,q=(w,s)=>`${w} ${Math.round(s*S)}px Sans`,yT=pd.y-22*S,sk=ok?[st.length,st[0],st[st.length>>1],st.at(-1),W,H].join():'',[a0,a1]=ok?xr(st):[pd.x,pd.x+pd.w],cx=(a0+a1)/2;
  flow(S,ok,fl,cx,sk);hs.style.transform=`translateY(${-Y}px)`;
  // K 線、價格、地面的光畫在自己的一層，內容有變才重畫
- const z=ok?bars(h.s).at(-1):0,nk=[W,H,D,pd.y,ok?[h.s,h.w,T,sk,z,LV[h.s]?.o].join():!drawing&&st.length<2].join();if(nk===hk)return;const nb=ok?[W,H,D,h.s,h.w,T,sk].join():'';if(nb&&nb===hb&&now-ht<1000)returnhk=nk;hb=nb;ht=now;const x0=x;x=hx;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);still(h,S,fl,D,pd,R0,T,ok,q,yT,cx);x=x0}
+ const z=ok?bars(h.s).at(-1):0,nk=[W,H,D,pd.y,ok?[h.s,h.w,T,sk,z,LV[h.s]?.o].join():!drawing&&st.length<2].join();if(nk===hk)return;const nb=ok?[W,H,D,h.s,h.w,T,sk].join():'';if(nb&&nb===hb&&now-ht<1000)return;hk=nk;hb=nb;ht=now;const x0=x;x=hx;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);still(h,S,fl,D,pd,R0,T,ok,q,yT,cx);x=x0}
 function still(h,S,fl,D,pd,R0,T,ok,q,yT,cx){const o=ok?geo(h):null;
  if(o){const{all,X,y,bw,X0,X1}=o,key=[h.s,h.w,X0,X1,o.a,o.b,W,H,T,...all.at(-1)].join();
   if(key!==lk){lk=key;for(const[c,k]of[[lc,D],[bc,.25]]){const w=Math.round(W*k),e=Math.round(H*k);if(c.width!==w||c.height!==e){c.width=w;c.height=e}}lg.setTransform(D,0,0,D,0,0);lg.clearRect(0,0,W,H);
