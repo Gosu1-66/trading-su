@@ -42,7 +42,7 @@ scripts/tw_hist.py 台股 60 分 K 歷史 → tw-data 分支（live.sh 每天一
 另一個倉庫 **Gosu1-66/Gosu1-66.github.io**：只放 Google Search Console 驗證檔 `google2e606869ca9d16f1.html` 和一個轉址到 /trading-su/ 的 index.html。**不要刪**，Google 品牌驗證靠它。
 
 ### 介紹首頁（intro.html，2026-12-24 上線）
-- **誰會看到**：`index.html` 最上面的小段程式把第一次來的人（沒有 `localStorage.tradingsu`）轉去 `intro.html`。用過的人、裝成 App 的、帶參數的網址都直接進圖表。右下角「介紹」可以再打開。
+- **誰會看到**：`index.html` 最上面的小段程式把第一次來的人（沒有 `localStorage.tradingsu`）轉去 `intro.html`。用過的人、裝成 App 的、帶參數的網址都直接進圖表。從圖表回去：電腦按左上角 logo 旁邊的房子（`#bIntro`）或 SU 選單「介紹首頁」；手機在「⋯」分析中心和「個人資料」。
 - **連到圖表的網址**：`?open=1` 直接看圖、`?s=交易所|類型|代號&tf=4h` 開指定商品、`?q=文字` 打開商品搜尋。這三種在手機上不會自動跳出首頁。
 - **行情**：`scripts/bingx.py` 完整更新時寫 `bingx-data` 分支的 `bx/intro.json`（約 30 分鐘一次）；最新價接 `list.json` 和 BingX WebSocket；點開的圖另外抓 `_t.json`。改 `INTRO_16`／`INTRO_WL` 可以換 16 張圖和清單的商品。
 - **排版**：寬 780 以上是電腦版（`html.pc`），以下是手機版。金線的路線在 `buildA()`，跟著區塊位置算，改版面後它會自己對齊。
