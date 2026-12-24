@@ -2,6 +2,8 @@
 <html lang="zh-Hant" data-th="light">
 <head>
 <meta charset="utf-8">
+<!-- 第一次來的人先看介紹首頁（intro.html）。用過的人、裝成 App 的、帶參數的網址（?s= ?open=1 …）都直接進圖表 -->
+<script>try{if(!location.search&&!location.hash&&window===top&&!localStorage.getItem('tradingsu')&&!navigator.webdriver&&!navigator.standalone&&!matchMedia('(display-mode:standalone)').matches){location.replace('intro.html');document.write('<plaintext style="display:none">')}}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -925,6 +927,7 @@ body:not(.side) #center{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)
    <button class="tb" id="bGo" title="跳到日期 Alt+G"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></button><button class="tb" id="bCsv" title="下載這張圖的 K 線資料 CSV"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>
    <span id="clock" class="num" title="點一下切換時區" style="cursor:pointer"></span>
    <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--mu);font-size:11px;text-decoration:none;margin-left:10px;white-space:nowrap">Trading SU · 隱私權政策</a>
+   <a href="intro.html" style="color:var(--mu);font-size:11px;text-decoration:none;margin-left:10px;white-space:nowrap">介紹</a>
    <span class="scb" style="display:none"><button class="tb" data-sc="2">%</button><button class="tb" data-sc="1">log</button><button class="tb" data-sc="0">自動</button></span>
   </footer>
  </section>
@@ -3940,7 +3943,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1797995435';
+const BUILD='1798081064';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -3996,7 +3999,7 @@ $('#bCam').onclick=e=>{e.stopPropagation();if(tvMenuEl.style.display==='block'&&
 document.addEventListener('keydown',e=>{if(e.target.matches?.('input,textarea'))return;const k=e.key.toLowerCase();if(k!=='s'&&e.code!=='KeyS')return;
  if(e.ctrlKey&&e.altKey){e.preventDefault();snapDl()}else if(e.ctrlKey&&e.shiftKey){e.preventDefault();snapCopy()}else if(e.altKey&&!e.ctrlKey){e.preventDefault();snapLink()}});
 /* 網址帶 ?s=&tf= 時打開該商品 */
-try{const q=new URLSearchParams(location.search);if(q.get('s')&&T&&meta(q.get('s'))){setTimeout(()=>{try{setSym(q.get('s'));if(q.get('tf'))setTF(q.get('tf'))}catch(e){}},1200)}}catch(e){}
+try{const q=new URLSearchParams(location.search);if(q.get('s')&&T&&meta(q.get('s'))){setTimeout(()=>{try{setSym(q.get('s'));if(q.get('tf'))setTF(q.get('tf'))}catch(e){}},1200)}else if(q.get('q'))setTimeout(()=>{try{openSrch('',q.get('q'))}catch(e){}},1200)}catch(e){}
 
 /* ---------- 擁有者 TV 帳號的畫圖預設（舊用戶搬進 S.tdef，新訪客不用） ---------- */
 const TVDEF_G={
@@ -7285,6 +7288,8 @@ function hpMQAll(){
  /* 手機第一次開站直接進首頁（市場頁），桌機維持圖表；同一分頁只自動開一次 */
  try{
    const wantHome=/[?&]home=1/.test(location.search);
+   /* 從介紹首頁或分享網址點進來是要看圖，不要被首頁蓋住 */
+   const deep=/[?&](s|q|open)=/.test(location.search);if(deep)sessionStorage.setItem('hpAuto','1');
    const autoHome=(wantHome&&innerWidth<=900)||(isCoarse()&&innerWidth<=900&&!sessionStorage.getItem('hpAuto'));
    if(autoHome){ sessionStorage.setItem('hpAuto','1'); hfOpen(); }
  }catch(e){}
