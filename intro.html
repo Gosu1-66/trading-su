@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trading SU：看盤要的，都在同一頁</title>
 <meta name="description" content="畫出你想找的走勢，現在哪個商品長得像，馬上找給你。加密貨幣、台股、美股、外匯、黃金，手機和電腦打開就能看。">
-<meta name="application-name" content="Trading SU"><meta property="og:site_name" content="Trading SU"><meta property="og:title" content="Trading SU：先畫一筆。"><meta property="og:description" content="畫出你想找的走勢，現在哪個商品長得像，馬上找給你。"><meta property="og:image" content="https://gosu1-66.github.io/trading-su/icon-512.png">
+<meta name="application-name" content="Trading SU"><meta property="og:site_name" content="Trading SU"><meta property="og:title" content="Trading SU：看盤要的，都在同一頁"><meta property="og:description" content="畫出你想找的走勢，現在哪個商品長得像，馬上找給你。"><meta property="og:image" content="https://gosu1-66.github.io/trading-su/icon-512.png">
 <meta name="theme-color" content="#060503"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Trading SU">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" href="favicon.ico" sizes="any">
 <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin><link rel="preload" href="intro/sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,7 +20,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #f0ca68;outline-offset:3p
 #A section{position:relative;padding:0 22px;max-width:1080px;margin:0 auto}
 #A .s0{height:100svh;min-height:600px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:92px}
 #A .pad{position:absolute;left:0;right:0;top:64px;height:46svh;touch-action:none;cursor:crosshair}
-#A h1{font-weight:900;font-size:clamp(58px,17.5vw,150px);line-height:1.02;letter-spacing:-.03em;margin-left:-.05em}
+#A h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #A h2{font-weight:900;font-size:clamp(38px,10.6vw,84px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
 #A p{font-size:17px;line-height:1.7;color:#c3beb0;margin-top:12px;max-width:24em}@media(min-width:900px){#A p{max-width:34em}}
 #res{display:flex;gap:8px;min-height:46px;margin-bottom:18px}#res button{display:flex;align-items:baseline;gap:7px;padding:10px 12px;border-radius:9px;background:#1c160f;font-size:15px;font-weight:700;color:#e1ddd0}
@@ -34,7 +34,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #f0ca68;outline-offset:3p
 
 .bar{position:fixed;padding:9px 14px 9px 22px;background:rgba(8,7,5,.92);z-index:8}.bar nav{display:flex;gap:4px}.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:10px}.ib svg{width:22px;height:22px;fill:none;stroke:#f4f2ea;stroke-width:1.9;stroke-linecap:round}
 #pg{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 0;transform:scaleX(0);background:#ecb942}
-#A .s0{height:auto;min-height:100svh;padding-top:calc(58px + 41svh);padding-bottom:30px;justify-content:flex-end}#A .pad{top:58px;height:41svh}#A .s0 h1{font-size:clamp(54px,16vw,150px)}#res{min-height:44px;margin-bottom:12px}
+#A .s0{height:auto;min-height:100svh;padding-top:calc(58px + 49svh);padding-bottom:30px;justify-content:flex-end}#A .pad{top:58px;height:49svh}#A .s0>p{color:#fff;font-weight:700}#res{min-height:44px;margin-bottom:12px}
 .find{display:flex;align-items:center;gap:10px;width:100%;max-width:520px;height:52px;margin-top:18px;padding:0 6px 0 16px;border-radius:12px;background:#19140e;color:#b7ab8f;font-size:16px;text-align:left;box-shadow:inset 0 0 0 1px #332a1f}.find svg{width:20px;height:20px;fill:none;stroke:#e2d09c;stroke-width:2;stroke-linecap:round;flex:none}.find b{margin-left:auto;background:#e9aa25;color:#fff;font-size:15px;padding:10px 16px;border-radius:9px}
 .two{display:flex;gap:10px;max-width:520px;margin-top:10px}.two>*{flex:1;text-align:center;margin:0!important}.go.b{background:#251e15;color:#f7f4eb}
 #A .t h2+p{margin-top:12px}#A section{scroll-margin-top:62px}
@@ -71,7 +71,7 @@ html.pc .bar{padding:0 var(--m);height:66px;gap:26px}html.pc .bar nav{display:no
 html.pc #A .s0{margin:0;height:100svh;min-height:620px;padding:66px 0 0 var(--m);justify-content:center}
 html.pc #A .pad{left:43vw;right:0;top:66px;height:calc(100svh - 66px);min-height:554px}
 html.pc #A .s0>*:not(.pad):not(#res):not(#rd){max-width:calc(43vw - var(--m) - 24px)}
-html.pc #A .s0 h1{font-size:clamp(48px,6.2vw,114px);white-space:nowrap}html.pc #A .s0 p{font-size:clamp(17px,1.35vw,21px);margin-top:18px}html.pc .find{height:56px;margin-top:30px}html.pc .two{margin-top:12px}
+html.pc #A .s0 p{font-size:clamp(17px,1.35vw,21px);margin-top:18px}html.pc .find{height:56px;margin-top:30px}html.pc .two{margin-top:12px}
 html.pc #res{position:absolute;left:calc(43vw + 26px);bottom:34px;margin:0;z-index:2}html.pc #res button{font-size:16px;padding:12px 15px}html.pc #rd{top:80px;right:34px}html.pc #tip{left:26px!important;top:28px!important}
 html.pc #A .t{padding:110px 0 38px}html.pc #A h2{font-size:clamp(40px,5vw,78px)}html.pc #A p{font-size:18px}
 html.pc .tabs{display:none}html.pc #fb{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);padding:0;min-height:0}html.pc #fb>div{display:block;padding:26px 28px 28px;min-width:0}html.pc #fb>div:nth-child(even){border-left:1px solid #251e15}html.pc #fb>div:nth-child(n+3){border-top:1px solid #251e15}
@@ -101,10 +101,9 @@ html.pc .bar{height:74px;padding:0 var(--hm)}html.pc .bar>a svg{width:44px;heigh
 html.pc .pn .fs{width:clamp(150px,15vw,340px);height:46px;font-size:clamp(15px,.8vw,17px);border-radius:0;background:none;box-shadow:inset 0 -1px 0 #78623c}html.pc .pn kbd{background:none}html.pc .pn .op{font-size:17px;padding:12px 22px}
 .go,.pn .op{border-radius:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
 html.pc #A .s0{padding:0;height:100svh;min-height:600px;display:block}html.pc #A .s0>*:not(.pad):not(#res):not(#rd):not(.tk){max-width:none}
-html.pc #A .s0 h1{position:absolute;left:var(--hm);bottom:calc(100% - var(--fl) + .015em);margin:0 0 0 -.04em;font-size:min(6.9vw,190px);line-height:1;width:max-content;padding-bottom:.04em;pointer-events:none;-webkit-box-reflect:below -.02em linear-gradient(transparent 50%,rgba(229,214,166,.3))}
-html.pc #A .pad{left:38vw;right:calc(var(--hm) + 84px);top:var(--pt);height:auto;min-height:0;bottom:calc(100% - var(--fl) + 14px)}
+html.pc #A .pad{left:var(--hm);right:calc(var(--hm) + 84px);top:var(--pt);height:auto;min-height:0;bottom:calc(100% - var(--fl) + 14px)}
 html.pc #tip{left:auto!important;right:0;top:-46px!important;white-space:nowrap}html.pc #rd{top:calc(var(--pt) - 57px);right:calc(var(--hm) - 10px)}
-html.pc #A .s0>p{position:absolute;left:var(--hm);top:calc(var(--fl) + 7.5svh);margin:0;color:#eae4d0;white-space:nowrap;line-height:1.5;font-size:clamp(13px,calc((35vw - var(--hm))/26),24px)}
+html.pc #A .s0>p{position:absolute;left:var(--hm);top:calc(var(--fl) + 7.5svh);margin:0;white-space:nowrap;line-height:1.5;font-size:clamp(13px,calc((35vw - var(--hm))/26),24px)}
 html.pc #A .s0>.find,html.pc #A .s0>.two{position:absolute;left:var(--hm);margin:0;width:calc(33vw - var(--hm))}html.pc #A .s0>.find{top:calc(var(--fl) + 13svh);height:clamp(44px,5.6svh,72px);padding:0 4px 0 2px;border-radius:0;background:none;box-shadow:inset 0 -1px 0 #78623c;font-size:clamp(16px,.8vw,20px)}html.pc #A .s0>.find b{background:none;color:#f2d27a;padding:10px 6px}html.pc #A .s0>.two{top:calc(var(--fl) + 21svh)}html.pc #A .s0>.two>*{font-size:clamp(15px,.85vw,21px);padding:clamp(9px,1.5svh,20px) 0}
 html.pc #res{left:38vw;right:var(--hm);top:calc(var(--fl) + 9svh);bottom:calc(var(--th) + 2svh);min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3vw}
 html.pc #res button,html.pc #res button.on,html.pc #res button:not(.on):hover{position:relative;display:block;padding:0;height:100%;min-height:0;background:none;border-radius:0;text-align:left;transition:opacity .2s}html.pc #res button:not(.on){opacity:.75}html.pc #res button:hover{opacity:1!important}html.pc #res button::after{display:none}
@@ -113,7 +112,6 @@ html.pc #res .no{grid-column:1/-1;opacity:1!important;font-size:22px;color:#fff;
 .tk a{display:flex;flex-direction:column;justify-content:center;white-space:nowrap}.tk a:hover b{color:#f2d27a}.tk b{font-size:clamp(15px,.78vw,19px)}.tk span{display:flex;gap:9px;margin-top:2px;font:400 clamp(13px,.68vw,16px) Mono,monospace}.tk i{font-style:normal;stroke:none}
 @media(max-width:1340px){.tk{grid-template-columns:repeat(6,minmax(0,1fr))}.tk a:nth-child(n+7){display:none}}
 @media(max-width:1000px){.tk{grid-template-columns:repeat(4,minmax(0,1fr))}.tk a:nth-child(n+5){display:none}html.pc #tip{top:-14px!important}html.pc #res canvas{top:48px;height:calc(100% - 92px)}html.pc #A .s0>p{white-space:normal;width:32vw;font-size:14px}html.pc .pn a:not(.op){font-size:15px}}
-#A .s0 h1{background:linear-gradient(105deg,#fff6dc 0%,#f3d083 26%,#a8741f 44%,#fff3cc 52%,#e2b04a 64%,#8f5f16 82%,#f6dc9a 100%) 62% 0/240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .go:not(.b):not(.gg),.pn .op{background:linear-gradient(100deg,#f7dc9a,#d9a441 55%,#b57d22);color:#0b0703}html.pc .go:not(.b):not(.gg):hover,html.pc .op:hover{background:linear-gradient(100deg,#ffeab8,#eab955 55%,#c98f2c)}.sheet .go{color:#0b0703}
 #res button.on,.chips button.on,#ct #sm button.on{color:#120b02!important}html.pc #res button.on{color:inherit!important}.find b{color:#120b02}
 #more ul{list-style:none;margin:26px 0 0;padding:0}#more li{padding:17px 0;border-top:1px solid #3a2c14}#more li:last-child{border-bottom:1px solid #3a2c14}#more li b{display:block;font-size:clamp(25px,7vw,34px);font-weight:900;line-height:1.25;color:#fff}#A #more ul+p{margin-top:14px;font-size:13px;color:#8d8169}
@@ -124,7 +122,7 @@ html.pc #more{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap
 <main id="A" class="on">
 <div class="bar"><a href="#top" data-j="top" aria-label="回到最上面" style="padding:4px 0"><svg viewBox="0 0 64 64" width="32" height="32"><rect x="1" y="1" width="62" height="62" rx="14" fill="#0b0f0e" stroke="#2b3531" stroke-width="2"/><text x="32" y="35" text-anchor="middle" font-family="Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-weight="700" font-size="24" fill="#ffffff">SU</text><polyline points="12.00,57.50 30.00,42.39 36.50,51.89 51.29,39.49" fill="none" stroke="#22c55e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M54.50,36.79 L52.11,43.89 L47.09,37.92 Z" fill="#22c55e" stroke="#22c55e" stroke-width="1.2" stroke-linejoin="round"/></svg></a><div class="pn po"><a href="#s1" data-j="s1">圖表</a><a href="#s2" data-j="s2">型態</a><a href="#s3" data-j="s3">16 張圖</a><a href="#s4" data-j="s4">重播</a><a href="#s6" data-j="s6">登入同步</a><button class="fs" data-o="se"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>搜尋商品<kbd>/</kbd></button><a class="op" href="./?open=1">打開圖表</a></div><nav><button class="ib" data-o="se" aria-label="搜尋商品"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button class="ib" data-o="mn" aria-label="選單"><svg viewBox="0 0 24 24"><path d="M4 8.5h16M4 15.5h16"/></svg></button></nav><i id="pg"></i></div>
 <section class="s0"><div class="pad" id="pad" aria-label="在這裡畫一筆"><span class="lab" id="tip" style="left:22px;top:0;color:#a69777">用手指在這裡畫，放開還能接著畫</span></div><button id="rd">重畫</button>
-<div id="res"></div><h1>先畫一筆。</h1><p>畫出你想找的走勢，現在哪個商品長得像，馬上找給你。</p><button class="find" data-o="se"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>搜尋商品<b>搜尋</b></button><div class="two"><a class="go" href="./?open=1">打開圖表</a><button class="go b" data-j="s1">看看有什麼</button></div></section>
+<div id="res"></div><h1>Trading SU</h1><p>畫出你想找的走勢，現在哪個商品長得像，馬上找給你。</p><button class="find" data-o="se"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>搜尋商品<b>搜尋</b></button><div class="two"><a class="go" href="./?open=1">打開圖表</a><button class="go b" data-j="s1">看看有什麼</button></div></section>
 <section id="more"><div class="t"><h2>一眼，<br>看盡市場。</h2></div><div><ul><li><b>十六張圖，盡收眼底。</b></li><li><b>秒級週期，自由定義。</b></li><li><b>指標疊加，不設上限。</b></li><li><b>每種盤勢，各有版面。</b></li></ul><p>秒級週期適用於加密貨幣。</p></div></section>
 <section id="s1"><div class="t"><h2>看盤要的，<br>都在同一頁。</h2><p>加密貨幣、台股、美股、外匯、黃金，手機和電腦打開就能看。</p></div>
 <div class="tabs" role="tablist"><button class="on" data-t="0">圖表</button><button data-t="1">觀察清單</button><button data-t="2">財經日曆</button><button data-t="3">快訊</button></div>
