@@ -311,12 +311,12 @@ function price(s,p,o){if(!(p>0))return;LV[s]={p,o:o||LV[s]?.o};
  if(s===kS&&$('#ct').classList.contains('on'))kpR(p,chg(s,p,bars(s)))}
 const put=(s,a)=>{const b=bars(s);for(const q of a){const v=q.slice(0,5).map(Number),i=b.findIndex(z=>z[0]===v[0]);if(!v.every(isFinite))continue;if(i>=0)b[i]=v;else if(v[0]>b.at(-1)[0]){b.push(v);b.shift()}}};
 const tl={};function tail(s){if(!D.K[s]||Date.now()-(tl[s]||0)<6e4)return;tl[s]=Date.now();J(BX+'P/'+s+'_t.json'+mn(1)).then(d=>put(s,d['4h']||[])).catch(()=>tl[s]=0)}
-/* BingX WebSocket：清單用 24 小時行情，正在看的圖用 4 小時 K 線 */
+/* BingX WebSocket：清單用 @ticker（它的 o 不是 24 小時前的價，漲跌基準用 list.json 的 o24），正在看的圖用 4 小時 K 線 */
 let ws=null,sub=new Set(),wid=1;const need=()=>new Set([...D.wl.map(w=>w[2]+'@ticker'),PC?pS+'@kline_4h':D.ch[ci][3]+'@kline_4h','BTC-USDT@kline_4h',...(kS&&$('#ct').classList.contains('on')?[kS+'@kline_4h',kS+'@ticker']:[])]);
 function want(){tail(PC?pS:D.ch[ci][3]);if(!ws){if(!document.hidden)conn();return}if(ws.readyState!==1)return;const n=need(),go=(t,q)=>ws.send(JSON.stringify({id:String(wid++),reqType:t,dataType:q}));for(const q of sub)if(!n.has(q)){go('unsub',q);sub.delete(q)}for(const q of n)if(!sub.has(q)){go('sub',q);sub.add(q)}}
 function conn(){let w;try{w=new WebSocket('wss://open-api-swap.bingx.com/swap-market')}catch(e){return}ws=w;sub=new Set();w.binaryType='arraybuffer';w.onopen=want;
  w.onmessage=async e=>{let t;try{t=typeof e.data==='string'?e.data:await new Response(new Blob([e.data]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}catch(_){return}if(t==='Ping'){try{w.send('Pong')}catch(_){}return}let d;try{d=JSON.parse(t)}catch(_){return}
-  if(d.data?.e==='24hTicker')price(d.data.s,+d.data.c,+d.data.o);else if(d.dataType&&Array.isArray(d.data)){const s=d.dataType.split('@')[0];if(D.K[s])put(s,d.data.map(k=>[Math.floor(k.T/1e3),k.o,k.h,k.l,k.c]))}};
+  if(d.data?.e==='24hTicker')price(d.data.s,+d.data.c);else if(d.dataType&&Array.isArray(d.data)){const s=d.dataType.split('@')[0];if(D.K[s])put(s,d.data.map(k=>[Math.floor(k.T/1e3),k.o,k.h,k.l,k.c]))}};
  w.onclose=()=>{if(ws===w)ws=null;setTimeout(()=>{if(!ws&&!document.hidden)conn()},3000)}}
 /* 全部商品的最新價（每 2 分鐘）和名單 */
 let LS=[];const all=()=>J(BX+'list.json'+mn(2)).then(d=>{LS=d.P||[];if(Date.now()/1e3-d.t<1200)for(const q of LS)price(q.s,q.p,q.o24);const h=new Set(D.sy.map(q=>q[2]));for(const q of LS)if(!h.has(q.s)){const n=nmc(q.s);D.sy.push([n,ZH[n]||'',q.s])}}).catch(()=>{});
