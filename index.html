@@ -3976,7 +3976,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1798108083';
+const BUILD='1798517252';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -5572,6 +5572,49 @@ window.addEventListener('keydown',e=>{if(e.shiftKey&&!e.ctrlKey&&!e.metaKey&&!e.
 window.addEventListener('keydown',e=>{const ae=document.activeElement;if(ae&&ae.matches&&ae.matches('input,textarea,select,[contenteditable]'))return;if(document.querySelector('.modal.on'))return;
  if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&(e.key==='s'||e.key==='S')){e.preventDefault();e.stopImmediatePropagation();try{const n=S.lname;if(n&&S.lays&&S.lays[n]){S.lays[n]={layout:S.layout,panes:JSON.parse(JSON.stringify(S.panes)),inds:JSON.parse(JSON.stringify(S.inds)),sy:S.sy,t:Date.now()};save();toast('已儲存版面：'+n)}else saveLayout()}catch(x){}return}
  if(e.key==='.'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey){const b=$('#bLn');if(b&&b.offsetParent){e.preventDefault();e.stopImmediatePropagation();b.click()}}},true);
+/* ===== 直接打數字＝變更週期（照 TV，2026-12-29 逐項量過；「,」也能開） =====
+   TV 的 ticks 和「範圍」沒有逐筆資料可算，所以沒列 */
+function tfParse(q){const m=/^\s*(\d{1,6})\s*(\S*)\s*$/.exec(q||'');if(!m)return[];const n=+m[1],u=m[2];if(!n)return[];
+ const all={m:n<=1440?(n%60?n+'m':n/60+'h'):'',s:n<300?n+'s':'',h:n<=24?n+'h':'',d:n<=365?n+'d':'',w:n<=52?n+'w':'',M:n<=12?n+'M':''};
+ let ks=['m','s','h','d','w','M'];
+ if(u){const l=u.toLowerCase();ks=u==='M'?['M','m']:l==='m'?['m','M']:'shdw'.includes(l)&&l.length===1?[l]:ks.filter(k=>({s:'秒',m:'分鐘',h:'小時',d:'天',w:'週',M:'月'})[k].startsWith(u))}
+ return ks.map(k=>all[k]).filter(Boolean)}
+function tfAsk(q0){tfAskHide();const w=document.createElement('div');w.id='tfAsk';
+ w.innerHTML='<div class="tqh">變更週期</div><div class="tqi"><input type="text" autocomplete="off" spellcheck="false" placeholder="搜尋或新增：5分, 2h, 1D" aria-label="變更週期"><button type="button" aria-label="清除"><svg viewBox="0 0 18 18" width="18" height="18"><path fill="currentColor" fill-rule="evenodd" d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16Zm0-9.04L6.04 5 5 6.04 7.96 9 5 11.96 6.04 13 9 10.04 11.96 13 13 11.96 10.04 9 13 6.04 11.96 5 9 7.96Z"/></svg></button></div><div class="tql"></div>';
+ const i=w.querySelector('input'),x=w.querySelector('button'),l=w.querySelector('.tql');let L=[],at=0;
+ const mark=()=>[...l.children].forEach((c,j)=>c.classList.toggle('on',j===at));
+ const fit=()=>{const b=w.getBoundingClientRect();if(b.bottom>innerHeight-8)w.style.top=Math.max(8,innerHeight-8-b.height)+'px'};
+ const draw=()=>{const v=i.value.trim();L=tfParse(v);at=0;const bad=!!v&&!L.length;w.classList.toggle('bad',bad);x.style.display=i.value?'':'none';
+  l.innerHTML=bad?'<div class="tqn">不適用</div>':L.map((t,j)=>{const[a,b]=tfLong(t).split(' ');return `<div class="tqr" data-j="${j}"><b>${a}</b> ${b}</div>`}).join('');if(L.length)mark();fit()};
+ const go=j=>{const t=L[j];if(!t)return;tfAskHide();setTF(t);renderTfs()};
+ i.oninput=draw;x.onclick=()=>{i.value='';draw();i.focus()};
+ l.onmousedown=e=>e.preventDefault();l.onclick=e=>{const r=e.target.closest('[data-j]');if(r)go(+r.dataset.j)};
+ w.onkeydown=e=>{e.stopPropagation();if(e.isComposing)return;if(e.key==='Escape'){e.preventDefault();tfAskHide()}else if(e.key==='Enter'){e.preventDefault();go(at)}
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(L.length){at=Math.max(0,Math.min(L.length-1,at+(e.key==='ArrowDown'?1:-1)));mark()}}};
+ i.value=q0||'';document.body.appendChild(w);draw();w.style.top=Math.max(8,Math.round((innerHeight-w.offsetHeight)/2))+'px';i.focus()}
+function tfAskHide(){const w=document.getElementById('tfAsk');if(w)w.remove()}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest?.('#tfAsk'))tfAskHide()},true);
+window.addEventListener('keydown',e=>{if(!/^[0-9,]$/.test(e.key)||e.ctrlKey||e.metaKey||e.altKey)return;const ae=document.activeElement;if(ae&&ae.matches&&ae.matches('input,textarea,select,[contenteditable]'))return;
+ /* 視窗或首頁開著時不搶：首頁打數字照舊是找商品（例如 2330） */
+ if(document.querySelector('.modal.on,#mScr.on,#mKey.on,#suHome.on,.askW'))return;e.preventDefault();e.stopImmediatePropagation();tfAsk(e.key===','?'':e.key)},true);
+{const st=document.createElement('style');st.textContent=`#tfAsk{position:fixed;left:50%;transform:translateX(-50%);z-index:9000;width:314px;max-width:calc(100vw - 16px);box-sizing:border-box;padding:6px;border-radius:20px;font-size:14px;line-height:18px;color:#b8b8b8;background:rgba(19,19,19,.85);-webkit-backdrop-filter:blur(15px) saturate(.75);backdrop-filter:blur(15px) saturate(.75);box-shadow:inset 0 0 0 1px rgba(140,140,140,.1),0 0 2px #000,0 3px 9px #000}
+#tfAsk .tqh{height:40px;box-sizing:border-box;padding:11px 10px;font-weight:600}
+#tfAsk .tqi{display:flex;align-items:center;height:34px;margin:6px 6px 10px;border-radius:8px;box-shadow:inset 0 0 0 1px #303030}
+#tfAsk.bad .tqi{box-shadow:inset 0 0 0 1px #f23645}
+#tfAsk input{flex:1;min-width:0;height:34px;box-sizing:border-box;padding:0 2px 0 8px;border:0;outline:0;background:none;color:inherit;font:inherit}
+#tfAsk input::placeholder{color:#636363;opacity:1}
+#tfAsk .tqi button{width:28px;height:28px;margin-right:2px;padding:5px;border:0;background:none;color:#555;cursor:pointer}
+#tfAsk .tqi button:hover{color:#8c8c8c}
+#tfAsk .tqr{position:relative;height:32px;box-sizing:border-box;padding:7px 8px;border-radius:6px;cursor:default;white-space:pre}
+#tfAsk .tqr b{font-weight:600}
+#tfAsk .tqr:hover{background:rgba(140,140,140,.14)}
+#tfAsk .tqr.on::after{content:"";position:absolute;inset:0;border:2px solid #2962ff;border-radius:6px;pointer-events:none}
+#tfAsk .tqn{height:32px;box-sizing:border-box;padding:7px 8px;color:#f23645}
+[data-th=light] #tfAsk{color:#0f0f0f;background:rgba(255,255,255,.88);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 0 2px rgba(0,0,0,.3),0 3px 9px rgba(0,0,0,.2)}
+[data-th=light] #tfAsk .tqi{box-shadow:inset 0 0 0 1px #dbdbdb}
+[data-th=light] #tfAsk.bad .tqi{box-shadow:inset 0 0 0 1px #f23645}
+[data-th=light] #tfAsk input::placeholder{color:#8c8c8c}
+[data-th=light] #tfAsk .tqi button{color:#8c8c8c}`;document.head.appendChild(st)}
 /* ===== TV-100 第 15 批（2026-12-18） ===== */
 /* 91：螢光筆游標：拖曳畫出暫時的線，放開約 1.5 秒後淡掉；畫的時候圖表不跟著拖 */
 function hlLoop(){if(hlLoop.raf)return;hlLoop.raf=requestAnimationFrame(()=>{hlLoop.raf=0;const now=performance.now();let more=false;
@@ -7467,6 +7510,7 @@ function hpMQAll(){
   <div class="kh">圖表</div>
   <div class="kr"><span>復原</span><span><kbd>Ctrl</kbd> + <kbd>Z</kbd></span></div>
   <div class="kr"><span>重做</span><span><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd></span></div>
+  <div class="kr"><span>變更週期</span><span><kbd>0</kbd>–<kbd>9</kbd> / <kbd>,</kbd></span></div>
   <div class="kr"><span>放大 / 縮小</span><span><kbd>+</kbd> / <kbd>−</kbd></span></div>
   <div class="kr"><span>往左 / 往右平移</span><span><kbd>←</kbd> / <kbd>→</kbd></span></div>
   <div class="kr"><span>回到最新 K 棒</span><span><kbd>End</kbd></span></div>
