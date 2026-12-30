@@ -4120,7 +4120,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1798649109';
+const BUILD='1798649585';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -5890,6 +5890,8 @@ const tvmCss=document.createElement('style');tvmCss.textContent=`
 :root[data-th=dark]{--tvT:#dbdbdb;--tvM:#8c8c8c;--tvU:#22ab94;--tvD:#f7525f;--tvB:#000000;--tvH:#0c0c0c;--tvR:#232323;--tvC:#1c1c1c;--tvL:#262626;--tvK:#282828;--tvE:#1c1c1c;--tvN:#21182d;--tvG:rgba(28,28,28,.92)}
 #tvm{display:none;position:fixed;inset:0;z-index:28;background:var(--tvB);color:var(--tvT);font-size:15px;line-height:1.3;-webkit-user-select:none;user-select:none}
 html.tvm-on #tvm{display:block}html.tvm-on body>#app>nav,html.tvm-sub body>#app>nav,html.tvm-on #hp,html.tvm-on #hpMenu{display:none!important}
+/* 圖表專用的浮動工具：離開圖表（清單、探索、個人資料、子頁）一律藏起來，回圖表再出現。用 visibility 才量得到寬度，位置不會跑 */
+html:is(.tvm-on,.tvm-sub) :is(#dtb,#dPal,#favBar,#rpBar,#hint,#dhint,#lt){visibility:hidden!important}
 html.tvm-sub #mPlay{display:none!important}
 html.tvm-on #mPlay{display:none!important}
 #tvm .tvm-pg{display:none;position:absolute;left:0;right:0;top:0;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding-bottom:calc(160px + env(safe-area-inset-bottom));scrollbar-width:none}#tvm .tvm-pg::-webkit-scrollbar{display:none}
