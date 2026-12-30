@@ -1656,7 +1656,7 @@ async function load(r){
  /* 以前存下來的壞代號（只有股票代號、沒有交易所）：換成正確的；認不出來就回到清單第一個 */
  if(!symOK(ps.sym)){const bad=ps.sym,k=await symFix(bad)||S.watch.find(symOK)||DEF.panes[0].sym;if(g!==r.lg)return;if(ps.sym===bad){ps.sym=k;save();if(r.i===S.active)try{setActive(S.active);liveSync()}catch(e){}}}
  {const t=tfFit(ps.sym,ps.tf);if(t!==ps.tf){ps.tf=t;save();if(r.i===S.active)try{setActive(S.active);renderTfs()}catch(e){}toast(`${nm(ps.sym)} 沒有更短週期的資料，已切到 ${tfLab(t)}`)}}
- r.err='';r.data=[];r.noMore=0;r.ml=0;r.cs.setData([]);r.objs=[];sched(r);legend(r);try{updCd(r)}catch(e){}
+ r.err='';r.data=[];r.noMore=0;r.ml=0;r.cs.setData([]);for(const{s}of r.is||[])for(const x of s)try{x.setData([])}catch(e){}r.objs=[];sched(r);legend(r);try{updCd(r)}catch(e){}
  try{
   const d=await kl(ps.sym,ps.tf,1000);if(g!==r.lg)return;
   if(!d.length)throw 0;
@@ -1686,6 +1686,7 @@ function applyData(r){
  const d=vd(r);if(!d.length)return;
  const pr=PXD[S.panes[r.i].sym]??dec(r.data[r.data.length-1].close);
  const pq=CF().prec;if(/^f/.test(pq)){const dn=+pq.slice(1);r.cs.applyOptions({priceFormat:{type:'custom',minMove:1/dn,formatter:p=>fracF(p,dn)}})}else{const pp=pq==='auto'?pr:+pq;r.cs.applyOptions({priceFormat:{type:'price',precision:pp,minMove:10**-pp}})}
+ if(ctOf(r)==='tpo'){const k=K(),v=!(TFS[S.panes[r.i].tf]<86400),z='rgba(0,0,0,0)';r.cs.applyOptions({upColor:v?k.u:z,downColor:v?k.d:z,borderUpColor:v?k.ub:z,borderDownColor:v?k.db:z,wickUpColor:v?k.wu:z,wickDownColor:v?k.wd:z})}
  r.cs.setData(toS(r,d));
  if(ctOf(r)==='base')r.cs.applyOptions({baseValue:{type:'price',price:d[Math.max(0,d.length-100)].close}});
  drawInd(r);drawMarks(r);legend(r);drawCmp(r);
@@ -1736,7 +1737,7 @@ function stepRp(r){if(!r.rp)return;if(r.rp.i>=r.data.length-1){toast('已經播�
 function playRp(r){if(!r.rp)return;r.rp.play=true;clearInterval(r.rp.tm);r.rp.tm=setInterval(()=>stepRp(r),1000/r.rp.sp);rpUI()}
 function pauseRp(r){if(!r.rp)return;r.rp.play=false;clearInterval(r.rp.tm);rpUI()}
 function stopRp(r,quiet){if(!r.rp)return;clearInterval(r.rp.tm);r.rp=null;if(!quiet){applyData(r);r.chart.timeScale().scrollToRealTime()}rpUI()}
-function rpUI(){const r=R[S.active],on=!!(r&&r.rp),pk=mode==='rp';$('#rpBar').style.display=on||pk?'flex':'none';$('#bRp').classList.toggle('on',on||pk);$('#rpPick').classList.toggle('on',pk);['rpPlay','rpStep','rpEnd','rpBuy','rpSell','rpFlat'].forEach(id=>$('#'+id).disabled=!on);$('#rpTf').textContent=tfLab(S.panes[S.active].tf);$('#rpInfo').style.display=on?'':'none';if(!on){$('#rpSp').textContent='1x';return}
+function rpUI(){const r=R[S.active],on=!!(r&&r.rp),pk=mode==='rp';$('#rpBar').style.display=on||pk?'flex':'none';$('#bRp').classList.toggle('on',on||pk);$('#rpPick').classList.toggle('on',pk);['rpPlay','rpStep','rpEnd','rpBuy','rpSell','rpFlat'].forEach(id=>$('#'+id).disabled=!on);$('#rpTf').textContent=tfLab(S.panes[S.active].tf);$('#rpInfo').style.display='none';if(!on){$('#rpSp').textContent='1x';return}
  const rp=r.rp,px=r.data[rp.i].close;$('#rpPlay').innerHTML=rp.play?'<svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor"><path d="M10.5 7.5v13M17.5 7.5v13"/></svg>':'<svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor"><path d="M10.5 7.5l11 7-11 7z"/></svg>';$('#rpSp').textContent=rp.sp+'x';
  const pos=rp.pos,un=pos?pos.s*(px-pos.e)/pos.e*100:0,cl=v=>v>=0?'up':'dn';
  $('#rpInfo').innerHTML=(pos?`<span>${pos.s>0?'多單':'空單'} @ ${fmt(pos.e)}</span><b class="${cl(un)}">${un>=0?'+':''}${un.toFixed(2)}%</b>`:'<span class="mu">空手</span>')+`<span class="mu">已實現</span><b class="${cl(rp.pl||0)}">${(rp.pl||0)>=0?'+':''}${(rp.pl||0).toFixed(2)}%</b><span class="mu">${rp.n||0} 筆</span>`;
@@ -2027,7 +2028,7 @@ async function finishD(r){if(!pend)return;const k=S.panes[r.i].sym,m=pend.k,T2=T
  snap(k);dl(k).push(x);sel=mobile()?null:{k,id:x.id};save();const keep=S.keep?m:null;pend=null;setMode(keep);redrawSym(k);selUI()}
 function setMode(m){if(m&&TL[m]&&TL[m].g==='cur'){curC=m;S.cur=m;applyCursor();m=m==='erase'?'erase':null}
  mode=m;pend=null;if(m&&TL[m])S.tg[TL[m].g]=m;toolUI();
- hint(m==='rp'?'點圖表選擇重播的起點':m==='erase'?'橡皮擦：點一下要刪掉的畫線':m==='a'?'點圖表設定快訊價格':m?`${TL[m].l}：${TL[m].n===0?'按住拖曳來畫':'點第 1 個點'}`:'');rpUI();R.forEach(sched)}
+ hint(m==='rp'?'點圖表選擇重播的起點':m==='erase'?'橡皮擦：點一下要刪掉的畫線':m==='a'?'點圖表設定快訊價格':m&&TL[m]?`${TL[m].l}：${TL[m].n===0?'按住拖曳來畫':'點第 1 個點'}`:'');rpUI();R.forEach(sched)}
 function applyCursor(){const c=S.cur||'cross';R.forEach(r=>{try{const vv=c==='cross'||c==='vcur',hv=c==='cross'||c==='hcur';r.chart.applyOptions({crosshair:{vertLine:{visible:vv,labelVisible:true},horzLine:{visible:hv,labelVisible:true}}})}catch(e){}r.cv.style.cursor=c==='arrowc'?'default':c==='dot'?'none':c==='erase'?'cell':'crosshair'})}
 function toolUI(){$$('#lt [data-g]').forEach(b=>{const g=b.dataset.g,cur=g==='cur'?(S.cur||'cross'):(S.tg[g]&&TL[S.tg[g]]?.g===g?S.tg[g]:Object.keys(TL).find(k=>TL[k].g===g));b.classList.toggle('on',g==='cur'?(!mode||mode==='erase'):!!mode&&TL[mode]?.g===g);b.title=g==='icon'?'圖示':(TL[cur]?.l||'');if(b.dataset.cur!==cur){const sv=b.querySelector('svg');if(sv&&typeof tIco==='function'){const t=document.createElement('span');t.innerHTML=g==='icon'?'<svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor"><g transform="translate(.5 .5)"><circle cx="14" cy="14" r="9"/><path d="M10 16c1 2 2.4 3 4 3s3-1 4-3"/><circle cx="11" cy="12" r=".8" fill="currentColor"/><circle cx="17" cy="12" r=".8" fill="currentColor"/></g></svg>':tIco(cur);const n=t.firstElementChild;if(n){n.classList.add('i');sv.replaceWith(n)}}}b.dataset.cur=cur});
  $$('#lt [data-m]').forEach(b=>b.classList.toggle('on',mode===b.dataset.m));$('#bMag').classList.toggle('on',!!S.mag);$('#bKeep').classList.toggle('on',!!S.keep);$('#bLock').classList.toggle('on',!!S.lockD);$('#bEye').classList.toggle('on',!!(S.hide||S.hideI||S.hideP))}
@@ -2863,7 +2864,7 @@ function renderSet(){
 }
 function applyCf(){save();applyTheme();refreshAll();renderLists();renderDetail();R.forEach(r=>{legend(r);updCd(r)});try{paneCtlApply()}catch(e){}}
 function openSet(){cfBak=JSON.stringify({cf:S.cf,th:S.th,cc:S.cc});bgBak=bgGet();if(typeof tvPalHide==='function')tvPalHide();renderSet();$('#mSet').classList.add('on')}
-$('#setNav').onclick=e=>{const b=e.target.closest('[data-st]');if(b){cfTab=+b.dataset.st;renderSet()}};
+$('#setNav').onclick=e=>{const b=e.target.closest('[data-st]');if(b){cfTab=+b.dataset.st;renderSet();$('#setBody').scrollTop=0}};
 $('#setBody').addEventListener('change',e=>{const t=e.target;
  if(t.dataset.th!=null){S.th=t.value;applyCf();return}if(t.dataset.cc!=null){S.cc=t.value;applyCf();return}
  if(t.dataset.pn){sp(S.cf,t.dataset.pn,t.checked?0:1);applyCf();return}
@@ -3923,7 +3924,7 @@ addEventListener('pointerdown',e=>{if(!TD.on||!tdNeed())return;const r=R.find(x=
 addEventListener('pointermove',e=>{const s=TD.st,r=TD.r;if(!s||!r||e.pointerId!==s.id)return;e.stopImmediatePropagation();e.preventDefault();const dx=e.clientX-s.x,dy=e.clientY-s.y;if(!s.mv&&Math.hypot(dx,dy)<6)return;s.mv=true;
  let pw=300,ph=300;try{pw=r.chart.timeScale().width();ph=r.chart.panes()[0].getHeight()}catch(z){}r.mc={x:Math.max(0,Math.min(pw-1,s.c.x+dx)),y:Math.max(0,Math.min(ph-1,s.c.y+dy))};tdMove(r)},{capture:true,passive:false});
 const tdUp=e=>{const s=TD.st,r=TD.r;if(!s||e.pointerId!==s.id)return;TD.st=null;e.stopImmediatePropagation();e.preventDefault();setTimeout(()=>{if(r)r.blk=false},0);
- if(!s.mv&&Date.now()-s.t<600&&r){const p={x:r.mc.x,y:r.mc.y};onClick(r,{point:p});try{navigator.vibrate&&navigator.vibrate(10)}catch(z){}if(TD.on&&tdNeed()){tdHint();tdMove(r)}}};
+ if(!s.mv&&Date.now()-s.t<600&&r){const p={x:r.mc.x,y:r.mc.y};if(pend&&pend.r===r.i&&pend.pts.length&&TD.lp&&TD.lp.x===p.x&&TD.lp.y===p.y)return;TD.lp=p;onClick(r,{point:p});try{navigator.vibrate&&navigator.vibrate(10)}catch(z){}if(TD.on&&tdNeed()){tdHint();tdMove(r)}}};
 addEventListener('pointerup',tdUp,true);addEventListener('pointercancel',tdUp,true);
 ['touchstart','touchmove'].forEach(t=>addEventListener(t,e=>{if(TD.on&&TD.r&&inPane(TD.r,e)){e.preventDefault()}},{capture:true,passive:false}));
 /* 十字中心的小圓圈 */
@@ -4120,7 +4121,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1798649585';
+const BUILD='1798650582';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -6230,7 +6231,7 @@ document.querySelectorAll('.modal').forEach(m=>{const b=m.querySelector('.box');
  m.addEventListener('click',e=>{if(e.target===m&&mobile()){const x=m.querySelector('[data-close],[data-tvx]');if(x)x.click()}})});
 /* ---- 子頁：從右邊推進來，從左邊緣往右滑可以返回 ---- */
 const subH=document.body.appendChild(Object.assign(document.createElement('div'),{id:'tvmSubH'}));
-const SUBN={news:'新聞',cal:'財經日曆',guru:'名人持倉',alert:'快訊',book:'訂單簿'};
+const SUBN={tree:'物件樹',news:'新聞',cal:'財經日曆',guru:'名人持倉',alert:'快訊',book:'訂單簿'};
 let subCh=0;function tv_openSub0(t,ch){sub=t;subCh=ch?1:0;subH.textContent=SUBN[t]||'';H.classList.remove('tvm-on');H.classList.add('tvm-sub');setTab(t);const m=$('#rpMain');if(m)m.scrollTop=0}
 function tv_openSub(t,ch){tv_vt('push',()=>{if(ch)setView('watch');tv_openSub0(t,ch)})}
 function tv_closeSub(){sub=null;H.classList.remove('tvm-sub');if(subCh){subCh=0;setView('chart')}tvmSync()}
@@ -6362,6 +6363,18 @@ window.SUBG={get:bgGet,keyOf:bgKey,keySet:bgKeySet,toast:t=>toast(t),key:()=>bgK
 /* 分析中心（手機）→ 背景圖片：直接開到設定的版面頁 */
 function bgOpen(){cfTab=3;openSet();if(CF().cv.bgMode!=='img'){S.cf.cv.bgMode='img';applyCf();renderSet()}}
 {const x=()=>{if(CF().cv.bgMode==='img'&&!bgGet()&&!S.bgId){S.cf.cv.bgMode=CF().cv.bg2&&cfBak&&JSON.parse(cfBak).cf.cv.bgMode==='grad'?'grad':'solid';applyCf()}};new MutationObserver(()=>{if(!$('#mSet').classList.contains('on'))x()}).observe($('#mSet'),{attributes:true,attributeFilter:['class']})}
+/* 按 Esc 只關最上面那一層：先關調色盤、下拉、選單，再按一次才關視窗（同 TV）。以前會連整個快訊／設定視窗一起關掉，改到一半的內容就沒了 */
+addEventListener('keydown',e=>{if(e.key!=='Escape'||e.isComposing||document.querySelector('.askW'))return;let n=0;
+ const c=$('#cardM');if(c&&c.classList.contains('on')){c.classList.remove('on');n++}
+ else for(const q of ['#tvPal','#sndDD','#tvMenu2','#tvMenu','#tFly','#ctMenu','#layMenu','#acMenu','#emoP']){const m=$(q);if(!m||!m.checkVisibility())continue;n++;if(q==='#tvPal')tvPalHide();else if(q==='#tvMenu')tvMenuHide();else m.style.display='none'}
+ if(n){e.preventDefault();e.stopImmediatePropagation()}},true);
+/* 手機點畫線：工具列剛好出現在手指下面時，這一下不算按到工具列（以前會誤開範本、甚至按到刪除）。手指真的在工具列上按下去才算 */
+{const b=$('#dtb');let dn=false;const su=selUI;selUI=function(){const was=b.style.display!=='none'&&b.style.display!=='';su.apply(this,arguments);if(!was)dn=false};
+ b.addEventListener('pointerdown',()=>{dn=true},true);b.addEventListener('click',e=>{if(mobile()&&e.isTrusted&&!dn){e.preventDefault();e.stopImmediatePropagation()}},true)}
+/* 手機的選股器／熱力圖／Pine／策略測試：上面加標題和關閉鈕（以前打開就關不掉），復原鈕移到圖表上，不要蓋住內容 */
+{const w=$('#bpw'),hd=document.createElement('div');hd.id='bpHd';hd.innerHTML='<b></b><button type="button" aria-label="關閉"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l10 10M14 4L4 14"/></svg></button>';w.prepend(hd);hd.querySelector('button').onclick=()=>bpTab(null);
+ const _b=bpTab;bpTab=function(t){_b.apply(this,arguments);hd.firstChild.textContent={scr:'選股器',hm:'熱力圖',pine:'Pine 編輯器',st:'策略測試',tbl:'表格視圖'}[t]||''};
+ const s=document.createElement('style');s.textContent='#bpHd{display:none}@media(max-width:900px){#bpHd{display:flex;align-items:center;height:44px;padding:0 8px 0 16px;box-sizing:border-box;font-size:16px}#bpHd b{flex:1;font-weight:600}#bpHd button{width:36px;height:36px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--k2,#2e2e2e);color:var(--kt,#dbdbdb)}html:not([data-th=dark]) #bpHd button{background:#ececec;color:#131313}#bpw>.bpv{height:calc(100% - 44px)}#bp-tbl .bph{display:none}body.bp:not(.side) #mfUndo{bottom:calc(45dvh + max(10px,env(safe-area-inset-bottom) - 6px) + 147px)}}@media(hover:none){.otr .xb{display:grid}}';document.head.appendChild(s)}
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(()=>{if(!document.hidden)pollAll()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollAll()})}
 
