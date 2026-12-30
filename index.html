@@ -4099,7 +4099,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1798634605';
+const BUILD='1798636085';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -8182,6 +8182,17 @@ function hpMQAll(){
 #lt hr{width:32px!important;margin:6px auto!important;border:0!important;border-top:1px solid var(--k2,#2e2e2e)!important;flex:none}
 #lt .tri{opacity:0;transition:opacity .12s;z-index:2}#lt .tg:hover .tri{opacity:1}}
 #favBar{background:var(--k0,#131313)!important;height:38px!important;border:0!important;border-radius:6px!important;box-shadow:0 0 2px #000,0 3px 9px #000!important}#favBar button{width:38px!important;height:38px!important;color:var(--km,#b8b8b8)!important;border-radius:0!important}#favBar svg{width:28px!important;height:28px!important}#favBar button:hover{background:var(--k2,#2e2e2e)!important;color:var(--kt,#dbdbdb)!important}#favBar button.on{color:#2962ff!important}
+/* 選取／滑過的底色照 TV（實測：按鈕往內縮 2、圓角 6；右側欄往內縮 3、圓角 8；深 #303030、淺 #ebebeb）。底色畫在 ::before，按鈕本身透明 */
+:root{--sbg:#ebebeb}[data-th=dark]{--sbg:#303030}
+@media(min-width:901px){#top .tb:not(#bSym),#tfs .tb,#bot .tb,#rail .tb{position:relative;isolation:isolate;background:none!important}
+#top .tb:not(#bSym)::before,#tfs .tb::before,#bot .tb::before,#rail .tb::before{content:'';position:absolute;z-index:-1;inset:2px;border-radius:6px;pointer-events:none}
+#top .tb:not(#bSym)::before{inset:4px 2px}#top #tfs .tb::before{inset:2px}
+#rail .tb::before{inset:3px;border-radius:8px}
+#top .tb:not(#bSym):not(.dis):hover::before,#tfs .tb:hover::before,#bot .tb:hover::before,#rail .tb:hover::before,#top .tb:not(#bSym).on::before,#ctFavs .ctf.cur::before,#tfs .tb.on::before,#bot .tb.on::before,#rail .tb.on::before{background:var(--sbg)}}
+#favBar button{position:relative;isolation:isolate}html[data-th] #favBar button,html[data-th] #favBar button:hover,html[data-th] #favBar button.on{background:none!important}
+#favBar button::before{content:'';position:absolute;z-index:-1;inset:2px;border-radius:6px;pointer-events:none}
+#favBar button:hover::before{background:var(--sbg)}#favBar button.on::before{background:#f2f2f2}#favBar button.on{color:#000!important}
+@media(min-width:901px){[data-th=light] #tfs .tb.on,[data-th=light] #rail .tb.on{color:#0f0f0f}}[data-th=light] #favBar button.on::before{background:#222}[data-th=light] #favBar button.on{color:#fff!important}
 </style>
 <style>
 /* 浮動畫線工具列照 TV 實測：高 38、無內距、按鈕 38×38、把手 24 寬、粗細鈕 68 寬、圖示 28、字 14px #b8b8b8、底 #131313 圓角 6 */
