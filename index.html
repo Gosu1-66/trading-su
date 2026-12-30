@@ -1572,7 +1572,7 @@ function build(r){
  const ch={color:chc,style:(+cv.chS||0),width:+cv.chW||1,labelBackgroundColor:S.th==='dark'?'#303030':'#000000'},sm={top:(+cv.mt||0)/100,bottom:(+cv.mb||0)/100},side=PS();
  const DW=['日','一','二','三','四','五','六'];
  r.chart=LW.createChart(r.cv,{autoSize:false,
-  layout:{background:(cv.bgMode==='grad'||cv.bg2&&cv.bgMode!=='solid')?{type:'gradient',topColor:bg,bottomColor:cv.bg2||bg}:{type:'solid',color:bg},textColor:tx,fontSize:+cv.fs||11,fontFamily:'-apple-system, sans-serif',attributionLogo:false,panes:{separatorColor:cv.sepC||(lt?'#EBEBEB':ln),separatorHoverColor:cv.sepC||(lt?'#EBEBEB':ln),enableResize:true}},
+  layout:{background:(cv.bgMode==='grad'||cv.bg2&&cv.bgMode!=='solid'&&cv.bgMode!=='img')?{type:'gradient',topColor:bg,bottomColor:cv.bg2||bg}:{type:'solid',color:bg},textColor:tx,fontSize:+cv.fs||11,fontFamily:'-apple-system, sans-serif',attributionLogo:false,panes:{separatorColor:cv.sepC||(lt?'#EBEBEB':ln),separatorHoverColor:cv.sepC||(lt?'#EBEBEB':ln),enableResize:true}},
   grid:{vertLines:{color:gdv,visible:+cv.gridV!==0,style:+cv.gridSV||0},horzLines:{color:gdh,visible:+cv.gridH!==0,style:+cv.gridSH||0}},crosshair:{mode:0,vertLine:ch,horzLine:ch},
   rightPriceScale:{borderColor:ln,visible:side==='right',invertScale:!!cf.sc.inv,scaleMargins:sm,alignLabels:cf.sc.noOv!==0},leftPriceScale:{borderColor:ln,visible:side==='left',invertScale:!!cf.sc.inv,scaleMargins:sm,alignLabels:cf.sc.noOv!==0},
   localization:{timeFormatter:t=>{const d=new Date((t)*1000),p2=x=>String(x).padStart(2,'0');let h=d.getUTCHours(),ap='';if(!cf.sc.h24){ap=h<12?' 上午':' 下午';h=h%12||12}return `${cf.sc.dow?'週'+DW[d.getUTCDay()]+' ':''}${dfmt(d)}${S.panes[r.i].tf==='1d'||S.panes[r.i].tf==='1w'?'':ap+' '+p2(h)+':'+p2(d.getUTCMinutes())}`},priceFormatter:cf.prec==='auto'?undefined:/^f/.test(cf.prec)?p=>fracF(p,+cf.prec.slice(1)):p=>(+p).toFixed(+cf.prec)},
@@ -1584,7 +1584,7 @@ function build(r){
  r.chart.timeScale().subscribeVisibleLogicalRangeChange(lr=>{sched(r);syncTime(r);moreHist(r,lr)});
  if(!r.ro){r.ro=new ResizeObserver(()=>{fitPane(r);sched(r)});r.ro.observe(r.cv)}
  fitPane(r);
- r.pl=[];r.ex=[];setupInd(r);
+ r.pl=[];r.ex=[];setupInd(r);bgAtt(r);
  try{r.chart.priceScale(PS(),0).applyOptions({mode:S.panes[r.i].cmp&&S.panes[r.i].cmp.length?2:(+CF().sc.mode||0)})}catch(e){}
  r.mk2=LW.createSeriesMarkers(r.cs,[]);
  for(const c of r.cmps||[])c.s=null;
@@ -2755,7 +2755,7 @@ matchMedia('(max-width:900px)').addEventListener('change',layoutGrid);
 const CFD={prec:'auto',tz:'local',kc:{},prevC:0,
  sl:{logo:1,titleOn:1,title:'name',mkt:1,ohlc:1,chg:1,vol:0,dchg:0,indT:1,indA:1,indV:1,bg:1},
  sc:{mode:0,side:'auto',inv:0,lastLbl:1,lastLine:1,nameLbl:0,cd:1,plus:1,indLbl:1,indNm:0,hl:0,hlL:0,hlC:'',hlS:2,dow:1,h24:1,df:'iso',cur:'move',alBtn:'move',lockR:0,ratio:'',noOv:1,lblMode:'scale',plC:'',plW:1,keepL:0},
- cv:{bg:'',bgMode:'solid',bg2:'',gridV:0,gridH:0,gridCV:'',gridCH:'',sepC:'',chC:'',chS:2,chW:1,wm:0,wmSym:0,wmTf:0,wmDesc:0,wmRp:1,wmC:'',fs:12,txC:'',lnC:'',navB:'move',paneB:'move',mt:10,mb:8,ro:10},
+ cv:{bg:'',bgMode:'solid',bg2:'',imgOp:35,imgBl:0,imgFit:'cover',imgPos:'c',gridV:0,gridH:0,gridCV:'',gridCH:'',sepC:'',chC:'',chS:2,chW:1,wm:0,wmSym:0,wmTf:0,wmDesc:0,wmRp:1,wmC:'',fs:12,txC:'',lnC:'',navB:'move',paneB:'move',mt:10,mb:8,ro:10},
  tr:{btn:1,instant:0,snd:1,noti:'all',pnl:'pct',ord:1,exe:1,ext:1},
  al:{line:1,col:'',active:1,volOn:1,vol:60,hide:1},
  ev:{eco:1,news:1,fut:0,line:0}};
@@ -2803,7 +2803,8 @@ const SETT=[
   ['h','時間刻度'],['b','sc.dow','標籤上的星期幾'],['s','sc.df','日期格式',DFL],['s','sc.h24','時間小時格式',[[1,'24小時'],[0,'12小時']]],['b','sc.keepL','更改週期時，儲存圖表左邊緣位置']]],
  ['版面','st-cv',[
   ['h','圖表基本樣式'],
-  ['bg','cv.bgMode','背景',[['solid','純色'],['grad','漸層']]],
+  ['bg','cv.bgMode','背景',[['solid','純色'],['grad','漸層'],['img','圖片']]],
+  ['bgi'],
   ['cb','cv.gridV','垂直網格線','cv.gridCV'],
   ['cb','cv.gridH','水平網格線','cv.gridCH'],
   ['ch','cv.chC','游標線'],
@@ -2836,6 +2837,7 @@ function renderSet(){
   if(ty==='cbc'){const v=gp(cf,p);return `<div class="srow"><label class="ccl"><input type="checkbox" data-p="${p}" ${v!==0?'checked':''}><span>${l}</span></label><span class="ctl">${swc(opts,o5||alDefC())}</span></div>`}
   if(ty==='cbr'){const v=gp(cf,p);return `<div class="srow"><label class="ccl"><input type="checkbox" data-p="${p}" ${v!==0?'checked':''}><span>${l}</span></label><span class="srg"><input type="range" min="0" max="100" data-p="${opts}" value="${+gp(cf,opts)||0}" ${v!==0?'':'disabled'}></span></div>`}
   if(ty==='h')return `<h4 class="sh4">${p}</h4>`;if(ty==='note')return `<p class="mu">${p}</p>`;
+  if(ty==='bgi')return bgRows();
   const v=gp(cf,p);
   if(ty==='b')return `<label class="srow sb"><input type="checkbox" data-p="${p}" ${v?'checked':''}><span>${l}</span></label>`;
   if(ty==='s'){const v2=p==='tz'&&(v==null||v==='local')?LTZ:p==='sc.side'&&v==null?'auto':v;return `<label class="srow"><span>${l}</span><select class="sec" data-p="${p}">${opts.map(([a,b])=>`<option value="${a}" ${String(v2)===String(a)?'selected':''}>${b}</option>`).join('')}</select></label>`}
@@ -2853,7 +2855,7 @@ function renderSet(){
  }).join('');
 }
 function applyCf(){save();applyTheme();refreshAll();renderLists();renderDetail();R.forEach(r=>{legend(r);updCd(r)});try{paneCtlApply()}catch(e){}}
-function openSet(){cfBak=JSON.stringify({cf:S.cf,th:S.th,cc:S.cc});if(typeof tvPalHide==='function')tvPalHide();renderSet();$('#mSet').classList.add('on')}
+function openSet(){cfBak=JSON.stringify({cf:S.cf,th:S.th,cc:S.cc});bgBak=bgGet();if(typeof tvPalHide==='function')tvPalHide();renderSet();$('#mSet').classList.add('on')}
 $('#setNav').onclick=e=>{const b=e.target.closest('[data-st]');if(b){cfTab=+b.dataset.st;renderSet()}};
 $('#setBody').addEventListener('change',e=>{const t=e.target;
  if(t.dataset.th!=null){S.th=t.value;applyCf();return}if(t.dataset.cc!=null){S.cc=t.value;applyCf();return}
@@ -2861,7 +2863,7 @@ $('#setBody').addEventListener('change',e=>{const t=e.target;
  const p=t.dataset.p;if(!p)return;let v=t.type==='checkbox'?(t.checked?1:0):t.type==='number'?+t.value:t.value;
  if(t.tagName==='SELECT'&&/^-?\d+$/.test(v)&&p!=='prec')v=+v;
  if(p==='sc.lockR'&&v&&!CF().sc.ratio)sp(S.cf,'sc.ratio',String(curRatio()));
- const oldTz=CF().tz;sp(S.cf,p,v);if(p==='sc.lockR'||p==='al.volOn'||p==='sl.titleOn'){applyCf();renderSet();return}if(p==='tz'&&v!==oldTz){save();toast('時區已更換，重新整理中…');setTimeout(()=>location.reload(),600);return}applyCf()});
+ const oldTz=CF().tz;sp(S.cf,p,v);if(p==='sc.lockR'||p==='al.volOn'||p==='sl.titleOn'||p==='cv.bgMode'){applyCf();renderSet();return}if(p==='tz'&&v!==oldTz){save();toast('時區已更換，重新整理中…');setTimeout(()=>location.reload(),600);return}applyCf()});
 $('#setBody').addEventListener('input',e=>{const t=e.target;if(t.type==='range'&&t.dataset.p){sp(S.cf,t.dataset.p,+t.value);save()}});
 let swWas=null;$('#setBody').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-sw]');swWas=b&&tvPalEl.style.display==='block'&&tvPO&&tvPO._a===b?b:null});
 $('#setBody').addEventListener('click',e=>{const sw=e.target.closest('[data-sw]');if(sw){e.preventDefault();if(swWas===sw){swWas=null;tvPalHide();return}
@@ -2874,7 +2876,7 @@ $('#setBody').addEventListener('click',e=>{const sw=e.target.closest('[data-sw]'
  const td=e.target.closest('[data-td]');if(td){delete S.tpl[td.dataset.td];save();renderSet()}});
 $('#setOk').onclick=()=>{tvPalHide();save();$('#mSet').classList.remove('on')};
 $('#mSet').addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target.id==='mSet')tvPalHide()});
-$('#setCancel').onclick=()=>{tvPalHide();if(cfBak){const b=JSON.parse(cfBak);S.cf=b.cf;S.th=b.th;S.cc=b.cc;applyCf()}$('#mSet').classList.remove('on')};
+$('#setCancel').onclick=()=>{tvPalHide();if(cfBak){const b=JSON.parse(cfBak);S.cf=b.cf;S.th=b.th;S.cc=b.cc;if((bgBak&&bgBak.id||'')!==(bgGet()&&bgGet().id||''))bgPut(bgBak);applyCf()}$('#mSet').classList.remove('on')};
 $('#setReset').onclick=()=>{S.cf=JSON.parse(JSON.stringify(CFD));renderSet();applyCf();toast('已恢復預設')};
 
 /* ---------- 模擬交易（Paper Trading） ---------- */
@@ -4099,7 +4101,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1798636085';
+const BUILD='1798641990';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -5092,7 +5094,7 @@ function suMainMenu(anchor){let m=$('#suMM');if(!m){m=document.createElement('di
   else if(v==='kb')$('#mKey').classList.add('on');
   else if(v==='pc'){if(suPWA){suPWA.prompt();try{await suPWA.userChoice}catch(_){}suPWA=null}else if(matchMedia('(display-mode: standalone)').matches)toast('你已經在用電腦版 App 了');else toast('用 Chrome 或 Edge 開啟本站，網址列右邊的「安裝」圖示即可安裝成電腦版 App')}
   else if(v==='in'){try{await SUAUTH.signIn()}catch(_){}}
-  else if(v==='out'){try{await SUAUTH.signOut()}catch(_){}/* 登出＝回到 TV 原廠設定（帳號設定還在雲端，再登入就回來） */try{for(const k of ['tradingsu','tradingsu_uid','tradingsu_prefac'])localStorage.removeItem(k);for(const k of Object.keys(localStorage))if(/^tradingsu_sync/.test(k))localStorage.removeItem(k)}catch(_){}toast('已登出');setTimeout(()=>location.reload(),300)}}}
+  else if(v==='out'){try{await SUAUTH.signOut()}catch(_){}/* 登出＝回到 TV 原廠設定（帳號設定還在雲端，再登入就回來） */try{for(const k of ['tradingsu','tradingsu_uid','tradingsu_prefac','tradingsu_bg','tradingsu_bgup'])localStorage.removeItem(k);for(const k of Object.keys(localStorage))if(/^tradingsu_sync/.test(k))localStorage.removeItem(k)}catch(_){}toast('已登出');setTimeout(()=>location.reload(),300)}}}
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')){e.preventDefault();$('#mKey').classList.toggle('on')}});
 /* 最新消息：網站真實更新紀錄（GitHub） */
 async function suNews(){let w=$('#suNews');if(!w){w=document.createElement('div');w.id='suNews';w.className='askW';document.body.appendChild(w);w.onclick=e=>{if(e.target===w)w.remove()}}
@@ -6233,7 +6235,7 @@ box.addEventListener('click',e=>{const t=e.target;let b;
   if(a==='share'){const url=location.origin+location.pathname;if(navigator.share)navigator.share({title:'Trading Su',url}).catch(()=>{});else navigator.clipboard.writeText(url).then(()=>toast('已複製網址')).catch(()=>toast(url));return}
   if(a==='dark'){S.th=S.th==='dark'?'light':'dark';save();applyCf();M_h();return}
   if(a==='in'){if(!window.SUAUTH){toast('登入元件載入中，請稍後再試');return}SUAUTH.signIn().then(()=>tv_renderME()).catch(err=>toast('登入失敗：'+(err&&err.code||err)));return}
-  if(a==='out'){tv_sheet('確定登出？',[['y','登出','red'],['n','取消']],async v=>{if(v!=='y'||!window.SUAUTH)return;try{await SUAUTH.signOut()}catch(_){}/* 同 SU 選單：登出＝回到原廠設定，帳號資料留在雲端 */try{for(const k of ['tradingsu','tradingsu_uid','tradingsu_prefac'])localStorage.removeItem(k);for(const k of Object.keys(localStorage))if(/^tradingsu_sync/.test(k))localStorage.removeItem(k)}catch(_){}toast('已登出');setTimeout(()=>location.reload(),300)});return}}});
+  if(a==='out'){tv_sheet('確定登出？',[['y','登出','red'],['n','取消']],async v=>{if(v!=='y'||!window.SUAUTH)return;try{await SUAUTH.signOut()}catch(_){}/* 同 SU 選單：登出＝回到原廠設定，帳號資料留在雲端 */try{for(const k of ['tradingsu','tradingsu_uid','tradingsu_prefac','tradingsu_bg','tradingsu_bgup'])localStorage.removeItem(k);for(const k of Object.keys(localStorage))if(/^tradingsu_sync/.test(k))localStorage.removeItem(k)}catch(_){}toast('已登出');setTimeout(()=>location.reload(),300)});return}}});
 const M_h=()=>{$('#tvmME')._h='';tv_renderME()};
 setInterval(()=>{tv_mini();if(!isOn())return;tv_navMe();if(pg==='wl')tv_renderWL();else if(pg==='me')tv_renderME()},1000);
 setInterval(tv_exTick,10000);
@@ -6249,6 +6251,61 @@ WH.S.lab=whN;
 WH.T.lab=t=>'<span>'+({s:n=>n+'s',m:n=>n+'m',h:n=>n+'H',d:n=>n+'D',w:n=>n+'W',M:n=>n+'M'}[t.slice(-1)]||(n=>t))(t.slice(0,-1))+'</span>';
 whBuild();
 
+/* ===== 圖表背景圖片（2026-12-30，TV 沒有）：設定 → 版面 → 背景「圖片」 =====
+   圖片壓縮後放 localStorage.tradingsu_bg＝{id,d}，S.bgId 記目前用哪一張；登入時跟 users/{uid} 一起存（欄位 bg／bgm／bgId，見最下面登入那段）。
+   畫在圖表自己的畫布最底層（格線和 K 線後面），右邊價格和下面時間那兩條維持純色，截圖也會有。 */
+var bgBak=null,bgC=null,bgIm=null,bgImId='',bgPr=new Set(),bgRaf=0;
+function bgGet(){if(!S.bgId)return null;if(bgC&&bgC.id===S.bgId)return bgC;try{const x=JSON.parse(localStorage.getItem('tradingsu_bg')||'null');if(x&&x.id===S.bgId)return bgC=x}catch(e){}return null}
+/* 換圖或移除（o 空白）；存不進去回傳 false，原本的圖不動 */
+function bgPut(o){try{if(o)localStorage.setItem('tradingsu_bg',JSON.stringify({id:o.id,d:o.d}));else localStorage.removeItem('tradingsu_bg')}catch(e){return false}
+ bgC=o||null;if(o)S.bgId=o.id;else delete S.bgId;save();bgDraw();return true}
+function bgImg(){const x=bgGet();if(!x)return null;if(bgImId!==x.id){bgImId=x.id;bgIm=null;const im=new Image();im.onload=()=>{if(bgImId===x.id){bgIm=im;bgDraw()}};im.src=x.d}return bgIm}
+function bgDraw(){for(const p of bgPr)try{p.up&&p.up()}catch(e){}bgPrev()}
+/* 模糊：一半一半縮小再放大（Safari 的畫布沒有 filter） */
+function bgBlur(src,n){const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c},W=src.width,H=src.height,L=[1];for(let i=1;i<n;i++)L.push(2**-i);L.push(2**-n);
+ let a=src;for(const k of [...L.slice(1),...L.slice(0,-1).reverse()]){const c=mk(W*k,H*k),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(a,0,0,c.width,c.height);a=c}return a}
+/* 把圖排好畫成跟圖表一樣大的底圖，大小或設定變了才重做，平常拖圖只是貼上去 */
+function bgLay(r,W,H,k){const im=bgImg(),cv=CF().cv;if(!im||!(W>0&&H>0))return null;const bl=+cv.imgBl||0,fit=cv.imgFit||'cover',pos=cv.imgPos||'c',key=[bgImId,W,H,k,bl,fit,pos].join();if(r._bgK===key)return r._bgCv;
+ let c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),iw=im.naturalWidth,ih=im.naturalHeight;x.imageSmoothingQuality='high';
+ const ax=pos==='l'?0:pos==='r'?1:.5,ay=pos==='t'?0:pos==='b'?1:.5;
+ if(fit==='fill')x.drawImage(im,0,0,W,H);
+ else if(fit==='tile'){const s=Math.min(1,W/3/iw,H/2/ih),w=Math.max(8,Math.round(iw*s)),h=Math.max(8,Math.round(ih*s));for(let j=0;j<H;j+=h)for(let i=0;i<W;i+=w)x.drawImage(im,i,j,w,h)}
+ else{const s=(fit==='contain'?Math.min:Math.max)(W/iw,H/ih),w=iw*s,h=ih*s;x.drawImage(im,(W-w)*ax,(H-h)*ay,w,h)}
+ if(bl>0)c=bgBlur(c,bl/100*4.5+Math.log2(Math.max(1,k)));
+ r._bgK=key;return r._bgCv=c}
+function bgAtt(r){for(const p of bgPr)if(p.r===r)bgPr.delete(p);let ps=[];try{ps=r.chart.panes()}catch(e){}
+ ps.forEach((pn,i)=>{const o={r,up:null},rd={draw(){},drawBackground(t){const cv=CF().cv;if(cv.bgMode!=='img')return;t.useBitmapCoordinateSpace(q=>{const k=q.verticalPixelRatio,hs=r.chart.panes().map(p=>p.getHeight()),y=hs.slice(0,i).reduce((a,b)=>a+b+1,0),H=hs.reduce((a,b)=>a+b+1,-1),W=q.bitmapSize.width,c=bgLay(r,W,Math.round(H*k),k);if(!c)return;
+   const g=q.context;g.save();g.globalAlpha=Math.max(0,Math.min(1,(cv.imgOp==null?35:+cv.imgOp)/100));g.drawImage(c,0,-Math.round(y*k),W,Math.round(H*k));g.restore()})}},vw={zOrder:()=>'bottom',renderer:()=>rd};
+  try{pn.attachPrimitive({attached(a){o.up=a.requestUpdate},detached(){bgPr.delete(o)},paneViews:()=>[vw],updateAllViews(){}});bgPr.add(o)}catch(e){}})}
+/* 壓縮：最長邊 2560，壓到帳號放得下的大小（畫線優先，圖片只用剩下的空間） */
+const BGMAX=1000000,bgRoom=()=>BGMAX-new Blob([JSON.stringify(S)]).size;
+async function bgPack(f){const u=URL.createObjectURL(f),im=new Image();try{im.src=u;await new Promise((a,b)=>{im.onload=a;im.onerror=b});const iw=im.naturalWidth,ih=im.naturalHeight;if(!iw||!ih)throw 0;
+  const room=bgRoom(),lim=room<90000?340000:Math.min(340000,room-10000);let s=Math.min(1,2560/Math.max(iw,ih)),d='';
+  for(let n=0;n<14;n++){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(iw*s));c.height=Math.max(1,Math.round(ih*s));const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);let ok=false;
+   for(const q of [.86,.76,.66]){d=c.toDataURL('image/webp',q);if(!d.startsWith('data:image/webp')){x.globalCompositeOperation='destination-over';x.fillStyle=CF().cv.bg||cssv('--bg');x.fillRect(0,0,c.width,c.height);d=c.toDataURL('image/jpeg',q)}if(d.length*.75<=lim){ok=true;break}}
+   if(ok){const t=document.createElement('canvas');t.width=t.height=24;const y=t.getContext('2d');y.fillStyle=CF().cv.bg||cssv('--bg');y.fillRect(0,0,24,24);y.drawImage(im,0,0,24,24);const p=y.getImageData(0,0,24,24).data;const l=[];for(let i=0;i<p.length;i+=4)l.push((p[i]*.3+p[i+1]*.59+p[i+2]*.11)/255);return{d,l:l.sort((a,b)=>a-b)}}
+   s*=.82}
+  throw 0}finally{URL.revokeObjectURL(u)}}
+function bgPick(){const i=document.createElement('input');i.type='file';i.accept='image/*';i.style.display='none';i.onchange=()=>{const f=i.files[0];i.remove();if(f)bgUse(f)};i.addEventListener('cancel',()=>i.remove());document.body.appendChild(i);i.click()}
+/* 先給一個看得清楚 K 線的不透明度：圖最亮（淺色主題＝最暗）的地方，不可以蓋過最接近背景色的那種 K 棒；之後自己再拉 */
+function bgAuto(l){const lu=c=>{const h=c2a(c).h.replace('#','');return(parseInt(h.slice(0,2),16)*.3+parseInt(h.slice(2,4),16)*.59+parseInt(h.slice(4,6),16)*.11)/255},b=lu(CF().cv.bg||cssv('--bg')),k=K(),dk=b<.5,d=Math.min(...[k.u,k.d].map(c=>dk?lu(c)-b:b-lu(c)).filter(v=>v>.04),.5),e=dk?l[Math.floor(l.length*.85)]-b:b-l[Math.floor(l.length*.15)];
+ const v=e>.02?d*.75/e*100:45;return v>0?Math.round(Math.max(10,Math.min(45,v))):35}
+async function bgUse(f){let x;try{x=await bgPack(f)}catch(e){toast('這個檔案打不開，請換一張 JPG 或 PNG 圖片');return}
+ if(!bgPut({id:rid()+Date.now().toString(36),d:x.d})){toast('這台裝置的儲存空間滿了，圖片沒有存進去');return}
+ S.cf.cv.imgOp=bgAuto(x.l);S.cf.cv.bgMode='img';applyCf();if($('#mSet').classList.contains('on'))renderSet()}
+function bgRows(){const cv=CF().cv;if(cv.bgMode!=='img')return '';if(!bgGet())return `<div class="srow"><span>圖片</span><span class="ctl"><button type="button" class="sec bgb" data-bgi="up">${S.bgId&&window.SUAUTH&&SUAUTH.user?'重新上傳':'上傳圖片'}</button></span></div>`;
+ const sl=(p,l,mn,mx,d)=>{const v=cv[p]==null?d:+cv[p];return `<div class="srow"><span>${l}</span><span class="ctl"><span class="srg"><input type="range" min="${mn}" max="${mx}" data-p="cv.${p}" value="${v}" aria-label="${l}"></span><i class="bgn">${v}%</i></span></div>`},se=(p,l,o)=>`<label class="srow"><span>${l}</span><select class="sec" data-p="cv.${p}">${o.map(([a,b])=>`<option value="${a}" ${cv[p]===a?'selected':''}>${b}</option>`).join('')}</select></label>`;
+ setTimeout(bgPrev,60);
+ return `<div class="srow"><span>圖片</span><span class="ctl bgx"><canvas id="bgPv"></canvas><span class="bgbs"><button type="button" class="sec bgb" data-bgi="up">更換圖片</button><button type="button" class="sec bgb" data-bgi="rm">移除</button></span></span></div>`+sl('imgOp','不透明度',5,100,35)+sl('imgBl','模糊',0,100,0)+se('imgFit','填滿方式',[['cover','填滿'],['contain','完整顯示'],['fill','拉伸'],['tile','並排']])+(cv.imgFit==='cover'||cv.imgFit==='contain'?se('imgPos','對齊',[['c','置中'],['t','靠上'],['b','靠下'],['l','靠左'],['r','靠右']]):'')}
+/* 設定裡的小預覽＝目前圖表真的樣子（手機的設定視窗會蓋住圖表） */
+function bgPrev(){cancelAnimationFrame(bgRaf);if(!document.getElementById('bgPv'))return;bgRaf=requestAnimationFrame(()=>requestAnimationFrame(()=>{const p=document.getElementById('bgPv'),r=R[S.active]||R[0];if(!p||!r||!r.chart)return;try{const s=r.chart.takeScreenshot();if(!(s.width&&s.height))return;const W=480,H=Math.round(W*Math.min(1,s.height/s.width)),k=W/s.width;p.width=W;p.height=H;const x=p.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(s,0,0,s.width,H/k,0,0,W,H)}catch(e){}}))}
+$('#setBody').addEventListener('click',e=>{const b=e.target.closest('[data-bgi]');if(!b)return;e.preventDefault();if(b.dataset.bgi==='up')bgPick();else{bgPut(null);S.cf.cv.bgMode='solid';applyCf();renderSet()}});
+$('#setBody').addEventListener('input',e=>{const t=e.target;if(!/^cv\.img(Op|Bl)$/.test(t.dataset.p||''))return;const n=t.closest('.ctl').querySelector('.bgn');if(n)n.textContent=t.value+'%';bgDraw()});
+/* 這幾項只要重畫背景，不必整張圖表重建 */
+$('#setBody').addEventListener('change',e=>{const p=e.target.dataset.p||'';if(!p.startsWith('cv.img'))return;e.stopImmediatePropagation();sp(S.cf,p,/Op|Bl/.test(p)?+e.target.value:e.target.value);save();if(p==='cv.imgFit')renderSet();bgDraw()},true);
+{const st=document.createElement('style');st.textContent='#setBody .srow .ctl.bgx{flex-direction:column;align-items:flex-start!important;height:auto!important;min-height:auto!important;gap:8px!important;max-width:100%}#bgPv{display:block;width:240px;height:auto;border-radius:6px;box-shadow:0 0 0 1px var(--k3,#3a3a3a)}#setBody .bgbs{display:flex;gap:8px}#setBody .bgb{height:34px;padding:0 12px;border:1px solid var(--k3,#3a3a3a)!important;border-radius:8px!important;background:none!important;color:var(--kt,#dbdbdb)!important;font-size:14px;cursor:pointer}#setBody .bgb:hover{border-color:#5d5d5d!important}#setBody .bgn{font-style:normal;font-size:13px;min-width:38px;color:var(--ks,#8c8c8c)}[data-th=light] #setBody .bgb{border-color:#d1d4dc!important;color:#0f0f0f!important}[data-th=light] #setBody .bgb:hover{border-color:#a3a6af!important}[data-th=light] #bgPv{box-shadow:0 0 0 1px #d1d4dc}[data-th=light] #setBody .bgn{color:#6a6d78}@media(max-width:700px){#bgPv{width:min(100%,260px)}#setBody .bgb{height:40px}}';document.head.appendChild(st)}
+/* 給登入同步用 */
+window.SUBG={get:bgGet,toast:t=>toast(t),pull(id,d){if(S.bgId!==id)return;try{localStorage.setItem('tradingsu_bg',JSON.stringify({id,d}))}catch(e){}bgC={id,d};bgDraw();if($('#mSet').classList.contains('on'))renderSet()}};
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(()=>{if(!document.hidden)pollAll()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollAll()})}
 
@@ -8106,7 +8163,15 @@ function hpMQAll(){
  const orig=Storage.prototype.setItem;let tm=0;
  const isFac=s=>{try{return !!JSON.parse(s).fac}catch(e){return false}};
  const push=()=>{const u=A.user;if(!u||!A.ready)return;const s=localStorage.getItem(KEY);if(!s)return;if(A.cloudPersonal&&isFac(s)){A.status='未同步（這台是原廠設定，不蓋掉雲端）';rer();return}if(s.length>900000){A.status='資料太大，未同步';rer();return}
-  const t=Date.now();db.collection('users').doc(u.uid).set({s,t,v:1}).then(()=>{orig.call(localStorage,SY,String(t));A.status='已同步';rer()}).catch(e=>{A.status='同步失敗';rer()})};
+  const t=Date.now(),ref=db.collection('users').doc(u.uid),ok=()=>{orig.call(localStorage,SY,String(t));A.status='已同步';rer()},bad=()=>{A.status='同步失敗';rer()};
+  /* 背景圖片放同一份文件的 bg 欄位，換圖才上傳。文件上限 1 MB，畫線優先：放不下就不放圖，畫線照樣同步 */
+  const D={s,t,v:1},F=firebase.firestore,G=window.SUBG,x=G&&G.get(),id=bgIdOf(s),up=localStorage.getItem(UP)||'';let nu=up,msg='';const del=()=>{D.bg=D.bgm=D.bgId=F.FieldValue.delete();nu=''};
+  if(x&&x.id===id){const c=x.d.indexOf(','),b=x.d.slice(c+1),fit=new Blob([s]).size+b.length*.75<1030000;if(!fit){if(up||A.bgNo!==id)del();if(A.bgNo!==id){A.bgNo=id;msg='你的帳號空間不夠放這張圖，圖片只存在這台裝置'}}else if(up!==id){D.bg=F.Blob.fromBase64String(b);D.bgm=x.d.slice(5,x.d.indexOf(';'));D.bgId=id;nu=id;msg='背景圖片已存到你的帳號'}}
+  else if(!id&&up)del();
+  const has='bg' in D;ref.set(D,{merge:true}).then(()=>{orig.call(localStorage,UP,nu);ok();if(msg)G.toast(msg)}).catch(e=>{if(!has)return bad();/* 圖片存不上去時，畫線和設定還是要存 */ref.set({s,t,v:1},{merge:true}).then(()=>{ok();if(id&&A.bgNo!==id){A.bgNo=id;G.toast('圖片沒有存到帳號，只存在這台裝置')}}).catch(bad)})};
+ const UP='tradingsu_bgup',bgIdOf=s=>{try{return JSON.parse(s).bgId||''}catch(e){return ''}};
+ /* 登入後：雲端有這台沒有的背景圖 → 拿下來；雲端沒有這台有的 → 回傳 true 補上去 */
+ const bgPull=v=>{const G=window.SUBG,id=bgIdOf(localStorage.getItem(KEY)||'{}');if(!G||!id)return false;if(v&&v.bgId===id&&v.bg){orig.call(localStorage,UP,id);if(!G.get())G.pull(id,'data:'+(v.bgm||'image/webp')+';base64,'+v.bg.toBase64());return false}orig.call(localStorage,UP,'');return !!G.get()};
  Storage.prototype.setItem=function(k,v){orig.call(this,k,v);if(this===localStorage&&k===KEY&&A.user&&A.ready){clearTimeout(tm);tm=setTimeout(push,1500)}};
  auth.onAuthStateChanged(async u=>{A.user=u;A.ready=false;rer();if(!u)return;A.status='同步中…';rer();
   try{const d=await db.collection('users').doc(u.uid).get();const last=+localStorage.getItem(SY)||0,mine=localStorage.getItem('tradingsu_uid');
@@ -8122,10 +8187,10 @@ function hpMQAll(){
     /* 一定要重新整理，不然畫面還是舊資料、之後存檔會把舊資料推回雲端 */
     const tag=u.uid+':'+ct;if(sessionStorage.getItem('su_pulled')!==tag){sessionStorage.setItem('su_pulled',tag);location.reload();return}
    }
-   if(heal){orig.call(localStorage,'tradingsu_uid',u.uid);A.ready=true;A.cloudPersonal=false;push();return}
+   if(heal){orig.call(localStorage,'tradingsu_uid',u.uid);A.ready=true;A.cloudPersonal=false;bgPull(d.data());push();return}
    if(!(d.exists&&d.data().s)&&mine&&mine!==u.uid){let keep=false;try{keep=confirm('這個 Google 帳號還沒有雲端資料。\n這台裝置目前的畫線和設定屬於另一個帳號。\n\n按「確定」：把目前的資料帶進這個新帳號\n按「取消」：這個帳號從空白開始')}catch(_){}
     if(!keep){localStorage.removeItem(KEY);orig.call(localStorage,'tradingsu_uid',u.uid);orig.call(localStorage,SY,'0');location.reload();return}}
-   orig.call(localStorage,'tradingsu_uid',u.uid);A.ready=true;if(!d.exists||!(d.data().t>last))push();else{A.status='已同步';rer()}
+   orig.call(localStorage,'tradingsu_uid',u.uid);A.ready=true;const nb=bgPull(d.exists&&d.data());if(nb||!d.exists||!(d.data().t>last))push();else{A.status='已同步';rer()}
   }catch(e){A.status='同步失敗';A.ready=false;rer()}});
  auth.getRedirectResult().catch(()=>{});
 })();
