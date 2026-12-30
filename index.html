@@ -676,10 +676,11 @@ body.swping #mfUndo{opacity:0;pointer-events:none}#mMenu.mmIn{animation:shUp .26
 #mSet .setw{flex-direction:column!important}#setNav{width:auto!important;flex-direction:row!important;overflow-x:auto;padding:0 12px 8px!important;gap:4px;border-bottom:1px solid var(--k2,#2e2e2e)!important;scrollbar-width:none}#setNav::-webkit-scrollbar{display:none}
 #setNav{flex:none!important;height:auto!important;background:none!important;min-height:44px;align-items:center}#setNav .sn{width:auto!important;flex:none;flex-direction:row!important;align-items:center!important;white-space:nowrap;height:36px!important;min-height:36px!important;padding:0 10px!important;gap:6px!important;font-size:14px!important}#setNav .sn .i{width:20px;height:20px}
 #setBody{padding:14px 16px 0!important;column-gap:16px!important}#mSet .setf{padding:12px 16px calc(14px + env(safe-area-inset-bottom))!important;border-top:1px solid var(--k2,#2e2e2e)!important}#mSet h3{padding:14px 16px 10px!important}}
-#sndDD{position:fixed;z-index:320;display:none;box-sizing:border-box;overflow-y:auto;padding:6px 0;background:var(--k1,#1e1e1e);border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.55);scrollbar-width:thin;scrollbar-color:var(--k4,#4a4a4a) transparent}
-#sndDD::-webkit-scrollbar{width:6px}#sndDD::-webkit-scrollbar-track{background:transparent}#sndDD::-webkit-scrollbar-thumb{background:var(--k4,#4a4a4a);border-radius:3px}#sndDD::-webkit-scrollbar-thumb:hover{background:var(--ks,#6a6a6a)}
-#sndDD button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:34px;padding:0 12px;border:0;background:none;color:var(--kt,#dbdbdb);font-size:14px;text-align:left;cursor:pointer}
-#sndDD button svg{color:var(--ks,#8c8c8c);opacity:0}#sndDD button:hover{background:var(--k2,#2e2e2e)}#sndDD button:hover svg{opacity:1}#sndDD button.on{background:var(--k2,#2e2e2e);color:var(--kt,#fff)}#sndDD button.on svg{opacity:1;color:var(--kt,#dbdbdb)}
+#sndDD{position:fixed;z-index:320;display:none;box-sizing:border-box;overflow-y:auto;background:var(--k1,#1e1e1e);border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.55);scrollbar-width:none}
+#sndDD button{border:0;background:none;color:var(--km,#b8b8b8);font-size:14px;cursor:pointer;white-space:nowrap;padding:0}
+.sdT{display:flex;border-bottom:1px solid var(--k2,#2e2e2e);padding:0 6px}#sndDD .sdT button{flex:1;height:40px;position:relative}#sndDD .sdT button.on{color:var(--kt,#fff);font-weight:600}#sndDD .sdT button.on::after{content:'';position:absolute;left:8px;right:8px;bottom:-1px;height:2px;border-radius:2px;background:var(--kt,#dbdbdb)}
+.sdG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px}#sndDD .sdG button{height:36px;border-radius:6px;background:var(--k2,#2a2a2a);color:var(--kt,#dbdbdb)}#sndDD .sdG button.on{background:var(--kt,#dbdbdb);color:var(--k0,#131313);font-weight:600}
+@media(hover:hover){#sndDD .sdT button:hover{color:var(--kt,#fff)}#sndDD .sdG button:not(.on):hover{background:var(--k3,#3a3a3a)}}
 
 /* 2026-12-17 TV 比對第 1 批 */
 #bUndo.dis,#bRedo.dis{opacity:.3;pointer-events:none}
@@ -1916,6 +1917,12 @@ function ictLv(r,c,pw,ph){if(!S.str||strM()==='cl'||!r._ict||XFORM.has(ctOf(r)))
   const tx=(z.l===3?'L':'I')+'T'+(h?'H':'L');c.fillStyle=z.l===3?col:a2c(col,.7);c.fillText(tx,pw-c.measureText(tx).width-6,h?y-3:y+11)}}
 /* 快訊線：顏色（自己選的 → 圖表設定 → TV 原廠），以及拖動中的暫時價格 */
 let alDrag=null;
+/* 線右邊的標籤用鬧鐘圖示：圖表元件的標籤只能放文字，所以放這串空白，輪到畫它的時候改畫鬧鐘（底色、位置照元件原本的） */
+const AL_T='\u2003\u200a';
+{const _f=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(t,x,y){if(t!==AL_T)return _f.apply(this,arguments);
+ const c=this,z=+(/([\d.]+)px/.exec(c.font)||[0,12])[1],m=c.measureText(t),w=m.width,cy=y-((m.actualBoundingBoxAscent||0)-(m.actualBoundingBoxDescent||0))/2,al=c.textAlign,cx=al==='right'||al==='end'?x-w/2:al==='center'?x:x+w/2,u=z*1.3/24;
+ c.save();c.translate(cx-12*u,cy-12.1*u);c.scale(u,u);c.strokeStyle=c.fillStyle;c.lineWidth=2;c.lineCap=c.lineJoin='round';c.setLineDash([]);
+ c.beginPath();c.arc(12,13,7.5,0,6.2832);c.moveTo(12,9);c.lineTo(12,13);c.lineTo(14.8,14.8);c.moveTo(2.8,6.6);c.lineTo(6.6,3.4);c.moveTo(21.2,6.6);c.lineTo(17.4,3.4);c.moveTo(6.6,18.6);c.lineTo(4.8,20.8);c.moveTo(17.4,18.6);c.lineTo(19.2,20.8);c.stroke();c.restore()}}
 const alDefC=()=>S.th==='light'?'#000000':'#dbdbdb',alCol=a=>a.c||CF().al.col||alDefC(),alTwo=o=>['enter','exit','in','out'].includes(o);
 /* 只有「價格位置」的快訊才畫線：移動 % 和副圖指標（RSI…）的數值不是價格 */
 function alOnPx(a){if(a.wl||a.op==='mup'||a.op==='mdn')return false;if(!a.op||!a.src||a.src==='price')return true;const j=alJ(a,+a.src.split(':')[0]),x=IND[S.inds[j]?.t];return !!x&&!x.pane}
@@ -1927,7 +1934,7 @@ function drawMarks(r){
  r.pl=[];r.ex=[];
  const k=S.panes[r.i].sym,d=vd(r);
  r._al=[];for(const a of S.alerts)if(a.k===k&&CF().al.line!==0&&(a.on||!CF().al.active)&&alOnPx(a))for(const q of alTwo(a.op)?['p','v2']:['p']){
-  const dg=alDrag&&alDrag.id===a.id&&alDrag.q===q?alDrag.p:null,p=dg??a[q],pl=r.cs.createPriceLine({price:p,color:a.on||dg!=null?alCol(a):'#9598a1',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:a.on||dg!=null?'快訊':'已觸發'});r.pl.push(pl);r._al.push({id:a.id,q,p,pl})}
+  const dg=alDrag&&alDrag.id===a.id&&alDrag.q===q?alDrag.p:null,p=dg??a[q],pl=r.cs.createPriceLine({price:p,color:a.on||dg!=null?alCol(a):'#9598a1',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:a.on||dg!=null?AL_T:'已觸發'});r.pl.push(pl);r._al.push({id:a.id,q,p,pl})}
  try{ptLines(r)}catch(e){}
  if(S.str&&d.length>20&&!XFORM.has(ctOf(r))){
   const Z=pivots(d),cl=strM()!=='ict';let lh=null,lo=null;const M=[];r._ict=null;
@@ -2286,9 +2293,90 @@ let AC=null;
 function acInit(){if(!AC)try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});setTimeout(sndChk,300)}
 function sndChk(){const b=document.getElementById('sndOn');if(b)b.hidden=!!(AC&&AC.state==='running')||!((S.alerts||[]).some(a=>a.on&&a.snd!==false)||(S.clocks||[]).length)}
 ['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,acInit,{capture:true}));try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}setTimeout(sndChk,1500);
-const SNDS=[['alarm','鬧鐘（鈴鈴鈴）'],['beep','嗶嗶聲'],['chime','叮咚'],['bell','鐘聲'],['siren','警笛'],['cash','收銀機'],['rise','上升音'],['fall','下降音'],['fired','觸發'],['clock','鬧鐘時鐘'],['bb','嗶-嗶'],['calling','呼叫'],['chirpy','啁啾'],['hbell','手搖鈴'],['hint','提示'],['popup','彈出'],['notif','通知'],['whistle','哨聲'],['notes3','三音迴響'],['thin','清脆'],['drop','水滴'],['marimba','木琴'],['coin','金幣'],['radar','雷達']];
+/* 音效分類：選單上面橫的分頁，每類 12 個剛好一頁，不用往下滾。代號會存在快訊裡，不要改名或刪掉 */
+const SCAT=[
+ ['鬧鐘',[['alarm','鈴鈴鈴'],['clock','鬧鐘時鐘'],['beep','嗶嗶聲'],['bb','嗶-嗶'],['radar','雷達'],['siren','警笛'],['digi','電子鐘'],['oldclk','老式鬧鐘'],['urgent','緊急'],['evac','疏散警報'],['morning','晨起'],['horn','汽笛']]],
+ ['交易',[['cash','收銀機'],['mopen','開盤鐘'],['mclose','收盤鐘'],['hit','到價'],['filled','成交'],['tp','停利'],['sl','停損'],['pump','拉升'],['dump','下殺'],['bills','數鈔票'],['coins','銅板灑落'],['whale','大單']]],
+ ['提示',[['hint','提示'],['popup','彈出'],['notif','通知'],['fired','觸發'],['rise','上升音'],['fall','下降音'],['calling','呼叫'],['msg','訊息'],['done','完成'],['error','錯誤'],['tick','滴答'],['knock','敲門']]],
+ ['鈴聲',[['bell','鐘聲'],['chime','叮咚'],['hbell','手搖鈴'],['thin','清脆'],['church','教堂鐘'],['temple','寺廟鐘'],['school','上課鐘'],['desk','櫃台鈴'],['bike','腳踏車鈴'],['phone','電話鈴'],['wind','風鈴'],['gong','銅鑼']]],
+ ['音樂',[['notes3','三音迴響'],['marimba','木琴'],['piano','鋼琴'],['harp','豎琴'],['guitar','吉他'],['mbox','音樂盒'],['flute','長笛'],['brass','號角'],['organ','管風琴'],['jazz','爵士'],['synth','電子琴'],['drum','鼓聲']]],
+ ['遊戲',[['coin','金幣'],['lvup','升級'],['jump','跳躍'],['laser','雷射'],['win','勝利'],['over','遊戲結束'],['power','吃到寶物'],['life','加一命'],['star','無敵星星'],['warp','傳送'],['boss','魔王'],['boom','爆炸']]],
+ ['自然',[['chirpy','啁啾'],['whistle','哨聲'],['drop','水滴'],['bird','小鳥'],['cuckoo','布穀鳥'],['owl','貓頭鷹'],['frog','青蛙'],['cricket','蟋蟀'],['cat','貓叫'],['bubble','泡泡'],['thunder','打雷'],['wave','海浪']]]];
+const SNDS=SCAT.flatMap(c=>c[1]);
 const DURS=[[0,'響一次'],[5,'響 5 秒'],[15,'響 15 秒'],[60,'響 1 分鐘'],[-1,'一直響到我按停止']];
 function tone(f,t,d,type='sine',v=1,f2){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);o.connect(g);g.connect(AC.destination);const vol=.25*v*Math.max(0,Math.min(100,(S.cf?.al?.volOn===0?0:+(S.cf?.al?.vol??60))))/60;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(vol,.0002),t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.02)}
+/* 雜訊（鼓、海浪、打雷…）：f→f2 是濾波頻率，a 是起音秒數 */
+let NBUF=null;
+function noise(t,d,f,v=1,ty='bandpass',q=1,f2,a=.005){if(!NBUF){NBUF=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const x=NBUF.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1}
+ const s=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NBUF;s.loop=true;b.type=ty;b.Q.value=q;b.frequency.setValueAtTime(f,t);if(f2)b.frequency.exponentialRampToValueAtTime(f2,t+d);
+ const vol=.25*v*Math.max(0,Math.min(100,(S.cf?.al?.volOn===0?0:+(S.cf?.al?.vol??60))))/60;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(vol,.0002),t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(b);b.connect(g);g.connect(AC.destination);s.start(t);s.stop(t+d+.02)}
+/* 一串音：[頻率, 開始秒, 長度, 音量, 滑到的頻率] */
+const seq=(t,ty,L)=>L.forEach(([f,s,d,v,f2])=>tone(f,t+s,d,ty,v??.7,f2));
+/* 鐘：基音加上不成整數倍的泛音才像金屬 */
+const metal=(t,f,d,v=.6)=>{[[1,1,1],[2,.6,.7],[2.76,.45,.5],[5.4,.25,.25]].forEach(([m,a,l])=>tone(f*m,t,d*l,'sine',v*a))};
+const pluck=(t,f,d,v=.6)=>{tone(f,t,d,'triangle',v);tone(f*2,t,d*.5,'sine',v*.35);tone(f*3,t,d*.25,'sine',v*.15)};
+/* 新音效：回傳長度（秒），重複播放時用 */
+const SX={
+ digi:t=>{for(let r=0;r<2;r++)for(let i=0;i<4;i++)tone(2048,t+r*.75+i*.12,.06,'square',.8);return 1.3},
+ oldclk:t=>{for(let i=0;i<22;i++)metal(t+i*.05,i%2?1650:1480,.12,.3);return 1.25},
+ urgent:t=>{for(let i=0;i<6;i++)tone(i%2?1480:1110,t+i*.13,.12,'sawtooth',1);return .9},
+ evac:t=>{for(let i=0;i<3;i++)tone(500,t+i*.55,.45,'sawtooth',1,1200);return 1.7},
+ morning:t=>{[523,659,784,988,1047].forEach((f,i)=>pluck(t+i*.2,f,.8,.5));return 1.6},
+ horn:t=>{for(const f of[233,277,349])tone(f,t,1.1,'sawtooth',.28);return 1.3},
+ mopen:t=>{for(let i=0;i<8;i++)metal(t+i*.13,1046,.6,.4);return 1.6},
+ mclose:t=>{for(let i=0;i<3;i++)metal(t+i*.45,698,1.1,.6);return 2},
+ hit:t=>{seq(t,'sine',[[1319,0,.12],[1760,.12,.12],[1319,.36,.12],[1760,.48,.35]]);return .95},
+ filled:t=>{noise(t,.04,3000,.8);seq(t,'triangle',[[880,.05,.12],[1319,.16,.4]]);return .65},
+ tp:t=>{seq(t,'triangle',[[784,0,.14],[988,.1,.14],[1175,.2,.14],[1568,.3,.55]]);tone(3136,t+.3,.4,'sine',.3);return 1},
+ sl:t=>{seq(t,'triangle',[[587,0,.25],[466,.22,.25],[349,.44,.6]]);return 1.1},
+ pump:t=>{tone(300,t,.9,'sawtooth',.7,1800);tone(1800,t+.92,.25,'square',.3);return 1.25},
+ dump:t=>{tone(1600,t,.9,'sawtooth',.6,180);tone(110,t+.9,.35,'triangle',1);return 1.35},
+ bills:t=>{for(let i=0;i<12;i++)noise(t+i*.07,.05,2600+i%3*500,2.6,'bandpass',1.5);tone(2637,t+.9,.35,'sine',.5);return 1.3},
+ coins:t=>{[2637,3136,2349,3520,2793,3322,2489,3729].forEach((f,i)=>metal(t+i*.085+(i%3)*.02,f,.3,.3));return 1.1},
+ whale:t=>{tone(98,t,.9,'triangle',1.1,65);tone(196,t+.5,.9,'sine',.8,294);return 1.5},
+ msg:t=>{seq(t,'sine',[[1568,0,.09],[1175,.09,.22]]);return .4},
+ done:t=>{seq(t,'sine',[[659,0,.14],[880,.12,.14],[1319,.24,.5]]);return .85},
+ error:t=>{seq(t,'square',[[220,0,.16,.4],[185,.2,.34,.4]]);return .65},
+ tick:t=>{for(let i=0;i<4;i++){noise(t+i*.4,.05,i%2?1800:2600,7,'bandpass',3);tone(i%2?1200:1700,t+i*.4,.04,'triangle',.8)};return 1.6},
+ knock:t=>{for(const s of[0,.17,.34]){tone(190,t+s,.09,'sine',1.3,110);noise(t+s,.04,500,1)}return .8},
+ church:t=>{metal(t,392,1.8,.7);metal(t+.8,330,2,.7);return 2.7},
+ temple:t=>{metal(t,147,3,1);tone(149,t,2.8,'sine',.6);return 3},
+ school:t=>{[659,523,587,392,392,587,659,523].forEach((f,i)=>metal(t+i*.36+(i>3?.25:0),f,1,.45));return 3.7},
+ desk:t=>{metal(t,2093,1,.6);return 1.05},
+ bike:t=>{for(const s of[0,.32])for(let i=0;i<4;i++)metal(t+s+i*.045,2349,.22,.35);return .85},
+ phone:t=>{for(const s of[0,.6])for(let i=0;i<10;i++)tone(i%2?1000:800,t+s+i*.04,.045,'triangle',.7);return 1.4},
+ wind:t=>{[1568,2093,1760,2637,2349,3136].forEach((f,i)=>metal(t+[0,.17,.42,.55,.85,1.05][i],f,.9,.22));return 2},
+ gong:t=>{for(const[f,v]of[[98,1],[139,.6],[207,.5],[311,.35],[466,.2]])tone(f,t,2.4,'sine',v);noise(t,1.2,900,.35,'bandpass',.7,300);return 2.5},
+ piano:t=>{[523,659,784,1047].forEach((f,i)=>pluck(t+i*.16,f,1.1,.55));[262,392].forEach(f=>pluck(t,f,1.4,.35));return 1.7},
+ harp:t=>{[392,440,523,587,659,784,880,1047,1175,1319].forEach((f,i)=>pluck(t+i*.07,f,.9,.4));return 1.6},
+ guitar:t=>{[165,247,330,415,494,659].forEach((f,i)=>{tone(f,t+i*.035,1.3,'sawtooth',.16);pluck(t+i*.035,f,1.3,.35)});return 1.5},
+ mbox:t=>{[1319,1047,1175,784,1047,1175,1319].forEach((f,i)=>{tone(f,t+i*.2,.7,'sine',.55);tone(f*3,t+i*.2,.2,'sine',.15)});return 2},
+ flute:t=>{seq(t,'sine',[[784,0,.35],[880,.3,.3],[988,.55,.3],[1175,.8,.8]]);noise(t,1.4,2400,.05);return 1.7},
+ brass:t=>{for(const m of[1,1.25,1.5])seq(t,'sawtooth',[[392*m,0,.13,.4],[392*m,.16,.13,.4],[392*m,.32,.13,.4],[523*m,.48,.7,.42]]);return 1.35},
+ organ:t=>{for(const f of[262,330,392,523,1047])tone(f,t,.8,'triangle',.3);for(const f of[247,294,392,494,988])tone(f,t+.75,1.1,'triangle',.3);return 2},
+ jazz:t=>{for(const f of[294,349,440,523,659])pluck(t,f,.6,.3);for(const f of[262,330,392,494,587])pluck(t+.5,f,1.3,.3);return 1.9},
+ synth:t=>{[440,554,659,880,659,554,440,880].forEach((f,i)=>tone(f,t+i*.1,.12,'square',.28));return 1},
+ drum:t=>{for(const s of[0,.5])tone(150,t+s,.22,'sine',1.6,50);for(const s of[.25,.75,.87])noise(t+s,.14,1800,1.1,'highpass',.7);return 1.1},
+ lvup:t=>{[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,t+i*.07,.1,'square',.32));tone(2093,t+.42,.45,'square',.28);return 1},
+ jump:t=>{tone(350,t,.22,'square',.4,1100);return .3},
+ laser:t=>{for(const s of[0,.2,.4])tone(2600,t+s,.16,'sawtooth',.9,250);return .7},
+ win:t=>{seq(t,'square',[[784,0,.1,.32],[784,.13,.1,.32],[784,.26,.1,.32],[1047,.39,.28,.32],[932,.7,.14,.32],[1047,.86,.6,.32]]);return 1.6},
+ over:t=>{seq(t,'square',[[523,0,.2,.3],[494,.22,.2,.3],[466,.44,.2,.3],[440,.66,.7,.3,220]]);return 1.5},
+ power:t=>{[392,523,659,494,622,784,587,740,988].forEach((f,i)=>tone(f,t+i*.06,.07,'square',.32));return .75},
+ life:t=>{[1319,1568,2637,2093,2349,3136].forEach((f,i)=>tone(f,t+i*.09,.12,'square',.28));return .75},
+ star:t=>{for(let i=0;i<12;i++)tone([1047,1319,1568][i%3]*(i%2?1.12:1),t+i*.075,.08,'square',.28);return 1},
+ warp:t=>{tone(200,t,.5,'sine',.8,2400);tone(2400,t+.45,.5,'sine',.8,200);return 1.05},
+ boss:t=>{seq(t,'sawtooth',[[110,0,.3,.5],[117,.33,.3,.5],[110,.66,.3,.5],[156,.99,.6,.5]]);return 1.7},
+ boom:t=>{noise(t,1.1,1200,2.4,'lowpass',.8,60);tone(120,t,.7,'sine',1.6,35);return 1.2},
+ bird:t=>{for(const s of[0,.3,.42,.8])tone(3200,t+s,.1,'sine',.55,4300);tone(4200,t+1,.22,'sine',.5,2900);return 1.35},
+ cuckoo:t=>{seq(t,'sine',[[784,0,.22,1],[622,.28,.42,1],[784,1,.22,1],[622,1.28,.42,1]]);return 1.9},
+ owl:t=>{seq(t,'sine',[[392,0,.16,1.1],[392,.3,.12,1],[415,.48,.6,1.2,349]]);return 1.25},
+ frog:t=>{for(const s of[0,.45])for(let i=0;i<7;i++)tone(170+i*14,t+s+i*.035,.035,'sawtooth',.6);return 1},
+ cricket:t=>{for(const s of[0,.4,.8])for(let i=0;i<5;i++)tone(4400,t+s+i*.045,.03,'sine',1.2);return 1.2},
+ cat:t=>{tone(520,t,.28,'sawtooth',.28,980);tone(980,t+.27,.5,'sawtooth',.28,430);tone(1040,t+.05,.6,'sine',.3,860);return .95},
+ bubble:t=>{[400,620,500,820,680,1000].forEach((f,i)=>tone(f,t+i*.11,.09,'sine',.85,f*1.9));return .8},
+ thunder:t=>{noise(t,.3,2500,1.6,'lowpass',.7,400);noise(t+.12,2.1,420,3,'lowpass',.7,70,.08);return 2.3},
+ wave:t=>{noise(t,2.4,350,3.2,'lowpass',.6,1500,1);noise(t+1.2,1.8,3000,.9,'highpass',.5,1200,.5);return 3}};
 function sndOnce(k='beep'){if(!AC)return 1;const t=AC.currentTime+.02;
  if(k==='alarm'){for(let i=0;i<8;i++){tone(1250,t+i*.11,.09,'square',.5);tone(1450,t+i*.11+.055,.05,'square',.4)}return 1.2}
  if(k==='chime'){tone(988,t,.6,'sine');tone(784,t+.35,.9,'sine');return 1.4}
@@ -2313,6 +2401,7 @@ function sndOnce(k='beep'){if(!AC)return 1;const t=AC.currentTime+.02;
  if(k==='marimba'){[523,659,784,659,523].forEach((f,i)=>{tone(f,t+i*.11,.25,'sine',.8);tone(f*4,t+i*.11,.06,'sine',.2)});return .8}
  if(k==='coin'){tone(988,t,.08,'square',.35);tone(1319,t+.08,.4,'square',.35);return .5}
  if(k==='radar'){for(let i=0;i<3;i++)tone(1200,t+i*.45,.35,'sine',.6,1150);return 1.35}
+ if(SX[k])return SX[k](t);
  [0,.2,.4].forEach(d=>tone(880,t+d,.16,'sine'));return .65}
 let ringTm=null;
 function ring(k,dur,msg){if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});stopRing();const end=dur<0?Infinity:Date.now()+dur*1000;
@@ -3016,19 +3105,19 @@ function wlName(){$('#wName').firstChild.textContent=S.wl+' '}
 $('#bQS').onclick=openQS;$('#bGo').onclick=goDate;
 
 $('#alTry').onclick=()=>{acInit();sndOnce($('#alSnd').value)};
-/* 聲音清單：自訂下拉（點一下就選好並播放，清單不關，方便一個個試聽），細捲軸 */
+/* 聲音選單：上面橫的分類、下面一頁 12 個（點一下就選好並播放，選單不關，方便一個個試聽） */
 {const sel=$('#alSnd'),dd=document.createElement('div');dd.id='sndDD';document.body.appendChild(dd);
  const hide=()=>{dd.style.display='none'};
- const open=()=>{acInit();dd.innerHTML=[...sel.options].map(o=>`<button type="button" data-v="${o.value}" class="${o.value===sel.value?'on':''}"><span>${o.textContent}</span><svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7v4h3l4 3V4L6 7z"/><path d="M12.5 6.5a3.5 3.5 0 0 1 0 5"/></svg></button>`).join('');
-  dd.style.display='block';const r=sel.getBoundingClientRect(),w=Math.max(r.width,180);dd.style.width=w+'px';
-  const below=innerHeight-r.bottom-8,above=r.top-8,h=Math.min(dd.scrollHeight,360);
-  if(below>=h||below>=above){dd.style.top=(r.bottom+4)+'px';dd.style.maxHeight=Math.min(360,below)+'px'}else{dd.style.maxHeight=Math.min(360,above)+'px';dd.style.top=(r.top-4-Math.min(h,above))+'px'}
-  dd.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';const on=dd.querySelector('.on');if(on)on.scrollIntoView({block:'center'})};
+ let cat=0;const draw=()=>{dd.innerHTML=`<div class="sdT">${SCAT.map((c,i)=>`<button type="button" data-sdc="${i}" class="${i===cat?'on':''}">${c[0]}</button>`).join('')}</div><div class="sdG">${SCAT[cat][1].map(([v,n])=>`<button type="button" data-v="${v}" class="${v===sel.value?'on':''}">${n}</button>`).join('')}</div>`};
+ const open=()=>{acInit();cat=Math.max(0,SCAT.findIndex(c=>c[1].some(x=>x[0]===sel.value)));draw();
+  dd.style.display='block';const r=sel.getBoundingClientRect(),w=Math.min(400,innerWidth-16);dd.style.width=w+'px';dd.style.maxHeight=(innerHeight-16)+'px';
+  const h=dd.offsetHeight,y=innerHeight-r.bottom-8>=h?r.bottom+4:r.top-8>=h?r.top-4-h:Math.max(8,innerHeight-h-8);
+  dd.style.top=y+'px';dd.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px'};
  const tog=e=>{e.preventDefault();e.stopPropagation();if(dd.style.display==='block')hide();else open()};
  sel.addEventListener('mousedown',tog);sel.addEventListener('touchstart',tog,{passive:false});sel.addEventListener('click',e=>e.preventDefault());
  sel.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'||e.key==='ArrowDown'){tog(e)}});
  dd.addEventListener('pointerdown',e=>e.stopPropagation());dd.addEventListener('mousedown',e=>e.preventDefault());
- dd.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;e.stopPropagation();sel.value=b.dataset.v;sel.dispatchEvent(new Event('change',{bubbles:true}));
+ dd.addEventListener('click',e=>{const c=e.target.closest('[data-sdc]');if(c){e.stopPropagation();cat=+c.dataset.sdc;draw();return}const b=e.target.closest('[data-v]');if(!b)return;e.stopPropagation();sel.value=b.dataset.v;sel.dispatchEvent(new Event('change',{bubbles:true}));
   dd.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x===b));acInit();stopRing&&stopRing();sndOnce(b.dataset.v)});
  document.addEventListener('pointerdown',e=>{if(dd.style.display==='block'&&e.target!==sel)hide()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
@@ -4010,7 +4099,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1798629159';
+const BUILD='1798634605';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
