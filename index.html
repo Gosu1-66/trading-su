@@ -4101,7 +4101,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1798643757';
+const BUILD='1798644052';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -8188,22 +8188,27 @@ function hpMQAll(){
  const push=()=>{const u=A.user;if(!u||!A.ready)return;const s=localStorage.getItem(KEY);if(!s)return;if(A.cloudPersonal&&isFac(s)){A.status='未同步（這台是原廠設定，不蓋掉雲端）';rer();return}if(s.length>900000){A.status='資料太大，未同步';rer();return}
   const t=Date.now(),ref=db.collection('users').doc(u.uid),ok=()=>{orig.call(localStorage,SY,String(t));A.status='已同步';rer()},bad=()=>{A.status='同步失敗';rer()};
   /* 背景圖片放同一份文件的 bg 欄位，換圖才上傳。文件上限 1 MB，畫線優先：放不下就不放圖，畫線照樣同步 */
-  const D={s,t,v:1},F=firebase.firestore,G=window.SUBG,x=G&&G.get(),id=bgIdOf(s),up=localStorage.getItem(UP)||'';let nu=up,msg='';let ck='';try{ck=G.keyOf(JSON.parse(s))}catch(e){}const syn=bgSyn(),need=ck!==(syn?syn.k:'');const del=()=>{D.bg=D.bgm=D.bgId=F.FieldValue.delete();nu=''};
+  const D={s,t,v:1},F=firebase.firestore,G=window.SUBG,x=G&&G.get(),id=bgIdOf(s),up=localStorage.getItem(UP)||'';let nu=up,msg='';let ck='';try{ck=G.keyOf(JSON.parse(s))}catch(e){}const syn=bgSyn(),need=ck!==(syn?syn.k:'')&&ck!==bgBase;const del=()=>{D.bg=D.bgm=D.bgId=F.FieldValue.delete();nu=''};
   if(x&&x.id===id){const c=x.d.indexOf(','),b=x.d.slice(c+1),fit=new Blob([s]).size+b.length*.75<1030000;if(!fit){if(up||A.bgNo!==id)del();if(A.bgNo!==id){A.bgNo=id;msg='你的帳號空間不夠放這張圖，圖片只存在這台裝置'}}else if(up!==id){D.bg=F.Blob.fromBase64String(b);D.bgm=x.d.slice(5,x.d.indexOf(';'));D.bgId=id;nu=id;msg='背景圖片已存到你的帳號'}}
-  else if(!id&&(up||need))del();
+  else if(!id&&need)del();
   if(need||'bg' in D){D.bgk=nu||!id?ck:'';D.bgt=t}
-  const has='bg' in D;ref.set(D,{merge:true}).then(()=>{orig.call(localStorage,UP,nu);if('bgk' in D)orig.call(localStorage,'tradingsu_bgsyn',JSON.stringify({t,k:ck}));ok();if(msg)G.toast(msg)}).catch(e=>{if(!has)return bad();/* 圖片存不上去時，畫線和設定還是要存 */ref.set({s,t,v:1},{merge:true}).then(()=>{ok();if(id&&A.bgNo!==id){A.bgNo=id;G.toast('圖片沒有存到帳號，只存在這台裝置')}}).catch(bad)})};
+  const has='bg' in D;ref.set(D,{merge:true}).then(()=>{orig.call(localStorage,UP,nu);if('bgk' in D){orig.call(localStorage,'tradingsu_bgsyn',JSON.stringify({t,k:ck}));bgBase=ck}ok();if(msg)G.toast(msg)}).catch(e=>{if(!has)return bad();/* 圖片存不上去時，畫線和設定還是要存 */ref.set({s,t,v:1},{merge:true}).then(()=>{ok();if(id&&A.bgNo!==id){A.bgNo=id;G.toast('圖片沒有存到帳號，只存在這台裝置')}}).catch(bad)})};
  const UP='tradingsu_bgup',bgIdOf=s=>{try{return JSON.parse(s).bgId||''}catch(e){return ''}};
  /* 背景單獨比對（bgk＝狀態、bgt＝什麼時候改的）：別台很久沒重開的分頁存檔時，不會把背景蓋掉 */
+ let bgBase=null;/* 這個分頁自己的背景有改過才上傳；同一台另一個舊分頁把設定蓋掉時不算 */
+ const bgLoc=k=>{let id='';try{id=JSON.parse(k)[0]}catch(e){}try{const x=JSON.parse(localStorage.getItem('tradingsu_bg')||'null');return x&&x.id===id?x.d:''}catch(e){return ''}};
  const bgSyn=()=>{try{return JSON.parse(localStorage.getItem('tradingsu_bgsyn')||'null')}catch(e){return null}};
  const bgUrl=v=>v.bg?'data:'+(v.bgm||'image/webp')+';base64,'+v.bg.toBase64():'';
  /* 帳號的背景比較新 → 換上；回傳 true＝這台的圖要補上去 */
- const bgPull=v=>{const G=window.SUBG;if(!G||!v)return !!(G&&G.get());const y=bgSyn(),x=G.get();
-  if(v.bgt&&v.bgk!=null&&v.bgt>(y?y.t:0)){if(G.dirty())return false;if(v.bgk!==G.key()||(v.bgId&&!x))orig.call(localStorage,KEY,G.apply(v.bgk,v.bgId?bgUrl(v):''));orig.call(localStorage,UP,v.bgId||'');orig.call(localStorage,'tradingsu_bgsyn',JSON.stringify({t:v.bgt,k:v.bgk}));return false}
+ const bgPull=v=>{const G=window.SUBG;if(G&&bgBase===null&&(bgSyn()||!G.key()))bgBase=G.key();if(!G||!v)return !!(G&&G.get());const y=bgSyn(),x=G.get();
+  if(v.bgt&&v.bgk!=null&&v.bgt>(y?y.t:0)){if(G.dirty())return false;if(v.bgk!==G.key()||(v.bgId&&!x))orig.call(localStorage,KEY,G.apply(v.bgk,v.bgId?bgUrl(v):''));orig.call(localStorage,UP,v.bgId||'');orig.call(localStorage,'tradingsu_bgsyn',JSON.stringify({t:v.bgt,k:v.bgk}));bgBase=v.bgk;return false}
+  if(y&&bgSame())return false;
   if(x&&v.bgId!==x.id&&A.bgNo!==x.id){orig.call(localStorage,UP,'');return true}
   if(!x&&v.bgId&&v.bgk===G.key())orig.call(localStorage,KEY,G.apply(v.bgk,bgUrl(v)));return false};
  /* 手機把網站放在背景、之後再打開：不用重新整理也會換成最新的背景 */
- let bgLast=0;const bgChk=async()=>{const u=A.user;if(document.hidden||!u||!A.ready||Date.now()-bgLast<8000)return;bgLast=Date.now();try{const d=await db.collection('users').doc(u.uid).get({source:'server'});if(A.user===u&&A.ready&&d.exists&&d.data().bgt>(bgSyn()?.t||0))bgPull(d.data())}catch(e){}};
+ /* 這台另一個分頁改過背景（或舊分頁把設定蓋掉）→ 用這台記的那份補回來 */
+ const bgSame=()=>{const G=window.SUBG,y=bgSyn();if(!G||!y||G.key()!==bgBase||y.k===bgBase||G.dirty())return false;const d=y.k?bgLoc(y.k):'';if(y.k&&!d)return false;orig.call(localStorage,KEY,G.apply(y.k,d));bgBase=y.k;return true};
+ let bgLast=0;const bgChk=async()=>{const u=A.user;if(!document.hidden&&u&&A.ready)bgSame();if(document.hidden||!u||!A.ready||Date.now()-bgLast<8000)return;bgLast=Date.now();try{const d=await db.collection('users').doc(u.uid).get({source:'server'});if(A.user===u&&A.ready&&d.exists&&d.data().bgt>(bgSyn()?.t||0))bgPull(d.data())}catch(e){}};
  document.addEventListener('visibilitychange',bgChk);addEventListener('pageshow',bgChk);addEventListener('focus',bgChk);
  Storage.prototype.setItem=function(k,v){orig.call(this,k,v);if(this===localStorage&&k===KEY&&A.user&&A.ready){clearTimeout(tm);tm=setTimeout(push,1500)}};
  auth.onAuthStateChanged(async u=>{A.user=u;A.ready=false;rer();if(!u)return;A.status='同步中…';rer();
