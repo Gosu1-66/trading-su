@@ -2876,6 +2876,18 @@ $('#setBody').addEventListener('click',e=>{const sw=e.target.closest('[data-sw]'
  const td=e.target.closest('[data-td]');if(td){delete S.tpl[td.dataset.td];save();renderSet()}});
 $('#setOk').onclick=()=>{tvPalHide();save();$('#mSet').classList.remove('on')};
 $('#mSet').addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target.id==='mSet')tvPalHide()});
+/* 設定視窗：拉標題列可以移動，後面圖表不變暗（手機維持從下面滑上來的面板） */
+{const st=document.createElement('style');st.textContent='@media(min-width:901px){#mSet.on{background:none!important}#mSet h3{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}#mSet h3.drag,#mSet h3.drag *{cursor:grabbing!important}}';document.head.appendChild(st);
+ const m=$('#mSet'),box=m.querySelector('.box'),hd=m.querySelector('h3');let x=0,y=0,d=null,out=false;
+ const put=(nx,ny)=>{if(innerWidth<=900){box.style.translate='';return}const w=box.offsetWidth,hh=box.offsetHeight,l=(innerWidth-w)/2,t=(innerHeight-hh)/2;
+  x=Math.round(Math.max(120-w-l,Math.min(innerWidth-120-l,nx)));y=Math.round(Math.max(-t,Math.min(innerHeight-hd.offsetHeight-t,ny)));box.style.translate=x||y?x+'px '+y+'px':''};
+ hd.addEventListener('pointerdown',e=>{if(e.button||innerWidth<=900||e.target.closest('button'))return;tvPalHide();d={id:e.pointerId,x:e.clientX-x,y:e.clientY-y};hd.setPointerCapture(e.pointerId);hd.classList.add('drag')});
+ hd.addEventListener('pointermove',e=>{if(d&&e.pointerId===d.id)put(e.clientX-d.x,e.clientY-d.y)});
+ const end=()=>{d=null;hd.classList.remove('drag')};hd.addEventListener('pointerup',end);hd.addEventListener('pointercancel',end);hd.addEventListener('lostpointercapture',end);
+ addEventListener('resize',()=>{if(m.classList.contains('on'))put(x,y)});
+ new MutationObserver(()=>{if(m.classList.contains('on'))put(x,y);else end()}).observe(m,{attributes:true,attributeFilter:['class']});
+ /* 在視窗裡按下、拖到外面才放開（例如拉不透明度），不算點外面，不要關掉 */
+ m.addEventListener('pointerdown',e=>{out=e.target===m},true);m.addEventListener('click',e=>{if(e.target===m&&!out)e.stopImmediatePropagation()},true)}
 $('#setCancel').onclick=()=>{tvPalHide();if(cfBak){const b=JSON.parse(cfBak);S.cf=b.cf;S.th=b.th;S.cc=b.cc;if((bgBak&&bgBak.id||'')!==(bgGet()&&bgGet().id||''))bgPut(bgBak);applyCf()}$('#mSet').classList.remove('on')};
 $('#setReset').onclick=()=>{S.cf=JSON.parse(JSON.stringify(CFD));renderSet();applyCf();toast('已恢復預設')};
 
@@ -4101,7 +4113,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1798644052';
+const BUILD='1798644305';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
