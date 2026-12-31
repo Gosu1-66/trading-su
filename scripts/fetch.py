@@ -292,7 +292,8 @@ YH = [  # (自己的代號, Yahoo 代號, 名稱, 類別)
     ('GC', 'GC=F', '黃金期貨', 'cmdty'), ('CL', 'CL=F', '原油期貨', 'cmdty'),
     ('AUDNZD', 'AUDNZD=X', 'AUD / NZD', 'fx'), ('AUDCHF', 'AUDCHF=X', 'AUD / CHF', 'fx'), ('AUDCAD', 'AUDCAD=X', 'AUD / CAD', 'fx'), ('AUDJPY', 'AUDJPY=X', 'AUD / JPY', 'fx'),
     ('GBPJPY', 'GBPJPY=X', 'GBP / JPY', 'fx'), ('GBPCAD', 'GBPCAD=X', 'GBP / CAD', 'fx'), ('GBPNZD', 'GBPNZD=X', 'GBP / NZD', 'fx'), ('GBPAUD', 'GBPAUD=X', 'GBP / AUD', 'fx'),
-    ('NZDUSD', 'NZDUSD=X', 'NZD / USD', 'fx'), ('XAGUSD', 'SI=F', '白銀', 'cmdty'), ('USOIL', 'CL=F', '美國原油', 'cmdty')]
+    ('NZDUSD', 'NZDUSD=X', 'NZD / USD', 'fx'), ('EURAUD', 'EURAUD=X', 'EUR / AUD', 'fx'), ('NZDCHF', 'NZDCHF=X', 'NZD / CHF', 'fx'), ('USDTWD', 'TWD=X', 'USD / TWD', 'fx'), ('USDCNH', 'CNH=X', 'USD / CNH', 'fx'), ('USDHKD', 'HKD=X', 'USD / HKD', 'fx'),
+    ('XAGUSD', 'SI=F', '白銀', 'cmdty'), ('USOIL', 'CL=F', '美國原油', 'cmdty')]
 
 
 def yahoo():
