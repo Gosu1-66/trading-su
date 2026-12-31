@@ -4172,7 +4172,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1798724372';
+const BUILD='1798724555';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -6610,10 +6610,10 @@ async function anAvail(k){const m=meta(k),L=[];
  const s=anStk(k);if(s){const i=await anTry(anIdx()),v=i&&i[s];if(v&1)L.push('fin');if(v&2)L.push('sec')}
  return L.concat(['tec','sea','news'])}
 const anPx=async k=>{const t=T[k];if(t&&t.p>0)return t.p;const b=await kl(k,'1d',2);return b.length?b[b.length-1].close:NaN};
-/* 幣種資料：同代號可能是別的幣，價格對不上（差超過 12%）就當作沒有，不顯示別人的數字 */
+/* 幣種資料：同代號可能是別的幣，價格對不上（差超過三成）就當作沒有，不顯示別人的數字 */
 async function anCoin(k){const c=await anCoins(),x=c[ANALT[anBase(k)]]||c[anBase(k)];if(!x)throw new Error('none');
- const d=(await anJ(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${x.g}`,3e5))[0],p=await anPx(k);if(!d)throw new Error('none');
- if(p>0&&![1,1e3,1e4,1e6].some(q=>Math.abs(p/q/d.current_price-1)<.12))throw new Error('none');return{...x,d}}
+ const p=await anPx(k),q=[1,1e3,1e4,1e6].find(q=>Math.abs(p/q/x.p-1)<.3);if(!q||!x.s)throw new Error('none');/* 供應量每天更新，乘上現在的價格就是市值 */
+ const n=p/q;return{...x,b:ANALT[anBase(k)]||anBase(k),now:n,mc:x.s*n,fdv:x.v?x.v*n:null}}
 /* 各交易所有沒有這個幣的永續合約（用已載入的報價清單） */
 function anPerps(k){const b=anBase(k),o={n:0};for(const q in T){if(q.split('|')[1]!=='P')continue;const e=ex(q);if(!/^(BINANCE|BYBIT|OKX|BITGET|HL|GATE)$/.test(e)||o[e])continue;const m=meta(q);if(m.cat==='crypto'&&anBase(q)===b){o[e]=sy(q);o.n++}}return o}
 /* 日 K 全部歷史。bar.time 已加時區，這裡還原成那根 K 棒的日期（UTC 0 點的秒數） */
@@ -6662,7 +6662,7 @@ const anIx=(ts,t)=>{let a=0,b=ts.length-1;while(a<b){const m=(a+b)>>1;if(ts[m]<t
 /* 一格圖：標題、說明、時間範圍按鈕。mk(範圍) 回傳 anChart 的設定；沒資料回傳 null */
 let anUid=0;
 function anCard(o){const id='ac'+(++anUid);AN.q.push(async()=>{const el=$('#'+id);if(!el)return;const b=el.querySelector('.a-bd'),rg=el.querySelector('.a-rg');let cur=o.cur??(o.rg?o.rg[o.rg.length-1][0]:null),n=0;
-  const go=async()=>{const my=++n;b.classList.add('ld');let c=null,er=0;try{c=await o.mk(cur)}catch(e){er=1}if(my!==n||!b.isConnected)return;b.classList.remove('ld');if(!c||!c.s||!c.s.some(s=>s.d.length)){b.innerHTML=`<div class="a-no">${er?'這份資料暫時讀不到，等一下再試。':o.no||'這段時間沒有資料。'}</div>`;return}anChart(b,c);const nt=el.querySelector('.a-nt');if(nt)nt.innerHTML=c.note||o.note||''};
+  const go=async()=>{const my=++n;b.classList.add('ld');let c=null,er=0;try{c=await o.mk(cur)}catch(e){er=1}if(my!==n||!b.isConnected)return;b.classList.remove('ld');if(!c||!c.s||!c.s.some(s=>s.d.length)){if(o.opt&&el.parentNode){el.remove();return}b.innerHTML=`<div class="a-no">${er?'這份資料暫時讀不到，等一下再試。':o.no||'這段時間沒有資料。'}</div>`;return}anChart(b,c);const nt=el.querySelector('.a-nt');if(nt)nt.innerHTML=c.note||o.note||''};
   if(rg)rg.onclick=e=>{const t=e.target.closest('[data-r]');if(!t)return;cur=t.dataset.r;rg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t));go()};await go()});
  return`<section class="a-c${o.wide?' wide':''}" id="${id}"><div class="a-ch"><h4>${o.t}</h4>${o.top?`<div class="a-rg">${o.rg.map(r=>`<button data-r="${r[0]}"${r[0]===(o.cur??o.rg[o.rg.length-1][0])?' class="on"':''}>${r[1]}</button>`).join('')}</div>`:''}</div>${o.d?`<p>${o.d}</p>`:''}<div class="a-bd ld" style="min-height:${(o.h||240)+28}px"></div>${o.rg&&!o.top?`<div class="a-rg">${o.rg.map(r=>`<button data-r="${r[0]}"${r[0]===(o.cur??o.rg[o.rg.length-1][0])?' class="on"':''}>${r[1]}</button>`).join('')}</div>`:''}<div class="a-nt">${o.note||''}</div></section>`}
 const anStats=L=>`<div class="a-st">${L.filter(Boolean).map(x=>`<div><span>${x[0]}</span><b>${x[1]}${x[2]?`<small>${x[2]}</small>`:''}</b>${x[3]?`<em>${x[3]}</em>`:''}</div>`).join('')}</div>`;
@@ -6672,17 +6672,17 @@ const anCut=(d,r,k=0)=>{const n={'1d':1,'1m':31,'6m':183,'1y':366,'5y':1827}[r];
 const ANRG=[['1m','1月'],['6m','6月'],['1y','1年']],ANRA=[...ANRG,['5y','5年'],['all','全部']];
 /* ---- 財務 ---- */
 async function anFin(k){return meta(k).cat==='crypto'?anFinC(k):anFinS(k)}
-async function anFinC(k){const c=await anCoin(k),d=c.d,C=anCol(),gl=await anTry(anJ('https://api.coingecko.com/api/v3/global',3e5)),tot=gl&&gl.data.total_market_cap.usd;
+async function anFinC(k){const c=await anCoin(k),C=anCol(),gl=await anTry(anJ('https://api.coinpaprika.com/v1/global',3e5)),tot=gl&&gl.market_cap_usd;
  const mc=()=>anJ(`https://api.coingecko.com/api/v3/coins/${c.g}/market_chart?vs_currency=usd&days=365&interval=daily`,18e5),day=a=>a.map(q=>[Math.floor(q[0]/864e5)*86400,q[1]]);
  const tvl=()=>anJ(`https://api.llama.fi/v2/historicalChainTvl/${encodeURIComponent(c.l)}`,18e5).then(a=>a.map(q=>[q.date,q.tvl]));
  const H=()=>anHist(k).then(h=>h.b.map(q=>[q.t,q.c]));
- let h=anStats([['市值',anN(d.market_cap),'USD'],['完全稀釋後市值',anN(d.fully_diluted_valuation),'USD'],['循環供應',anN(d.circulating_supply),d.symbol.toUpperCase()],['最大供應',d.max_supply?anN(d.max_supply):'無上限',d.max_supply?d.symbol.toUpperCase():''],
-  tot&&['市值佔比',anP(d.market_cap/tot*100),'','佔全部加密貨幣'],['市值排名','#'+d.market_cap_rank],['歷史最高價',anN(d.ath),'USD',d.ath_date?anDt(Date.parse(d.ath_date)/1000):''],c.l&&['總鎖倉價值 (TVL)','<i data-tvl>…</i>','USD']])+'<div class="a-g">';
+ let h=anStats([['市值',anN(c.mc),'USD'],c.fdv&&['完全稀釋後市值',anN(c.fdv),'USD'],['循環供應',anN(c.s),c.b],['最大供應',c.x?anN(c.x):'無上限',c.x?c.b:''],
+  tot&&['市值佔比',anP(c.mc/tot*100),'','佔全部加密貨幣'],c.r&&['市值排名','#'+c.r],c.h&&['歷史最高價',anN(c.h),'USD',c.d?c.d.replace(/-/g,'/'):''],c.l&&['總鎖倉價值 (TVL)','<i data-tvl>…</i>','USD']])+'<div class="a-g">';
  h+=anCard({t:'市值走勢',d:'這個幣全部流通量的總價值。',rg:ANRG,mk:async r=>{const m=await mc();return{fl:anN,fr:anN,s:[{n:'市值',ty:'area',ax:'l',c:C.s[0],d:anCut(day(m.market_caps),r),last:1},{n:'價格',c:C.s[1],d:anCut(day(m.prices),r),last:1}]}}});
  h+=anCard({t:'從歷史高點回撤',d:'價格比歷史最高點低多少，以及低了多久。',rg:ANRA,mk:async r=>{const b=(await anHist(k)).b;let mx=0;const dd=b.map(q=>{mx=Math.max(mx,q.h);return[q.t,(q.c/mx-1)*100]});return{fl:x=>anP(x),fr:anN,s:[{n:'從歷史高點回撤',ty:'area',dn:1,ax:'l',c:C.s[2],d:anCut(dd,r),last:1},{n:'價格',c:C.s[0],log:1,d:anCut(b.map(q=>[q.t,q.c]),r),last:1}]}}});
  if((c.m||'').includes('m'))h+=anCard({t:'市值／實現市值 (MVRV)',d:'大於 1 代表持有人平均賺錢，小於 1 代表平均虧錢。',rg:ANRA,mk:async r=>{const m=await anCM(c.c,'CapMVRVCur');return{fl:x=>x.toFixed(2),fr:anN,s:[{n:'MVRV',ax:'l',c:C.s[3],d:anCut(m.CapMVRVCur,r),last:1},{n:'價格',c:C.s[0],log:1,d:anClip(anCut(await H(),r),m.CapMVRVCur),last:1}],mark:(g,ax,X,Y,C,b)=>{if(ax[0]&&ax[0].lo<1&&ax[0].hi>1){const y=Y(ax[0],1);g.strokeStyle=C.mu;g.setLineDash([4,4]);g.beginPath();g.moveTo(b.L,y);g.lineTo(b.R,y);g.stroke();g.setLineDash([])}}}}});
  if(c.l)h+=anCard({t:'總鎖倉價值 (TVL)',d:`目前鎖在 ${esc5(c.l)} 鏈上智能合約裡的價值。`,rg:ANRA,mk:async r=>{const a=await tvl(),e=$('#suAn [data-tvl]');if(e)e.textContent=anN(a[a.length-1][1]);const m=day((await mc()).market_caps),mm=new Map(a),x=anCut(m,r).filter(q=>mm.get(q[0])>0).map(q=>[q[0],q[1]/mm.get(q[0])]);return{fl:anN,fr:x=>x.toFixed(2),s:[{n:'TVL',ty:'area',ax:'l',c:C.s[0],d:anCut(a,r),last:1},...(r==='5y'||r==='all'?[]:[{n:'市值／TVL',c:C.s[1],d:x,last:1}])]}}});
- return h+'</div>'+anSrc('來源：市值、供應量 CoinGecko；價格 '+(EXN[ex(k)]||ex(k))+(c.l?'；TVL DefiLlama':'')+((c.m||'').includes('m')?'；MVRV Coin Metrics':'')+'。市值歷史公開資料只有最近一年。')}
+ return h+'</div>'+anSrc('來源：供應量、市值歷史 CoinGecko；價格 '+(EXN[ex(k)]||ex(k))+(c.l?'；TVL DefiLlama':'')+((c.m||'').includes('m')?'；MVRV Coin Metrics':'')+'。市值歷史公開資料只有最近一年。')}
 const esc5=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 const anClip=(a,b)=>b.length?a.filter(q=>q[0]>=b[0][0]):a;
 /* Coin Metrics 社群版：每天一筆；一次抓 6 年 */
@@ -6713,9 +6713,9 @@ async function anNet(k){const c=await anCoin(k),C=anCol(),m=c.m||'',W=[m.include
  if(m.includes('t'))h+=anCard({t:'交易次數',d:'每天在鏈上完成多少筆交易。',rg:ANRA,cur:'1y',mk:async r=>({fr:anN,s:[{n:'交易次數',ty:'area',c:C.s[3],d:anCut((await cm()).TxCnt,r),last:1}]})});
  if(m.includes('b'))h+=anCard({t:'有餘額的地址',d:'錢包裡還有這個幣的地址總數。',rg:ANRA,cur:'1y',mk:async r=>({fr:anN,s:[{n:'有餘額的地址',c:C.s[4],d:anCut((await cm()).AdrBalCnt,r),last:1}]})});
  if(m.includes('f'))h+=anCard({t:'網路費用',d:'用戶每天總共付多少手續費（用幣計算）。',rg:ANRA,cur:'1y',mk:async r=>({fr:anN,s:[{n:`總費用（${c.c.toUpperCase()}）`,ty:'area',c:C.s[2],d:anCut((await cm()).FeeTotNtv,r),last:1}]})});
- else if(c.l)h+=anCard({t:'鏈上應用費用',d:`用戶每天在 ${esc5(c.l)} 鏈和鏈上應用付的費用（美元）。`,rg:ANRA,cur:'1y',no:'這條鏈沒有公開的費用資料。',mk:async r=>({fr:anN,s:[{n:'總費用',ty:'area',c:C.s[2],d:anCut(await ll('fees'),r),last:1}]})});
- if(c.l){h+=anCard({t:'鏈上交易量',d:`每天在 ${esc5(c.l)} 鏈的去中心化交易所成交多少（美元）。`,rg:ANRA,cur:'1y',no:'這條鏈沒有公開的成交資料。',mk:async r=>({fr:anN,s:[{n:'成交額',ty:'area',c:C.s[0],d:anCut(await ll('dexs'),r),last:1}]})});
-  h+=anCard({t:'鏈上穩定幣',d:`放在 ${esc5(c.l)} 鏈上的穩定幣總額，代表鏈上有多少現金。`,rg:ANRA,cur:'1y',no:'這條鏈沒有穩定幣資料。',mk:async r=>({fr:anN,s:[{n:'穩定幣總額',ty:'area',c:C.s[5],d:anCut((await anJ(`https://stablecoins.llama.fi/stablecoincharts/${encodeURIComponent(c.l)}`,18e5)).map(q=>[+q.date,q.totalCirculatingUSD&&Object.values(q.totalCirculatingUSD).reduce((a,b)=>a+b,0)]),r),last:1}]})})}
+ else if(c.l)h+=anCard({t:'鏈上應用費用',d:`用戶每天在 ${esc5(c.l)} 鏈和鏈上應用付的費用（美元）。`,rg:ANRA,cur:'1y',opt:1,mk:async r=>({fr:anN,s:[{n:'總費用',ty:'area',c:C.s[2],d:anCut(await ll('fees'),r),last:1}]})});
+ if(c.l){h+=anCard({t:'鏈上交易量',d:`每天在 ${esc5(c.l)} 鏈的去中心化交易所成交多少（美元）。`,rg:ANRA,cur:'1y',opt:1,mk:async r=>({fr:anN,s:[{n:'成交額',ty:'area',c:C.s[0],d:anCut(await ll('dexs'),r),last:1}]})});
+  h+=anCard({t:'鏈上穩定幣',d:`放在 ${esc5(c.l)} 鏈上的穩定幣總額，代表鏈上有多少現金。`,rg:ANRA,cur:'1y',opt:1,mk:async r=>({fr:anN,s:[{n:'穩定幣總額',ty:'area',c:C.s[5],d:anCut((await anJ(`https://stablecoins.llama.fi/stablecoincharts/${encodeURIComponent(c.l)}`,18e5)).map(q=>[+q.date,q.totalCirculatingUSD&&Object.values(q.totalCirculatingUSD).reduce((a,b)=>a+b,0)]),r),last:1}]})})}
  return h+'</div>'+anSrc('來源：'+[c.c&&'Coin Metrics',c.l&&'DefiLlama'].filter(Boolean).join('、')+'，每天更新一次。'+(m.includes('a')?'':'這條鏈的活躍地址、交易次數沒有公開來源，所以沒有放。'))}
 /* ---- 衍生品 ---- */
 async function anDrvNow(p){const o={},F='https://fapi.binance.com',L=[];
@@ -6740,14 +6740,14 @@ async function anDrv(k){const p=anPerps(k),C=anCol(),[now,lq,h1]=await Promise.a
  if(h1){const L=Object.values(h1.o).filter(a=>a.length>80);if(L.length){const a0=L.reduce((s,a)=>s+a[0][1],0),a1=L.reduce((s,a)=>s+a[a.length-1][1],0);ch=(a1/a0-1)*100;ce=Object.keys(h1.o).join('＋')}}
  const pf={Binance:C.s[0],Bybit:C.s[1],OKX:C.s[2],Bitget:C.s[3],Hyperliquid:C.s[4]},R3=[['1d','1天'],['1m','1月'],['1y','1年']],N1='Binance 只公開最近 30 天的歷史，所以一年的圖只有 Bybit。';
  const qn=Q.join('＋');
- let h=anStats([['未平倉合約',anN(oi),'USD',ch!=null?`<u class="${ch>=0?'up':'dn'}">${ch>=0?'+':''}${anP(ch)}</u>　24 小時`:''],v>0&&['未平倉合約／成交量（24 小時）',(oi/v).toFixed(4)],Q.length&&['強制平倉（24 小時）',anN(ln+sn),'USD',qn],Q.length&&['多單被強平（24 小時）',anN(ln),'USD',qn],Q.length&&['空單被強平（24 小時）',anN(sn),'USD',qn],fr&&fr.fr!=null&&['資金費率',(fr.fr*100).toFixed(4)+'%','',fn+(fr.nx?`　下次 ${anDt(fr.nx/1000,1).split(' ')[1]}`:'')]]);
+ let h=anStats([['未平倉合約',anN(oi),'USD',ch!=null?`<u class="${ch>=0?'up':'dn'}">${ch>=0?'+':''}${anP(ch)}</u>　24 小時`:''],v>0&&['未平倉合約／成交量（24 小時）',(oi/v).toFixed(4)],Q.length&&['強制平倉（24 小時）',anN(ln+sn),'USD',qn],Q.length&&['多單被強平（24 小時）',anN(ln),'USD',qn],Q.length&&['空單被強平（24 小時）',anN(sn),'USD',qn],fr&&fr.fr!=null&&['資金費率',anP(fr.fr*100,4),'',fn+(fr.nx?`　下次 ${anDt(fr.nx/1000,1).split(' ')[1]}`:'')]]);
  h+=`<h3>未平倉合約</h3><p class="a-p">還沒平倉的合約總價值，愈高代表愈多資金押在上面。</p><div class="a-g">`;
  h+=anCard({t:'歷史趨勢',rg:R3,cur:'1m',mk:async r=>{const{o,px}=await anOiHist(p,r),m=new Map();for(const a of Object.values(o))for(const q of a)m.set(q[0],(m.get(q[0])||0)+q[1]);const d=[...m].sort((a,b)=>a[0]-b[0]);return{note:r==='1y'?N1:'加總：'+Object.keys(o).join('＋'),fl:anN,fr:anN,s:[{n:'未平倉合約',ty:'bar',ax:'l',c:C.s[0],d},{n:'價格',c:C.s[1],d:d.filter(q=>px.has(q[0])).map(q=>[q[0],px.get(q[0])]),last:1}].filter(s=>s.d.length)}}});
  h+=anCard({t:'交易所明細',rg:R3,cur:'1m',mk:async r=>{const{o}=await anOiHist(p,r);return{note:r==='1y'?N1:'',fr:anN,s:Object.keys(o).filter(e=>o[e].length).map(e=>({n:e,ty:'stack',fill:1,c:pf[e],d:o[e]}))}}});
  const mx=Math.max(...E.map(e=>now[e].oi));
  h+=`<section class="a-c wide"><div class="a-ch"><h4>現在各交易所的未平倉合約</h4></div><div class="a-hb">${E.sort((a,b)=>now[b].oi-now[a].oi).map(e=>`<div><span>${e}</span><i><s style="width:${(now[e].oi/mx*100).toFixed(1)}%;background:${pf[e]}"></s></i><b>${anN(now[e].oi)}</b><em>${(now[e].oi/oi*100).toFixed(1)}%</em></div>`).join('')}</div></section></div>`;
  if(p.GATE){h+=`<h3>強制平倉</h3><p class="a-p">保證金不夠、被交易所強制平掉的多單和空單。</p><div class="a-g">`;
- h+=anCard({t:'歷史（Gate）',wide:1,rg:R3,cur:'1m',note:'能查到歷史的只有 Gate 一家，數字比全市場少很多，看多空誰被掃得多就好。',mk:async r=>{const a=await anJ(`https://api.gateio.ws/api/v4/futures/usdt/contract_stats?contract=${p.GATE}&interval=${r==='1d'?'1h':'1d'}&limit=${r==='1d'?24:r==='1m'?30:365}`,3e5);return{fl:x=>anN(Math.abs(x)),fr:anN,s:[{n:'多單被強平',ty:'stack',ax:'l',c:C.d,d:a.map(x=>[x.time,+x.long_liq_usd||0])},{n:'空單被強平',ty:'stack',ax:'l',c:C.u,d:a.map(x=>[x.time,-(+x.short_liq_usd||0)])},{n:'價格',c:C.s[0],d:a.map(x=>[x.time,+x.mark_price]),last:1}]}}});
+ h+=anCard({t:'歷史（Gate）',wide:1,rg:R3,cur:'1m',note:'能查到歷史的只有 Gate 一家（到昨天為止），數字比全市場少很多，看多空誰被掃得多就好。',mk:async r=>{const a=await anJ(`https://api.gateio.ws/api/v4/futures/usdt/contract_stats?contract=${p.GATE}&interval=${r==='1d'?'1h':'1d'}&limit=${r==='1d'?24:r==='1m'?31:366}`,3e5);/* 今天這一根要到明天才結算 */if(r!=='1d'&&a.length&&!+a[a.length-1].long_liq_usd&&!+a[a.length-1].short_liq_usd)a.pop();return{fl:x=>anN(Math.abs(x)),fr:anN,s:[{n:'多單被強平',ty:'stack',ax:'l',c:C.d,d:a.map(x=>[x.time,+x.long_liq_usd||0])},{n:'空單被強平',ty:'stack',ax:'l',c:C.u,d:a.map(x=>[x.time,-(+x.short_liq_usd||0)])},{n:'價格',c:C.s[0],d:a.map(x=>[x.time,+x.mark_price]),last:1}]}}});
  h+='</div>'}
  if(p.BINANCE||p.BYBIT){h+=`<h3>資金費率</h3><p class="a-p">正的代表做多的人付錢給做空的人，負的相反。</p><div class="a-g">`+anCard({t:`歷史（${p.BINANCE?'Binance':'Bybit'}）`,wide:1,rg:[['1m','1月'],['6m','6月'],['1y','全部']],cur:'1m',mk:async r=>{let a;if(p.BINANCE)a=(await anJ(`https://fapi.binance.com/fapi/v1/fundingRate?symbol=${p.BINANCE}&limit=1000`,6e5)).map(x=>[Math.floor(x.fundingTime/1000),x.fundingRate*100,+x.markPrice]);else a=(await anJ(`https://api.bybit.com/v5/market/funding/history?category=linear&symbol=${p.BYBIT}&limit=200`,6e5)).result.list.reverse().map(x=>[Math.floor(x.fundingRateTimestamp/1000),x.fundingRate*100,null]);a=anCut(a,r);const px=a.filter(x=>x[2]>0).map(x=>[x[0],x[2]]);return{fl:x=>x.toFixed(4)+'%',fr:anN,s:[{n:'資金費率',ty:'bar',ax:'l',c:C.s[1],cf:x=>x<0?C.d:C.s[1],d:a.map(x=>[x[0],x[1]])},{n:'價格',c:C.s[0],d:px,last:1}].filter(s=>s.d.length)}}})+'</div>'}
  return h+anSrc('來源：'+E.join('、')+(p.GATE?'、Gate':'')+' 官方公開資料，每分鐘更新。Coinbase、HTX、Kraken 的資料瀏覽器讀不到，所以總數會比 TradingView 少一些。')}

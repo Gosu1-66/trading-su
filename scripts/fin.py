@@ -144,7 +144,7 @@ def eps_sec(cik, o):
 def caps():
     """美股現在的市值：那斯達克交易所的公開清單；台股本益比、淨值比：證交所、櫃買中心每天公布"""
     us, tw = {}, {}
-    j = get('https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=25&offset=0&download=true', {**WEB, 'Accept': 'application/json'})
+    j = get('https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=25&offset=0&download=true', {**WEB, 'Accept': 'application/json'}, tries=2)
     for x in ((j or {}).get('data') or {}).get('rows') or []:
         try:
             us[x['symbol'].strip().replace('/', '-').replace('.', '-')] = float(x['marketCap'])
@@ -155,7 +155,7 @@ def caps():
         tw[x['Code']] = (n(x.get('PEratio')), n(x.get('PBratio')))
     for x in get('https://www.tpex.org.tw/openapi/v1/tpex_mainboard_peratio_analysis') or []:
         tw[x['SecuritiesCompanyCode']] = (n(x.get('PriceEarningRatio')), n(x.get('PriceBookRatio')))
-    print('市值', len(us), '台股本益比', len(tw), {k: us.get(k) for k in ('AAPL', 'BRK-B', 'TSM', 'JPM')}, tw.get('2330'), tw.get('6488'))
+    print(int(time.time()) - NOW, '秒 市值', len(us), '台股本益比', len(tw), {k: us.get(k) for k in ('AAPL', 'BRK-B', 'TSM', 'JPM')}, tw.get('2330'), tw.get('6488'))
     return us, tw
 
 
@@ -297,7 +297,7 @@ def stocks():
         save(f's/{s}.json', o)
         return s, (1 if o.get('a') else 0) + (2 if o.get('sec') else 0)
 
-    with cf.ThreadPoolExecutor(4) as ex:
+    with cf.ThreadPoolExecutor(6) as ex:
         for s, v in ex.map(one, jobs):
             if v:
                 idx[s] = v
@@ -306,7 +306,7 @@ def stocks():
         if os.path.exists(p):
             o = json.load(open(p, encoding='utf-8'))
             print(s, {k: v[1] for k, v in (o.get('tr') or {}).items()}, (o.get('a') or {}).get('eps'), (o.get('q') or {}).get('eps'), (o.get('a') or {}).get('rev'), o.get('seg'))
-    print('財報', len(idx), '/', len(jobs))
+    print(int(time.time()) - NOW, '秒 財報', len(idx), '/', len(jobs))
     if len(idx) > (0 if ONLY else 200):
         save('idx.json', {'t': NOW, 's': idx})
 
@@ -318,7 +318,9 @@ def coins():
         for x in r or []:
             s = x['symbol'].upper()
             if s not in out and re.fullmatch(r'[A-Z0-9]{1,15}', s):  # 同代號時取市值最大的；網頁還會再比對價格
-                out[s] = {'g': x['id'], 'n': x['name']}
+                pr = x.get('current_price') or 0
+                out[s] = {'g': x['id'], 'n': x['name'], 'p': pr, 's': x.get('circulating_supply'), 'x': x.get('max_supply'), 'r': x.get('market_cap_rank'),
+                          'v': round(x['fully_diluted_valuation'] / pr, 2) if x.get('fully_diluted_valuation') and pr else None, 'h': x.get('ath'), 'd': (x.get('ath_date') or '')[:10]}
         time.sleep(15)
     print('幣種', len(out))
     gid = {v['g']: v for v in out.values()}
