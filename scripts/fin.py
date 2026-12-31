@@ -56,7 +56,11 @@ def yahoo(ys):
     raw = {}
     for r in res:
         t = (r.get('meta') or {}).get('type', [''])[0]
-        raw[t] = [(x['asOfDate'], x['reportedValue']['raw'], x.get('currencyCode')) for x in r.get(t) or [] if x and x.get('reportedValue')]
+        rows = [(x['asOfDate'], x['reportedValue']['raw'], x.get('currencyCode')) for x in r.get(t) or [] if x and x.get('reportedValue')]
+        if rows:  # 同一欄位可能回兩份，其中一份是空的
+            raw[t] = rows
+    if ys == 'AAPL':
+        print('AAPL 缺', [t for t in types if t not in raw], [json.dumps(r)[:200] for r in res if 'TotalRevenue' in json.dumps(r.get('meta')) or 'MarketCap' in json.dumps(r.get('meta'))])
     o = {}
     for key, pre in (('a', 'annual'), ('q', 'quarterly')):
         ds = sorted({x[0] for n in F.values() for x in raw.get(pre + n, [])})
