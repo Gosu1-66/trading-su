@@ -2090,7 +2090,7 @@ function drawD(r,c,pw,ph){
   const ray=(a,b,both,left)=>{const[p,q]=extTo(a,b,pw,ph,both,left);L(p,q)};
   const lineX=(a,b)=>{const e=x.ext||0;if(e===3)ray(a,b,true);else if(e===1)ray(a,b,false,false);else if(e===2)ray(a,b,false,true);else L(a,b)};
   const CW=c.canvas.width/(devicePixelRatio||1),CH=c.canvas.height/(devicePixelRatio||1);
-  const AXP=(p,y,bg)=>{if(y==null)return;(r._axq=r._axq||[]).push(()=>{c.save();if(mobile()&&PS()!=='left'){/* 照 TV App：14 高、右邊留空、數字等寬，跟刻度對齊 */const s=fmt(p),aw=CW-pw,fz=+CF().cv.fs||11;c.font=fz+'px -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif';const bw=Math.min(axW(s,c)+14,aw-1);c.fillStyle=bg;c.beginPath();c.roundRect?c.roundRect(pw,y-7,bw,14,[0,2,2,0]):c.rect(pw,y-7,bw,14);c.fill();c.fillStyle=lum(bg)>.6?'#000':'#fff';c.textBaseline='middle';axPut(c,c.fillText,s,pw+8,y);c.restore();return}c.font='11px -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,sans-serif';c.fillStyle=bg;c.fillRect(pw,y-9,CW-pw,18);c.fillStyle=lum(bg)>.6?'#000':'#fff';c.textBaseline='middle';c.textAlign='left';c.fillText(fmt(p),pw+5,y);c.restore()})};
+  const AXP=(p,y,bg)=>{if(y==null)return;(r._axq=r._axq||[]).push(()=>{c.save();if(mobile()&&PS()!=='left'){/* 照 TV App：14 高、右邊留空、數字等寬，跟刻度對齊 */const s=fmt(p),aw=CW-pw,fz=+CF().cv.fs||11;c.font=fz+'px -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif';const bw=Math.min(axW(s,c)+14,aw-1);c.fillStyle=bg;c.beginPath();c.roundRect?c.roundRect(pw,y-7,bw,14,[0,2,2,0]):c.rect(pw,y-7,bw,14);c.fill();c.fillStyle=lum(bg)>.6?'#000':'#fff';c.textBaseline='middle';axPut(c,c.fillText,s,pw+8,y);c.restore();return}c.font='11px -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,sans-serif';c.fillStyle=bg;c.fillRect(pw,y-9,CW-pw,18);c.fillStyle=lum(bg)>.6?'#000':'#fff';c.textBaseline='middle';axMid(c,fmt(p),pw,CW-pw,y);c.restore()})};
   const AXT=(t,xx,bg)=>{if(xx==null)return;(r._axq=r._axq||[]).push(()=>{const s=new Date(t*1000),p2=v=>String(v).padStart(2,'0');const lab=`${['週日','週一','週二','週三','週四','週五','週六'][s.getUTCDay()]} ${s.getUTCFullYear()}-${p2(s.getUTCMonth()+1)}-${p2(s.getUTCDate())} ${p2(s.getUTCHours())}:${p2(s.getUTCMinutes())}`;c.save();c.font='11px -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,sans-serif';const tw=c.measureText(lab).width+12;c.fillStyle=bg;c.fillRect(xx-tw/2,ph+1,tw,CH-ph-2);c.fillStyle=lum(bg)>.6?'#000':'#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(lab,xx,ph+(CH-ph)/2);c.restore()})};
   const MID=(p1,p2)=>{if(!x.mp)return;c.save();c.setLineDash([]);c.fillStyle=cssv('--bg');c.strokeStyle=col;c.lineWidth=1.5;c.beginPath();c.arc((p1.x+p2.x)/2,(p1.y+p2.y)/2,3.5,0,7);c.fill();c.stroke();c.restore()};
   const PLAB=(q1,q2)=>{if(!x.plab)return;[[q1,pa],[q2,pb]].forEach(([q,pp])=>{if(!q||!pp)return;TX(fmt(pp.p),q.x+8,q.y-6,{bg:col,col:lum(col)>.6?'#000':'#fff',fs:11})})};
@@ -4174,7 +4174,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1798724873';
+const BUILD='1798732084';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4275,7 +4275,7 @@ $('#dtbC').onclick=e=>{e.stopPropagation();const d=curD();if(!d)return;if(tvPalE
 {const _o=ovDraw;ovDraw=function(r){_o(r);const c0=r.ov.getContext('2d');c0.save();try{const d=curD();if(!d||!sel||sel.k!==S.panes[r.i].sym||!d.pts?.length)return;const cv=r.ov,c=cv.getContext('2d'),W=r.cv.clientWidth,H=r.cv.clientHeight;
  const pw=r.chart.timeScale().width(),ph=r.chart.panes()[0].getHeight();const ys=d.pts.map(p=>r.cs.priceToCoordinate(p.p)).filter(v=>v!=null),xs=d.k==='h'?[]:d.pts.map(p=>xOf(r,p.t)).filter(v=>v!=null);
  const BL='rgba(41,98,255,0.25)',BS='#2962ff';c.font='11px -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,sans-serif';c.textBaseline='middle';
- if(ys.length&&d.k!=='v'){const y1=Math.min(...ys),y2=Math.max(...ys);c.fillStyle=BL;if(y2>y1)c.fillRect(pw,y1,W-pw,y2-y1);for(const p of d.pts){const y=r.cs.priceToCoordinate(p.p);if(y==null)continue;c.fillStyle=BS;c.fillRect(pw,y-9,W-pw,18);c.fillStyle='#fff';c.textAlign='left';c.fillText(fmt(p.p),pw+5,y)}}
+ if(ys.length&&d.k!=='v'){const y1=Math.min(...ys),y2=Math.max(...ys);c.fillStyle=BL;if(y2>y1)c.fillRect(pw,y1,W-pw,y2-y1);for(const p of d.pts){const y=r.cs.priceToCoordinate(p.p);if(y==null)continue;c.fillStyle=BS;c.fillRect(pw,y-9,W-pw,18);c.fillStyle='#fff';axMid(c,fmt(p.p),pw,W-pw,y)}}
  if(xs.length&&d.k!=='h'&&d.k!=='hr'){const x1=Math.min(...xs),x2=Math.max(...xs);c.fillStyle=BL;if(x2>x1)c.fillRect(x1,ph,x2-x1,H-ph);for(const p of d.pts){const x=xOf(r,p.t);if(x==null)continue;const s=new Date(p.t*1000),lab=`${['週日','週一','週二','週三','週四','週五','週六'][s.getUTCDay()]} ${s.getUTCFullYear()}-${String(s.getUTCMonth()+1).padStart(2,'0')}-${String(s.getUTCDate()).padStart(2,'0')} ${String(s.getUTCHours()).padStart(2,'0')}:${String(s.getUTCMinutes()).padStart(2,'0')}`;const tw=c.measureText(lab).width+12;c.fillStyle=BS;c.fillRect(x-tw/2,ph+1,tw,H-ph-2);c.fillStyle='#fff';c.textAlign='center';c.fillText(lab,x,ph+(H-ph)/2)}}
 }catch(e){}finally{c0.restore()}}}
 
@@ -4294,6 +4294,8 @@ $('#dtbC').onclick=e=>{e.stopPropagation();const d=curD();if(!d)return;if(tvPalE
    {t:'隱藏',f:()=>$('#dtbH').click()},{t:'刪除',k:'Delete',f:()=>delSel()}],'l')}}
 document.addEventListener('keydown',e=>{if(e.target.matches?.('input,textarea'))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='c'&&curD()){window._clipD=JSON.parse(JSON.stringify(selAll()));window._clipI=null}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='v'&&window._clipD){const k=S.panes[S.active].sym;snap(k);const N=[].concat(JSON.parse(JSON.stringify(window._clipD))).map(z=>({...z,id:rid()}));(S.draws[k]=S.draws[k]||[]).push(...N);sel={k,id:N[0].id,more:N.slice(1).map(z=>z.id)};save();redrawSym(k);selUI()}});
+/* 電腦版：畫線在價格軸上的標籤，數字放在色塊正中間（Gosu 2026-12-31）；字比欄位寬時從左邊排 */
+function axMid(c,s,x,w,y){const t=c.measureText(s).width;c.textAlign='left';c.fillText(s,PS()==='left'?x+5:x+Math.max(2,(w-t)/2),y+.5)}
 function lum(col){try{const a=c2a(col);const n=parseInt(a.h.slice(1),16);return((n>>16&255)*.299+(n>>8&255)*.587+(n&255)*.114)/255}catch(e){return 0}}
 
 /* ---------- 繪圖模板（同 TV：儲存繪圖模板為…／套用預設繪圖範本／使用者模板清單） ---------- */
