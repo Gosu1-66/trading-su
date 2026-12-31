@@ -1,0 +1,200 @@
+"""商品分析頁的資料（財務、申報文件、幣種對照），每天跑，推到 fin-data 分支。
+
+  <目錄>/s/<代號>.json   美股、台股財報：Yahoo Finance 的年度／季度報表、市值和本益比、配息；美股另有 SEC EDGAR 的申報文件
+  <目錄>/idx.json        有財報的代號清單（網頁用它決定要不要顯示「財務」「申報文件」）
+  <目錄>/coins.json      幣種 → CoinGecko 代號、DefiLlama 鏈名、Coin Metrics 有哪些鏈上指標
+沒有的欄位就不寫，不估算、不補值。
+用法：python fin.py <目錄> [stocks|coins] [代號,代號…]
+"""
+import concurrent.futures as cf, json, os, re, sys, time, urllib.parse, urllib.request
+
+OUT = sys.argv[1] if len(sys.argv) > 1 else 'fin'
+WHAT = sys.argv[2] if len(sys.argv) > 2 else ''
+ONLY = set(sys.argv[3].split(',')) if len(sys.argv) > 3 else None
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WEB = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'}
+SEC = {'User-Agent': os.environ.get('SEC_UA') or re.search(r"or '([^']+@[^']+)'", open(os.path.join(ROOT, 'scripts/insider.py'), encoding='utf-8').read()).group(1)}
+NOW = int(time.time())
+
+
+def get(u, hd=WEB, tries=3, wait=2):
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers=hd), timeout=30) as r:
+                return json.loads(r.read().decode('utf-8', 'replace'))
+        except Exception as e:
+            if getattr(e, 'code', 0) == 404:
+                return None
+            if i == tries - 1:
+                print('fail', u[:110], e)
+            time.sleep(wait * (i + 1))
+    return None
+
+
+def save(p, d):
+    p = os.path.join(OUT, p)
+    os.makedirs(os.path.dirname(p) or '.', exist_ok=True)
+    with open(p, 'w', encoding='utf-8') as f:
+        json.dump(d, f, ensure_ascii=False, separators=(',', ':'))
+
+
+# 短名 → Yahoo 欄位
+F = {'rev': 'TotalRevenue', 'cogs': 'CostOfRevenue', 'gp': 'GrossProfit', 'opex': 'OperatingExpense', 'oi': 'OperatingIncome',
+     'pti': 'PretaxIncome', 'tax': 'TaxProvision', 'ni': 'NetIncome', 'eps': 'DilutedEPS', 'debt': 'TotalDebt',
+     'cash': 'CashAndCashEquivalents', 'fcf': 'FreeCashFlow', 'ta': 'TotalAssets', 'tl': 'TotalLiabilitiesNetMinorityInterest',
+     'ca': 'CurrentAssets', 'cl': 'CurrentLiabilities'}
+V = {'pe': 'PeRatio', 'ps': 'PsRatio', 'pb': 'PbRatio'}
+TR = {'cap': 'MarketCap', 'ev': 'EnterpriseValue', 'pe': 'PeRatio', 'ps': 'PsRatio', 'pb': 'PbRatio', 'rev': 'TotalRevenue', 'ni': 'NetIncome', 'eps': 'DilutedEPS', 'fcf': 'FreeCashFlow'}
+
+
+def yahoo(ys):
+    types = [p + x for p in ('annual', 'quarterly') for x in list(F.values()) + list(V.values())] + ['trailing' + x for x in TR.values()]
+    u = (f'https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{urllib.parse.quote(ys)}?symbol={urllib.parse.quote(ys)}'
+         f'&type={",".join(types)}&period1={NOW - 86400 * 366 * 6}&period2={NOW}')
+    j = get(u)
+    res = ((j or {}).get('timeseries') or {}).get('result') or []
+    raw = {}
+    for r in res:
+        t = (r.get('meta') or {}).get('type', [''])[0]
+        raw[t] = [(x['asOfDate'], x['reportedValue']['raw'], x.get('currencyCode')) for x in r.get(t) or [] if x and x.get('reportedValue')]
+    o = {}
+    for key, pre in (('a', 'annual'), ('q', 'quarterly')):
+        ds = sorted({x[0] for n in F.values() for x in raw.get(pre + n, [])})
+        if not ds:
+            continue
+        b = {'d': ds}
+        for s, n in {**F, **V}.items():
+            m = {x[0]: x[1] for x in raw.get(pre + n, [])}
+            if s in V:  # 估值倍數的日期有時差幾天，對到同一個月
+                m = {d: next((v for k, v in m.items() if k[:7] == d[:7]), None) for d in ds}
+            row = [m.get(d) for d in ds]
+            if any(v is not None for v in row):
+                b[s] = row
+        o[key] = b
+        c = next((x[2] for n in F.values() for x in raw.get(pre + n, []) if x[2]), None)
+        if c:
+            o['cur'] = c
+    tr = {s: [raw['trailing' + n][-1][0], raw['trailing' + n][-1][1]] for s, n in TR.items() if raw.get('trailing' + n)}
+    if tr:
+        o['tr'] = tr
+    return o
+
+
+def divs(ys):
+    j = get(f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ys)}?range=10y&interval=1mo&events=div')
+    try:
+        r = j['chart']['result'][0]
+    except Exception:
+        return {}
+    d = sorted((int(x['date']), round(x['amount'], 6)) for x in ((r.get('events') or {}).get('dividends') or {}).values())
+    m = r['meta']
+    return {'div': d, 'pcur': m.get('currency'), 'ty': m.get('instrumentType'), 'name': m.get('longName') or m.get('shortName')}
+
+
+FORMS = {'10-K', '10-Q', '8-K', '20-F', '6-K', '40-F', 'DEF 14A', '10-K/A', '10-Q/A', '8-K/A', 'S-1', '424B4', '424B5', '4', 'SC 13G', 'SC 13D', 'SCHEDULE 13G', 'SCHEDULE 13D'}
+
+
+def filings(cik):
+    j = get(f'https://data.sec.gov/submissions/CIK{cik:010d}.json', SEC)
+    r = ((j or {}).get('filings') or {}).get('recent') or {}
+    out, n4 = [], 0
+    for i, f in enumerate(r.get('form', [])):
+        if f not in FORMS:
+            continue
+        if f == '4':
+            n4 += 1
+            if n4 > 25:
+                continue
+        acc = r['accessionNumber'][i].replace('-', '')
+        out.append([f, r['filingDate'][i], r['reportDate'][i], r['items'][i] if f.startswith('8-K') else '', f'{acc}/{r["primaryDocument"][i]}'])
+        if len(out) >= 90:
+            break
+    return {'cik': cik, 'rows': out} if out else None
+
+
+def us_syms():
+    s = open(os.path.join(ROOT, 'scripts/us.py'), encoding='utf-8').read()
+    a = re.search(r"SYMS = '''(.*?)'''", s, re.S).group(1).split()
+    h = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    a += re.findall(r"'([A-Z0-9.]+)'", re.search(r'const STK=new Set\(\[(.*?)\]\)', h, re.S).group(1))
+    for br in ('bingx-data/bx/list.json', 'bingx-all/list.json'):
+        bx = get('https://raw.githubusercontent.com/Gosu1-66/trading-su/' + br, tries=1) or {}
+        for x in (bx.get('P') or []) if isinstance(bx, dict) else []:
+            m = re.match(r'NCSK\d*([A-Z]+?)2USD', x.get('s', ''))
+            if m:
+                a.append(m.group(1))
+    return list(dict.fromkeys(a))
+
+
+def stocks():
+    ck = get('https://www.sec.gov/files/company_tickers.json', SEC) or {}
+    ciks = {x['ticker']: x['cik_str'] for x in ck.values()}
+    print('SEC 代號', len(ciks))
+    tw = json.load(open(os.path.join(ROOT, 'data/tw.json'), encoding='utf-8'))['rows']
+    tw = sorted((r for r in tw if re.fullmatch(r'\d{4}', r['c'])), key=lambda r: -(r.get('val') or 0))[:400]
+    jobs = [(s, s, ciks.get(s)) for s in us_syms()] + [(r['c'], r['c'] + ('.TWO' if r['m'] == '上櫃' else '.TW'), None) for r in tw]
+    if ONLY:
+        jobs = [j for j in jobs if j[0] in ONLY]
+    idx = {}
+
+    def one(j):
+        s, ys, cik = j
+        o = yahoo(ys)
+        d = divs(ys)
+        if d.get('ty') and d['ty'] != 'EQUITY':
+            return s, None
+        if cik:
+            fl = filings(cik)
+            if fl:
+                o['sec'] = fl
+        if not o.get('a') and not o.get('sec'):
+            return s, None
+        o.update({k: v for k, v in d.items() if v and k != 'ty'})
+        o['t'] = NOW
+        save(f's/{s}.json', o)
+        return s, (1 if o.get('a') else 0) + (2 if o.get('sec') else 0)
+
+    with cf.ThreadPoolExecutor(4) as ex:
+        for s, v in ex.map(one, jobs):
+            if v:
+                idx[s] = v
+    print('財報', len(idx), '/', len(jobs))
+    if len(idx) > (0 if ONLY else 200):
+        save('idx.json', {'t': NOW, 's': idx})
+
+
+def coins():
+    out = {}
+    for p in range(1, 5):
+        r = get(f'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page={p}', tries=5, wait=20)
+        for x in r or []:
+            s = x['symbol'].upper()
+            if s not in out and re.fullmatch(r'[A-Z0-9]{1,15}', s):  # 同代號時取市值最大的；網頁還會再比對價格
+                out[s] = {'g': x['id'], 'n': x['name']}
+        time.sleep(15)
+    print('幣種', len(out))
+    gid = {v['g']: v for v in out.values()}
+    for c in sorted(get('https://api.llama.fi/v2/chains') or [], key=lambda c: c.get('tvl') or 0):
+        for g in (c.get('gecko_id'), ):
+            if g in gid and (c.get('tvl') or 0) > 1e5:
+                gid[g]['l'] = c['name']
+    cat = get('https://community-api.coinmetrics.io/v4/catalog-v2/asset-metrics?page_size=10000') or {}
+    fresh = time.strftime('%Y-%m-%d', time.gmtime(NOW - 6 * 86400))
+    want = {'AdrActCnt': 'a', 'TxCnt': 't', 'FeeTotNtv': 'f', 'CapMVRVCur': 'm', 'AdrBalCnt': 'b'}
+    n = 0
+    for a in cat.get('data') or []:
+        k = ''.join(want[m['metric']] for m in a['metrics'] if m['metric'] in want and any(f['frequency'] == '1d' and f['max_time'][:10] >= fresh for f in m['frequencies']))
+        base = re.sub(r'_eth$', '', a['asset'])
+        s = {'avaxc': 'AVAX', 'flow_native': 'FLOW'}.get(base, base.upper())
+        if k and s in out and ('c' not in out[s] or not a['asset'].endswith('_eth')):
+            out[s]['c'], out[s]['m'] = a['asset'], k
+            n += 1
+    print('鏈', sum('l' in v for v in out.values()), '鏈上指標', n)
+    if len(out) > 400:
+        save('coins.json', {'t': NOW, 'c': out})
+
+
+if WHAT in ('', 'coins'):
+    coins()
+if WHAT in ('', 'stocks'):
+    stocks()
