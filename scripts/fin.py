@@ -60,7 +60,12 @@ def yahoo(ys):
         if rows:  # 同一欄位可能回兩份，其中一份是空的
             raw[t] = rows
     if ys == 'AAPL':
-        print('AAPL 缺', [t for t in types if t not in raw], [json.dumps(r)[:200] for r in res if 'TotalRevenue' in json.dumps(r.get('meta')) or 'MarketCap' in json.dumps(r.get('meta'))])
+        for nm, ty, p1 in (('alone', 'annualTotalRevenue', NOW - 86400 * 366 * 6), ('old', 'annualTotalRevenue', 493590046), ('q', 'quarterlyTotalRevenue,quarterlyDilutedEPS', 493590046), ('cap', 'trailingMarketCap', 493590046), ('basic', 'annualOperatingRevenue,annualBasicEPS,annualMarketCap,quarterlyMarketCap,annualNormalizedIncome', 493590046), ('trail', 'trailingPeRatio,trailingTotalRevenue,trailingOperatingRevenue,trailingBasicEPS', 493590046)):
+            for h in ('query1', 'query2'):
+                r = get(f'https://{h}.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/AAPL?symbol=AAPL&type={ty}&period1={p1}&period2={NOW}')
+                print('AAPL', nm, h, json.dumps(r)[:900])
+        q = get('https://query1.finance.yahoo.com/v7/finance/spark?symbols=AAPL&range=1d')
+        print('AAPL spark', json.dumps(q)[:600])
     o = {}
     for key, pre in (('a', 'annual'), ('q', 'quarterly')):
         ds = sorted({x[0] for n in F.values() for x in raw.get(pre + n, [])})
