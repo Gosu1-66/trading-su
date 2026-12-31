@@ -39,12 +39,12 @@ def save(p, d):
 
 
 # 短名 → Yahoo 欄位
-F = {'rev': 'TotalRevenue', 'cogs': 'CostOfRevenue', 'gp': 'GrossProfit', 'opex': 'OperatingExpense', 'oi': 'OperatingIncome',
-     'pti': 'PretaxIncome', 'tax': 'TaxProvision', 'ni': 'NetIncome', 'eps': 'DilutedEPS', 'debt': 'TotalDebt',
+F = {'rev': 'OperatingRevenue', 'cogs': 'CostOfRevenue', 'gp': 'GrossProfit', 'opex': 'OperatingExpense', 'oi': 'OperatingIncome',
+     'pti': 'PretaxIncome', 'tax': 'TaxProvision', 'ni': 'NetIncome', 'nic': 'NetIncomeCommonStockholders', 'sh': 'OrdinarySharesNumber', 'eq': 'StockholdersEquity', 'debt': 'TotalDebt',
      'cash': 'CashAndCashEquivalents', 'fcf': 'FreeCashFlow', 'ta': 'TotalAssets', 'tl': 'TotalLiabilitiesNetMinorityInterest',
      'ca': 'CurrentAssets', 'cl': 'CurrentLiabilities'}
 V = {'pe': 'PeRatio', 'ps': 'PsRatio', 'pb': 'PbRatio'}
-TR = {'cap': 'MarketCap', 'ev': 'EnterpriseValue', 'pe': 'PeRatio', 'ps': 'PsRatio', 'pb': 'PbRatio', 'rev': 'TotalRevenue', 'ni': 'NetIncome', 'eps': 'DilutedEPS', 'fcf': 'FreeCashFlow'}
+TR = {'rev': 'OperatingRevenue', 'ni': 'NetIncome', 'nic': 'NetIncomeCommonStockholders', 'fcf': 'FreeCashFlow'}
 
 
 def yahoo(ys):
@@ -53,18 +53,18 @@ def yahoo(ys):
          f'&type={",".join(types)}&period1={NOW - 86400 * 366 * 6}&period2={NOW}')
     j = get(u)
     res = ((j or {}).get('timeseries') or {}).get('result') or []
-    raw = {}
+    raw, seg = {}, None
     for r in res:
         t = (r.get('meta') or {}).get('type', [''])[0]
         rows = [(x['asOfDate'], x['reportedValue']['raw'], x.get('currencyCode')) for x in r.get(t) or [] if x and x.get('reportedValue')]
         if rows:  # 同一欄位可能回兩份，其中一份是空的
             raw[t] = rows
-    if ys in ('AAPL', 'JPM', '2330.TW', 'TSM', 'BRK-B'):
-        ty = [p + x for p in ('annual', 'quarterly', 'trailing') for x in ('OperatingRevenue', 'TotalRevenue', 'DilutedNIAvailtoComStockholders', 'NetIncomeCommonStockholders', 'DilutedAverageShares', 'BasicAverageShares', 'OrdinarySharesNumber', 'ShareIssued', 'MarketCap', 'EnterpriseValue', 'NetInterestIncome', 'NonInterestExpense')]
-        r = get(f'https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{ys}?symbol={ys}&type={",".join(ty)}&period1=493590046&period2={NOW}')
-        for x in r['timeseries']['result']:
-            t = x['meta']['type'][0]
-            print('PROBE', ys, t, [(v['asOfDate'], v['reportedValue']['raw'], len(v.get('businessSegmentData') or [])) for v in x.get(t) or [] if v][-2:])
+        if t == 'annualOperatingRevenue':
+            for x in r.get(t) or []:
+                if x and x.get('businessSegmentData') and x.get('reportedValue'):
+                    g = {y['segmentName']: y['dataValue'] for y in x['businessSegmentData'] if y.get('segmentType') == 'Business' and y.get('dataValue', 0) > 0}
+                    if len(g) > 1 and abs(sum(g.values()) / x['reportedValue']['raw'] - 1) < .03:  # 加起來等於營收才算數
+                        seg = [x['asOfDate'], sorted(g.items(), key=lambda q: -q[1])]
     o = {}
     for key, pre in (('a', 'annual'), ('q', 'quarterly')):
         ds = sorted({x[0] for n in F.values() for x in raw.get(pre + n, [])})
@@ -78,6 +78,8 @@ def yahoo(ys):
             row = [m.get(d) for d in ds]
             if any(v is not None for v in row):
                 b[s] = row
+        if b.get('cogs') and b.get('gp'):  # 成本＋毛利就是營收
+            b['rev'] = [c + g if c is not None and g is not None else v for c, g, v in zip(b['cogs'], b['gp'], b.get('rev') or [None] * len(ds))]
         o[key] = b
         c = next((x[2] for n in F.values() for x in raw.get(pre + n, []) if x[2]), None)
         if c:
@@ -85,7 +87,132 @@ def yahoo(ys):
     tr = {s: [raw['trailing' + n][-1][0], raw['trailing' + n][-1][1]] for s, n in TR.items() if raw.get('trailing' + n)}
     if tr:
         o['tr'] = tr
+    if seg:
+        o['seg'] = seg
     return o
+
+
+def eps_sec(cik, o):
+    """每股盈餘用公司申報給 SEC 的稀釋後 EPS；股票分割前後對不上的那一期不用"""
+    j = get(f'https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:010d}/us-gaap/EarningsPerShareDiluted.json', SEC)
+    u = ((j or {}).get('units') or {}).get('USD/shares') or []
+    if not u or not o.get('a'):
+        return
+    m = {}
+    for x in sorted(u, key=lambda x: x['filed']):
+        if x.get('start'):
+            m[(x['start'], x['end'])] = x['val']
+    T = lambda s: time.mktime(time.strptime(s, '%Y-%m-%d')) / 86400
+    L = [(T(a), T(b), v) for (a, b), v in m.items()]
+
+    def at(end, lo, hi):  # 結束日差 7 天內（有些公司是 52 週制）
+        e = T(end)
+        c = [x for x in L if abs(x[1] - e) <= 7 and lo <= x[1] - x[0] <= hi]
+        return max(c, key=lambda x: x[1] - x[0]) if c else None
+
+    def quarter(end):
+        q = at(end, 80, 100)
+        if q:
+            return q[2]
+        y, n = at(end, 340, 380), None
+        if y:  # 第四季沒有單獨申報：全年減前三季
+            n = next((x for x in L if abs(x[0] - y[0]) <= 7 and 255 <= x[1] - x[0] <= 290), None)
+        return round(y[2] - n[2], 4) if y and n else None
+
+    def ok(b, i, v):
+        n, s = (b.get('nic') or b.get('ni') or [])[i:i + 1], (b.get('sh') or [])[i:i + 1]
+        if v is None or not n or not s or not n[0] or not s[0]:
+            return v
+        return v if abs(v - n[0] / s[0]) <= max(.25 * abs(v), .06) else None
+
+    for k in ('a', 'q'):
+        b = o.get(k)
+        if b:
+            e = [ok(b, i, (at(d, 340, 380) or [0, 0, None])[2] if k == 'a' else quarter(d)) for i, d in enumerate(b['d'])]
+            if any(v is not None for v in e):
+                b['eps'] = e
+    q = o.get('q')
+    if q and q.get('eps') and len(q['eps']) >= 4:
+        l4 = q['eps'][-4:]
+        a = o['a']
+        if a['d'][-1] == q['d'][-1] and a.get('eps') and a['eps'][-1] is not None:
+            o.setdefault('tr', {})['eps'] = [a['d'][-1], a['eps'][-1]]
+        elif all(v is not None for v in l4) and T(q['d'][-1]) - T(q['d'][-4]) < 290:
+            o.setdefault('tr', {})['eps'] = [q['d'][-1], round(sum(l4), 4)]
+
+
+def caps():
+    """美股現在的市值：那斯達克交易所的公開清單；台股本益比、淨值比：證交所、櫃買中心每天公布"""
+    us, tw = {}, {}
+    j = get('https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=25&offset=0&download=true', {**WEB, 'Accept': 'application/json'})
+    for x in ((j or {}).get('data') or {}).get('rows') or []:
+        try:
+            us[x['symbol'].strip().replace('/', '-').replace('.', '-')] = float(x['marketCap'])
+        except Exception:
+            pass
+    n = lambda v: float(v) if re.fullmatch(r'\d+(\.\d+)?', str(v).replace(',', '')) else None
+    for x in get('https://openapi.twse.com.tw/v1/exchangeReport/BWIBBU_ALL') or []:
+        tw[x['Code']] = (n(x.get('PEratio')), n(x.get('PBratio')))
+    for x in get('https://www.tpex.org.tw/openapi/v1/tpex_mainboard_peratio_analysis') or []:
+        tw[x['SecuritiesCompanyCode']] = (n(x.get('PriceEarningRatio')), n(x.get('PriceBookRatio')))
+    print('市值', len(us), '台股本益比', len(tw), {k: us.get(k) for k in ('AAPL', 'BRK-B', 'TSM', 'JPM')}, tw.get('2330'), tw.get('6488'))
+    return us, tw
+
+
+FX = {}
+
+
+def fx(cur):
+    if cur in (None, 'USD'):
+        return 1
+    if cur not in FX:
+        j = get(f'https://query1.finance.yahoo.com/v8/finance/chart/{cur}=X?range=5d&interval=1d')
+        try:
+            FX[cur] = j['chart']['result'][0]['meta']['regularMarketPrice']
+        except Exception:
+            FX[cur] = None
+    return FX[cur]
+
+
+def value(s, o, px, us, tw):
+    """現在的市值、本益比、股價營收比、股價淨值比"""
+    t = o.setdefault('tr', {})
+    day = time.strftime('%Y-%m-%d', time.gmtime(NOW))
+    b = o.get('q') or o.get('a')
+    last = lambda k: next((v for v in reversed(b.get(k) or []) if v is not None), None) if b else None
+    if s in tw or s[:1].isdigit():
+        sh, cap = last('sh'), None
+        if sh and px:
+            cap = sh * px
+        pe, pb = tw.get(s, (None, None))
+        if pe:
+            t['pe'] = [day, pe]
+        if pb:
+            t['pb'] = [day, pb]
+        r = 1
+        nic = t.get('nic') or t.get('ni')
+        if nic and sh:
+            t['eps'] = [nic[0], round(nic[1] / sh, 2)]
+        for k in ('a', 'q'):
+            c = o.get(k)
+            if c and c.get('sh'):
+                e = [round(n / h, 2) if n is not None and h else None for n, h in zip(c.get('nic') or c.get('ni') or [], c['sh'])]
+                if any(v is not None for v in e):
+                    c['eps'] = e
+    else:
+        cap, r = us.get(s), fx(o.get('cur'))
+        ps, rv = last('ps'), t.get('rev')
+        if cap and r and ps and rv and not .3 < cap * r / (ps * rv[1]) < 3.3:  # 跟上一季差太多，多半是只算到其中一種股票
+            cap = None
+        nic = t.get('nic') or t.get('ni')
+        if cap and r and nic and nic[1] > 0:
+            t['pe'] = [day, round(cap * r / nic[1], 2)]
+        if cap and r and last('eq') and last('eq') > 0:
+            t['pb'] = [day, round(cap * r / last('eq'), 2)]
+    if cap:
+        t['cap'] = [day, cap]
+        if r and t.get('rev') and t['rev'][1] > 0:
+            t['ps'] = [day, round(cap * r / t['rev'][1], 2)]
 
 
 def divs(ys):
@@ -96,7 +223,7 @@ def divs(ys):
         return {}
     d = sorted((int(x['date']), round(x['amount'], 6)) for x in ((r.get('events') or {}).get('dividends') or {}).values())
     m = r['meta']
-    return {'div': d, 'pcur': m.get('currency'), 'ty': m.get('instrumentType'), 'name': m.get('longName') or m.get('shortName')}
+    return {'div': d, 'pcur': m.get('currency'), 'px': m.get('regularMarketPrice'), 'ty': m.get('instrumentType'), 'name': m.get('longName') or m.get('shortName')}
 
 
 FORMS = {'10-K', '10-Q', '8-K', '20-F', '6-K', '40-F', 'DEF 14A', '10-K/A', '10-Q/A', '8-K/A', 'S-1', '424B4', '424B5', '4', 'SC 13G', 'SC 13D', 'SCHEDULE 13G', 'SCHEDULE 13D'}
@@ -144,6 +271,7 @@ def stocks():
     if ONLY:
         jobs = [j for j in jobs if j[0] in ONLY]
     idx = {}
+    us, twv = caps()
 
     def one(j):
         s, ys, cik = j
@@ -155,9 +283,16 @@ def stocks():
             fl = filings(cik)
             if fl:
                 o['sec'] = fl
+            if o.get('a') and o.get('cur') == 'USD':
+                eps_sec(cik, o)
         if not o.get('a') and not o.get('sec'):
             return s, None
-        o.update({k: v for k, v in d.items() if v and k != 'ty'})
+        if o.get('a'):
+            value(s, o, d.get('px'), us, twv)
+            for k in ('a', 'q'):
+                for f in ('nic', 'sh', 'eq'):
+                    (o.get(k) or {}).pop(f, None)
+        o.update({k: v for k, v in d.items() if v and k not in ('ty', 'px')})
         o['t'] = NOW
         save(f's/{s}.json', o)
         return s, (1 if o.get('a') else 0) + (2 if o.get('sec') else 0)
@@ -166,6 +301,11 @@ def stocks():
         for s, v in ex.map(one, jobs):
             if v:
                 idx[s] = v
+    for s in ('AAPL', 'NVDA', 'JPM', 'BRK-B', 'TSM', 'ASML', '2330', '6488'):
+        p = os.path.join(OUT, f's/{s}.json')
+        if os.path.exists(p):
+            o = json.load(open(p, encoding='utf-8'))
+            print(s, {k: v[1] for k, v in (o.get('tr') or {}).items()}, (o.get('a') or {}).get('eps'), (o.get('q') or {}).get('eps'), (o.get('a') or {}).get('rev'), o.get('seg'))
     print('財報', len(idx), '/', len(jobs))
     if len(idx) > (0 if ONLY else 200):
         save('idx.json', {'t': NOW, 's': idx})
