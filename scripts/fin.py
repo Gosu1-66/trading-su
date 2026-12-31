@@ -142,21 +142,15 @@ def eps_sec(cik, o):
 
 
 def caps():
-    """美股現在的市值：那斯達克交易所的公開清單；台股本益比、淨值比：證交所、櫃買中心每天公布"""
-    us, tw = {}, {}
-    j = get('https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=25&offset=0&download=true', {**WEB, 'Accept': 'application/json'}, tries=2)
-    for x in ((j or {}).get('data') or {}).get('rows') or []:
-        try:
-            us[x['symbol'].strip().replace('/', '-').replace('.', '-')] = float(x['marketCap'])
-        except Exception:
-            pass
+    """台股本益比、淨值比：證交所、櫃買中心每天公布"""
+    tw = {}
     n = lambda v: float(v) if re.fullmatch(r'\d+(\.\d+)?', str(v).replace(',', '')) else None
     for x in get('https://openapi.twse.com.tw/v1/exchangeReport/BWIBBU_ALL') or []:
         tw[x['Code']] = (n(x.get('PEratio')), n(x.get('PBratio')))
     for x in get('https://www.tpex.org.tw/openapi/v1/tpex_mainboard_peratio_analysis') or []:
         tw[x['SecuritiesCompanyCode']] = (n(x.get('PriceEarningRatio')), n(x.get('PriceBookRatio')))
-    print(int(time.time()) - NOW, '秒 市值', len(us), '台股本益比', len(tw), {k: us.get(k) for k in ('AAPL', 'BRK-B', 'TSM', 'JPM')}, tw.get('2330'), tw.get('6488'))
-    return us, tw
+    print(int(time.time()) - NOW, '秒 台股本益比', len(tw), tw.get('2330'), tw.get('6488'))
+    return tw
 
 
 FX = {}
@@ -174,7 +168,7 @@ def fx(cur):
     return FX[cur]
 
 
-def value(s, o, px, us, tw):
+def value(s, o, px, tw):
     """現在的市值、本益比、股價營收比、股價淨值比"""
     t = o.setdefault('tr', {})
     day = time.strftime('%Y-%m-%d', time.gmtime(NOW))
@@ -200,12 +194,14 @@ def value(s, o, px, us, tw):
                 if any(v is not None for v in e):
                     c['eps'] = e
     else:
-        cap, r = us.get(s), fx(o.get('cur'))
+        cap, r = last('sh') * px if last('sh') and px else None, fx(o.get('cur'))
         ps, rv = last('ps'), t.get('rev')
-        if cap and r and ps and rv and not .3 < cap * r / (ps * rv[1]) < 3.3:  # 跟上一季差太多，多半是只算到其中一種股票
+        if cap and r and ps and rv and not .5 < cap * r / (ps * rv[1]) < 2:  # 跟上一季差太多：存託憑證、多種股票的股數不能直接乘現價
             cap = None
         nic = t.get('nic') or t.get('ni')
-        if cap and r and nic and nic[1] > 0:
+        if cap and px and t.get('eps') and t['eps'][1] > 0:
+            t['pe'] = [day, round(px / t['eps'][1], 2)]
+        elif cap and r and nic and nic[1] > 0:
             t['pe'] = [day, round(cap * r / nic[1], 2)]
         if cap and r and last('eq') and last('eq') > 0:
             t['pb'] = [day, round(cap * r / last('eq'), 2)]
@@ -271,7 +267,7 @@ def stocks():
     if ONLY:
         jobs = [j for j in jobs if j[0] in ONLY]
     idx = {}
-    us, twv = caps()
+    twv = caps()
 
     def one(j):
         s, ys, cik = j
@@ -288,7 +284,7 @@ def stocks():
         if not o.get('a') and not o.get('sec'):
             return s, None
         if o.get('a'):
-            value(s, o, d.get('px'), us, twv)
+            value(s, o, d.get('px'), twv)
             for k in ('a', 'q'):
                 for f in ('nic', 'sh', 'eq'):
                     (o.get(k) or {}).pop(f, None)
