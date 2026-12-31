@@ -117,6 +117,8 @@ scripts/tw_hist.py 台股 60 分 K 歷史 → tw-data 分支（live.sh 每天一
 
 BingX 代號顯示：`meta()` 已把 `NCSKNVDA2USD-USDT` 顯示成 `NVDAUSD.P`、`NCSINASDAQ1002USD` → `NAS100`、`NCCOGOLD2USD` → `XAUUSD` 等。
 
+外匯（2026-12-31 查過）：28 個主要貨幣對都有。BingX 永續 23 個；AUDNZD、AUDCAD、AUDCHF、EURAUD、NZDCHF 和 USDTWD、USDCNH、USDHKD 只有 Yahoo（標「延遲報價」，清單在 `fetch.py` 的 `YH`＋網頁的 `YHN`）。**沒有 OANDA**：官方 API 合約只准自己內部用、不能公開顯示，**不要把別家報價標成 OANDA**。
+
 ---
 
 ## 6. 帳號登入（Firebase）
