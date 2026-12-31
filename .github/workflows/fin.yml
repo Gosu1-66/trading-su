@@ -1,0 +1,32 @@
+name: 商品分析頁資料（財報、申報文件、幣種對照）
+on:
+  schedule:
+    - cron: '23 1,22 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['scripts/fin.py', '.github/workflows/fin.yml']
+permissions:
+  contents: write
+concurrency:
+  group: fin
+  cancel-in-progress: true
+jobs:
+  fin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 抓資料並推到 fin-data 分支
+        run: |
+          REPO="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # 先放回上一次的檔案：這次抓失敗的沿用舊的
+          git clone -q --depth 1 -b fin-data "$REPO" /tmp/fin 2>/dev/null && rm -rf /tmp/fin/.git || mkdir -p /tmp/fin
+          python -u scripts/fin.py /tmp/fin coins & python -u scripts/fin.py /tmp/fin stocks & wait
+          cd /tmp/fin && ls | head && [ -s idx.json ] && [ -s coins.json ]
+          git init -q -b fin-data && git config user.name trading-su-bot && git config user.email trading-su-bot@users.noreply.github.com
+          git add -A && git commit -qm "分析頁資料 $(date -u +'%Y-%m-%d %H:%M')" && git push -qf "$REPO" fin-data
