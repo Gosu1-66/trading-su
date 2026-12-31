@@ -96,6 +96,8 @@ def intro(syms):
 
 def main():
     ts = int(time.time() * 1000)
+    # 資金費率：fr＝這一期費率、fi＝幾小時收一次（網頁用來和其他交易所比較）
+    F = {x.get('symbol'): x for x in get('/openApi/swap/v2/quote/premiumIndex', 2) or [] if isinstance(x, dict)}
     P = []
     for t in get('/openApi/swap/v2/quote/ticker') or []:
         s = t.get('symbol', '')
@@ -103,6 +105,12 @@ def main():
             continue
         P.append({'s': s, 'p': num(t.get('lastPrice')), 'o24': num(t.get('openPrice')), 'hi': num(t.get('highPrice')), 'lo': num(t.get('lowPrice')),
                   'v': num(t.get('quoteVolume')) or 0})
+        x = F.get(s) or {}
+        fr, fi = num(x.get('lastFundingRate')), num(x.get('fundingIntervalHours'))
+        if fr is not None:
+            P[-1]['fr'] = fr
+            if fi:
+                P[-1]['fi'] = fi
     S = []
     for t in get(f'/openApi/spot/v1/ticker/24hr?timestamp={ts}') or []:
         s = t.get('symbol', '')
