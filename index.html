@@ -4178,7 +4178,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1798721412';
+const BUILD='1798722291';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -6435,6 +6435,7 @@ function bgOpen(){cfTab=3;openSet();if(CF().cv.bgMode!=='img'){S.cf.cv.bgMode='i
 /* 按 Esc 只關最上面那一層：先關調色盤、下拉、選單，再按一次才關視窗（同 TV）。以前會連整個快訊／設定視窗一起關掉，改到一半的內容就沒了 */
 addEventListener('keydown',e=>{if(e.key!=='Escape'||e.isComposing||document.querySelector('.askW'))return;let n=0;
  const c=$('#cardM');if(c&&c.classList.contains('on')){c.classList.remove('on');n++}
+ else if($('#plM')?.classList.contains('on')){plClose();n++}
  else for(const q of ['#tvPal','#sndDD','#tvMenu2','#tvMenu','#tFly','#ctMenu','#layMenu','#acMenu','#emoP']){const m=$(q);if(!m||!m.checkVisibility())continue;n++;if(q==='#tvPal')tvPalHide();else if(q==='#tvMenu')tvMenuHide();else m.style.display='none'}
  if(n){e.preventDefault();e.stopImmediatePropagation()}},true);
 /* 手機點畫線：工具列剛好出現在手指下面時，這一下不算按到工具列（以前會誤開範本、甚至按到刪除）。手指真的在工具列上按下去才算 */
@@ -6534,6 +6535,57 @@ async function ev23(){const w=$('#ev23');if(!w||tab!=='cal')return;const k=S.pan
 #ev23{padding:4px 12px 10px;font-size:13px}#ev23 h5{margin:6px 0;font-size:14px;font-weight:600;color:var(--tx)}#ev23 p{margin:6px 0 0;font-size:12px;line-height:18px}#ev23 summary{display:grid;grid-template-columns:minmax(0,1fr) auto 100px;gap:8px;align-items:center;height:32px;cursor:pointer;list-style:none;border-bottom:1px solid var(--ln)}#ev23 summary::-webkit-details-marker{display:none}#ev23 summary b{font-weight:500}#ev23 summary b::after{content:' ▾';color:var(--mu);font-size:11px}#ev23 .x{text-align:right;color:var(--mu)}#ev23 .el div{display:grid;grid-template-columns:1fr 1fr 1fr;line-height:24px;color:var(--mu)}#ev23 .el span:not(:first-child){text-align:right}
 html.tvm-sub #v-near>.ph,html.tvm-sub #v-fund>.ph{display:none}html.tvm-sub :is(#v-near,#v-fund) .thd{top:0}html.tvm-sub :is(#v-near .thd,#v-near .row,#ev23){padding-left:16px;padding-right:16px}
 #alRt{font-size:12px;line-height:18px;color:var(--mu);margin:-4px 0 8px}`;document.head.appendChild(s)}
+/* 交易計畫分享圖（Gosu 2026-12-31 選黑金、叫「盈虧比」）：選到多頭／空頭部位 → 工具列「分享」→ 1080×1350 圖＋一行文字 */
+const PLF='-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif';let plLogo=null,plNow=null;
+function plInfo(){const d=curD();if(!d||(d.k!=='long'&&d.k!=='short')||!d.pts||d.pts.length<3)return null;const k=sel.k,r=(R[S.active]&&S.panes[S.active].sym===k)?R[S.active]:R.find(z=>z&&S.panes[z.i]?.sym===k);if(!r)return null;
+ const D=vd(r);if(!D||!D.length)return null;const L=d.k==='long',e=+d.pts[0].p,tp=+d.pts[1].p,sl=+d.pts[2].p,m=meta(k),tf=S.panes[r.i].tf,sg=L?1:-1;
+ let q=[e,sl,tp].map(v=>fmtK(k,v,e));if(q.every(s=>/\.0+$/.test(s)))q=q.map(s=>s.replace(/\.0+$/,''));
+ const pc=v=>{const x=(v-e)/e*100*sg;return(x<0?'−':'+')+Math.abs(x).toFixed(2)+'%'},rr=Math.abs(tp-e)/Math.abs(e-sl),rs=isFinite(rr)?rr.toFixed(2).replace(/\.?0+$/,''):'—';
+ const u=/^(\d+)([smhdwM])$/.exec(tf),tn=u?((u[1]==='1'&&{d:'日線',w:'週線',M:'月線'}[u[2]])||u[1]+' '+{s:'秒',m:'分鐘',h:'小時',d:'日',w:'週',M:'個月'}[u[2]]):tf;
+ const n=m.cat==='crypto'?m.b||nm(k):m.zh||nm(k),dir=L?'做多':'做空';
+ return{L,e,sl,tp,k,D,t:d.pts[0].t,sec:tfSec(tf),n,dir,q,ps:pc(sl),pt:pc(tp),rs,sub:nm(k)+'・'+tn+'・'+(EXN[ex(k)]||ex(k)),last:fmtK(k,D[D.length-1].close),rp:!!r.rp,
+  txt:`${n} ${dir}｜進場 ${q[0]}｜停損 ${q[1]}｜停利 ${q[2]}｜盈虧比 ${rs}:1`}}
+function plDraw(o){const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),RED='#ff7382',GRN='#4fd9a4',MU='#b9a77c',FG='#f3ead6',GD='#e6c26e';
+ const T1=(s,x,y,fs,c,mw,al,w)=>{g.textAlign=al||'left';do{g.font=(w||700)+' '+fs+'px '+PLF}while(mw&&g.measureText(s).width>mw&&(fs-=2)>14);g.fillStyle=c;g.fillText(s,x,y);return g.measureText(s).width};
+ const bg=g.createRadialGradient(864,0,0,864,0,900);bg.addColorStop(0,'#2a2110');bg.addColorStop(.75,'#0b0a08');g.fillStyle='#0b0a08';g.fillRect(0,0,W,H);g.fillStyle=bg;g.fillRect(0,0,W,H);
+ g.strokeStyle='#c9a24d';g.lineWidth=2;g.beginPath();g.roundRect(37,37,W-74,H-74,28);g.stroke();
+ if(plLogo){g.save();g.beginPath();g.roundRect(80,80,72,72,16);g.clip();g.drawImage(plLogo,80,80,72,72);g.restore()}
+ T1('Trading SU',plLogo?170:80,128,34,FG);const z=new Date(),p2=v=>String(v).padStart(2,'0');T1(o.rp?'K 線重播':`${z.getFullYear()}/${p2(z.getMonth()+1)}/${p2(z.getDate())} ${p2(z.getHours())}:${p2(z.getMinutes())}`,1000,128,30,MU,0,'right',400);
+ T1('盈虧比',1000,214,32,MU,0,'right',400);const rw=T1(o.rs+' : 1',1000,310,84,GD,330,'right');
+ /* 標題：名稱太長就縮小，方向和箭頭固定看得到 */
+ const mw=1000-80-Math.max(rw,100)-40,dc=o.L?GD:RED;let fs=92;const wd=()=>{g.font='700 '+fs+'px '+PLF;return g.measureText(o.n+' '+o.dir).width+fs*.95};while(wd()>mw&&fs>40)fs-=2;
+ const w1=T1(o.n+' ',80,272,fs,FG),w2=T1(o.dir,80+w1,272,fs,dc),ax=80+w1+w2+fs*.5,ay=272-fs*.36,s=fs*.32*(o.L?-1:1);
+ g.strokeStyle=dc;g.lineWidth=fs*.11;g.lineCap='butt';g.lineJoin='miter';g.beginPath();g.moveTo(ax,ay-s);g.lineTo(ax,ay+s*.95);g.moveTo(ax-fs*.25,ay+s*.95-Math.sign(s)*fs*.25);g.lineTo(ax,ay+s*.95);g.lineTo(ax+fs*.25,ay+s*.95-Math.sign(s)*fs*.25);g.stroke();
+ T1(o.sub,82,328,32,MU,mw,'left',400);
+ /* 圖：進場前約 34 根，進場之後最多 60 根；右邊一定留位置給部位方塊 */
+ const D=o.D,N=D.length;let i0=0;if(o.t>D[N-1].time)i0=N-1+Math.min(6,Math.round((o.t-D[N-1].time)/o.sec));else{let a=0,b=N-1;while(a<b){const c=(a+b+1)>>1;D[c].time<=o.t?a=c:b=c-1}i0=a}
+ const a0=Math.max(0,i0-34),a1=Math.max(i0+17,Math.min(N-1,i0+60)),X0=80,XR=830,CY=376,CH=600,cw=(XR-X0)/(a1-a0+1),V=D.slice(a0,Math.min(N,a1+1));
+ let hi=Math.max(o.e,o.tp,o.sl),lo=Math.min(o.e,o.tp,o.sl);for(const b of V){hi=Math.max(hi,b.high);lo=Math.min(lo,b.low)}const Y=p=>CY+66+(hi-p)/((hi-lo)||1)*(CH-132),xe=X0+(i0-a0+.5)*cw;
+ const ye=Y(o.e),yt=Y(o.tp),ys=Y(o.sl),BXX=(y,c)=>{g.fillStyle=c;g.fillRect(xe,Math.min(ye,y),XR-xe,Math.abs(y-ye))};BXX(yt,'rgba(31,174,120,.26)');BXX(ys,'rgba(226,71,90,.26)');
+ V.forEach((b,i)=>{const x=X0+(i+.5)*cw,up=b.close>=b.open,bw=Math.max(2,cw*.66);g.fillStyle=up?GD:'#6b6250';g.fillRect(x-1.5,Y(b.high),3,Math.max(1,Y(b.low)-Y(b.high)));g.fillRect(x-bw/2,Y(Math.max(b.open,b.close)),bw,Math.max(3,Math.abs(Y(b.open)-Y(b.close))))});
+ for(const[y,c]of[[yt,'#1fae78'],[ys,'#e2475a'],[ye,FG]]){g.fillStyle=c;g.fillRect(xe,y-2,XR-xe,4)}
+ /* 右邊價格標籤：太近就往外推，不互相蓋住 */
+ const LB=[[yt,'#1fae78','#fff',o.q[2]],[ys,'#e2475a','#fff',o.q[1]],[ye,FG,'#14110a',o.q[0]]];for(const l of LB.slice(0,2))l[0]=(l[0]<ye||(l[0]===ye&&l===LB[o.L?0:1]))?Math.min(l[0],ye-60):Math.max(l[0],ye+60);
+ for(const[y,c,tc,t]of LB){g.fillStyle=c;g.beginPath();g.roundRect(XR,y-28,170,56,6);g.fill();T1(t,XR+85,y+12,32,tc,154,'center')}
+ if(Math.abs(yt-ye)>64&&i0>=N-3)T1(o.pt,(xe+XR)/2+(N-1-i0)*cw/2,(yt+ye)/2+15,42,'#5fe0ae',XR-xe-20,'center');
+ g.fillStyle='#54431f';g.fillRect(80,1016,920,2);
+ let f3=64;for(const s of o.q){g.font='700 '+f3+'px '+PLF;while(g.measureText(s).width>268&&f3>20){f3-=2;g.font='700 '+f3+'px '+PLF}}
+ [['進場',o.q[0],'現價 '+o.last,FG],['停損',o.q[1],o.ps,RED],['停利',o.q[2],o.pt,GRN]].forEach((c,i)=>{const x=80+i*307;T1(c[0],x,1090,34,MU,0,'left',400);T1(c[1],x,1176,f3,c[3]);T1(c[2],x,1228,32,c[3],290,'left',400)});return cv}
+async function plOpen(){const o=plInfo();if(!o){toast('圖表尚未載入');return}
+ if(!plLogo)await new Promise(ok=>{const i=new Image();i.onload=()=>{plLogo=i;ok()};i.onerror=ok;setTimeout(ok,3000);i.src='icon-192.png'});
+ const cv=plDraw(o),bl=await new Promise(f=>cv.toBlob(f,'image/png'));if(!bl){toast('無法產生圖片');return}const fn='TradingSU-'+nm(o.k).replace(/[^\w.-]/g,'')+'-'+(o.L?'long':'short')+'.png',f=new File([bl],fn,{type:'image/png'});
+ let m=$('#plM');if(!m){m=document.createElement('div');m.id='plM';m.innerHTML='<div class="plB"><div class="plH"><b>分享交易計畫</b><button data-c="x" aria-label="關閉">✕</button></div><img alt="交易計畫圖"><div class="plT"></div><div class="plR"><button data-c="dl">存圖片</button><button data-c="ct">複製文字</button><button data-c="ci">複製圖片</button><button class="p" data-c="sh">分享</button></div></div>';document.body.append(m);
+  const cp=(p,ok,no)=>{try{p().then(()=>toast(ok)).catch(()=>toast(no))}catch(e){toast(no)}};
+  m.onclick=e=>{const c=e.target===m?'x':e.target.closest('[data-c]')?.dataset.c,n=plNow;if(c==='x')plClose();else if(c==='dl'){const a=document.createElement('a');a.href=n.url;a.download=n.f.name;document.body.append(a);a.click();a.remove();toast('已下載圖片')}
+   else if(c==='ct')cp(()=>navigator.clipboard.writeText(n.txt),'已複製文字','無法複製，請長按文字選取');
+   else if(c==='ci')cp(()=>navigator.clipboard.write([new ClipboardItem({'image/png':n.bl})]),'已複製圖片','瀏覽器不支援複製圖片，請用存圖片');
+   else if(c==='sh')navigator.share({files:[n.f],text:n.txt}).catch(()=>{})}}
+ if(plNow)URL.revokeObjectURL(plNow.url);plNow={url:URL.createObjectURL(bl),bl,f,txt:o.txt};m.querySelector('img').src=plNow.url;m.querySelector('.plT').textContent=o.txt;
+ const cs=!!(navigator.canShare&&navigator.canShare({files:[f]}));m.querySelector('[data-c=sh]').hidden=!cs;m.querySelector('[data-c=ci]').hidden=cs&&mobile();m.classList.add('on')}
+function plClose(){$('#plM')?.classList.remove('on')}
+{const b=document.createElement('button');b.className='dtb-b';b.id='dtbPl';b.title='分享交易計畫';b.style.display='none';b.innerHTML='<svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1"><path d="M14.5 17V6.5M10.5 10.5l4-4 4 4M10 13.5H8.5v8h12v-8H19"/></svg>';$('#dtbDel').before(b);b.onclick=e=>{e.stopPropagation();plOpen()};
+ const _s=selUI;selUI=function(){_s.apply(this,arguments);const d=curD();b.style.display=d&&(d.k==='long'||d.k==='short')?'':'none'};
+ const st=document.createElement('style');st.textContent='#plM{position:fixed;inset:0;z-index:9700;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}#plM.on{display:flex}#plM .plB{background:var(--k1,#1e1e1e);color:var(--kt,#dbdbdb);border-radius:12px;padding:14px;width:min(420px,100%);max-height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:12px}#plM .plH{display:flex;align-items:center;justify-content:space-between;font-size:16px}#plM .plH button{width:36px;height:36px;border:0;background:none;color:inherit;font-size:16px;cursor:pointer}#plM img{min-height:0;flex:0 1 auto;max-width:100%;object-fit:contain;border-radius:8px;display:block;margin:0 auto}#plM .plT{font-size:14px;line-height:1.5;background:var(--k2,#2a2a2a);border-radius:8px;padding:10px 12px;user-select:text;-webkit-user-select:text}#plM .plR{display:flex;gap:8px}#plM .plR button{flex:1;height:42px;border-radius:8px;border:1px solid var(--k3,#3a3a3a);background:var(--k2,#2a2a2a);color:var(--kt,#dbdbdb);font-size:14px;cursor:pointer}#plM .plR button.p{background:#2962ff;border-color:#2962ff;color:#fff}#plM [hidden]{display:none!important}';document.head.append(st)}
 window.TSU={get R(){return R},get S(){return S},T,toS,kl,save:()=>save(),redraw:k=>redrawSym(k),toolDef:k=>toolDef(k),TL,rid:()=>rid(),ovt:(i=0)=>{const t=performance.now();ovDraw(R[i]);return performance.now()-t},lgt:(i=0)=>{const t=performance.now();legend(R[i]);return performance.now()-t},nm,coin,fmt,ex,sy,mk,meta,setSym:k=>setSym(k),ADP};
 if(LW){applyTheme();strBtn();scBtn();toolUI();applyCursor();tick1();setInterval(tick1,1000);renderTfs();wlName();setLayout(S.layout);S.alerts.forEach(a=>{try{alFeed(a)}catch(e){}});renderLists();pollAll();try{document.fonts.ready.then(()=>R.forEach(r=>r.chart.applyOptions({layout:{fontFamily:'-apple-system, sans-serif'}})))}catch(e){}setInterval(()=>{if(!document.hidden)pollAll()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollAll()})}
 
