@@ -196,7 +196,8 @@ def value(s, o, px, tw):
     else:
         cap, r = last('sh') * px if last('sh') and px else None, fx(o.get('cur'))
         ps, rv = last('ps'), t.get('rev')
-        if cap and r and ps and rv and not .5 < cap * r / (ps * rv[1]) < 2:  # 跟上一季差太多：存託憑證、多種股票的股數不能直接乘現價
+        e = o.get('q', {}).get('eps') or [None]
+        if cap and e[-1] is None and r and ps and rv and not .5 < cap * r / (ps * rv[1]) < 2:  # 跟上一季差太多：存託憑證、多種股票的股數不能直接乘現價（每股盈餘對得上的就沒這問題）
             cap = None
         nic = t.get('nic') or t.get('ni')
         if cap and px and t.get('eps') and t['eps'][1] > 0:

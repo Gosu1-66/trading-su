@@ -35,6 +35,7 @@ scripts/bingx.py  BingX 行情快照（BingX REST 不能從瀏覽器直接打，
 scripts/fetch.py  Yahoo、台股清單、美債等資料抓取
 scripts/tw_hist.py 台股 60 分 K 歷史 → tw-data 分支（live.sh 每天一次）
 .github/workflows/bingx.yml  每 5 分鐘跑 bingx.py → 推到 bingx-data 分支
+.github/workflows/fin.yml    每天兩次跑 fin.py（財報、SEC 申報、幣種對照）→ 推到 fin-data 分支
 .github/workflows/data.yml   Yahoo 資料
 .github/workflows/jin10.yml  財經日曆（檔名是舊的；抓 ForexFactory → data/cal_ff.json，首頁日曆的備援）
 ```
@@ -222,6 +223,16 @@ BingX 代號顯示：`meta()` 已把 `NCSKNVDA2USD-USDT` 顯示成 `NVDAUSD.P`�
 - 選到多頭／空頭部位時，畫線工具列多一顆「分享」（`#dtbPl`，手機電腦都有），其他畫線看不到。按了開 `#plM`：圖＋一行文字，可存圖片、複製文字、複製圖片／分享（看瀏覽器支援）。
 - `plInfo()` 整理數字和文字，`plDraw()` 用 canvas 畫 1080×1350。用詞是「**盈虧比**」（Gosu 改的），不要寫賺賠比。圖上的部位標籤「風險／報酬比」照 TV，沒動。
 - 停損停利的 % 是賺賠（做空跌到停利也是 +）。價格標籤太近會自動推開；重播中日期改寫「K 線重播」。
+
+### 商品分析頁（2026-12-31，照 TV 商品名稱旁邊那顆「切換數據類型」）
+- 按鈕 `#bAn`（接在 `#bSym` 右邊同一顆膠囊）→ 選單 `#anMenu` → 整頁 `#suAn`（蓋住左工具列和圖表，右欄留著；`anFit` 跟著右欄寬度）。程式在 `/* ===== 商品分析頁` 到 `/* ===== 商品分析頁結束` 之間，字首 `an`／`AN`。只有電腦版。TV 的兩個「社群」Gosu 說不用做。
+- 選單看商品類型（`anAvail`）：加密幣＝財務、網路、衍生品；股票＝財務、申報文件（美股）；全部＝技術指標、季節性、新聞。沒資料的就不列。開著頁面換商品會跟著換；沒有那一頁時退回技術指標。
+- **沒有真資料就不放**：每格圖 `anCard({opt:1})` 抓不到會整格拿掉；幣種用價格核對是不是同一個幣（`anCoin`）。
+- 財報、SEC 申報、幣種對照：`scripts/fin.py`（`fin.yml` 每天兩次 → `fin-data` 分支）。Yahoo 不再給 TotalRevenue／DilutedEPS／市值，所以營收用 OperatingRevenue（有成本和毛利時用兩者相加）、美股每股盈餘用 SEC 申報的稀釋後數字、台股用淨利÷股數、市值用最新股數×收盤價（對不上的存託憑證不顯示）、台股本益比用證交所／櫃買公布的。
+- 網頁直接抓：CoinGecko（只剩市值歷史，一年，太常抓會被擋）、coinpaprika（全市場市值）、DefiLlama（TVL、費用、DEX、穩定幣）、Coin Metrics 社群版（約 70 個幣）、各交易所合約資料、鉅亨網搜尋。Bybit 未平倉要用 `singleOpenInterest`（另一個是兩邊加總）。
+- 技術指標照 TV 技術評級公式（`anTec`），EMA 用前 N 根簡單平均起頭；軸樞點週期：15 分以下＝前一天、30 分～4 小時＝前一週、日線＝上個月、週月線＝去年。驗證方法：`https://scanner.tradingview.com/symbol?symbol=BINANCE:BNBUSDT.P&fields=RSI|15,Recommend.All|15`（在 TV 分頁裡抓），同一時間對數字。
+- 拿不到、所以沒有：市值佔比歷史、SOPR（用 MVRV 代替）、新地址、中位數費用、Binance／Bybit 的強平、Coinbase／HTX／Kraken 未平倉、股票的分析師預估、所有權、選擇權、債券、ETF 持有。
+- **不要**在這裡加回「哪家資金費最便宜」「幾點最會動」（Gosu 刪掉的）。
 
 ---
 
