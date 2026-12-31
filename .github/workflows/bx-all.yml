@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/bx_all.py', 'scripts/cme.py', '.github/workflows/bx-all.yml']
+    paths: ['scripts/bx_all.py', 'scripts/cme.py', 'scripts/fetch.py', '.github/workflows/bx-all.yml']
 permissions:
   contents: write
   actions: write
