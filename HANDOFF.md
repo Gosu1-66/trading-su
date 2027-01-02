@@ -237,6 +237,14 @@ BingX 代號顯示：`meta()` 已把 `NCSKNVDA2USD-USDT` 顯示成 `NVDAUSD.P`�
 - 拿不到、所以沒有：市值佔比歷史、SOPR（用 MVRV 代替）、新地址、中位數費用、Binance／Bybit 的強平、Coinbase／HTX／Kraken 未平倉、股票的分析師預估、所有權、選擇權、債券、ETF 持有。
 - **不要**在這裡加回「哪家資金費最便宜」「幾點最會動」（Gosu 刪掉的）。
 
+### 指標對帳和新指標（2027-01-02）
+- **資料**：指標只用圖上那家交易所的 K 線自己算。例外：BingX 往左補的舊 K 棒是 Binance 的。
+- **對帳方法**：在 TradingView 的網頁分頁抓 `https://scanner.tradingview.com/symbol?symbol=BINANCE:BTCUSDT&fields=RSI|60,open|60,…`（同時抓開高低收量，蓋掉我們抓到的最後一根再算，才是同一瞬間）。沒有這個欄位的指標用 TA-Lib、pandas_ta 和另外寫的一份公式比整段 600 根。對不上的不要放（Volatility Stop 因此沒放）。TV 沒登入已經不能加指標。
+- **新指標**都在 `IND` 後面那段 `Object.assign(IND,{…})`。欄位：`hc` 柱子顏色看比前一根高低、`brk` 空值不連線（2＝數值變了也斷開）、`na` 不撐開價格刻度、`ext` 有往右移的線。線圖遇到空值會自己連過去，所以有空隙的一定要加 `brk`（SuperTrend 以前因此多出斜線）。
+- **CVD**：`bar()` 的 `tb` 是主動買量，只有 Binance 有，那裡是真的；其他家是估算，圖例會寫「真實／估算」。不要在 BingX 圖上混用 Binance 的 `tb`。
+- **預設值照 TV**：肯特納 20／2／ATR 10、KD 14／1／3。已經加在圖上的 KD 不動；舊的肯特納自動補上 ATR 10。
+- VPVR 是把每根 K 棒的量平均分到高低之間（估算）；ICT 類和三大時段沒有標準數字可以對。OBV、A/D、PVT、CVD 的絕對數字看從哪一根開始加，要看方向，不是看大小。
+
 ---
 
 ## 8. 還沒做 / 待辦（建議順序）
