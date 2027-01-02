@@ -1,4 +1,4 @@
-name: 即時資料常駐（BingX／CME／名人持股）
+name: 即時資料常駐（BingX／CME）
 # GitHub 的 schedule 實際一天只跑約 2 次，*/5 的 cron 等於沒用。
 # 改成一個 job 迴圈跑約 5 小時 20 分（scripts/live.sh），結束前自己觸發下一輪接力，24 小時不斷。
 # schedule 只當保險：接力斷掉時（例如 GitHub 故障）把它重新帶起來；已經有一輪在跑就直接結束。
@@ -13,7 +13,7 @@ on:
         default: ''
   push:
     branches: [main]
-    paths: ['scripts/live.sh', 'scripts/bingx.py', 'scripts/cme.py', 'scripts/insider.py', 'scripts/tw_hist.py', 'scripts/us.py', '.github/workflows/live.yml']
+    paths: ['scripts/live.sh', 'scripts/bingx.py', 'scripts/cme.py', 'scripts/tw_hist.py', 'scripts/us.py', '.github/workflows/live.yml']
 permissions:
   contents: write
   actions: write
