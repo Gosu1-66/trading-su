@@ -1,13 +1,8 @@
-name: 更新資料（台股、日曆、新聞、大師持倉）
+name: 更新資料（台股、日曆、新聞）
 on:
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
-    inputs:
-      force13f:
-        description: '強制更新 13F'
-        required: false
-        default: ''
   push:
     paths: ['scripts/**', '.github/workflows/data.yml']
 permissions:
@@ -25,8 +20,6 @@ jobs:
         with:
           python-version: '3.12'
       - name: 抓資料
-        env:
-          FORCE_13F: ${{ github.event.inputs.force13f }}
         run: python scripts/fetch.py
       - name: 存回倉庫
         run: |
