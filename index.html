@@ -4388,7 +4388,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1798898238';
+const BUILD='1798898665';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -5233,15 +5233,50 @@ function dmFly(t){const r=R[S.active];if(!r)return;const d=document.createElemen
 const bDm=$('#bDm');bDm.classList.toggle('on',SQ.dm);bDm.onclick=()=>{SQ.dm=!SQ.dm;S.ui=S.ui||{};S.ui.dm=SQ.dm;save();bDm.classList.toggle('on',SQ.dm);sqStart();toast(SQ.dm?'彈幕已開啟：廣場新訊息會從圖表飛過':'彈幕已關閉');if(SQ.dm)SQ.msgs.slice(-5).forEach((m,i)=>setTimeout(()=>dmFly(m.t),i*900))};
 {const _st2=setTab;setTab=function(t){_st2(t);const det=$('#det');if(['hot','fund','fng','sq'].includes(t)&&det)det.style.display='none';if(t==='hot')renderHot();if(t==='fund')renderFund();if(t==='fng')renderFng();if(t==='sq'){sqStart();sqRender();sqRenderIn()}}}
 setTimeout(()=>{if(SQ.dm)sqStart()},4000);setInterval(()=>{if(tab==='sq')sqRenderIn()},5000);
-/* 生成圖卡 */
-$('#bCard').onclick=()=>{const r=R[S.active];if(!r||!r.chart){toast('圖表尚未載入');return}let sc;try{sc=r.chart.takeScreenshot()}catch(e){toast('無法擷取圖表');return}const k=S.panes[r.i].sym,t=T[k]||{},L=r.data[r.data.length-1]||{},p=t.p??L.close,c=t.c??0,up=c>=0,col=up?'#089981':'#f23645';
- const W=1200,H=675,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#101318');bg.addColorStop(1,'#1b2030');g.fillStyle=bg;g.fillRect(0,0,W,H);
- g.fillStyle='#fff';g.font='700 40px -apple-system,"PingFang TC",sans-serif';g.fillText(nm(k),48,72);g.fillStyle='#8c8c8c';g.font='22px -apple-system,"PingFang TC",sans-serif';g.fillText((meta(k).desc||'')+'・'+tfLab(S.panes[r.i].tf)+'・'+(EXN[ex(k)]||ex(k)),48,106);
- g.textAlign='right';g.fillStyle='#fff';g.font='700 44px -apple-system,sans-serif';g.fillText(fmt(p),W-48,72);g.fillStyle=col;g.font='600 26px -apple-system,sans-serif';g.fillText((up?'+':'')+(+c).toFixed(2)+'%',W-48,108);g.textAlign='left';
- const ih=H-190,iw=W-96,s=Math.min(iw/sc.width,ih/sc.height),dw=sc.width*s,dh=sc.height*s;g.save();g.beginPath();g.roundRect?g.roundRect(48,130,iw,ih,12):g.rect(48,130,iw,ih);g.clip();g.fillStyle='#0c0e12';g.fillRect(48,130,iw,ih);g.drawImage(sc,48+(iw-dw)/2,130+(ih-dh)/2,dw,dh);g.restore();
- g.fillStyle='#8c8c8c';g.font='20px -apple-system,"PingFang TC",sans-serif';g.fillText(new Date().toLocaleString('zh-TW',{hour12:false}),48,H-24);g.textAlign='right';g.fillStyle='#fff';g.font='700 22px -apple-system,sans-serif';g.fillText('Trading SU',W-48,H-24);
- let m=$('#cardM');if(!m){m=document.createElement('div');m.id='cardM';m.innerHTML='<div class="bx"><img><div class="bt"><button data-c="x">關閉</button><button data-c="cp">複製圖片</button><button class="p" data-c="dl">下載</button></div></div>';document.body.appendChild(m);m.onclick=e=>{const b=e.target.closest('[data-c]');if(e.target===m||b&&b.dataset.c==='x'){m.classList.remove('on');return}if(!b)return;const u=m.querySelector('img').src;if(b.dataset.c==='dl'){const a=document.createElement('a');a.href=u;a.download='TradingSU-'+nm(S.panes[S.active].sym)+'.png';a.click()}else fetch(u).then(x=>x.blob()).then(bl=>navigator.clipboard.write([new ClipboardItem({'image/png':bl})])).then(()=>toast('已複製圖片')).catch(()=>toast('瀏覽器不支援複製圖片，請用下載'))}}
- m.querySelector('img').src=cv.toDataURL('image/png');m.classList.add('on')};
+/* 生成圖卡：三種款式（黑金、原本、直式藍光），畫法在 CRDS；三張一次畫好，小圖就是成品縮小 */
+const CRF='-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif';
+/* 把現在這張圖（畫線、指標都在）暫時排成圖卡要的大小和顏色拍下來，再放回原樣。全部在同一格畫面內做完，畫面不會閃 */
+function crdShot(r,o){const ch=r.chart,ts=ch.timeScale(),lr=ts.getVisibleLogicalRange(),pk=(s,k)=>{const q={};for(const x of k)if(s[x]!==undefined)q[x]=s[x];return JSON.parse(JSON.stringify(q))},C0=ch.options(),
+  co={layout:{background:{type:'solid',color:'rgba(0,0,0,0)'},textColor:o.tx,fontSize:o.fs,panes:{separatorColor:o.ln}},rightPriceScale:{borderColor:o.ln,entireTextOnly:true},leftPriceScale:{borderColor:o.ln,entireTextOnly:true},timeScale:{borderColor:o.ln}};if(o.grid)co.grid={vertLines:{color:o.grid},horzLines:{color:o.grid}};
+ const back={layout:{...pk(C0.layout,['background','textColor','fontSize']),panes:pk(C0.layout.panes||{},['separatorColor'])},grid:{vertLines:pk(C0.grid.vertLines,['color']),horzLines:pk(C0.grid.horzLines,['color'])},rightPriceScale:pk(C0.rightPriceScale,['borderColor','entireTextOnly']),leftPriceScale:pk(C0.leftPriceScale,['borderColor','entireTextOnly']),timeScale:pk(C0.timeScale,['borderColor'])};
+ const ty=r.cs.seriesType(),hol=ctOf(r)==='hollow',so={...(o.up?{Candlestick:{upColor:hol?'rgba(0,0,0,0)':o.up,downColor:o.dn,borderUpColor:o.up,borderDownColor:o.dn,wickUpColor:o.up,wickDownColor:o.dn},Bar:{upColor:o.up,downColor:o.dn},Line:{color:o.up},Area:{lineColor:o.up,topColor:a2c(o.up,.35),bottomColor:a2c(o.up,0)}}[ty]||{}:{}),...(o.up?{priceLineColor:o.up}:{})};if(ctOf(r)==='tpo')for(const k in so)if(k!=='priceLineColor')delete so[k];
+ const S0=r.cs.options(),sb=pk(S0,Object.keys(so)),sv={w:r._ovw,h:r._ovh,cd:r.cdEl,sel,M:MSR,syn:syncing,v:o.up&&r.vol?r.vol.data().slice():null},out=document.createElement('canvas');
+ const size=(w,h)=>{const k=devicePixelRatio||1;r._ovw=w;r._ovh=h;ch.resize(w,h,true)};
+ try{syncing=true;r._noBg=1;r.cdEl=null;sel=null;MSR=null;try{ch.clearCrosshairPosition()}catch(e){}ch.applyOptions(co);r.cs.applyOptions(so);if(sv.v){const D=new Map(vd(r).map(b=>[b.time,b.close>=b.open]));r.vol.setData(sv.v.map(b=>({...b,color:a2c(D.get(b.time)?o.up:o.dn,.45)})))}size(o.w,o.h);if(lr)ts.setVisibleLogicalRange({from:Math.max(lr.from,lr.to-o.max),to:lr.to});
+  const sc=ch.takeScreenshot();ovDraw(r);out.width=sc.width;out.height=sc.height;const g=out.getContext('2d');g.drawImage(sc,0,0);g.drawImage(r.ov,0,0,sc.width,sc.height)}
+ finally{r._noBg=0;r.cdEl=sv.cd;sel=sv.sel;MSR=sv.M;ch.applyOptions(back);r.cs.applyOptions(sb);if(sv.v)r.vol.setData(sv.v);const rc=r.cv.getBoundingClientRect();size(r._cw||rc.width,r._ch||rc.height);if(lr)ts.setVisibleLogicalRange(lr);r._ovw=sv.w;r._ovh=sv.h;try{ch.takeScreenshot();ovDraw(r)}catch(e){}syncing=sv.syn}
+ return out}
+function crdInfo(r){const k=S.panes[r.i].sym,t=T[k]||{},L=r.data[r.data.length-1]||{},p=t.p??L.close,c=+(t.c??0),z=new Date(),p2=v=>String(v).padStart(2,'0');
+ return{r,k,n:nm(k),sub:(meta(k).desc||'')+'・'+tfLab(S.panes[r.i].tf)+'・'+(EXN[ex(k)]||ex(k)),p:fmt(p),c:(c>=0?'+':'−')+Math.abs(c).toFixed(2)+'%',up:c>=0,d:`${z.getFullYear()}/${p2(z.getMonth()+1)}/${p2(z.getDate())} ${p2(z.getHours())}:${p2(z.getMinutes())}`}}
+function crdCv(w,h){const cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');g.imageSmoothingQuality='high';
+ const t=(s,x,y,fs,c,o={})=>{const f=()=>g.font=(o.w||700)+' '+fs+'px '+CRF;f();while(o.mw&&g.measureText(s).width>o.mw&&fs>14){fs-=1;f()}g.textAlign=o.al||'left';g.fillStyle=c;g.fillText(s,x,y);return g.measureText(s).width};return{cv,g,t}}
+function crdLogo(g,x,y,s){if(!plLogo)return 0;g.save();g.beginPath();g.roundRect(x,y,s,s,s*.22);g.clip();g.drawImage(plLogo,x,y,s,s);g.restore();return s+s*.28}
+const CRDS=[
+ {id:'gold',n:'黑金',f(o){const W=1200,H=675,{cv,g,t}=crdCv(W,H),FG='#f3ead6',MU='#b9a77c',GD='#e6c26e';g.fillStyle='#0b0a08';g.fillRect(0,0,W,H);const b=g.createRadialGradient(980,0,0,980,0,820);b.addColorStop(0,'#2a2110');b.addColorStop(.8,'rgba(11,10,8,0)');g.fillStyle=b;g.fillRect(0,0,W,H);
+  g.strokeStyle='#c9a24d';g.lineWidth=2;g.beginPath();g.roundRect(17,17,W-34,H-34,18);g.stroke();
+  const pw=Math.max(t(o.p,W-50,82,50,GD,{al:'right'}),t(o.c,W-50,120,28,o.up?'#4fd9a4':'#ff7382',{al:'right'})),mw=W-100-pw-40;t(o.n,50,82,50,FG,{mw});t(o.sub,50,119,23,MU,{w:400,mw});
+  const w=W-72,h=H-142-66;g.drawImage(crdShot(o.r,{w,h,max:150,fs:17,tx:MU,ln:'#3a2f18',grid:'rgba(201,162,77,.07)',up:GD,dn:'#6b6250'}),36,142,w,h);
+  const x=50+crdLogo(g,50,H-60,32);t('Trading SU',x,H-37,22,FG);t(o.d,W-50,H-37,20,MU,{al:'right',w:400});return cv}},
+ /* 原本的圖卡（Gosu 2027-01-02 要留著、加 logo）：深藍漸層底，圖表用自己的顏色和背景圖片 */
+ {id:'orig',n:'原本',f(o){const W=1200,H=675,{cv,g,t}=crdCv(W,H),q=g.createLinearGradient(0,0,W,H);q.addColorStop(0,'#101318');q.addColorStop(1,'#1b2030');g.fillStyle=q;g.fillRect(0,0,W,H);
+  const pw=Math.max(t(o.p,W-48,72,44,'#fff',{al:'right'}),t(o.c,W-48,108,26,o.up?'#089981':'#f23645',{al:'right',w:600})),mw=W-96-pw-40;t(o.n,48,72,40,'#fff',{mw});t(o.sub,48,106,22,'#8c8c8c',{w:400,mw});
+  const c=CF().cv,lt=S.th!=='dark',bg=c.bg||cssv('--bg'),X=48,Y=130,w=W-96,h=H-190;g.save();g.beginPath();g.roundRect(X,Y,w,h,12);g.clip();
+  if(c.bg2&&c.bgMode!=='solid'&&c.bgMode!=='img'||c.bgMode==='grad'){const q=g.createLinearGradient(0,Y,0,Y+h);q.addColorStop(0,bg);q.addColorStop(1,c.bg2||bg);g.fillStyle=q}else g.fillStyle=bg;g.fillRect(X,Y,w,h);
+  if(c.bgMode==='img'){const im=bgLay(o.r,w,h,1);if(im){g.globalAlpha=Math.max(0,Math.min(1,(c.imgOp==null?35:+c.imgOp)/100));g.drawImage(im,X,Y,w,h);g.globalAlpha=1}o.r._bgK=null}
+  g.drawImage(crdShot(o.r,{w,h,max:400,fs:17,tx:lt?'#5d606b':'#a3a6af',ln:lt?'#e0e3eb':'#2a2e39'}),X,Y,w,h);g.restore();
+  t(new Date().toLocaleString('zh-TW',{hour12:false}),48,H-24,20,'#8c8c8c',{w:400});const tw=t('Trading SU',W-48,H-24,22,'#fff',{al:'right'});crdLogo(g,W-48-tw-46,H-49,36);return cv}},
+ {id:'blue',n:'直式藍光',f(o){const W=1080,H=1350,{cv,g,t}=crdCv(W,H),MU='#8fa3c8',FG='#ffffff',GC=o.up?'#2fd79b':'#ff5a6e';g.fillStyle='#04060c';g.fillRect(0,0,W,H);const b=g.createRadialGradient(W/2,H+120,0,W/2,H+120,1150);b.addColorStop(0,'rgba(0,80,255,.38)');b.addColorStop(1,'rgba(0,80,255,0)');g.fillStyle=b;g.fillRect(0,0,W,H);
+  const x=64+crdLogo(g,64,60,60);t('Trading SU',x,102,34,FG);t(o.d,W-64,101,28,MU,{al:'right',w:400});
+  t(o.n,64,232,76,FG,{mw:W-128});t(o.sub,64,284,30,MU,{w:400,mw:W-128});
+  const pw=t(o.c,64,428,118,GC,{mw:600});t(o.p,W-64,428,64,FG,{al:'right',mw:W-128-pw-40});
+  const q=g.createLinearGradient(64,0,W-64,0);q.addColorStop(0,'#0050ff');q.addColorStop(1,'#59a8ff');g.save();g.strokeStyle=q;g.lineWidth=3;g.shadowColor='#1f6bff';g.shadowBlur=10;g.beginPath();g.moveTo(64,484);g.lineTo(W-64,484);g.stroke();g.restore();
+  const h=H-516-40;g.drawImage(crdShot(o.r,{w:W-64,h,max:80,fs:22,tx:MU,ln:'rgba(89,168,255,.22)',grid:'rgba(89,168,255,.07)',up:'#3f8cff',dn:'#46536f'}),40,516,W-64,h);return cv}}];
+let crdN=null;
+function crdPick(id){const m=$('#cardM'),i=Math.max(0,CRDS.findIndex(c=>c.id===id));S.ui=S.ui||{};S.ui.crd=CRDS[i].id;save();crdN.i=i;m.querySelector('.bx>img').src=crdN.cv[i].toDataURL('image/png');m.querySelectorAll('.cst button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i)})}
+$('#bCard').onclick=async()=>{const r=R[S.active];if(!r||!r.chart||!r.data.length){toast('圖表尚未載入');return}await plLoad();let cv;const o=crdInfo(r);try{cv=CRDS.map(c=>c.f(o))}catch(e){toast('無法擷取圖表');return}crdN={cv,i:0,n:o.n};
+ let m=$('#cardM');if(!m){m=document.createElement('div');m.id='cardM';m.innerHTML='<div class="bx"><div class="cst" role="group" aria-label="圖卡款式"></div><img alt="圖卡預覽"><div class="bt"><button data-c="x">關閉</button><button data-c="cp">複製圖片</button><button class="p" data-c="dl">下載</button></div></div>';document.body.appendChild(m);m.onclick=e=>{const s=e.target.closest('[data-st]');if(s){crdPick(s.dataset.st);return}const b=e.target.closest('[data-c]');if(e.target===m||b&&b.dataset.c==='x'){m.classList.remove('on');return}if(!b)return;const u=m.querySelector('.bx>img').src;if(b.dataset.c==='dl'){const a=document.createElement('a');a.href=u;a.download='TradingSU-'+crdN.n+'-'+CRDS[crdN.i].n+'.png';a.click()}else fetch(u).then(x=>x.blob()).then(bl=>navigator.clipboard.write([new ClipboardItem({'image/png':bl})])).then(()=>toast('已複製圖片')).catch(()=>toast('瀏覽器不支援複製圖片，請用下載'))}}
+ const st=m.querySelector('.cst');st.replaceChildren(...CRDS.map((c,i)=>{const b=document.createElement('button'),w=document.createElement('span');b.dataset.st=c.id;w.textContent=c.n;const q=document.createElement('canvas'),z=cv[i],s=112/z.height;q.width=Math.round(z.width*s);q.height=112;const g=q.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(z,0,0,q.width,q.height);b.append(q,w);return b}));
+ crdPick((S.ui||{}).crd||'gold');m.classList.add('on')};
 
 /* 左側工具列照 OX：固定圖示、細線條、間距加大、三角形只在滑過時出現 */
 {const OXI={cur:'<path d="M14 5v18M5 14h18" stroke="#2962ff" stroke-width="1.6"/>',trend:'<path d="M8 20L20 8"/><circle cx="7" cy="21" r="1.8"/><circle cx="21" cy="7" r="1.8"/>',fib:'<path d="M5 8h18M5 13.5h18M5 19h18"/><path d="M7 23L21 4"/>',pat:'<path d="M4 20l5-11 4.5 8 4.5-10 5 12"/><circle cx="4" cy="20" r="1.3"/><circle cx="9" cy="9" r="1.3"/><circle cx="13.5" cy="17" r="1.3"/><circle cx="18" cy="7" r="1.3"/><circle cx="23" cy="19" r="1.3"/>',
@@ -6616,7 +6651,7 @@ function bgLay(r,W,H,k){const im=bgImg(),cv=CF().cv;if(!im||!(W>0&&H>0))return n
   if(sd==='left')f(e,0,0,0,0,0,e,H);else f(W-e,0,W,0,W-e,0,e,H);f(0,H-e,0,H,0,H-e,W,e)}
  r._bgK=key;return r._bgCv=c}
 function bgAtt(r){for(const p of bgPr)if(p.r===r)bgPr.delete(p);let ps=[];try{ps=r.chart.panes()}catch(e){}
- ps.forEach((pn,i)=>{const o={r,up:null},rd={draw(){},drawBackground(t){const cv=CF().cv;if(cv.bgMode!=='img')return;t.useBitmapCoordinateSpace(q=>{const k=q.verticalPixelRatio,hs=r.chart.panes().map(p=>p.getHeight()),y=hs.slice(0,i).reduce((a,b)=>a+b+1,0),H=hs.reduce((a,b)=>a+b+1,-1),W=q.bitmapSize.width,c=bgLay(r,W,Math.round(H*k),k);if(!c)return;
+ ps.forEach((pn,i)=>{const o={r,up:null},rd={draw(){},drawBackground(t){const cv=CF().cv;if(cv.bgMode!=='img'||r._noBg)return;t.useBitmapCoordinateSpace(q=>{const k=q.verticalPixelRatio,hs=r.chart.panes().map(p=>p.getHeight()),y=hs.slice(0,i).reduce((a,b)=>a+b+1,0),H=hs.reduce((a,b)=>a+b+1,-1),W=q.bitmapSize.width,c=bgLay(r,W,Math.round(H*k),k);if(!c)return;
    const g=q.context;g.save();g.globalAlpha=Math.max(0,Math.min(1,(cv.imgOp==null?35:+cv.imgOp)/100));g.drawImage(c,0,-Math.round(y*k),W,Math.round(H*k));g.restore()})}},vw={zOrder:()=>'bottom',renderer:()=>rd};
   try{pn.attachPrimitive({attached(a){o.up=a.requestUpdate},detached(){bgPr.delete(o)},paneViews:()=>[vw],updateAllViews(){}});bgPr.add(o)}catch(e){}})}
 /* 壓縮：最長邊 2560，壓到帳號放得下的大小（畫線優先，圖片只用剩下的空間） */
@@ -6792,8 +6827,9 @@ function plDraw(o){const W=1080,H=1350,cv=document.createElement('canvas');cv.wi
  g.fillStyle='#54431f';g.fillRect(80,1016,920,2);
  let f3=64;for(const s of o.q){g.font='700 '+f3+'px '+PLF;while(g.measureText(s).width>268&&f3>20){f3-=2;g.font='700 '+f3+'px '+PLF}}
  [['進場',o.q[0],'現價 '+o.last,FG],['停損',o.q[1],o.ps,RED],['停利',o.q[2],o.pt,GRN]].forEach((c,i)=>{const x=80+i*307;T1(c[0],x,1090,34,MU,0,'left',400);T1(c[1],x,1176,f3,c[3]);T1(c[2],x,1228,32,c[3],290,'left',400)});return cv}
+function plLoad(){return plLogo?Promise.resolve():new Promise(ok=>{const i=new Image();i.onload=()=>{plLogo=i;ok()};i.onerror=ok;setTimeout(ok,3000);i.src='icon-192.png'})}
 async function plOpen(){const o=plInfo();if(!o){toast('圖表尚未載入');return}
- if(!plLogo)await new Promise(ok=>{const i=new Image();i.onload=()=>{plLogo=i;ok()};i.onerror=ok;setTimeout(ok,3000);i.src='icon-192.png'});
+ await plLoad();
  const cv=plDraw(o),bl=await new Promise(f=>cv.toBlob(f,'image/png'));if(!bl){toast('無法產生圖片');return}const fn='TradingSU-'+nm(o.k).replace(/[^\w.-]/g,'')+'-'+(o.L?'long':'short')+'.png',f=new File([bl],fn,{type:'image/png'});
  let m=$('#plM');if(!m){m=document.createElement('div');m.id='plM';m.innerHTML='<div class="plB"><div class="plH"><b>分享交易計畫</b><button data-c="x" aria-label="關閉">✕</button></div><img alt="交易計畫圖"><div class="plT"></div><div class="plR"><button data-c="dl">存圖片</button><button data-c="ct">複製文字</button><button data-c="ci">複製圖片</button><button class="p" data-c="sh">分享</button></div></div>';document.body.append(m);
   const cp=(p,ok,no)=>{try{p().then(()=>toast(ok)).catch(()=>toast(no))}catch(e){toast(no)}};
@@ -8732,7 +8768,7 @@ function hpMQAll(){
 #v-sq{display:none;flex-direction:column}#v-sq.on{display:flex;height:100%}#sqL{flex:1;overflow:auto;padding:6px 10px;display:flex;flex-direction:column;gap:10px}.sqm{display:flex;gap:8px}.sqm .av{width:30px;height:30px;border-radius:50%;flex:none;background:var(--k2,#2a2a2a);overflow:hidden;display:grid;place-items:center;font-size:13px}.sqm .av img{width:100%;height:100%;object-fit:cover}.sqm .bd{min-width:0}.sqm .nm{font-size:12px;color:var(--mu)}.sqm .nm a{color:#2962ff;cursor:pointer;margin-left:6px}.sqm .tx{font-size:14px;white-space:pre-wrap;word-break:break-word;background:rgba(127,127,127,.12);border-radius:10px;padding:6px 10px;margin-top:2px}
 #sqIn{border-top:1px solid var(--ln);padding:8px;display:flex;gap:6px}#sqIn textarea{flex:1;resize:none;height:38px;background:transparent;border:1px solid var(--ln);border-radius:8px;color:var(--tx);padding:8px;font-size:14px}#sqIn button{border:0;border-radius:8px;background:#2962ff;color:#fff;padding:0 14px;cursor:pointer;font-size:14px}
 #bDm.on{color:#2962ff}.dmk{position:absolute;white-space:nowrap;font-size:16px;font-weight:600;color:#fff;text-shadow:0 1px 3px #000,0 0 2px #000;pointer-events:none;z-index:6;will-change:transform}
-#cardM{position:fixed;inset:0;z-index:9700;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center}#cardM.on{display:flex}#cardM .bx{background:var(--k1,#1e1e1e);border-radius:10px;padding:14px;max-width:min(92vw,900px)}#cardM img{max-width:100%;border-radius:6px;display:block}#cardM .bt{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}#cardM button{height:34px;padding:0 16px;border-radius:6px;border:1px solid var(--k3,#3a3a3a);background:var(--k2,#2a2a2a);color:var(--kt,#dbdbdb);cursor:pointer}#cardM button.p{background:#2962ff;border-color:#2962ff;color:#fff}
+#cardM{position:fixed;inset:0;z-index:9700;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center}#cardM.on{display:flex}#cardM .bx{background:var(--k1,#1e1e1e);border-radius:10px;padding:14px;max-width:min(92vw,900px);max-height:96vh;box-sizing:border-box;display:flex;flex-direction:column;width:900px}#cardM .bx>img{max-width:100%;min-height:0;flex:0 1 auto;object-fit:contain;border-radius:6px;display:block;margin:0 auto}#cardM .cst{display:flex;gap:10px;justify-content:center;margin-bottom:12px;flex:none}#cardM .cst button{height:auto;padding:6px 6px 5px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:13px;border:2px solid var(--k3,#3a3a3a);border-radius:8px}#cardM .cst button.on{border-color:#2962ff}#cardM .cst canvas{height:56px;width:auto;border-radius:3px;display:block}#cardM .bt{flex:none}#cardM .bt{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}#cardM button{height:34px;padding:0 16px;border-radius:6px;border:1px solid var(--k3,#3a3a3a);background:var(--k2,#2a2a2a);color:var(--kt,#dbdbdb);cursor:pointer}#cardM button.p{background:#2962ff;border-color:#2962ff;color:#fff}
 @media(max-width:900px){#bDm,#bCard{display:none}}
 </style>
 <style>
