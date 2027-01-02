@@ -13,7 +13,7 @@ WHAT = sys.argv[2] if len(sys.argv) > 2 else ''
 ONLY = set(sys.argv[3].split(',')) if len(sys.argv) > 3 else None
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WEB = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'}
-SEC = {'User-Agent': os.environ.get('SEC_UA') or re.search(r"or '([^']+@[^']+)'", open(os.path.join(ROOT, 'scripts/insider.py'), encoding='utf-8').read()).group(1)}
+SEC = {'User-Agent': os.environ.get('SEC_UA') or 'TradingSU Research tradingsu.app@gmail.com'}
 NOW = int(time.time())
 
 

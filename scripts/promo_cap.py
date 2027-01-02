@@ -100,20 +100,6 @@ async def main():
                 await group(pg, name, picks, tag)
             except Exception as e:
                 print('group fail', tag, e)
-        # 名人持倉（電腦版，按市值排序）
-        try:
-            await pg.evaluate("()=>{document.querySelectorAll('.mdl.on,#mPat.on').forEach(x=>x.classList.remove('on'));setTab('guru')}")
-            await pg.wait_for_timeout(6000)
-            await pg.evaluate("()=>{const b=document.querySelector('[data-gsort=\"cap\"]');b&&b.click()}")
-            await pg.wait_for_timeout(1500)
-            bx = await pg.locator('#v-guru').bounding_box()
-            await snap(pg, 'guru_desk', bx)
-            await pg.evaluate("()=>SUGU.open(0)")
-            await pg.wait_for_timeout(3000)
-            await snap(pg, 'guru_open')
-            await pg.evaluate("()=>{const m=document.querySelector('#hpGD');m&&m.classList.remove('on')}")
-        except Exception as e:
-            print('guru', e)
         try:
             await pg.evaluate("()=>setTab('cal')")
             await pg.wait_for_timeout(5000)
@@ -122,22 +108,13 @@ async def main():
         except Exception as e:
             print('cal', e)
         await c.close()
-        # 手機：名人持倉列表（市值排序）
+        # 手機首頁
         c = await b.new_context(viewport={'width': 430, 'height': 932}, device_scale_factor=3, is_mobile=True, has_touch=True, locale='zh-TW',
                                 user_agent='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1')
         pg = await c.new_page()
         await pg.goto(URL + '?promo=4', wait_until='networkidle', timeout=90000)
         await pg.wait_for_timeout(12000)
         await snap(pg, 'm_home')
-        try:
-            await pg.evaluate("async()=>{await SUGU.load();SUGU.all('cap')}")
-            await pg.wait_for_timeout(3000)
-            await snap(pg, 'm_guru_list')
-            await pg.evaluate("()=>{document.querySelector('#hpGA').classList.remove('on');SUGU.open(0)}")
-            await pg.wait_for_timeout(3000)
-            await snap(pg, 'm_guru_open')
-        except Exception as e:
-            print('mguru', e)
         await b.close()
     json.dump(info, open(f'{OUT}/info.json', 'w'), ensure_ascii=False, indent=1)
 
