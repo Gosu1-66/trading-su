@@ -1158,7 +1158,8 @@ const coin=k=>{const m0=meta(k);if(m0.cat==='fx'){const B0=m0.b.toUpperCase();le
  const m=meta(k),b=m.b.toUpperCase(),c=ICOL[b],ik=ex(k)+'|'+b,ck=ICOK[ik],S0=icoSrc(k),tv0=!!(S0[0]&&S0[0].includes('s3-symbol-logo')),L=(ck!==undefined&&!(tv0&&ck!==S0[0]))?(ck?[ck]:[]):S0;const t=c?c[1]:m.cat==='tw'&&m.zh?m.zh.slice(0,1):b.replace(/^\d{3,}(?=[A-Z])/,'').slice(0,1);
  return `<span class="cn${c&&c[1].length>1?' sm':''}" style="background:${c?c[0]:`hsl(${hue(b)} 55% 45%)`}">${t}${L.length?`<img src="${L[0]}" data-ik="${ik}" data-alt="${L.slice(1).join('|')}" onerror="icoErr(this)" onload="icoOk(this)" alt="" ${ck?'':'loading="lazy"'} referrerpolicy="no-referrer">`:''}</span>`};
 
-const bar=r=>({time:Math.floor(+r[0]/1000)+TZ,open:+r[1],high:+r[2],low:+r[3],close:+r[4],volume:+r[5]});
+/* tb＝主動買量，只有 Binance 的 K 線（11 欄以上）有 */
+const bar=r=>{const b={time:Math.floor(+r[0]/1000)+TZ,open:+r[1],high:+r[2],low:+r[3],close:+r[4],volume:+r[5]};if(r.length>10)b.tb=+r[9];return b};
 /* Bitget 有每秒次數限制：排隊間隔 70ms，被擋（429）就等 1 秒再試一次，避免一次大量請求被拒 */
 let bgQ=Promise.resolve();
 async function J(u,o){
@@ -1195,7 +1196,7 @@ async function bxKl(m,s,tf,n){const q='?t='+Math.floor(Date.now()/6e4);
  return[...mp.values()].sort((x,y)=>x[0]-y[0]).slice(-n).map(x=>bar([x[0]*1000,x[1],x[2],x[3],x[4],x[5]]))}
 const G_BNS={'1s':'1s',...G_BN};
 const bnWs=(u,G=G_BN)=>({url:u,sub:(s,tf)=>({method:'SUBSCRIBE',params:[s.toLowerCase()+'@kline_'+G[tf]],id:sid++}),unsub:(s,tf)=>({method:'UNSUBSCRIBE',params:[s.toLowerCase()+'@kline_'+G[tf]],id:sid++}),
- parse:d=>d.e==='kline'&&d.k?{s:d.s,tf:inv(G)[d.k.i],bars:[bar([d.k.t,d.k.o,d.k.h,d.k.l,d.k.c,d.k.v])]}:null});
+ parse:d=>d.e==='kline'&&d.k?{s:d.s,tf:inv(G)[d.k.i],bars:[bar([d.k.t,d.k.o,d.k.h,d.k.l,d.k.c,d.k.v,0,0,0,d.k.V,0])]}:null});
 const okWs={url:'wss://ws.okx.com:443/ws/v5/business',sub:(s,tf)=>({op:'subscribe',args:[{channel:'candle'+G_OK[tf],instId:s}]}),unsub:(s,tf)=>({op:'unsubscribe',args:[{channel:'candle'+G_OK[tf],instId:s}]}),
  parse:d=>d.arg&&Array.isArray(d.data)&&/^candle/.test(d.arg.channel)?{s:d.arg.instId,tf:inv(G_OK)[d.arg.channel.slice(6)],bars:d.data.map(bar)}:null,ping:[25000,'ping']};
 const byWs=c=>({url:'wss://stream.bybit.com/v5/public/'+c,sub:(s,tf)=>({op:'subscribe',args:[`kline.${G_BY[tf]}.${s}`]}),unsub:(s,tf)=>({op:'unsubscribe',args:[`kline.${G_BY[tf]}.${s}`]}),
@@ -1398,7 +1399,7 @@ function hubConnect(h){const w=h.a.ws;let ws;try{ws=new WebSocket(w.url)}catch(e
 function bucket(tf,t){const u=t-TZ;if(tf.endsWith('M')){const d=new Date(u*1000),n=+tf.slice(0,-1)||1;const m=Math.floor((d.getUTCFullYear()*12+d.getUTCMonth())/n)*n;return Date.UTC(Math.floor(m/12),m%12,1)/1000+TZ}
  const s=tfSec(tf);if(tf.endsWith('w')){const an=345600;return Math.floor((u-an)/s)*s+an+TZ}return Math.floor(u/s)*s+TZ}
 function baseTF(a,tf){if(!a||!a.g)return null;if(tf.endsWith('M'))return a.g['1d']?'1d':null;const s=tfSec(tf);let best=null;for(const k of Object.keys(a.g)){if(k.endsWith('M'))continue;const bs=tfSec(k);if(bs<s&&s%bs===0&&(!best||bs>tfSec(best)))best=k}return best}
-function aggr(bars,tf){const o=[];for(const b of bars){const t=bucket(tf,b.time),L=o[o.length-1];if(L&&L.time===t){L.high=Math.max(L.high,b.high);L.low=Math.min(L.low,b.low);L.close=b.close;L.volume+=b.volume||0}else o.push({time:t,open:b.open,high:b.high,low:b.low,close:b.close,volume:b.volume||0})}return o}
+function aggr(bars,tf){const o=[];for(const b of bars){const t=bucket(tf,b.time),L=o[o.length-1];if(L&&L.time===t){L.high=Math.max(L.high,b.high);L.low=Math.min(L.low,b.low);L.close=b.close;L.volume+=b.volume||0;if(L.tb!=null)L.tb=b.tb!=null?L.tb+b.tb:undefined}else o.push({time:t,open:b.open,high:b.high,low:b.low,close:b.close,volume:b.volume||0,...(b.tb!=null?{tb:b.tb}:{})})}return o}
 const natTF=(k,tf)=>{const a=ADP[ex(k)+mk(k)];return!!(a&&a.g&&a.g[tf]!=null)};
 function secK(k,tf){if(!/s$/.test(tf))return k;const a=ADP[ex(k)+mk(k)];if(a&&a.g&&(a.g[tf]!=null||baseTF(a,tf)))return k;const b=meta(k).b.replace(/^1000(?=[A-Z])/,''),k2='BINANCE|S|'+b+'USDT';if(T[k2])return k2;return k}
 function subK(k,tf,cb){k=secK(k,tf);
@@ -1443,8 +1444,9 @@ const IND={
  SB:{l:'ICT Silver Bullet',g:'ICT',p:[3],n:['天數'],ov:1,s:[['box','#ff6a1a','Silver Bullet 時段'],['box','#089981','多方 FVG'],['box','#f23645','空方 FVG']]},
  GAP:{l:'NWOG/NDOG & EHPDA',g:'ICT',p:[5,3],n:['NDOG 數','NWOG 數'],ov:1,s:[['box','#4ea1ff','NDOG（每日缺口）'],['box','#c77dff','NWOG（每週缺口）'],['line','#f5c542','EHPDA 中線']]},
  WM:{l:'AG FX - Watermark',g:'其他',p:[],n:[],ov:1,s:[]},
- VP:{l:'成交量分佈 VPVR（可視範圍）',g:'量能',p:[30,70],n:['列數','價值區 %'],ov:1,s:[['box','#2962ff','上漲量'],['box','#fbc02d','下跌量'],['line','#f23645','POC 控制點'],['box','#9598a1','價值區上下緣']]},
- CVD:{l:'累積成交量差 CVD（估算）',g:'量能',p:[],n:[],pane:1,s:[['line','#ff9800']],f:(d)=>{let c=0;return[d.map(b=>{const r=b.high-b.low;c+=r?b.volume*((b.close-b.low)-(b.high-b.close))/r:0;return c})]}},
+ VP:{l:'成交量分佈 VPVR（可視範圍，估算）',g:'量能',p:[30,70],n:['列數','價值區 %'],ov:1,s:[['box','#2962ff','上漲量'],['box','#fbc02d','下跌量'],['line','#f23645','POC 控制點'],['box','#9598a1','價值區上下緣']]},
+ /* 主動買賣量（tb）只有 Binance 的 K 線有：那裡是真的；其他交易所用收盤在這根 K 棒的位置估算。圖例會寫是哪一種 */
+ CVD:{l:'累積成交量差 CVD（Binance 真實／其他估算）',g:'量能',p:[],n:[],pane:1,s:[['line','#ff9800']],f:o=>{let c=0;return[o.c.map((x,i)=>{const r=o.h[i]-o.l[i],b=o.tb&&o.tb[i];c+=b!=null?2*b-o.v[i]:r?o.v[i]*((x-o.l[i])-(o.h[i]-x))/r:0;return c})]}},
  GOSU:{l:'Gosu時區指標',g:'ICT',p:[8,3,700,800,900,1300,1500,1800,2000,2200,2200,0],n:['UTC (+/-)','顯示天數','ATM 開始','ATM 結束','亞洲 開始','亞洲 結束','倫敦 開始','倫敦 結束','RTH 開始','RTH 結束','紐約 開始','紐約 結束'],ov:1,s:[['box','#636363','ATM'],['box','#636363','亞洲'],['box','#636363','倫敦'],['box','#636363','RTH'],['box','#636363','紐約'],['box','#ffffff','標題文字']]},
  SESS:{l:'三大時段（亞洲/倫敦/紐約）',g:'ICT',p:[3],n:['天數'],ov:1,s:[['box','#f5c542','亞洲'],['box','#4ea1ff','倫敦'],['box','#ff7eb6','紐約']]},
  VOL:{l:'成交量',g:'量能',p:[],n:[],s:[['hist','#089981','上漲量'],['hist','#f23645','下跌量']]},
@@ -1455,7 +1457,7 @@ const IND={
  SAR:{l:'拋物線 SAR',g:'趨勢',p:[0.02,0.2],n:['加速','上限'],s:[['dot','#f7a600']],f:(o,p)=>{const n=o.c.length,r=new Array(n).fill(null);if(n<3)return[r];let up=o.c[1]>=o.c[0],af=p[0],ep=up?o.h[0]:o.l[0],s=up?o.l[0]:o.h[0];
   for(let i=1;i<n;i++){s=s+af*(ep-s);if(up){s=Math.min(s,o.l[i-1],o.l[Math.max(0,i-2)]);if(o.l[i]<s){up=false;s=ep;ep=o.l[i];af=p[0]}else if(o.h[i]>ep){ep=o.h[i];af=Math.min(af+p[0],p[1])}}
    else{s=Math.max(s,o.h[i-1],o.h[Math.max(0,i-2)]);if(o.h[i]>s){up=true;s=ep;ep=o.h[i];af=p[0]}else if(o.l[i]<ep){ep=o.l[i];af=Math.min(af+p[0],p[1])}}r[i]=s}return[r]}},
- ST:{l:'SuperTrend 超級趨勢',g:'趨勢',p:[10,3],n:['ATR 週期','倍數'],s:[['line','#089981'],['line','#f23645']],f:(o,p)=>{const a=atr(o,p[0]),n=o.c.length,U=[],D=[];let fu=null,fl=null,dir=1;
+ ST:{l:'SuperTrend 超級趨勢',g:'趨勢',brk:1,p:[10,3],n:['ATR 週期','倍數'],s:[['line','#089981'],['line','#f23645']],f:(o,p)=>{const a=atr(o,p[0]),n=o.c.length,U=[],D=[];let fu=null,fl=null,dir=1;
   for(let i=0;i<n;i++){if(a[i]==null){U.push(null);D.push(null);continue}const m=(o.h[i]+o.l[i])/2,bu=m+p[1]*a[i],bl=m-p[1]*a[i];
    fu=fu==null||bu<fu||o.c[i-1]>fu?bu:fu;fl=fl==null||bl>fl||o.c[i-1]<fl?bl:fl;if(dir===1&&o.c[i]<fl)dir=-1;else if(dir===-1&&o.c[i]>fu)dir=1;U.push(dir===1?fl:null);D.push(dir===-1?fu:null)}return[U,D]}},
  ICH:{l:'一目均衡表',g:'趨勢',p:[9,26,52],n:['轉換','基準','先行'],ext:1,s:[['line','#2962ff'],['line','#b71c1c'],['line','#43a047'],['line','#f23645'],['line','#9598a1']],f:(o,p)=>{const n=o.c.length,mid=(N,i)=>(hh(o.h,N,i)+ll(o.l,N,i))/2,X=p[1]-1;
@@ -1463,10 +1465,10 @@ const IND={
   for(let i=0;i<n;i++){if(tk[i]!=null&&kj[i]!=null)A[i+X]=(tk[i]+kj[i])/2;if(i>=p[2]-1)B2[i+X]=mid(p[2],i);if(i-X>=0)ch[i-X]=o.c[i]}
   const pad=a=>a.concat(new Array(X).fill(null));return[pad(tk),pad(kj),A,B2,ch]}},
  DC:{l:'唐奇安通道',g:'波動',p:[20],n:['週期'],s:[['line','#2962ff'],['line','#9598a1'],['line','#2962ff']],f:(o,p)=>{const U=o.c.map((_,i)=>i>=p[0]-1?hh(o.h,p[0],i):null),L=o.c.map((_,i)=>i>=p[0]-1?ll(o.l,p[0],i):null);return[U,U.map((u,i)=>u==null?null:(u+L[i])/2),L]}},
- KC:{l:'肯特納通道',g:'波動',p:[20,2],n:['週期','倍數'],s:[['line','#2962ff'],['line','#9598a1'],['line','#2962ff']],f:(o,p)=>{const m=nz(ema(o.c,p[0]),p[0]),a=atr(o,p[0]);return[m.map((x,i)=>x==null||a[i]==null?null:x+p[1]*a[i]),m,m.map((x,i)=>x==null||a[i]==null?null:x-p[1]*a[i])]}},
+ KC:{l:'肯特納通道',g:'波動',p:[20,2,10],n:['週期','倍數','ATR 週期'],s:[['line','#2962ff'],['line','#9598a1'],['line','#2962ff']],f:(o,p)=>{const m=nz(ema(o.c,p[0]),p[0]),a=atr(o,p[2]||10);return[m.map((x,i)=>x==null||a[i]==null?null:x+p[1]*a[i]),m,m.map((x,i)=>x==null||a[i]==null?null:x-p[1]*a[i])]}},
  MACD:{l:'MACD',g:'震盪',pane:1,p:[12,26,9],n:['快','慢','訊號'],s:[['hist',''],['line','#2962ff'],['line','#ff6d00']],f:(o,p)=>{const f=ema(o.c,p[0]),s=ema(o.c,p[1]),m=o.c.map((_,i)=>i<p[1]-1?null:f[i]-s[i]),g=ema(m,p[2]);return[m.map((v,i)=>v==null||g[i]==null?null:v-g[i]),m,g]}},
  RSI:{l:'RSI 相對強弱',g:'震盪',pane:1,p:[14],n:['週期'],lv:[70,30],s:[['line','#7e57c2']],f:(o,p)=>[rsi(o.c,p[0])]},
- STOCH:{l:'隨機指標 KD',g:'震盪',pane:1,p:[14,3,3],n:['週期','%K','%D'],lv:[80,20],s:[['line','#2962ff'],['line','#ff6d00']],f:(o,p)=>{const raw=o.c.map((c,i)=>{if(i<p[0]-1)return null;const H=hh(o.h,p[0],i),L=ll(o.l,p[0],i);return H===L?50:(c-L)/(H-L)*100}),k=sma(raw,p[1]);return[k,sma(k,p[2])]}},
+ STOCH:{l:'隨機指標 KD',g:'震盪',pane:1,p:[14,1,3],n:['週期','%K','%D'],lv:[80,20],s:[['line','#2962ff'],['line','#ff6d00']],f:(o,p)=>{const raw=o.c.map((c,i)=>{if(i<p[0]-1)return null;const H=hh(o.h,p[0],i),L=ll(o.l,p[0],i);return H===L?50:(c-L)/(H-L)*100}),k=sma(raw,p[1]);return[k,sma(k,p[2])]}},
  KDJ:{l:'KDJ',g:'震盪',pane:1,p:[9,3,3],n:['週期','K','D'],lv:[80,20],s:[['line','#2962ff'],['line','#ff6d00'],['line','#9c27b0']],f:(o,p)=>{let K=50,D=50;const k=[],d=[],j=[];o.c.forEach((c,i)=>{if(i<p[0]-1){k.push(null);d.push(null);j.push(null);return}const H=hh(o.h,p[0],i),L=ll(o.l,p[0],i),rsv=H===L?50:(c-L)/(H-L)*100;K=(K*(p[1]-1)+rsv)/p[1];D=(D*(p[2]-1)+K)/p[2];k.push(K);d.push(D);j.push(3*K-2*D)});return[k,d,j]}},
  CCI:{l:'CCI 順勢指標',g:'震盪',pane:1,p:[20],n:['週期'],lv:[100,-100],s:[['line','#2962ff']],f:(o,p)=>{const tp=o.c.map((c,i)=>(o.h[i]+o.l[i]+c)/3),m=sma(tp,p[0]);return[tp.map((x,i)=>{if(m[i]==null)return null;let md=0;for(let j=i-p[0]+1;j<=i;j++)md+=Math.abs(tp[j]-m[i]);md/=p[0];return md?(x-m[i])/(0.015*md):0})]}},
  WR:{l:'威廉指標 %R',g:'震盪',pane:1,p:[14],n:['週期'],lv:[-20,-80],s:[['line','#7e57c2']],f:(o,p)=>[o.c.map((c,i)=>{if(i<p[0]-1)return null;const H=hh(o.h,p[0],i),L=ll(o.l,p[0],i);return H===L?-50:-100*(H-c)/(H-L)})]},
@@ -1475,6 +1477,89 @@ const IND={
  ADX:{l:'DMI / ADX 趨向指標',g:'趨勢',pane:1,p:[14],n:['週期'],lv:[25],s:[['line','#089981'],['line','#f23645'],['line','#f7a600']],f:(o,p)=>{const n=o.c.length,pd=[0],md=[0];for(let i=1;i<n;i++){const u=o.h[i]-o.h[i-1],d=o.l[i-1]-o.l[i];pd.push(u>d&&u>0?u:0);md.push(d>u&&d>0?d:0)}
   const tr=rma(trA(o),p[0]),P=rma(pd,p[0]),M=rma(md,p[0]),pdi=P.map((x,i)=>x==null||!tr[i]?null:100*x/tr[i]),mdi=M.map((x,i)=>x==null||!tr[i]?null:100*x/tr[i]),dx=pdi.map((x,i)=>x==null||mdi[i]==null||x+mdi[i]===0?null:100*Math.abs(x-mdi[i])/(x+mdi[i]));return[pdi,mdi,rma(dx,p[0])]}}
 };
+/* ---------- 更多指標（2027-01-02）：公式照 TradingView 內建指標，數字逐一對過（見 HANDOFF「指標對帳」） ----------
+   s：[類型, 顏色, 名稱]；brk＝斷開的地方不要連線；hc＝柱子顏色看「比前一根高或低」；ext＝有往右移的線 */
+{
+const mp2=(a,b,f)=>a.map((x,i)=>x==null||b[i]==null?null:f(x,b[i])),
+ /* TV 的 ta.ema：第一個值是前 n 根的簡單平均 */
+ em=(a,n)=>{const o=[],k=2/(n+1);let e=null,s=0,c=0;for(const x of a){if(x==null){o.push(null);continue}if(e==null){s+=x;if(++c===n)e=s/n;o.push(e)}else{e=x*k+e*(1-k);o.push(e)}}return o},
+ wma=(a,n)=>a.map((_,i)=>{if(i<n-1||a[i-n+1]==null)return null;let s=0;for(let j=0;j<n;j++)s+=a[i-j]*(n-j);return s/(n*(n+1)/2)}),
+ sum=(a,n)=>sma(a,n).map(x=>x==null?null:x*n),
+ dif=(a,n=1)=>a.map((x,i)=>i<n||x==null||a[i-n]==null?null:x-a[i-n]),
+ roc=(a,n)=>a.map((x,i)=>i<n||!a[i-n]?null:(x-a[i-n])/a[i-n]*100),
+ rolH=(a,n)=>a.map((_,i)=>i<n-1||a[i-n+1]==null?null:hh(a,n,i)),rolL=(a,n)=>a.map((_,i)=>i<n-1||a[i-n+1]==null?null:ll(a,n,i)),
+ sd=(a,n)=>a.map((_,i)=>{if(i<n-1||a[i-n+1]==null)return null;let m=0,v=0;for(let j=i-n+1;j<=i;j++)m+=a[j];m/=n;for(let j=i-n+1;j<=i;j++)v+=(a[j]-m)**2;return Math.sqrt(v/n)}),
+ hl2=o=>o.h.map((x,i)=>(x+o.l[i])/2),hlc3=o=>o.h.map((x,i)=>(x+o.l[i]+o.c[i])/3),
+ swma=a=>a.map((x,i)=>i<3||a[i-3]==null?null:(x+2*a[i-1]+2*a[i-2]+a[i-3])/6),
+ /* 連續加總 n 根（前面可以有 null） */
+ linr=(a,n,i)=>{let sx=0,sy=0,sxy=0,sxx=0;for(let j=0;j<n;j++){const y=a[i-n+1+j];sx+=j;sy+=y;sxy+=j*y;sxx+=j*j}const b=(n*sxy-sx*sy)/(n*sxx-sx*sx);return[(sy-b*sx)/n,b]},
+ cum=a=>{let s=0;return a.map(x=>s+=x||0)},
+ clv=o=>o.c.map((c,i)=>{const r=o.h[i]-o.l[i];return r?((c-o.l[i])-(o.h[i]-c))/r*o.v[i]:0}),
+ tr1=o=>trA(o),
+ rng=(n,f)=>Array.from({length:n},(_,i)=>f(i)),
+ stepOf=o=>{let m=Infinity;for(let i=Math.max(1,o.t.length-20);i<o.t.length;i++)m=Math.min(m,o.t[i]-o.t[i-1]);return m};
+Object.assign(IND,{
+ WMA:{l:'加權移動平均線 WMA',g:'趨勢',p:[9],n:['週期'],s:[['line','#2962ff']],f:(o,p)=>[wma(o.c,p[0])]},
+ HMA:{l:'赫爾移動平均線 HMA',g:'趨勢',p:[9],n:['週期'],s:[['line','#2962ff']],f:(o,p)=>{const n=p[0]|0,a=wma(o.c,Math.max(1,n>>1)),b=wma(o.c,n);return[wma(mp2(a,b,(x,y)=>2*x-y),Math.max(1,Math.floor(Math.sqrt(n))))]}},
+ DEMA:{l:'雙重指數均線 DEMA',g:'趨勢',p:[9],n:['週期'],s:[['line','#43a047']],f:(o,p)=>{const a=em(o.c,p[0]),b=em(a,p[0]);return[mp2(a,b,(x,y)=>2*x-y)]}},
+ TEMA:{l:'三重指數均線 TEMA',g:'趨勢',p:[9],n:['週期'],s:[['line','#2962ff']],f:(o,p)=>{const a=em(o.c,p[0]),b=em(a,p[0]),c=em(b,p[0]);return[c.map((z,i)=>z==null?null:3*a[i]-3*b[i]+z)]}},
+ SMMA:{l:'平滑移動平均線 SMMA',g:'趨勢',p:[7],n:['週期'],s:[['line','#673ab7']],f:(o,p)=>[nz(rma(o.c,p[0]),p[0])]},
+ VWMA:{l:'成交量加權移動平均線 VWMA',g:'趨勢',p:[20],n:['週期'],s:[['line','#2962ff']],f:(o,p)=>{const a=sma(o.c.map((c,i)=>c*o.v[i]),p[0]),b=sma(o.v,p[0]);return[mp2(a,b,(x,y)=>y?x/y:null)]}},
+ ALMA:{l:'ALMA 移動平均線',g:'趨勢',p:[9,.85,6],n:['週期','偏移','Sigma'],s:[['line','#2962ff']],f:(o,p)=>{const n=p[0]|0,m=p[1]*(n-1),s=n/p[2],w=rng(n,i=>Math.exp(-((i-m)**2)/(2*s*s))),W=w.reduce((a,b)=>a+b,0);return[o.c.map((_,i)=>{if(i<n-1)return null;let q=0;for(let j=0;j<n;j++)q+=o.c[i-n+1+j]*w[j];return q/W})]}},
+ LSMA:{l:'最小平方均線 LSMA',g:'趨勢',p:[25],n:['週期'],s:[['line','#2962ff']],f:(o,p)=>{const n=Math.max(2,p[0]|0);return[o.c.map((_,i)=>{if(i<n-1)return null;const[a,b]=linr(o.c,n,i);return a+b*(n-1)})]}},
+ KAMA:{l:'考夫曼自適應均線 KAMA',g:'趨勢',p:[10,2,30],n:['週期','快','慢'],s:[['line','#2962ff']],f:(o,p)=>{const n=p[0]|0,f=2/(p[1]+1),s=2/(p[2]+1);let k=null,v=0;return[o.c.map((c,i)=>{if(i)v+=Math.abs(c-o.c[i-1]);if(i>n)v-=Math.abs(o.c[i-n]-o.c[i-n-1]);if(i<n-1)return null;if(k==null||i<n){k=c;return k}const er=v>1e-12?Math.abs(c-o.c[i-n])/v:0,a=(er*(f-s)+s)**2;k+=a*(c-k);return k})]}},
+ MCG:{l:'麥金利動態線 McGinley',g:'趨勢',p:[14],n:['週期'],s:[['line','#2962ff']],f:(o,p)=>{const e=em(o.c,p[0]);let m=null;return[o.c.map((c,i)=>{if(m==null){m=e[i];return m}m+=(c-m)/(p[0]*(c/m)**4);return m})]}},
+ RIB:{l:'均線帶 MA Ribbon（4 條）',g:'趨勢',p:[20,50,100,200],n:['均線 1','均線 2','均線 3','均線 4'],s:[['line','#f6c309','均線 1'],['line','#fb9800','均線 2'],['line','#fb6500','均線 3'],['line','#f60c0c','均線 4']],f:(o,p)=>p.slice(0,4).map(n=>sma(o.c,n))},
+ ENV:{l:'包絡線 Envelope',g:'趨勢',p:[20,10],n:['週期','百分比'],s:[['line','#ff6d00','中線'],['line','#2962ff','上緣'],['line','#2962ff','下緣']],f:(o,p)=>{const m=sma(o.c,p[0]),k=p[1]/100;return[m,m.map(x=>x==null?null:x*(1+k)),m.map(x=>x==null?null:x*(1-k))]}},
+ ALG:{l:'威廉鱷魚線 Alligator',g:'趨勢',p:[13,8,5,8,5,3],n:['顎 週期','齒 週期','唇 週期','顎 往右移','齒 往右移','唇 往右移'],ext:1,s:[['line','#2962ff','顎'],['line','#e91e63','齒'],['line','#66bb6a','唇']],f:(o,p)=>{const h=hl2(o),X=Math.max(p[3],p[4],p[5])|0;return[0,1,2].map(j=>{const s=p[3+j]|0,a=nz(rma(h,p[j]),p[j]);return new Array(s).fill(null).concat(a,new Array(X-s).fill(null))})}},
+ AROON:{l:'阿隆指標 Aroon',g:'趨勢',pane:1,p:[14],n:['週期'],lv:[70,30],s:[['line','#fb8c00','上'],['line','#2962ff','下']],f:(o,p)=>{const n=p[0]|0,g=(a,b)=>o.c.map((_,i)=>{if(i<n)return null;let k=i;for(let j=i-1;j>=i-n;j--)if(b(a[j],a[k]))k=j;return 100*(n-(i-k))/n});return[g(o.h,(x,y)=>x>y),g(o.l,(x,y)=>x<y)]}},
+ VI:{l:'渦流指標 Vortex',g:'趨勢',pane:1,p:[14],n:['週期'],lv:[1],s:[['line','#2962ff','VI +'],['line','#e91e63','VI -']],f:(o,p)=>{const T=sum(tr1(o).map((x,i)=>i?x:null),p[0]),A=sum(o.h.map((x,i)=>i?Math.abs(x-o.l[i-1]):null),p[0]),B=sum(o.l.map((x,i)=>i?Math.abs(x-o.h[i-1]):null),p[0]);return[mp2(A,T,(x,y)=>y?x/y:null),mp2(B,T,(x,y)=>y?x/y:null)]}},
+ TRIX:{l:'三重平滑均線 TRIX',g:'趨勢',pane:1,p:[18],n:['週期'],lv:[0],s:[['line','#f44336']],f:(o,p)=>{const e=em(em(em(o.c.map(Math.log),p[0]),p[0]),p[0]);return[dif(e).map(x=>x==null?null:x*1e4)]}},
+ TSX:{l:'趨勢強度指數 Trend Strength',g:'趨勢',pane:1,p:[14],n:['週期'],lv:[0],s:[['line','#2962ff']],f:(o,p)=>{const n=Math.max(2,p[0]|0),s=sd(o.c,n),q=Math.sqrt((n*n-1)/12);return[o.c.map((_,i)=>i<n-1?null:s[i]?linr(o.c,n,i)[1]*q/s[i]:0)]}},
+ LRC:{l:'線性回歸通道（最近 N 根）',g:'趨勢',p:[100,2],n:['根數','標準差倍數'],s:[['line','#f23645','中線'],['line','#2962ff','上緣'],['line','#2962ff','下緣']],f:(o,p)=>{const L=o.c.length,n=Math.min(L,Math.max(3,p[0]|0)),[a,b]=linr(o.c,n,L-1);let v=0;for(let j=0;j<n;j++)v+=(o.c[L-n+j]-a-b*j)**2;const s=Math.sqrt(v/(n-1))*p[1],g=d=>o.c.map((_,i)=>i<L-n?null:a+b*(i-L+n)+d);return[g(0),g(s),g(-s)]}},
+ CKS:{l:'Chande Kroll 停損',g:'趨勢',p:[10,1,9],n:['ATR 週期','ATR 倍數','停損週期'],s:[['line','#2962ff','多單停損'],['line','#ff6d00','空單停損']],f:(o,p)=>{const a=atr(o,p[0]),H=rolH(o.h,p[0]).map((x,i)=>x==null||a[i]==null?null:x-p[1]*a[i]),L=rolL(o.l,p[0]).map((x,i)=>x==null||a[i]==null?null:x+p[1]*a[i]);return[rolL(L,p[2]),rolH(H,p[2])]}},
+ PIV:{l:'標準樞軸點 Pivot（自動週期）',g:'趨勢',brk:2,na:1,p:[],n:[],s:[['line','#fb8c00','P'],['line','#f23645','R1'],['line','#089981','S1'],['line','#f23645','R2'],['line','#089981','S2'],['line','#f23645','R3'],['line','#089981','S3']],f:o=>{const B=stepOf(o),key=t=>{const d=Math.floor((t-TZ)/86400);if(B<=900)return d;if(B<86400)return Math.floor((d+3)/7);const x=new Date(d*864e5);return B<604800?x.getUTCFullYear()*12+x.getUTCMonth():x.getUTCFullYear()};
+  let k0=null,cur=null,lv=null,cnt=0;const R=rng(7,()=>[]);o.t.forEach((t,i)=>{const k=key(t);if(k!==k0){/* 載入的第一段不完整，不能拿來算 */lv=cnt>=2?(({h,l,c})=>{const P=(h+l+c)/3;return[P,2*P-l,2*P-h,P+h-l,P-h+l,2*P+h-2*l,2*P-2*h+l]})(cur):null;k0=k;cnt++;cur={h:o.h[i],l:o.l[i],c:o.c[i]}}else{cur.h=Math.max(cur.h,o.h[i]);cur.l=Math.min(cur.l,o.l[i]);cur.c=o.c[i]}for(let j=0;j<7;j++)R[j].push(lv?lv[j]:null)});return R}},
+ FRC:{l:'威廉分形 Fractals',g:'趨勢',p:[2],n:['左右根數'],s:[['dot','#089981','高點'],['dot','#f23645','低點']],f:(o,p)=>{const n=Math.max(2,p[0]|0),N=o.c.length,g=(a,s)=>a.map((x,i)=>{if(i<n||i+n>=N)return null;for(let j=1;j<=n;j++)if((a[i+j]-x)*s>=0)return null;let e=0;while(e<4&&a[i-e-1]===x)e++;if(i-e-n<0)return null;for(let j=1;j<=n;j++)if((a[i-e-j]-x)*s>=0)return null;return x});return[g(o.h,1),g(o.l,-1)]}},
+ SRSI:{l:'隨機 RSI（Stoch RSI）',g:'震盪',pane:1,p:[3,3,14,14],n:['K','D','RSI 週期','隨機週期'],lv:[80,50,20],s:[['line','#2962ff','K'],['line','#ff6d00','D']],f:(o,p)=>{const r=rsi(o.c,p[2]),H=rolH(r,p[3]),L=rolL(r,p[3]),k=sma(r.map((x,i)=>H[i]==null?null:H[i]===L[i]?0:(x-L[i])/(H[i]-L[i])*100),p[0]);return[k,sma(k,p[1])]}},
+ AO:{l:'動量震盪 AO（Awesome）',g:'震盪',pane:1,hc:1,p:[5,34],n:['快','慢'],s:[['hist','']],f:(o,p)=>{const h=hl2(o);return[mp2(sma(h,p[0]),sma(h,p[1]),(x,y)=>x-y)]}},
+ MOM:{l:'動量 Momentum',g:'震盪',pane:1,p:[10],n:['週期'],lv:[0],s:[['line','#2962ff']],f:(o,p)=>[dif(o.c,p[0]|0)]},
+ ROC:{l:'變動率 ROC',g:'震盪',pane:1,p:[9],n:['週期'],lv:[0],s:[['line','#2962ff']],f:(o,p)=>[roc(o.c,p[0]|0)]},
+ CMO:{l:'錢德動量 CMO',g:'震盪',pane:1,p:[9],n:['週期'],lv:[0],s:[['line','#2962ff']],f:(o,p)=>{const m=dif(o.c),u=sum(m.map(x=>x==null?null:Math.max(x,0)),p[0]),d=sum(m.map(x=>x==null?null:Math.max(-x,0)),p[0]);return[mp2(u,d,(x,y)=>x+y?100*(x-y)/(x+y):0)]}},
+ UO:{l:'終極震盪 Ultimate',g:'震盪',pane:1,p:[7,14,28],n:['快','中','慢'],lv:[70,30],s:[['line','#f44336']],f:(o,p)=>{const bp=o.c.map((c,i)=>i?c-Math.min(o.l[i],o.c[i-1]):null),T=tr1(o).map((x,i)=>i?x:null),q=p.slice(0,3).map(n=>mp2(sum(bp,n),sum(T,n),(x,y)=>y?x/y:0));return[q[2].map((z,i)=>z==null||q[0][i]==null||q[1][i]==null?null:100*(4*q[0][i]+2*q[1][i]+z)/7)]}},
+ DPO:{l:'去趨勢價格 DPO',g:'震盪',pane:1,p:[21],n:['週期'],lv:[0],s:[['line','#43a047']],f:(o,p)=>{const n=p[0]|0,b=(n>>1)+1,m=sma(o.c,n);return[o.c.map((c,i)=>i<b||m[i-b]==null?null:c-m[i-b])]}},
+ PPO:{l:'價格震盪 PPO',g:'震盪',pane:1,p:[10,21],n:['快','慢'],lv:[0],s:[['line','#2962ff']],f:(o,p)=>[mp2(sma(o.c,p[0]),sma(o.c,p[1]),(x,y)=>y?(x-y)/y*100:null)]},
+ TSI:{l:'真實強度 TSI',g:'震盪',pane:1,p:[25,13,13],n:['長','短','訊號'],lv:[0],s:[['line','#2962ff','TSI'],['line','#e91e63','訊號']],f:(o,p)=>{const m=dif(o.c),z=a=>em(em(a,p[0]),p[1]),t=mp2(z(m),z(m.map(x=>x==null?null:Math.abs(x))),(x,y)=>y?100*x/y:0);return[t,em(t,p[2])]}},
+ SMI:{l:'隨機動量 SMI',g:'震盪',pane:1,p:[10,3,3],n:['K 週期','D 週期','EMA 週期'],lv:[40,-40],s:[['line','#2962ff','SMI'],['line','#ff6d00','EMA']],f:(o,p)=>{const H=rolH(o.h,p[0]),L=rolL(o.l,p[0]),z=a=>em(em(a,p[1]),p[1]),r=z(o.c.map((c,i)=>H[i]==null?null:c-(H[i]+L[i])/2)),w=z(mp2(H,L,(x,y)=>x-y)),s=mp2(r,w,(x,y)=>y?200*x/y:0);return[s,em(s,p[2])]}},
+ FISH:{l:'費雪轉換 Fisher',g:'震盪',pane:1,p:[9],n:['週期'],lv:[1.5,0,-1.5],s:[['line','#2962ff','Fisher'],['line','#ff6d00','觸發']],f:(o,p)=>{const h=hl2(o),H=rolH(h,p[0]),L=rolL(h,p[0]);let v=0,q=0;const F=h.map((x,i)=>{if(H[i]==null)return null;v=.66*((H[i]===L[i]?0:(x-L[i])/(H[i]-L[i]))-.5)+.67*v;v=v>.99?.999:v<-.99?-.999:v;q=.5*Math.log((1+v)/(1-v))+.5*q;return q});return[F,F.map((_,i)=>i?F[i-1]:null)]}},
+ RVGI:{l:'相對活力 RVGI',g:'震盪',pane:1,p:[10],n:['週期'],lv:[0],s:[['line','#4caf50','RVGI'],['line','#f23645','訊號']],f:(o,p)=>{const a=sum(swma(o.c.map((c,i)=>c-o.o[i])),p[0]),b=sum(swma(o.h.map((h,i)=>h-o.l[i])),p[0]),r=mp2(a,b,(x,y)=>y?x/y:0);return[r,swma(r)]}},
+ RVI:{l:'相對波動 RVI',g:'震盪',pane:1,p:[10,14],n:['標準差週期','平滑'],lv:[80,50,20],s:[['line','#7e57c2']],f:(o,p)=>{const s=sd(o.c,p[0]),d=dif(o.c),u=em(s.map((x,i)=>x==null||d[i]==null?null:d[i]<=0?0:x),p[1]),w=em(s.map((x,i)=>x==null||d[i]==null?null:d[i]>0?0:x),p[1]);return[mp2(u,w,(x,y)=>x+y?x/(x+y)*100:50)]}},
+ COP:{l:'估波曲線 Coppock',g:'震盪',pane:1,p:[10,14,11],n:['WMA 週期','長 ROC','短 ROC'],lv:[0],s:[['line','#2962ff']],f:(o,p)=>[wma(mp2(roc(o.c,p[1]|0),roc(o.c,p[2]|0),(x,y)=>x+y),p[0]|0)]},
+ KST:{l:'確然指標 KST',g:'震盪',pane:1,p:[9],n:['訊號'],lv:[0],s:[['line','#009688','KST'],['line','#f44336','訊號']],f:(o,p)=>{const q=[[10,10],[15,10],[20,10],[30,15]].map(([r,s])=>sma(roc(o.c,r),s)),k=q[3].map((x,i)=>x==null?null:q[0][i]+2*q[1][i]+3*q[2][i]+4*x);return[k,sma(k,p[0])]}},
+ CRSI:{l:'康納 RSI（Connors）',g:'震盪',pane:1,p:[3,2,100],n:['RSI 週期','連漲跌週期','ROC 週期'],lv:[70,50,30],s:[['line','#2962ff']],f:(o,p)=>{let u=0;const S2=o.c.map((c,i)=>{if(!i)return 0;const q=o.c[i-1];u=c===q?0:c>q?(u<=0?1:u+1):(u>=0?-1:u-1);return u}),a=rsi(o.c,p[0]),b=rsi(S2,p[1]),r=roc(o.c,1),n=p[2]|0;return[o.c.map((_,i)=>{if(i<=n||a[i]==null||b[i]==null)return null;let k=0;for(let j=1;j<=n;j++)if(r[i-j]<=r[i])k++;return(a[i]+b[i]+k/n*100)/3})]}},
+ BOP:{l:'多空均勢 BOP',g:'震盪',pane:1,p:[],n:[],lv:[0],s:[['line','#f23645']],f:o=>[o.c.map((c,i)=>o.h[i]===o.l[i]?0:(c-o.o[i])/(o.h[i]-o.l[i]))]},
+ BBP:{l:'牛熊力量 Bull Bear Power',g:'震盪',pane:1,p:[13],n:['週期'],lv:[0],s:[['line','#2962ff']],f:(o,p)=>[em(o.c,p[0]).map((e,i)=>e==null?null:o.h[i]+o.l[i]-2*e)]},
+ BBB:{l:'布林通道 %b',g:'波動',pane:1,p:[20,2],n:['週期','倍數'],lv:[1,.5,0],s:[['line','#2962ff']],f:(o,p)=>{const[,u,l]=boll(o.c,p[0],p[1]);return[u.map((x,i)=>x==null?null:x===l[i]?.5:(o.c[i]-l[i])/(x-l[i]))]}},
+ BBW:{l:'布林帶寬 BBW',g:'波動',pane:1,p:[20,2],n:['週期','倍數'],s:[['line','#2962ff']],f:(o,p)=>{const[m,u,l]=boll(o.c,p[0],p[1]);return[m.map((x,i)=>x?(u[i]-l[i])/x*100:null)]}},
+ BBT:{l:'布林趨勢 BBTrend',g:'波動',pane:1,hc:1,p:[20,50,2],n:['短','長','倍數'],s:[['hist','']],f:(o,p)=>{const a=boll(o.c,p[0],p[2]),b=boll(o.c,p[1],p[2]);return[b[0].map((x,i)=>x==null||!a[0][i]?null:(Math.abs(a[2][i]-b[2][i])-Math.abs(a[1][i]-b[1][i]))/a[0][i]*100)]}},
+ HV:{l:'歷史波動率 HV',g:'波動',pane:1,p:[10],n:['週期'],s:[['line','#2962ff']],f:(o,p)=>{const k=100*Math.sqrt(365/(stepOf(o)>86400?7:1));return[sd(o.c.map((c,i)=>i?Math.log(c/o.c[i-1]):null),p[0]).map(x=>x==null?null:x*k)]}},
+ CHOP:{l:'盤整指數 Choppiness',g:'波動',pane:1,p:[14],n:['週期'],lv:[61.8,50,38.2],s:[['line','#2962ff']],f:(o,p)=>{const T=sum(tr1(o),p[0]),H=rolH(o.h,p[0]),L=rolL(o.l,p[0]);return[T.map((x,i)=>x==null||H[i]===L[i]?null:100*Math.log10(x/(H[i]-L[i]))/Math.log10(p[0]))]}},
+ MASS:{l:'質量指數 Mass Index',g:'波動',pane:1,p:[10],n:['週期'],s:[['line','#2962ff']],f:(o,p)=>{const a=em(o.h.map((h,i)=>h-o.l[i]),9);return[sum(mp2(a,em(a,9),(x,y)=>y?x/y:0),p[0])]}},
+ ULC:{l:'潰瘍指數 Ulcer',g:'波動',pane:1,p:[14],n:['週期'],s:[['line','#2962ff']],f:(o,p)=>{const H=rolH(o.c,p[0]);return[sma(H.map((x,i)=>x==null?null:(100*(o.c[i]-x)/x)**2),p[0]).map(x=>x==null?null:Math.sqrt(x))]}},
+ SDV:{l:'標準差 StdDev',g:'波動',pane:1,p:[20],n:['週期'],s:[['line','#2962ff']],f:(o,p)=>[sd(o.c,p[0])]},
+ MFI:{l:'資金流量 MFI',g:'量能',pane:1,p:[14],n:['週期'],lv:[80,50,20],s:[['line','#7e57c2']],f:(o,p)=>{const t=hlc3(o),d=dif(t),u=sum(t.map((x,i)=>d[i]==null?null:d[i]<=0?0:x*o.v[i]),p[0]),w=sum(t.map((x,i)=>d[i]==null?null:d[i]>=0?0:x*o.v[i]),p[0]);return[mp2(u,w,(x,y)=>x+y?100*x/(x+y):50)]}},
+ CMF:{l:'蔡金資金流 CMF',g:'量能',pane:1,p:[20],n:['週期'],lv:[0],s:[['line','#43a047']],f:(o,p)=>[mp2(sum(clv(o),p[0]),sum(o.v,p[0]),(x,y)=>y?x/y:0)]},
+ AD:{l:'累積／派發 A/D',g:'量能',pane:1,p:[],n:[],s:[['line','#808000']],f:o=>[cum(clv(o))]},
+ CHO:{l:'蔡金震盪 Chaikin Osc',g:'量能',pane:1,p:[3,10],n:['快','慢'],lv:[0],s:[['line','#ec407a']],f:(o,p)=>{const a=cum(clv(o));return[mp2(em(a,p[0]),em(a,p[1]),(x,y)=>x-y)]}},
+ EOM:{l:'簡易波動 EOM',g:'量能',pane:1,p:[14,10000],n:['週期','除數'],s:[['line','#43a047']],f:(o,p)=>{const d=dif(hl2(o));return[sma(d.map((x,i)=>x==null?null:o.v[i]?p[1]*x*(o.h[i]-o.l[i])/o.v[i]:0),p[0])]}},
+ EFI:{l:'艾達力度 EFI',g:'量能',pane:1,p:[13],n:['週期'],lv:[0],s:[['line','#f44336']],f:(o,p)=>[em(dif(o.c).map((x,i)=>x==null?null:x*o.v[i]),p[0])]},
+ PVT:{l:'價量趨勢 PVT',g:'量能',pane:1,p:[],n:[],s:[['line','#2962ff']],f:o=>[cum(o.c.map((c,i)=>i&&o.c[i-1]?(c-o.c[i-1])/o.c[i-1]*o.v[i]:0))]},
+ KVO:{l:'克林格震盪 Klinger',g:'量能',pane:1,p:[34,55,13],n:['快','慢','訊號'],s:[['line','#2962ff','KVO'],['line','#43a047','訊號']],f:(o,p)=>{const d=dif(hlc3(o)),s=d.map((x,i)=>x==null?null:x>=0?o.v[i]:-o.v[i]),k=mp2(em(s,p[0]),em(s,p[1]),(x,y)=>x-y);return[k,em(k,p[2])]}},
+ PVO:{l:'成交量震盪 Volume Osc',g:'量能',pane:1,p:[5,10],n:['短','長'],lv:[0],s:[['line','#2962ff']],f:(o,p)=>[mp2(em(o.v,p[0]),em(o.v,p[1]),(x,y)=>y?100*(x-y)/y:0)]},
+ NV:{l:'淨成交量 Net Volume',g:'量能',pane:1,p:[],n:[],s:[['hist','']],f:o=>[o.c.map((c,i)=>!i?0:c>o.c[i-1]?o.v[i]:c<o.c[i-1]?-o.v[i]:0)]},
+ TWAP:{l:'時間加權均價 TWAP（每日）',g:'量能',p:[],n:[],s:[['line','#2962ff']],f:o=>{let d0=null,s=0,n=0;return[o.c.map((c,i)=>{const d=Math.floor((o.t[i]-TZ)/86400);if(d!==d0){d0=d;s=0;n=0}s+=(o.o[i]+o.h[i]+o.l[i]+c)/4;return s/++n})]}}
+});
+}
 
 const TSZ={tiny:8,small:10,normal:14,large:20,huge:36,auto:14,Tiny:8,Small:10,Normal:14,Large:20,Huge:36};
 const TVIN={
@@ -1591,29 +1676,36 @@ function build(r){
  r.mk2=LW.createSeriesMarkers(r.cs,[]);
  for(const c of r.cmps||[])c.s=null;
 }
+const IPF={type:'custom',minMove:1e-8,formatter:v=>{const a=Math.abs(v);return a>=1e9?(v/1e9).toFixed(2)+'B':a>=1e6?(v/1e6).toFixed(2)+'M':a>=1||a<1e-9?v.toFixed(2):v.toFixed(Math.min(8,1-Math.floor(Math.log10(a))+1))}};
 function setupInd(r){
  r.is=[];r.vol=null;let pane=0;
  for(const d of S.inds){const I=IND[d.t];if(!I||I.ov)continue;
   if(d.t==='VOL'){const O=tvO(d),on=!d.hid&&!S.hideI&&tvVisOK(d,S.panes[r.i].tf);const s=r.chart.addSeries(LW.HistogramSeries,{priceFormat:{type:'volume'},priceScaleId:'vol',lastValueVisible:!!O.plab,priceLineVisible:false,visible:on&&O.vShow!==false},0);r.chart.priceScale('vol',0).applyOptions({scaleMargins:{top:.8,bottom:0}});const ma=r.chart.addSeries(LW.LineSeries,{color:O.maC,lineWidth:1,priceScaleId:'vol',lastValueVisible:false,priceLineVisible:false,crosshairMarkerVisible:false,visible:on&&!!O.maShow},0);r.vol=s;r.is.push({d,s:[s,ma],j:S.inds.indexOf(d)});continue}
-  const p=I.pane?++pane:0;
+  if(I.f&&d.p.length<I.p.length)d.p=d.p.concat(I.p.slice(d.p.length));
+  const p=I.pane?++pane:0,pf=I.pane?{priceFormat:IPF}:I.na?{autoscaleInfoProvider:()=>null}:{};/* na：不撐開價格刻度（樞軸點離太遠時 K 棒會被壓扁） */
   const ss=I.s.map(([ty,col],j)=>{const c=(d.sty||{})[j]?.c||(j===0&&d.c?d.c:col);
-   const sty=(d.sty||{})[j]||{},vis=!d.hid&&!S.hideI&&!(d.vis||[]).includes(S.panes[r.i].tf)&&sty.v!==false;if(ty==='hist')return r.chart.addSeries(LW.HistogramSeries,{priceLineVisible:false,lastValueVisible:false,priceScaleId:PS(),visible:vis},p);
-   return r.chart.addSeries(LW.LineSeries,{color:c,lineWidth:sty.w||(ty==='dot'?2:1),lineStyle:sty.ls||0,lineVisible:ty!=='dot',pointMarkersVisible:ty==='dot',pointMarkersRadius:1.5,priceLineVisible:false,lastValueVisible:!!CF().sc.indLbl&&!!I.pane,crosshairMarkerVisible:false,priceScaleId:PS(),visible:vis},p)});
+   const sty=(d.sty||{})[j]||{},vis=!d.hid&&!S.hideI&&!(d.vis||[]).includes(S.panes[r.i].tf)&&sty.v!==false;if(ty==='hist')return r.chart.addSeries(LW.HistogramSeries,{...pf,priceLineVisible:false,lastValueVisible:false,priceScaleId:PS(),visible:vis},p);
+   return r.chart.addSeries(LW.LineSeries,{...pf,color:c,lineWidth:sty.w||(ty==='dot'?2:1),lineStyle:sty.ls||0,lineVisible:ty!=='dot',pointMarkersVisible:ty==='dot',pointMarkersRadius:1.5,priceLineVisible:false,lastValueVisible:!!CF().sc.indLbl&&!!I.pane,crosshairMarkerVisible:false,priceScaleId:PS(),visible:vis},p)});
   for(const v of I.lv||[])ss[0].createPriceLine({price:v,color:'#9598a1',lineStyle:2,lineWidth:1,axisLabelVisible:false});
   r.is.push({d,s:ss,j:S.inds.indexOf(d)});
  }
- try{const ps=r.chart.panes();for(let i=1;i<ps.length;i++)ps[i].setHeight(Math.max(60,r.cv.clientHeight*.15))}catch(e){}
+ /* 副圖每個 15% 高，太多時主圖至少留四成（一個一個設高度的話，前面的會被後面的壓扁） */
+ try{const ps=r.chart.panes(),n=ps.length-1;if(n){const q=Math.min(.15,.6/n);ps.forEach((x,i)=>x.setStretchFactor(i?q:1-q*n))}}catch(e){}
 }
+/* 指標的輸入；tb 只在 Binance 圖上用（BingX 往左補的舊 K 棒是 Binance 的，不能混著算） */
+function indO(d,k){const o={t:d.map(b=>b.time),o:d.map(b=>b.open),h:d.map(b=>b.high),l:d.map(b=>b.low),c:d.map(b=>b.close),v:d.map(b=>b.volume||0)};if(ex(k)==='BINANCE'&&d.some(b=>b.tb!=null))o.tb=d.map(b=>b.tb);return o}
+/* 線圖遇到空值會直接連過去（SuperTrend 翻向時會多一條斜線穿過 K 棒）：把跨過空隙的那一段畫成透明。step＝數值一變也斷開 */
+function brkLN(t,v,step){const o=LN(t,v);let p=-1;for(let i=0;i<v.length;i++){if(o[i].value==null)continue;if(p>=0&&(i-p>1||step&&v[i]!==v[p]))o[p].color='rgba(0,0,0,0)';p=i}return o}
 function drawInd(r){
  const d=vd(r);if(!d.length)return;
  if(XFORM.has(ctOf(r))){for(const{s}of r.is)for(const x of s)try{x.setData([])}catch(e){}r.objs=[];sched(r);return}
- const o={t:d.map(b=>b.time),o:d.map(b=>b.open),h:d.map(b=>b.high),l:d.map(b=>b.low),c:d.map(b=>b.close),v:d.map(b=>b.volume||0)},B=TFS[S.panes[r.i].tf];
+ const o=indO(d,S.panes[r.i].sym),B=TFS[S.panes[r.i].tf];
  for(const{d:x,s}of r.is){
   try{
    if(x.t==='VOL'){const O=tvO(x);s[0].setData(d.map((b,i)=>{const o=vb(b),up=O.prevC?(i?b.close>=d[i-1].close:b.close>=b.open):b.close>=b.open;o.color=up?(O.up||K().vu):(O.dn||K().vd);return o}));if(s[1]){const L=Math.max(1,O.ma|0),mv=[];let sm=0;for(let i=0;i<d.length;i++){sm+=d[i].volume||0;if(i>=L)sm-=d[i-L].volume||0;if(i>=L-1)mv.push({time:d[i].time,value:sm/L})}s[1].setData(mv)}continue}
    const I=IND[x.t],vals=I.f(o,x.p);let t=o.t;
    if(I.ext){const n=vals[0].length-t.length;t=t.concat(Array.from({length:n},(_,i)=>t[t.length-1]+(i+1)*B))}
-   vals.forEach((v,j)=>{if(I.s[j][0]==='hist')s[j].setData(v.map((y,i)=>y==null?{time:t[i]}:{time:t[i],value:y,color:(y>=0?C().u:C().d)+'99'}));else s[j].setData(LN(t,v))});
+   vals.forEach((v,j)=>{if(I.s[j][0]==='hist')s[j].setData(v.map((y,i)=>y==null?{time:t[i]}:{time:t[i],value:y,color:((I.hc?!i||v[i-1]==null||y>=v[i-1]:y>=0)?C().u:C().d)+'99'}));else s[j].setData(I.brk?brkLN(t,v,I.brk>1):LN(t,v))});
   }catch(e){}
  }
  calcOv(r);
@@ -1622,8 +1714,10 @@ function drawInd(r){
 function indPrec(d){const p=d&&d.o&&d.o.prec;return p!=null&&/^\d$/.test(String(p))?+p:null}
 function indPf(d,v){const p=indPrec(d);if(p==null)return null;v=+v;if(d.t==='VOL'){const a=Math.abs(v);return a>=1e9?(v/1e9).toFixed(p)+'B':a>=1e6?(v/1e6).toFixed(p)+'M':a>=1e3?(v/1e3).toFixed(p)+'K':v.toFixed(p)}return v.toLocaleString('en-US',{minimumFractionDigits:p,maximumFractionDigits:p})}
 function indVals(r,q,j){const e=r.is.find(x=>x.j===j);if(!e)return'';const out=[];
- for(const s of e.s){let v=null;if(q&&q.seriesData){const d=q.seriesData.get(s);v=d&&d.value}if(v==null){try{const a=s.data();const L=a[a.length-1];v=L&&L.value}catch(x){}}
-  if(v!=null&&isFinite(v))out.push(`<span style="color:${s.options().color||'var(--tx)'}">${indPf(e.d,v)??(e.d.t==='VOL'?ab(v):fmt(v,Math.abs(v)>1000?v:Math.abs(v)<1?v:100))}</span>`)}return out.join(' ')}
+ /* 沒指到 K 棒：拿現在這根的值（一目、鱷魚會往右多出去；SuperTrend 只有一邊有值） */
+ let lt=vd(r).at(-1)?.time;try{lt=Math.min(lt,Math.max(...e.s.map(s=>s.data().at(-1)?.time||0)))}catch(x){}
+ for(const s of e.s){let v=null;if(q&&q.seriesData){const d=q.seriesData.get(s);v=d&&d.value}if(v==null){try{const a=s.data();let i=a.length-1;while(i>0&&a[i].time>lt)i--;v=a[i]&&a[i].time===lt?a[i].value:null}catch(x){}}
+  if(v!=null&&isFinite(v))out.push(`<span style="color:${s.options().color||'var(--tx)'}">${indPf(e.d,v)??(e.d.t==='VOL'?ab(v):Math.abs(v)<1e-9?'0.00':fmt(v,Math.abs(v)>1000?v:Math.abs(v)<1?v:100))}</span>`)}return out.join(' ')}
 function legend(r,q){
  const ps=S.panes[r.i],k=ps.sym,fmt=(x,ref)=>fmtK(k,x,ref),d=vd(r),L=d[d.length-1],m=meta(k),cf=CF(),sl=cf.sl;
  let b=q&&q.time!=null?d.find(x=>x.time===q.time):null;if(!b)b=L;
@@ -1641,7 +1735,7 @@ function legend(r,q){
  h+='</div>';
  if(0&&cf.tr.btn&&!r.rp&&L){const p=T[k]?.p||L.close;h+=`<div class="bsb"><button class="bsS" data-qb="${r.i}|-1">賣出<b>${fmt(p)}</b></button><button class="bsB" data-qb="${r.i}|1">買入<b>${fmt(p)}</b></button></div>`}
  if(!S.lgc){S.inds.forEach((x,j)=>{const I=IND[x.t];if(!I)return;
-  const nmx=sl.indT?(LGN[x.t]||I.l.replace(/（.*?）/,''))+(x.t==='VOL'&&m.b?' · '+m.b:''):'',arg=sl.indA&&x.p.length&&(!TVIN[x.t]||tvO(x).sin)?' '+x.p.join(' '):'',val=sl.indV&&!x.hid?indVals(r,q,j):'';
+  const nmx=sl.indT?(LGN[x.t]||I.l.replace(/（.*?）/,''))+(x.t==='VOL'&&m.b?' · '+m.b:x.t==='CVD'?(ex(k)==='BINANCE'?' · 真實':' · 估算'):''):'',arg=sl.indA&&x.p.length&&(!TVIN[x.t]||tvO(x).sin)?' '+x.p.join(' '):'',val=sl.indV&&!x.hid?indVals(r,q,j):'';
   const tfh=!x.hid&&!tvVisOK(x,ps.tf);h+=`<div class="ir2${x.hid?' hid':''}${tfh?' tfh':''}${mob&&r._irs===j?' sel':''}" data-ir="${j}"><span class="in2">${nmx}${arg}</span><span class="ib"><button data-ie="${j}" class="ie" title="${x.hid?'顯示':tfh?'顯示週期設定':'隱藏'}">${LGI.eye(x.hid||tfh)}</button><button data-ig="${j}" class="ig" title="設定">${LGI.gear}</button><button data-ix="${j}" class="ix" title="移除">${LGI.del}</button><button data-im="${j}" class="im" title="更多">${LGI.more}</button></span>${val}</div>`})}
  if(S.inds.length)h+=`<button class="lgc" data-lgc title="${S.lgc?'顯示':'隱藏'}指標圖例"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="${S.lgc?'M4.5 7l4.5 4.5L13.5 7':'M4.5 11L9 6.5l4.5 4.5'}"/></svg>${S.lgc?'<b>'+S.inds.length+'</b>':''}</button>`;
  for(const c of r.cmps||[])h+=`<div class="cmpl"><i class="xd" style="background:${c.col}"></i>${nm(c.k)} <span class="mu">${EXN[ex(c.k)]}</span><button class="cmpx" data-cx="${r.i}|${c.k}" title="移除比較">✕</button></div>`;
@@ -3242,7 +3336,7 @@ function alDesc(a){if(a.wl)return `任一商品漲跌超過 ${a.pct}%`;if(!a.op)
 const AFEED={};
 function alFeed(a){if(!a.op||(a.src==='price'&&a.tr!=='close'&&a.op!=='rt'))return;const key=a.k+'|'+a.tf;if(AFEED[key])return;const f=AFEED[key]={d:[]};kl(a.k,a.tf,500).then(d=>{f.d=d}).catch(()=>{});f.un=subK(a.k,a.tf,b=>{const L=f.d[f.d.length-1];if(!L||b.time<L.time)return;if(b.time>L.time){f.d.push(b);f.closed=L}else f.d[f.d.length-1]=b;clearTimeout(f.tm);f.tm=setTimeout(()=>alEval(key),300)})}
 function alJ(a,j0){if(a.iid){const j=S.inds.findIndex(d=>d.id===a.iid);return j}return j0}
-function alVal(a,d){if(a.src==='price')return d.map(b=>b.close);const[j0,i]=a.src.split(':').map(Number),j=alJ(a,j0),x=S.inds[j];if(!x||!IND[x.t]?.f)return null;const o={t:d.map(b=>b.time),o:d.map(b=>b.open),h:d.map(b=>b.high),l:d.map(b=>b.low),c:d.map(b=>b.close),v:d.map(b=>b.volume||0)};return IND[x.t].f(o,x.p)[i]}
+function alVal(a,d){if(a.src==='price')return d.map(b=>b.close);const[j0,i]=a.src.split(':').map(Number),j=alJ(a,j0),x=S.inds[j];if(!x||!IND[x.t]?.f)return null;return IND[x.t].f(indO(d,a.k),x.p)[i].slice(0,d.length)/* 一目、鱷魚有往右移的部分，快訊只看到現在這根 */}
 function alHit(a,prev,cur){const v=a.p,v2=a.v2,lo=Math.min(v,v2),hi=Math.max(v,v2);switch(a.op){case 'cross':return(prev<v&&cur>=v)||(prev>v&&cur<=v);case 'up':return prev<v&&cur>=v;case 'dn':return prev>v&&cur<=v;case 'gt':return cur>v;case 'lt':return cur<v;
  case 'enter':return(prev<lo||prev>hi)&&cur>=lo&&cur<=hi;case 'exit':return prev>=lo&&prev<=hi&&(cur<lo||cur>hi);case 'in':return cur>=lo&&cur<=hi;case 'out':return cur<lo||cur>hi;case 'mup':return a.base&&(cur/a.base-1)*100>=v;case 'mdn':return a.base&&(1-cur/a.base)*100>=v}return false}
 function alEval(key){const f=AFEED[key];if(!f||f.d.length<3)return;for(const a of S.alerts){if(!a.on||!a.op||a.k+'|'+a.tf!==key)continue;if(a.op==='rt'){if(!(a.exp&&Date.now()>a.exp+864e5))rtEval(a,f);continue}if((a.src==='price'&&a.tr!=='close'))continue;const s=alVal(a,f.d);if(!s)continue;const n=s.length,cur=s[n-1],prev=s[n-2];if(cur==null||prev==null)continue;const bt=f.d[n-1].time;
@@ -4282,7 +4376,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1798897357';
+const BUILD='1798897525';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
