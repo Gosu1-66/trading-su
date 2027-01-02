@@ -338,6 +338,7 @@ nav{display:none}
 .odel{display:flex;gap:8px;padding:8px 12px 4px}.odel button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:38px;border-radius:8px;border:1px solid var(--k3,#3a3a3a);background:none;color:#f7525f;font-size:14px}.odel button svg{width:20px;height:20px}
 .zbox{position:fixed;z-index:60;background:rgba(41,98,255,.15);border-left:1px solid #2962ff;border-right:1px solid #2962ff;pointer-events:none}
 #lt #bMag.on,#lt #bKeep.on,#lt #bLock.on,#lt #bEye.on,#lt #bSyncD.on{background:var(--kt,#dbdbdb)!important;color:var(--k0,#131313)!important;border-radius:6px}#lt hr{width:28px;margin:4px auto;border:0;border-top:1px solid var(--k2,#2e2e2e)}
+.pSub{padding:14px 0 6px;color:var(--mu,#8c8c8c);font-size:13px;border-bottom:1px solid var(--ln)}.pOk{color:#22ab94;font-size:11px;white-space:nowrap}
 .patOv{position:absolute;left:0;top:0;width:100%;height:100%;z-index:30;pointer-events:none;transition:opacity .7s ease}
 .lg .ir2{pointer-events:auto;border-radius:4px;padding:0 4px;margin-left:-4px;border:1px solid transparent}.lg .ir2:hover{border-color:var(--k3,#3a3a3a);background:rgba(19,19,19,.6)}
 .ir2 .ib button{border:0!important;background:none!important;width:22px!important;height:22px!important;color:var(--km,#b8b8b8)!important;border-radius:4px!important}.ir2 .ib button:hover{background:var(--k2,#2e2e2e)!important;color:var(--kt,#dbdbdb)!important}
@@ -1034,7 +1035,7 @@ body:not(.side) #center{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)
 <div class="modal" id="mSet"><div class="box setbox"><h3>設定<button class="xb sx" data-close aria-label="關閉"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 3l12 12M15 3L3 15"/></svg></button></h3><div class="setw"><nav id="setNav"></nav><div id="setBody"></div></div><div class="setf"><button class="sec" id="bkExp" hidden>備份</button><button class="sec" id="bkImp" hidden>還原</button><button class="sec" id="setReset">恢復預設</button><span class="sp"></span><button class="sec" id="setCancel">取消</button><button class="pri" id="setOk">確認</button></div></div></div>
 <div class="menu" id="pxMenu"></div>
 <div class="modal" id="mPat"><div class="box"><h3>手畫找形態<button class="xb" data-close>✕</button></h3><div class="bd">
- <p class="mu" style="margin:0 0 8px">在下面由左到右畫出你想找的走勢，會從成交量前幾名的合約裡找出最近走勢最像的。</p>
+ <p class="mu" style="margin:0 0 8px">在下面由左到右畫出你想找的走勢，會從成交量前幾名的合約裡找出最近走勢最像的。選下面的型態，會先檢查條件有沒有到齊。</p>
  <canvas id="padc"></canvas>
  <div class="ctl">
   <select class="sec" id="pL"><option value="30">最近 30 根</option><option value="60" selected>最近 60 根</option><option value="120">最近 120 根</option></select>
@@ -2759,21 +2760,151 @@ function shape(){
  for(let i=0;i<M;i++)if(v[i]==null){let a=i-1,b=i+1;while(a>=0&&v[a]==null)a--;while(b<M&&v[b]==null)b++;v[i]=a<0?v[b]:b>=M?v[a]:v[a]+(v[b]-v[a])*(i-a)/(b-a)}
  return zn(v);
 }
-const cspark=d=>{const b=d.length>44?d.slice(-44):d,mn=Math.min(...b.map(x=>x.low)),mx=Math.max(...b.map(x=>x.high)),W=110,H=32,w=W/b.length,Y=v=>(H-1-(v-mn)/((mx-mn)||1)*(H-2)).toFixed(1);return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${b.map((x,i)=>{const cx=(i+.5)*w,up=x.close>=x.open,col=up?'#22ab94':'#f7525f',t=Y(Math.max(x.open,x.close)),bt=Y(Math.min(x.open,x.close));return `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${Y(x.high)}" y2="${Y(x.low)}" stroke="${col}" stroke-width=".6"/><rect x="${(cx-w*.35).toFixed(1)}" y="${t}" width="${(w*.7).toFixed(1)}" height="${Math.max(.6,bt-t).toFixed(1)}" fill="${col}"/>`}).join('')}</svg>`};
+/* 小圖：畫完整段（太多根就合併），z 是要框出來的價格區 */
+const cspark=(d,z)=>{const g=Math.ceil(d.length/60),b=[];for(let i=0;i<d.length;i+=g){const q=d.slice(i,i+g);b.push({time:q[0].time,open:q[0].open,close:q[q.length-1].close,high:Math.max(...q.map(x=>x.high)),low:Math.min(...q.map(x=>x.low))})}
+ const mn=Math.min(...b.map(x=>x.low)),mx=Math.max(...b.map(x=>x.high)),W=110,H=32,w=W/b.length,Y=v=>(H-1-(Math.max(mn,Math.min(mx,v))-mn)/((mx-mn)||1)*(H-2)).toFixed(1);let zb='';
+ if(z&&z.hi>=mn&&z.lo<=mx){const ix=t=>{let k=0;b.forEach((x,i)=>{if(x.time<=t)k=i});return k},x0=ix(z.t0)*w,x1=z.t1?(ix(z.t1)+1)*w:W;zb=`<rect x="${x0.toFixed(1)}" y="${Y(z.hi)}" width="${(x1-x0).toFixed(1)}" height="${Math.max(1,Y(z.lo)-Y(z.hi)).toFixed(1)}" fill="#ffc107" fill-opacity=".38"/>`}
+ return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${zb}${b.map((x,i)=>{const cx=(i+.5)*w,up=x.close>=x.open,col=up?'#22ab94':'#f7525f',t=Y(Math.max(x.open,x.close)),bt=Y(Math.min(x.open,x.close));return `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${Y(x.high)}" y2="${Y(x.low)}" stroke="${col}" stroke-width=".6"/><rect x="${(cx-w*.35).toFixed(1)}" y="${t}" width="${(w*.7).toFixed(1)}" height="${Math.max(.6,bt-t).toFixed(1)}" fill="${col}"/>`}).join('')}</svg>`};
 const spark=c=>{const mn=Math.min(...c),mx=Math.max(...c)||1;return `<svg viewBox="0 0 110 32" width="110" height="32"><polyline fill="none" stroke="#2979ff" stroke-width="1.5" points="${c.map((v,i)=>`${(i/(c.length-1)*108+1).toFixed(1)},${(31-(v-mn)/((mx-mn)||1)*30).toFixed(1)}`).join(' ')}"/></svg>`};
+/* ===== 找形態：型態規則（2027-01-02）。全部用「看漲」寫，看跌把價格上下顛倒再跑同一套 ===== */
+const patR=(()=>{
+ const neg=d=>d.map(b=>({time:b.time,open:-b.open,close:-b.close,high:-b.low,low:-b.high}));
+ /* 平均波幅（14 根），所有「夠不夠大」都跟它比，不同幣種才公平 */
+ const atrs=d=>{const o=[];let a=0;d.forEach((b,i)=>{const t=i?Math.max(b.high-b.low,Math.abs(b.high-d[i-1].close),Math.abs(b.low-d[i-1].close)):b.high-b.low;a=i<14?(a*i+t)/(i+1):(a*13+t)/14;o.push(a||1e-12)});return o};
+ /* 轉折點：高低交替，反向走超過 m 倍平均波幅才算；最後一個是還沒確認的端點 */
+ const zig=(d,A,m)=>{const o=[];let dir=0,hi=0,lo=0;for(let i=1;i<d.length;i++){
+   if(dir>=0&&d[i].high>=d[hi].high)hi=i;if(dir<=0&&d[i].low<=d[lo].low)lo=i;
+   if(dir>=0&&hi<i&&d[hi].high-d[i].low>m*A[i]){o.push({i:hi,p:d[hi].high,h:1});dir=-1;lo=i}
+   else if(dir<=0&&lo<i&&d[i].high-d[lo].low>m*A[i]){o.push({i:lo,p:d[lo].low,h:0});dir=1;hi=i}}
+  if(dir>0)o.push({i:hi,p:d[hi].high,h:1});if(dir<0)o.push({i:lo,p:d[lo].low,h:0});return o};
+ /* 擺動高低點：左右各 n 根都沒有更高／更低 */
+ const swing=(d,n,h)=>{const o=[];for(let i=n;i<d.length-n;i++){let ok=1;for(let j=i-n;j<=i+n&&ok;j++)if(j!==i&&(h?d[j].high>d[i].high:d[j].low<d[i].low))ok=0;if(ok)o.push(i)}return o};
+ const cl=x=>Math.max(0,Math.min(1,x)),near=(a,b,t)=>Math.abs(a-b)<=t;
+ const best=a=>a.reduce((x,y)=>y&&(!x||y.q>x.q)?y:x,null);
+ const ctx=(d,L)=>{const A=atrs(d),n=d.length;return{d,A,n,L,s:Math.max(15,n-Math.round(L*1.4)),rec:Math.max(8,Math.round(L*.4)),H:swing(d,2,1),W:swing(d,2,0),z:{}}};
+ const Z=(c,m)=>c.z[m]||(c.z[m]=zig(c.d,c.A,m).filter(p=>p.i>=c.s));
+ /* 回測：從 k 之後第一次碰到 [lo,hi]，之前要先離開，碰到後沒破，再往上走開 */
+ const retest=(c,k,lo,hi,o={})=>{const{d,A,n}=c;let r=-1,up=-Infinity,dn=Infinity;for(let j=k;j<n;j++){if(o.wick?d[j].low<=lo:d[j].close<lo)return null;if(r<0){if(d[j].low<=hi){if(up-hi<.5*A[k])return null;r=j}else up=Math.max(up,d[j].high)}if(r>=0)dn=Math.min(dn,d[j].low)}
+  if(r<0||r>n-2||n-r>c.rec)return null;const go=(d[n-1].close-hi)/A[n-1];if(go<(o.go??.5))return null;return{r,fill:cl((hi-dn)/((hi-lo)||1e-12)),go,dn}};
+ /* 有效 FVG：三根 K 留下的缺口 ≥0.25 倍波幅、中間那根實體 ≥1 倍波幅、到現在沒被整個補滿（跟 Silver Bullet 指標同一個判斷） */
+ const gaps=(c,a=c.s,b=c.n-2)=>{const{d,A}=c,o=[];for(let i=Math.max(a,15);i<=Math.min(b,c.n-2);i++){const lo=d[i-1].high,hi=d[i+1].low,w=A[i-1];if(hi-lo>=.25*w&&d[i].close-d[i].open>=w)o.push({i,lo,hi,g:(hi-lo)/w,b:(d[i].close-d[i].open)/w})}return o};
+ const out=(c,q,pts,zone,i0)=>({q:cl(q),pts:pts.filter(Boolean),zone,i0:Math.max(0,i0??pts[0].i)});
+ const P=(c,i,h)=>({i,p:h?c.d[i].high:c.d[i].low,h});
+ const fresh=(c,r)=>1-(c.n-1-r)/c.rec;
+ const R={};
+ R.fvg=c=>best(gaps(c).map(g=>{const t=retest(c,g.i+2,g.lo,g.hi,{wick:1});if(!t||t.r-g.i<3)return;let a=g.i-1;while(a>c.s&&c.d[a-1].low<c.d[a].low)a--;let m=g.i+1;for(let j=m;j<t.r;j++)if(c.d[j].high>c.d[m].high)m=j;
+  return out(c,.3*cl(g.g)+.25*cl(g.b/2.5)+.2*cl(t.fill*1.5)+.25*fresh(c,t.r),[P(c,a,0),P(c,m,1),P(c,t.r,0)],{a:g.i,lo:g.lo,hi:g.hi,t:'FVG'})}));
+ /* 有效訂單塊：急漲前最後一根跌 K；急漲 ≥2 倍波幅、留下 FVG、突破前高；之後沒有收盤跌破，第一次回測 */
+ const obs=c=>{const o=[],{d,A}=c,seen={};for(const g of gaps(c)){let k=-1;for(let j=g.i;j>=Math.max(c.s,g.i-4);j--)if(d[j].close<d[j].open){k=j;break}if(k<0||seen[k])continue;
+   let top=k,bos=-1;const sh=c.H.filter(h=>h<k-1&&h>k-30).pop();if(sh==null)continue;for(let j=k+1;j<Math.min(c.n,k+9);j++){if(d[j].close<d[k].low)break;if(d[j].high>d[top].high)top=j;if(bos<0&&d[j].close>d[sh].high)bos=j}
+   if(bos<0||d[top].high-d[k].high<2*A[k])continue;seen[k]=1;o.push({k,sh,bos,top,g,lo:d[k].low,hi:d[k].high,mv:(d[top].high-d[k].high)/A[k]})}return o};
+ R.ob=c=>best(obs(c).map(b=>{const t=retest(c,Math.max(b.bos+1,b.g.i+2),b.lo,b.hi);if(!t)return;let m=b.bos;for(let j=b.bos;j<t.r;j++)if(c.d[j].high>c.d[m].high)m=j;return out(c,.35*cl(b.mv/5)+.2*cl(b.g.g)+.2*cl(t.fill*1.5)+.25*fresh(c,t.r),[P(c,b.sh,1),P(c,b.k,0),P(c,m,1),P(c,t.r,0)],{a:b.k,lo:b.lo,hi:b.hi,t:'訂單塊'})}));
+ R.mit=c=>best(obs(c).map(b=>{const t=retest(c,Math.max(b.bos+1,b.g.i+2),b.lo,b.hi);if(!t||t.fill<.5)return;let m=b.bos;for(let j=b.bos;j<t.r;j++)if(c.d[j].high>c.d[m].high)m=j;return out(c,.35*cl(b.mv/5)+.35*t.fill+.3*fresh(c,t.r),[P(c,b.k,0),P(c,m,1),P(c,t.r,0)],{a:b.k,lo:b.lo,hi:b.hi,t:'需求區'})}));
+ /* 掃低：影線跌破前低、3 根內收回 */
+ const sweeps=c=>{const{d,A}=c,o=[];for(const w of c.W){if(w<c.s-10)continue;for(let j=w+3;j<Math.min(c.n-1,w+Math.round(c.L*.8));j++){if(d[j].low>=d[w].low)continue;let k=j,lo=j,ok=-1;for(;k<Math.min(c.n,j+4);k++){if(d[k].low<d[lo].low)lo=k;if(d[k].close>d[w].low){ok=k;break}}
+   if(ok>=0&&d[w].low-d[lo].low>=.1*A[j]&&d[w].low-d[lo].low<3*A[j])o.push({w,j:lo,ok,dp:(d[w].low-d[lo].low)/A[j]});break}}return o};
+ /* 結構轉變：掃低之後，收盤站上掃低前最近的擺動高點 */
+ const mss=(c,w)=>{const{d}=c,h=c.H.filter(x=>x>w.w&&x<w.j).pop()??c.H.filter(x=>x<w.j).pop();if(h==null)return null;for(let j=w.ok;j<Math.min(c.n,w.j+Math.round(c.L*.5));j++){if(d[j].low<d[w.j].low&&j>w.j)return null;if(d[j].close>d[h].high)return{h,j}}return null};
+ R.ict22=c=>best(sweeps(c).map(w=>{const m=mss(c,w);if(!m)return;return best(gaps(c,w.j,m.j+2).map(g=>{const t=retest(c,Math.max(g.i+2,m.j),g.lo,g.hi,{wick:1});if(!t)return;let u=m.j;for(let j=m.j;j<t.r;j++)if(c.d[j].high>c.d[u].high)u=j;return out(c,.25*cl(w.dp)+.25*cl(g.g)+.2*cl(g.b/2.5)+.3*fresh(c,t.r),[P(c,w.w,0),P(c,m.h,1),P(c,w.j,0),P(c,u,1),P(c,t.r,0)],{a:g.i,lo:g.lo,hi:g.hi,t:'FVG'})}))}));
+ /* 破壞塊：跌破前低的那段下跌之前，最後一根漲 K；價格又收回它上面，壓力變支撐 */
+ const brk=(c,uni)=>best(sweeps(c).map(w=>{const{d}=c,m=mss(c,w);if(!m||m.h<w.w)return;let k=-1;for(let j=m.h;j>=m.h-3&&j>0;j--)if(d[j].close>d[j].open){k=j;break}if(k<0)return;let lo=d[k].low,hi=d[k].high,g=null;
+   if(uni){g=gaps(c,w.j,m.j+2).find(g=>Math.min(g.hi,hi)>Math.max(g.lo,lo));if(!g)return;lo=Math.max(g.lo,lo);hi=Math.min(g.hi,hi)}
+   let b=-1;for(let j=m.j;j<c.n;j++)if(d[j].close>hi){b=j;break}if(b<0)return;const t=retest(c,Math.max(b+1,g?g.i+2:0),lo,hi);if(!t)return;let u=b;for(let j=b;j<t.r;j++)if(d[j].high>d[u].high)u=j;
+   return out(c,.3*cl(w.dp)+.2+.2*cl(t.go/2)+.3*fresh(c,t.r),[P(c,w.w,0),P(c,m.h,1),P(c,w.j,0),P(c,u,1),P(c,t.r,0)],{a:k,lo,hi,t:uni?'破壞塊＋FVG':'破壞塊'})}));
+ R.brk=c=>brk(c,0);R.uni=c=>brk(c,1);
+ R.turtle=c=>{const{d,A,n}=c;return best(sweeps(c).map(w=>{const e=c.W.filter(x=>x<w.w-2&&x>w.w-c.L*.6&&near(d[x].low,d[w.w].low,.5*A[w.w])).pop();if(e==null||n-1-w.j>c.rec)return;for(let j=e;j<w.j;j++)if(d[j].low<Math.min(d[e].low,d[w.w].low)-.3*A[j]&&j<w.j-3)return;if(Math.min(d[e].low,d[w.w].low)<=d[w.j].low)return;for(let j=w.j+1;j<n;j++)if(d[j].low<d[w.j].low)return;const go=(d[n-1].close-d[w.w].low)/A[w.j];if(go<1)return;
+   return out(c,.3+.2*cl(w.dp)+.25*cl(go/3)+.25*fresh(c,w.j),[P(c,e,0),P(c,w.w,0),P(c,w.j,0),{i:n-1,p:d[n-1].close}],{a:e,lo:d[w.j].low,hi:Math.max(d[e].low,d[w.w].low),t:'等低點'})}))};
+ /* AMD：至少 8 根窄幅盤整 → 假跌破 → 收盤站上盤整區 */
+ R.amd=c=>{const{d,A,n,L}=c,o=[];for(const len of[8,12,16,24])for(let a=c.s;a+len<n-3;a++){let hi=-1e99,lo=1e99;for(let j=a;j<a+len;j++){hi=Math.max(hi,d[j].high);lo=Math.min(lo,d[j].low)}const w=hi-lo,at=A[a+len-1];if(w>at*(1.9+len*.07)||Math.abs(d[a].close-d[a+len-1].close)>w*.6)continue;
+   let m=-1,u=-1;for(let j=a+len;j<Math.min(n,a+len*2.5);j++){if(d[j].low<lo&&(m<0||d[j].low<d[m].low))m=j;if(d[j].close>hi){u=j;break}}if(m<0||u<0||u<=m)continue;const dp=(lo-d[m].low)/at;if(dp<.3||dp>3||n-1-u>c.rec||d[n-1].close<hi)continue;
+   o.push(out(c,.25+.25*cl(len/16)+.2*cl(dp)+.3*fresh(c,u),[{i:a,p:(hi+lo)/2},{i:a+len-1,p:(hi+lo)/2},P(c,m,0),{i:n-1,p:d[n-1].close}],{a,lo,hi,t:'盤整區',b:a+len-1}))}return best(o)};
+ const zz=(c,ms,f)=>best(ms.flatMap(m=>{const z=Z(c,m),o=[];for(let e=z.length;e>0;e--)o.push(f(z.slice(0,e),e===z.length,m));return o}));
+ /* CHoCH：高點、低點都越來越低，然後第一次收盤站上最近的高點 */
+ R.choch=c=>zz(c,[1.5,2,3],z=>{const{d,A,n}=c,k=z.length;if(k<5||z[k-1].h)return;const[h0,l1,h1,l2]=z[k-2].h?[z[k-4],z[k-3],z[k-2],z[k-1]]:[];if(!h0||!h0.h||!(h1.p<h0.p-.3*A[h1.i]&&l2.p<l1.p-.3*A[l2.i]))return;for(let j=l2.i+1;j<n;j++){if(d[j].low<l2.p)return;if(d[j].close>h1.p){if(n-1-j>c.rec)return;if(d[n-1].close<l2.p+(h1.p-l2.p)*.5)return;return out(c,.3+.2*cl((h0.p-h1.p)/A[j]/3)+.2*cl((l1.p-l2.p)/A[j]/3)+.3*fresh(c,j),[h0,l1,h1,l2,{i:j,p:d[j].close}],{a:h1.i,lo:h1.p,hi:h1.p,t:'前高'})}}});
+ R.bos=c=>zz(c,[1.5,2,3],z=>{const{d,A,n}=c,k=z.length;if(k<5||z[k-1].h)return;const l0=z[k-5],h0=z[k-4],l1=z[k-3],h1=z[k-2],l2=z[k-1],a=A[l2.i];if(!(l1.p>l0.p+.3*a&&h1.p>h0.p+.3*a&&l2.p>l1.p+.3*a))return;let b=-1;for(let j=l1.i;j<=h1.i;j++)if(d[j].close>h0.p){b=j;break}if(b<0||l2.p>h0.p+1.2*a||l2.p<h0.p-1.5*a||n-1-l2.i>c.rec)return;for(let j=l2.i+1;j<n;j++)if(d[j].low<l2.p)return;const go=(d[n-1].close-l2.p)/a;if(go<1)return;return out(c,.3+.25*(1-cl(Math.abs(l2.p-h0.p)/a/1.5))+.2*cl(go/3)+.25*fresh(c,l2.i),[l0,h0,l1,h1,l2,{i:n-1,p:d[n-1].close}],{a:h0.i,lo:h0.p,hi:h0.p,t:'突破點'})});
+ R.ote=c=>zz(c,[2,3,4],z=>{const{d,A,n}=c,k=z.length;if(k<3||z[k-1].h)return;const a=z[k-3],b=z[k-2],e=z[k-1],H=b.p-a.p,r=(b.p-e.p)/H;if(H<4*A[b.i]||r<.6||r>.81||n-1-e.i>c.rec)return;for(let j=e.i+1;j<n;j++)if(d[j].low<e.p)return;const go=(d[n-1].close-e.p)/A[e.i];if(go<1)return;return out(c,.3+.25*(1-cl(Math.abs(r-.705)/.1))+.2*cl(go/3)+.25*fresh(c,e.i),[a,b,e,{i:n-1,p:d[n-1].close}],{a:b.i,lo:b.p-.79*H,hi:b.p-.62*H,t:'0.62～0.79'})});
+ /* 時段型：紐約時間 */
+ const nyF=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',day:'2-digit',hourCycle:'h23'});
+ const ny=c=>c.ny||(c.ny=c.d.map(b=>{const o={};nyF.formatToParts(new Date(b.time*1000)).forEach(p=>o[p.type]=p.value);return{h:+o.hour,m:+o.minute,d:o.day}}));
+ R.judas=c=>{const{d,A,n}=c,y=ny(c),o=[];for(let i=Math.max(c.s,20);i<n-3;i++){if(y[i].d===y[i-1].d)continue;const op=d[i].open;let pl=1e99;for(let j=i-1;j>=0&&j>i-200&&(y[j].d===y[i-1].d);j--)pl=Math.min(pl,d[j].low);let m=i,u=-1;for(let j=i;j<n&&y[j].d===y[i].d;j++){if(y[j].h<10&&d[j].low<d[m].low)m=j;if(j>m&&d[j].close>op+A[i]&&d[m].low<op-.5*A[i]){u=j;break}}
+   if(u<0||u<=m||d[n-1].close<op)continue;const near2=d[m].low<=pl+.3*A[i]||c.W.some(w=>w<i&&w>i-c.L*.5&&d[m].low<d[w].low);if(!near2||n-1-u>c.L*.6)continue;o.push(out(c,.4+.2*cl((op-d[m].low)/A[i]/2)+.4*(1-(n-1-u)/(c.L*.6)),[{i,p:op},P(c,m,0),{i:n-1,p:d[n-1].close}],{a:i,lo:op,hi:op,t:'開盤價'}))}return best(o)};
+ R.silver=c=>{const y=ny(c),sw=sweeps(c);return best(gaps(c).map(g=>{if(![3,10,14].includes(y[g.i].h))return;const w=sw.filter(w=>w.j<=g.i&&g.i-w.j<c.L*.4).pop();if(!w)return;const t=retest(c,g.i+2,g.lo,g.hi,{wick:1});if(!t)return;return out(c,.3+.25*cl(g.g)+.2*cl(w.dp)+.25*fresh(c,t.r),[P(c,w.w,0),P(c,w.j,0),P(c,g.i+1,1),P(c,t.r,0)],{a:g.i,lo:g.lo,hi:g.hi,t:'FVG'})}))};
+ /* ---- 傳統型態 ---- */
+ /* 頭肩底（頭肩頂＝顛倒）：兩肩接近、頭明顯更低、左右時間差不多、收盤突破頸線 */
+ const hs=(c,fail)=>zz(c,[1.2,1.8,2.5,3.5],z=>{const{d,A,n}=c,k=z.length;if(k<6||z[k-1].h)return;const s0=z[k-6],l=z[k-5],n1=z[k-4],h=z[k-3],n2=z[k-2],r=z[k-1];const nk=(n1.p+n2.p)/2,H=nk-h.p;if(H<3*A[h.i]||h.p>Math.min(l.p,r.p)-.2*H||!near(l.p,r.p,.35*H)||!near(n1.p,n2.p,.35*H)||s0.p<nk)return;const t1=h.i-l.i,t2=r.i-h.i;if(t1/t2>2.6||t2/t1>2.6||l.p>nk-.25*H||r.p>nk-.25*H)return;
+   const nl=j=>n1.p+(n2.p-n1.p)*(j-n1.i)/(n2.i-n1.i);let b=-1;for(let j=r.i+1;j<n;j++){if(d[j].close>nl(j)){b=j;break}if(d[j].low<h.p)return}if(b<0)return;
+   if(fail){let f=-1;for(let j=b+1;j<n;j++)if(d[j].close<Math.min(r.p,l.p)){f=j;break}if(f<0||n-1-f>c.rec||d[n-1].close>r.p)return;return out(c,.5+.5*fresh(c,f),[s0,l,n1,h,n2,r,P(c,b,1),{i:n-1,p:d[n-1].close}],null)}
+   if(n-1-b>c.rec||d[n-1].close<Math.max(r.p,nl(n-1)-.15*H))return;return out(c,.25*(1-cl(Math.abs(l.p-r.p)/(.35*H)))+.25*(1-cl(Math.abs(n1.p-n2.p)/(.35*H)))+.2*Math.min(t1/t2,t2/t1)+.3*fresh(c,b),[s0,l,n1,h,n2,r,{i:n-1,p:d[n-1].close}],{a:n1.i,lo:nk,hi:nk,t:'頸線'})});
+ R.hs=c=>hs(c,0);R.hsf=c=>hs(c,1);
+ const multi=(c,N)=>zz(c,[1.2,1.8,2.5,3.5],z=>{const{d,A,n}=c,k=z.length,need=2*N;if(k<need||z[k-1].h)return;const q=z.slice(k-need),bt=q.filter(x=>!x.h),tp=q.filter(x=>x.h).slice(1),s0=q[0],mn=Math.min(...bt.map(x=>x.p)),mx=Math.max(...bt.map(x=>x.p)),nk=Math.max(...tp.map(x=>x.p)),H=nk-mn;const gp=bt.slice(1).map((x,i)=>x.i-bt[i].i);if(N>2&&Math.max(...gp)>3*Math.min(...gp))return;if(H<3*A[bt[0].i]||mx-mn>.14*H||s0.p<nk-.1*H||Math.min(...tp.map(x=>x.p))-mx<.5*H)return;
+   let b=-1;for(let j=bt[N-1].i+1;j<n;j++){if(d[j].low<mn)return;if(d[j].close>nk){b=j;break}}if(b<0||n-1-b>c.rec||d[n-1].close<nk-.2*H)return;return out(c,.4*(1-(mx-mn)/(.14*H))+.25+.35*fresh(c,b),[...q,{i:n-1,p:d[n-1].close}],{a:tp[0].i,lo:nk,hi:nk,t:'頸線'})});
+ R.dbl=c=>multi(c,2);R.tri=c=>multi(c,3);
+ /* 兩條線：高點一條、低點一條，看斜率和寬度怎麼變 */
+ const legs=q=>Math.max(...q.slice(1).map((x,i)=>x.i-q[i].i))/(q[q.length-1].i-q[0].i||1);
+ const fit=a=>{const n=a.length,mx=a.reduce((s,p)=>s+p.i,0)/n,my=a.reduce((s,p)=>s+p.p,0)/n,b=a.reduce((s,p)=>s+(p.i-mx)*(p.p-my),0)/(a.reduce((s,p)=>s+(p.i-mx)**2,0)||1);return i=>my+b*(i-mx)};
+ const lines=(c,kind)=>zz(c,[1.2,1.8,2.5,3.5],(z,last)=>{const{d,A,n}=c;for(const k of[7,6,5]){if(z.length<k)continue;const q=z.slice(-k),hi=q.filter(x=>x.h),lo=q.filter(x=>!x.h);if(hi.length<2||lo.length<2)continue;const a=q[0].i,b=q[k-1].i;if(b-a<c.L*.3||n-1-b>c.L*.25||legs(q)>.5)continue;
+   const fh=fit(hi),fl=fit(lo),w0=fh(a)-fl(a),w1=fh(b)-fl(b),at=A[b];if(w0<=0||w1<=0)continue;const W=Math.max(w0,w1);if(W<3*at||hi.some(x=>Math.abs(x.p-fh(x.i))>.14*W)||lo.some(x=>Math.abs(x.p-fl(x.i))>.14*W))continue;
+   const sh=(fh(b)-fh(a))/W,sl=(fl(b)-fl(a))/W,r=w1/w0,fl0=x=>Math.abs(x)<.18;let ok=0;
+   if(kind==='sym')ok=sh<-.2&&sl>.2&&r<.65;else if(kind==='asc')ok=fl0(sh)&&sl>.3&&r<.7;else if(kind==='wedge')ok=sh<-.35&&sl<-.15&&r<.7;else if(kind==='rect')ok=fl0(sh)&&fl0(sl)&&r>.7&&r<1.4;else if(kind==='wide')ok=sh>.2&&sl<-.2&&r>1.5;else if(kind==='chan')ok=sh>.5&&sl>.5&&r>.72&&r<1.38;
+   if(!ok)continue;let bad=0;for(let j=a;j<=b;j++)if(d[j].close>fh(j)+.12*W||d[j].close<fl(j)-.12*W)bad++;if(bad>(b-a)*.06)continue;
+   if(kind==='wedge'){const e=d[n-1].close;if(e<fl(n-1)-.3*W)continue}else if(kind==='asc'){if(d[n-1].close<fl(n-1)-.1*W)continue}else if(kind==='rect'||kind==='chan'){if(d[n-1].close>fh(n-1)+.5*W||d[n-1].close<fl(n-1)-.5*W)continue}
+   const er=[...hi.map(x=>Math.abs(x.p-fh(x.i))),...lo.map(x=>Math.abs(x.p-fl(x.i)))].reduce((s,x)=>s+x,0)/k/W;
+   return out(c,.35*(1-cl(er/.1))+.15*(k-4)/3*2+.35*(1-(n-1-b)/(c.L*.25)),[...q,...(n-1>b?[{i:n-1,p:d[n-1].close}]:[])],null,a)}});
+ for(const k of['sym','asc','wedge','rect','wide','chan'])R[k]=c=>lines(c,k);
+ /* 多頭旗形：旗桿急漲 ≥5 倍波幅，之後小幅往下／橫著整理，回吐不到一半 */
+ R.flag=c=>{const{d,A,n,L}=c,o=[];for(const w of c.W){if(w<c.s)continue;let t=w;for(let j=w;j<Math.min(n,w+Math.round(L*.35));j++){if(d[j].low<d[w].low)break;if(d[j].high>d[t].high)t=j}const H=d[t].high-d[w].low,pl=t-w;if(pl<2||H<5*A[w])continue;let path=0;for(let j=w+1;j<=t;j++)path+=Math.abs(d[j].close-d[j-1].close);if((d[t].close-d[w].close)/path<.55)continue;
+   let e=n-1,lo=t,bo=-1;for(let j=t+1;j<n;j++){if(d[j].close>d[t].high){bo=j;break}if(d[j].low<d[lo].low||lo===t)lo=j}const fl=(bo<0?n:bo)-1-t;if(fl<5||fl>Math.max(pl*3,L*.5)||d[t].high-d[lo].low>.5*H||(bo>=0&&n-1-bo>L*.2)||(bo>=0&&d[e].close<d[lo].low))continue;
+   const hs=[];for(let j=t;j<=t+fl;j++)hs.push({i:j,p:d[j].close});const f=fit(hs);if(f(t+fl)-f(t)>.08*H)continue;o.push(out(c,.3*cl(H/A[w]/10)+.3*(1-(d[t].high-d[lo].low)/(.5*H))+(bo>=0?.4:.25),[P(c,w,0),P(c,t,1),P(c,lo,0),{i:n-1,p:d[n-1].close}],null,w))}return best(o)};
+ const quad=(d,a,b)=>{const m=(a+b)/2,s=(b-a)/2||1;let S=[0,0,0,0,0],T=[0,0,0],n=0,y2=0,y1=0;for(let i=a;i<=b;i++){const x=(i-m)/s,y=d[i].close;n++;y1+=y;y2+=y*y;let q=1;for(let k=0;k<5;k++){S[k]+=q;if(k<3)T[k]+=q*y;q*=x}}const D=S[0]*(S[2]*S[4]-S[3]**2)-S[1]*(S[1]*S[4]-S[3]*S[2])+S[2]*(S[1]*S[3]-S[2]**2);const det=(a,b,c,d,e,f,g,h,i)=>a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g);const c0=det(T[0],S[1],S[2],T[1],S[2],S[3],T[2],S[3],S[4])/D,c1=det(S[0],T[0],S[2],S[1],T[1],S[3],S[2],T[2],S[4])/D,c2=det(S[0],S[1],T[0],S[1],S[2],T[1],S[2],S[3],T[2])/D;let e=0;for(let i=a;i<=b;i++){const x=(i-m)/s;e+=(d[i].close-c0-c1*x-c2*x*x)**2}return{r2:1-e/((y2-y1*y1/n)||1),c2,v:-c1/(2*c2)}};
+ const bowl=(c,a,b)=>{const q=quad(c.d,a,b);return q.c2>0&&Math.abs(q.v)<.35?q:null};
+ R.round=c=>{const{d,A,n,L}=c,o=[];for(const k of[.6,.8,1,1.2]){for(const f of[0,3]){const b=n-1-f,a=b-Math.round(L*k);if(a<c.s-5||a<1)continue;const q=bowl(c,a,b);if(!q||q.r2<.8)continue;let m=a;for(let j=a;j<=b;j++)if(d[j].low<d[m].low)m=j;const H=Math.min(d[a].close,d[b].close)-d[m].low;if(H<3*A[b]||!near(d[a].close,d[b].close,.35*H))continue;o.push(out(c,(q.r2-.6)/.4,[{i:a,p:d[a].close},P(c,m,0),{i:b,p:d[b].close}],null,a))}}return best(o)};
+ R.cup=c=>{const{d,A,n,L}=c,o=[];for(const x of c.H)for(const y of c.H){if(x<c.s||y-x<L*.3||y-x>L*1.2||n-1-y<3||n-1-y>(y-x)*.5)continue;let m=x;for(let j=x;j<=y;j++)if(d[j].low<d[m].low)m=j;const H=Math.min(d[x].high,d[y].high)-d[m].low;if(H<4*A[y]||!near(d[x].high,d[y].high,.2*H)||(m-x)/(y-x)<.25||(m-x)/(y-x)>.75)continue;const q=bowl(c,x,y);if(!q||q.r2<.65)continue;let k=y+1;for(let j=y+1;j<n;j++)if(d[j].low<d[k].low)k=j;const dp=(d[y].high-d[k].low)/H;if(dp<.08||dp>.5||d[n-1].close<d[y].high-.45*H)continue;o.push(out(c,.5*(q.r2-.5)/.5+.3*(1-dp)+.2*(1-Math.abs(d[x].high-d[y].high)/(.2*H)),[P(c,x,1),P(c,m,0),P(c,y,1),P(c,k,0),{i:n-1,p:d[n-1].close}],null,x))}return best(o)};
+ R.vee=c=>{const{d,A,n,L}=c,o=[];for(const m of c.W){if(m<c.s+4||n-1-m<3||n-1-m>L*.6)continue;for(const k of[.25,.35,.5]){const a=Math.max(c.s,m-Math.round(L*k));let x=a;for(let j=a;j<=m;j++){if(d[j].low<d[m].low){x=-1;break}if(d[j].high>d[x].high)x=j}if(x<0)continue;let y=m;for(let j=m;j<n;j++){if(d[j].low<d[m].low){y=-1;break}if(d[j].high>d[y].high)y=j}if(y<0)continue;const H=d[x].high-d[m].low,U=(d[y].high-d[m].low)/H,t1=m-x,t2=y-m;if(H<6*A[x]||U<.75||t1<3||t2<3||t1/t2>2.5||t2/t1>2.5||d[n-1].close<d[m].low+.6*H)continue;const eff=(p,q)=>{let s=0;for(let j=p+1;j<=q;j++)s+=Math.abs(d[j].close-d[j-1].close);return Math.abs(d[q].close-d[p].close)/(s||1)};const e=Math.min(eff(x,m),eff(m,y));if(e<.5)continue;o.push(out(c,.5*e+.25*cl(U)+.25*Math.min(t1/t2,t2/t1),[P(c,x,1),P(c,m,0),P(c,y,1)],null,x))}}return best(o)};
+ /* 鑽石底：先越來越寬、再越來越窄，最後往上突破 */
+ R.dia=c=>zz(c,[1.2,1.8,2.5],z=>{const{d,A,n}=c,k=z.length;if(k<7)return;const q=z.slice(-7),hi=q.filter(x=>x.h),lo=q.filter(x=>!x.h);if(legs(q)>.45)return;const H=hi.length===3?hi:hi.slice(-3),W=lo.length===3?lo:lo.slice(-3);if(H.length<3||W.length<3)return;const a=A[q[6].i];if(!(H[1].p>H[0].p&&H[1].p>H[2].p&&W[1].p<W[0].p&&W[1].p<W[2].p))return;if(H[1].p-W[1].p<4*a||q[0].p<H[1].p-.3*(H[1].p-W[1].p)&&q[0].h)return;const e=d[n-1].close;if(e<H[2].p||n-1-q[6].i>c.rec)return;return out(c,.5+.5*fresh(c,q[6].i),[...q,{i:n-1,p:e}],null)});
+ /* 島狀反轉（底）：真的有跳空（前後兩根 K 完全沒重疊）跌下去，再跳空漲回來 */
+ R.isl=c=>{const{d,A,n}=c,o=[];for(let i=c.s;i<n-2;i++){if(d[i].high>=d[i-1].low-.1*A[i])continue;for(let j=i+1;j<Math.min(n,i+c.L*.6);j++){if(d[j-1].high>=d[i-1].low)break;if(d[j].low>d[j-1].high+.1*A[j]&&near(d[j].low,d[i-1].low,2*A[j])&&n-1-j<=c.rec){let m=i;for(let k=i;k<j;k++)if(d[k].low<d[m].low)m=k;o.push(out(c,.5+.5*fresh(c,j),[P(c,i-1,0),P(c,m,0),P(c,j,1)],{a:i,lo:d[i].high,hi:d[i-1].low,t:'跳空',b:j}))}}}return best(o)};
+ /* ---- 諧波：用真正的轉折點量斐波比例 ---- */
+ const harm=(c,f,k)=>zz(c,[1.2,1.8,2.5,3.5],z=>{const{d,A,n}=c;if(z.length<k)return;const q=z.slice(-k);if(q[k-1].h||n-1-q[k-1].i>c.rec||q[k-1].i-q[0].i<c.L*.25)return;if(Math.max(...q.map(x=>x.p))-Math.min(...q.map(x=>x.p))<4*A[n-1])return;for(let j=q[k-1].i+1;j<n;j++)if(d[j].low<q[k-1].p)return;const e=f(q.map(x=>x.p));if(e==null)return;return out(c,.5*(1-e)+.5*fresh(c,q[k-1].i),[...q,...(n-1>q[k-1].i?[{i:n-1,p:d[n-1].close}]:[])],null)});
+ const rg=(v,[a,b])=>v<a||v>b?null:Math.abs(v-(a+b)/2)/((b-a)/2);
+ const ratios=(v,r)=>{const e=v.map((x,i)=>rg(x,r[i]));return e.some(x=>x==null)?null:e.reduce((s,x)=>s+x,0)/e.length};
+ R.harm=(c,nm)=>{const key=Object.keys(HRULE).find(k=>nm.includes(k));if(/三驅/.test(nm))return harm(c,x=>{const p=x.slice(1);return (p[1]-p[2])/(p[3]-p[4])>1.6||(p[3]-p[4])/(p[1]-p[2])>1.6?null:ratios([(p[1]-p[2])/(p[1]-p[0]),(p[3]-p[4])/(p[3]-p[2])],[[1.13,1.75],[1.13,1.75]])},6);
+  if(/Shark/.test(nm))return harm(c,p=>ratios([(p[3]-p[2])/(p[1]-p[2]),(p[1]-p[4])/(p[1]-p[0])],[[1.13,1.618],[.886,1.13]]),5);
+  const r=HRULE[key];if(!r)return null;if(key==='ABCD')return harm(c,p=>ratios([(p[2]-p[1])/(p[0]-p[1]),(p[2]-p[3])/(p[2]-p[1])],[r.C,r.CD]),4);
+  if(key==='Cypher')return harm(c,p=>ratios([(p[1]-p[2])/(p[1]-p[0]),(p[3]-p[0])/(p[1]-p[0]),(p[3]-p[4])/(p[3]-p[0])],[r.B,r.X,r.DC]),5);
+  return harm(c,p=>ratios([(p[1]-p[2])/(p[1]-p[0]),(p[3]-p[2])/(p[1]-p[2]),(p[1]-p[4])/(p[1]-p[0])],[r.B,r.C,r.D]),5)};
+ /* 型態名 → [規則, 方向（1 照寫的、-1 顛倒）, 週期上限（秒）] */
+ const MAP=[[/^頭肩頂失敗/,'hsf',-1],[/^頭肩頂/,'hs',-1],[/^頭肩底/,'hs',1],[/^雙頂/,'dbl',-1],[/^雙底/,'dbl',1],[/^三重頂/,'tri',-1],[/^三重底/,'tri',1],[/^對稱三角/,'sym',1],[/^上升三角/,'asc',1],[/^下降三角/,'asc',-1],[/^上升楔形/,'wedge',-1],[/^下降楔形/,'wedge',1],[/^多頭旗形/,'flag',1],[/^空頭旗形/,'flag',-1],[/^杯柄/,'cup',1],[/^圓弧底/,'round',1],[/^V 型/,'vee',1],[/^矩形/,'rect',1],[/^擴張/,'wide',1],[/^鑽石頂/,'dia',-1],[/^鑽石底/,'dia',1],[/^上升通道/,'chan',1],[/^下降通道/,'chan',-1],[/^島狀反轉 頂/,'isl',-1],[/^島狀反轉 底/,'isl',1],
+  [/^ICT 2022/,'ict22'],[/^獨角獸/,'uni'],[/^AMD/,'amd'],[/CHoCH/,'choch'],[/海龜湯/,'turtle'],[/^訂單塊/,'ob'],[/^FVG/,'fvg'],[/^BOS/,'bos'],[/^Breaker/,'brk'],[/^OTE/,'ote'],[/^Judas/,'judas',0,3600],[/^Silver/,'silver',0,900],[/^供需區/,'mit'],[/三驅|ABCD|Shark|Cypher|Gartley|蝙蝠|蝴蝶|螃蟹/,'harm']];
+ const find=nm=>{const m=MAP.find(x=>x[0].test(nm));return m&&{f:m[1],dir:m[2]||(/（空）/.test(nm)?-1:1),max:m[3]||0}};
+ const check=(nm,d,L)=>{const m=find(nm);if(!m||d.length<30)return null;const c=ctx(m.dir<0?neg(d):d,L),r=R[m.f](c,nm);if(!r)return null;if(m.dir<0){r.pts=r.pts.map(p=>({...p,p:-p.p,h:p.h==null?p.h:1-p.h}));if(r.zone){const{lo,hi}=r.zone;r.zone.lo=-hi;r.zone.hi=-lo;r.zone.t=r.zone.t.replace('等低點','等高點').replace('需求區','供給區').replace('前高','前低')}}return r};
+ /* ---- 比形狀：長短可以不同（0.6～1.5 倍）、晚幾根也行、左右可以稍微拉伸 ---- */
+ const der=a=>zn(a.map((x,i)=>a[Math.min(M-1,i+2)]-a[Math.max(0,i-2)]));
+ const dtw=(a,b,w)=>{const n=a.length,D=new Float64Array((n+1)*(n+1)).fill(1e9);D[0]=0;for(let i=1;i<=n;i++)for(let j=Math.max(1,i-w);j<=Math.min(n,i+w);j++){const c=(a[i-1]-b[j-1])**2;D[i*(n+1)+j]=Math.min(D[(i-1)*(n+1)+j-1]+c,D[(i-1)*(n+1)+j]+c+.02,D[i*(n+1)+j-1]+c+.02)}return D[n*(n+1)+n]/n};
+ const one=(sh,ds,c)=>{const z=zn(resample(c,M));return .7*(1-dtw(sh,z,5)/2)+.3*ds.reduce((s,x,i)=>s+x*der(z)[i],0)/M};
+ const shp=(sh,d,L)=>{const ds=der(sh),n=d.length;let b={s:-9};for(const k of[.6,.75,.9,1,1.15,1.35,1.5])for(const f of[0,3,6]){const l=Math.round(L*k),e=n-f;if(e-l<0)continue;const s=one(sh,ds,d.slice(e-l,e).map(x=>x.close));if(s>b.s)b={s,a:e-l,e}}return b};
+ return{check,find,shp,one:(sh,c)=>one(sh,der(sh),c)}})();
+/* ===== 找形態：型態規則結束 ===== */
+/* 一個商品的結果：d＝最像的那一段、s＝分數、ok＝符合規則、piv＝轉折點、zone＝框起來的價格區 */
+function patEval(k,all,L,sh,pat,useRule){const r=useRule?patR.check(pat.n,all,L):null;
+ if(r){const a=Math.max(0,Math.min(r.i0-3,all.length-25)),d=all.slice(a),s=Math.max(0,patR.one(sh,all.slice(r.i0).map(b=>b.close))),z=r.zone;
+  return{k,d,s:.8*r.q+.2*s,ok:true,piv:r.pts.map(p=>({t:all[p.i].time,p:p.p,pk:!!p.h})),zone:z?{lo:z.lo,hi:z.hi,tag:z.t,t0:all[z.a].time,t1:z.b!=null?all[z.b].time:0}:null}}
+ const b=patR.shp(sh,all,L);return b.a==null?null:{k,d:all.slice(b.a,b.e),s:b.s,ok:false}}
 let scanning=false,patLast=[];
 async function scan(){
  if(scanning)return;const sh=shape();if(!sh){$('#pProg').textContent='先在框框裡由左到右畫一段走勢';return}
  const tf=S.panes[S.active].tf,L=+$('#pL').value,u=$('#pU').value;
  const U=u==='w'?S.watch.filter(k=>k[0]!=='#'):Object.keys(T).filter(k=>ex(k)===ex(S.panes[S.active].sym)&&mk(k)===mk(S.panes[S.active].sym)).sort((a,b)=>T[b].v-T[a].v).slice(0,+u);
  if(!U.length){$('#pProg').textContent='行情還在載入，稍等再試';return}
+ const pat=patCur,rule=pat?patR.find(pat.n):null,tooBig=!!(rule&&rule.max&&tfSec(tf)>rule.max),useRule=!!rule&&!tooBig,need=Math.round(L*1.5)+25;
  scanning=true;const res=[],q=U.slice();let n=0;$('#pRes').innerHTML='';$('#pProg').textContent=`掃描中 0/${U.length}（${TF[tf][2]}線）`;try{
- const run=async()=>{while(q.length){const k=q.shift();try{const d=await Promise.race([kl(k,tf,L),new Promise((_,j)=>setTimeout(()=>j(0),12000))]);if(d.length>=L*.8){const c=d.map(b=>b.close),z=zn(resample(c,M));res.push({k,s:z.reduce((s,x,i)=>s+x*sh[i],0)/M,c,d})}}catch(e){}n++;$('#pProg').textContent=`掃描中 ${n}/${U.length}（${TF[tf][2]}線）`}};
+ const run=async()=>{while(q.length){const k=q.shift();try{const d=await Promise.race([kl(k,tf,need),new Promise((_,j)=>setTimeout(()=>j(0),12000))]);if(d.length>=L*.8){const x=patEval(k,d.slice(-need),L,sh,pat,useRule);if(x)res.push(x)}}catch(e){}n++;$('#pProg').textContent=`掃描中 ${n}/${U.length}（${TF[tf][2]}線）`}};
  await Promise.all(Array.from({length:8},run));
- res.sort((a,b)=>b.s-a.s);if(typeof patCur!=='undefined'&&patCur&&patCur.g==='諧波型態'){for(const x of res){try{x.hc=harmCheck(patCur.n,patPivots(x.d,patCur.v).map(o=>o.p)).ok}catch(e){}}res.sort((a,b)=>(b.hc===true)-(a.hc===true)||b.s-a.s)}}finally{scanning=false}patLast=res;
+ res.sort((a,b)=>(b.ok===true)-(a.ok===true)||b.s-a.s)}finally{scanning=false}patLast=res;
  if(!res.length){$('#pProg').textContent=`這次 ${U.length} 個商品都沒抓到 ${TF[tf][2]}線資料，換個週期或稍後再按一次「開始找」`;return}
- $('#pProg').textContent=`找完了：${U.length} 個商品，${TF[tf][2]}線最近 ${L} 根，相似度最高的：`;
- $('#pRes').innerHTML=res.slice(0,12).map(x=>`<div class="res" data-go="${x.k}"><div><b>${nm(x.k)}</b> <span class="mu">${EXN[ex(x.k)]}</span>${x.hc===true?' <span style="color:#22ab94;font-size:11px">✓比例符合</span>':x.hc===false?' <span style="color:#8c8c8c;font-size:11px">比例不符</span>':''}</div>${cspark(x.d)}<b class="num" style="text-align:right">${Math.max(0,x.s*100).toFixed(0)}%</b></div>`).join('');
+ const okN=res.filter(x=>x.ok).length,top=res.slice(0,12),cut=useRule?top.findIndex(x=>!x.ok):-1,harmG=pat&&pat.g==='諧波型態';
+ $('#pProg').textContent=`找完了：${U.length} 個商品，${TF[tf][2]}線最近約 ${L} 根。`+(tooBig?`這個型態要看開盤時段，圖表切到 ${rule.max/60} 分鐘以下才能檢查規則，下面只比形狀：`:useRule?(okN?`${okN} 個符合型態規則：`:'目前沒有商品符合型態規則'):'相似度最高的：');
+ $('#pRes').innerHTML=top.map((x,i)=>(i===cut?'<div class="pSub">下面只是走勢形狀像，型態條件沒有到齊：</div>':'')+`<div class="res" data-go="${x.k}"><div><b>${nm(x.k)}</b> <span class="mu">${EXN[ex(x.k)]}</span>${x.ok?` <span class="pOk">✓ ${harmG?'比例符合':'符合規則'}</span>`:''}</div>${cspark(x.d,x.zone)}<b class="num" style="text-align:right">${Math.max(0,Math.min(99,x.s*100)).toFixed(0)}%</b></div>`).join('');
 }
 $('#pGo').onclick=scan;$('#pClr').onclick=()=>{pts=[];padDraw()};
 $('#pRes').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){$('#mPat').classList.remove('on');setSym(g.dataset.go)}});
@@ -4245,7 +4376,7 @@ setTimeout(dopLoad,3000);setInterval(dopLoad,60000);
 {const _r=renderLists;renderLists=function(){_r();setTimeout(dopLoad,500)}}
 
 /* ---------- 自動更新：網站有新版就自己重新整理（不用手動） ---------- */
-const BUILD='1798897318';
+const BUILD='1798897525';
 async function verChk(){try{const t=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=t.match(/const BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;
  const busy=()=>document.querySelector('.modal.on')||mode||document.activeElement?.matches?.('input,textarea,select');
  if(busy()){setTimeout(verChk,15000);return}
@@ -4721,8 +4852,8 @@ const PATS={'傳統型態':[
  ['AMD 三段式（多）',[.5,.55,.47,.53,.49,.22,.6,.95],'盤整吸籌 → 假跌破操縱 → 拉升派發'],['AMD 三段式（空）',[.5,.45,.53,.47,.51,.78,.4,.05],'盤整 → 假突破操縱 → 下殺'],
  ['結構轉變 CHoCH（多）',[.9,.6,.75,.4,.55,.24,.72,.6,.88],'下跌結構中第一次突破前高'],['結構轉變 CHoCH（空）',[.1,.4,.25,.6,.45,.76,.28,.4,.12],'上漲結構中第一次跌破前低'],
  ['流動性掃蕩 海龜湯（多）',[.6,.38,.55,.4,.52,.22,.8],'跌破等低點掃停損後快速收回'],['流動性掃蕩 海龜湯（空）',[.4,.62,.45,.6,.48,.78,.2],'突破等高點掃停損後快速跌回'],
- ['訂單塊回測 OB（多）',[.3,.24,.82,.7,.38,.95],'強勢上漲前最後一根跌K，回測後續漲'],['訂單塊回測 OB（空）',[.7,.76,.18,.3,.62,.05],'強勢下跌前最後一根漲K，回測後續跌'],
- ['FVG 回補（多）',[.2,.3,.75,.8,.55,.9],'急漲留下缺口，回補缺口後續漲'],['FVG 回補（空）',[.8,.7,.25,.2,.45,.1],'急跌留下缺口，回補後續跌'],['BOS 結構延續（多）',[.1,.45,.3,.6,.45,.78,.62,.95],'突破前高 BOS 後回踩再續漲'],['BOS 結構延續（空）',[.9,.55,.7,.4,.55,.22,.38,.05],'跌破前低 BOS 後反彈再續跌'],['Breaker 破壞塊（多）',[.6,.8,.3,.7,.2,.85,.6,.95],'掃高後掃低，突破後回測破壞塊上漲'],['Breaker 破壞塊（空）',[.4,.2,.7,.3,.8,.15,.4,.05],'掃低後掃高，跌破後回測破壞塊下跌'],['OTE 最佳回撤（多）',[.15,.85,.55,.4,.95],'衝高後回撤到 0.62~0.79 再上漲'],['OTE 最佳回撤（空）',[.85,.15,.45,.6,.05],'急跌後反彈到 0.62~0.79 再下跌'],['Judas Swing 假動作（多）',[.55,.5,.56,.35,.7,.9],'開盤先假跌掃流動性，再真正上漲'],['Judas Swing 假動作（空）',[.45,.5,.44,.65,.3,.1],'開盤先假漲掃流動性，再真正下跌'],['Silver Bullet 銀彈（多）',[.5,.35,.42,.25,.6,.5,.85],'時段內掃低、形成 FVG、回補後上漲'],['Silver Bullet 銀彈（空）',[.5,.65,.58,.75,.4,.5,.15],'時段內掃高、形成 FVG、回補後下跌'],['供需區 Mitigation（多）',[.3,.15,.7,.5,.25,.9],'回到前一個需求區被消化後上漲'],['供需區 Mitigation（空）',[.7,.85,.3,.5,.75,.1],'回到前一個供給區被消化後下跌']]};
+ ['訂單塊回測 OB（多）',[.3,.24,.82,.7,.38,.95],'強勢上漲前最後一根跌K，回測後續漲。只找有效的：急漲留下缺口、突破前高、之後沒被跌破'],['訂單塊回測 OB（空）',[.7,.76,.18,.3,.62,.05],'強勢下跌前最後一根漲K，回測後續跌。只找有效的：急跌留下缺口、跌破前低、之後沒被漲破'],
+ ['FVG 回補（多）',[.2,.3,.75,.8,.55,.9],'急漲留下缺口，回補缺口後續漲。只找有效的：缺口夠大、急漲夠強、還沒被整個補滿'],['FVG 回補（空）',[.8,.7,.25,.2,.45,.1],'急跌留下缺口，回補後續跌。只找有效的：缺口夠大、急跌夠強、還沒被整個補滿'],['BOS 結構延續（多）',[.1,.45,.3,.6,.45,.78,.62,.95],'突破前高 BOS 後回踩再續漲'],['BOS 結構延續（空）',[.9,.55,.7,.4,.55,.22,.38,.05],'跌破前低 BOS 後反彈再續跌'],['Breaker 破壞塊（多）',[.6,.8,.3,.7,.2,.85,.6,.95],'掃高後掃低，突破後回測破壞塊上漲'],['Breaker 破壞塊（空）',[.4,.2,.7,.3,.8,.15,.4,.05],'掃低後掃高，跌破後回測破壞塊下跌'],['OTE 最佳回撤（多）',[.15,.85,.55,.4,.95],'衝高後回撤到 0.62~0.79 再上漲'],['OTE 最佳回撤（空）',[.85,.15,.45,.6,.05],'急跌後反彈到 0.62~0.79 再下跌'],['Judas Swing 假動作（多）',[.55,.5,.56,.35,.7,.9],'開盤先假跌掃流動性，再真正上漲'],['Judas Swing 假動作（空）',[.45,.5,.44,.65,.3,.1],'開盤先假漲掃流動性，再真正下跌'],['Silver Bullet 銀彈（多）',[.5,.35,.42,.25,.6,.5,.85],'時段內掃低、形成 FVG、回補後上漲'],['Silver Bullet 銀彈（空）',[.5,.65,.58,.75,.4,.5,.15],'時段內掃高、形成 FVG、回補後下跌'],['供需區 Mitigation（多）',[.3,.15,.7,.5,.25,.9],'回到前一個需求區被消化後上漲'],['供需區 Mitigation（空）',[.7,.85,.3,.5,.75,.1],'回到前一個供給區被消化後下跌']]};
 {const pc=$('#padc');if(pc){pc.insertAdjacentHTML('beforebegin','<div class="patg"><div class="patT"></div><select class="sec" id="patSel"></select><div class="mu" id="pDesc"></div></div>');
  let pg=Object.keys(PATS)[0],cand=null;const box=pc.previousElementSibling,sl=$('#patSel');
  const dd=document.createElement('div');dd.className='patDD';dd.innerHTML='<button type="button" class="patDB"><span></span><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="#b8b8b8" stroke-width="1.2"><path d="M5 7l4 4 4-4"/></svg></button><div class="patDL"></div>';sl.before(dd);sl.style.display='none';
@@ -4751,13 +4882,14 @@ const PATS={'傳統型態':[
 
 /* ---------- 點找形態結果：在圖上標出形態位置 1.5 秒後淡出（諧波顯示實際斐波比例） ---------- */
 $('#pRes').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const x=patLast.find(z=>z.k===g.dataset.go);if(!x||!x.d||!x.d.length)return;const pat=patCur,score=Math.max(0,x.s*100).toFixed(0);
- const t0=Date.now(),tEnd=x.d[x.d.length-1].time,tick=()=>{const r=R[S.active];if(r&&S.panes[S.active].sym===x.k&&r.data&&r.data.length&&r.data.some(b=>b.time===tEnd))setTimeout(()=>patShow(r,x.d,pat,score),250);else if(Date.now()-t0<8000)setTimeout(tick,150)};setTimeout(tick,200)});
-function patShow(r,d,pat,score){
+ const t0=Date.now(),tEnd=x.d[x.d.length-1].time,tick=()=>{const r=R[S.active];if(r&&S.panes[S.active].sym===x.k&&r.data&&r.data.length&&r.data.some(b=>b.time===tEnd))setTimeout(()=>patShow(r,x.d,pat,score,x),250);else if(Date.now()-t0<8000)setTimeout(tick,150)};setTimeout(tick,200)});
+function patShow(r,d,pat,score,x0){
  const L=d.length,ts=r.chart.timeScale(),i1=r.data.findIndex(b=>b.time===d[L-1].time),i0=i1-L+1;if(i1<0)return;ts.setVisibleLogicalRange({from:i0-Math.round(L*.15),to:i1+Math.round(L*.25)});
- const piv=pat?patPivots(d,pat.v):[];
+ const piv=x0&&x0.piv?x0.piv:pat?patPivots(d,pat.v):[],zn0=x0&&x0.zone;
  setTimeout(()=>{const W=r.el.clientWidth,H=r.el.clientHeight,cv=document.createElement('canvas'),k=devicePixelRatio;cv.width=W*k;cv.height=H*k;cv.className='patOv';r.el.appendChild(cv);const c=cv.getContext('2d');c.scale(k,k);
   const X=t=>ts.timeToCoordinate(t),Y=p=>r.cs.priceToCoordinate(p),F='600 12px -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,"PingFang TC",sans-serif';
   const xa=X(d[0].time),xb=X(d[L-1].time);if(xa!=null&&xb!=null){c.fillStyle='rgba(41,98,255,0.10)';c.fillRect(xa,0,xb-xa,H);c.strokeStyle='rgba(41,98,255,0.6)';c.setLineDash([4,4]);c.strokeRect(xa+.5,.5,xb-xa,H-1);c.setLineDash([])}
+  if(zn0){const x1=X(zn0.t0),x2=zn0.t1?X(zn0.t1):xb,y1=Y(zn0.hi),y2=Y(zn0.lo);if(x1!=null&&x2!=null&&y1!=null&&y2!=null){c.fillStyle='rgba(255,193,7,.25)';c.strokeStyle='#ffc107';c.lineWidth=1;c.fillRect(x1,y1,x2-x1,Math.max(1,y2-y1));c.strokeRect(x1+.5,y1+.5,x2-x1,Math.max(1,y2-y1));c.font='600 12px -apple-system,"PingFang TC","Microsoft JhengHei",sans-serif';c.fillStyle='#ffc107';c.textAlign='right';c.fillText(zn0.tag,x2-4,y1-5);c.textAlign='left'}}
   const P=piv.map(o=>({x:X(o.t),y:Y(o.p),...o})).filter(o=>o.x!=null&&o.y!=null);
   const box=(s,x,y,bg,up)=>{c.font=F;const w=c.measureText(s).width+10,h=18,by=up?y-h-6:y+6;c.fillStyle=bg;c.beginPath();c.roundRect?c.roundRect(x-w/2,by,w,h,3):c.rect(x-w/2,by,w,h);c.fill();c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(s,x,by+h/2+.5);c.textAlign='left';c.textBaseline='alphabetic'};
   const harm=pat&&pat.g==='諧波型態',nm2=pat?pat.n:'手畫形態';
@@ -4766,7 +4898,7 @@ function patShow(r,d,pat,score){
   if(harm&&P.length>=5){const isTD=/三驅/.test(nm2),isAB=/^ABCD/.test(nm2),isSh=/Shark/.test(nm2);const LB=isTD?['0','1','A','2','B','3','']:isAB?['A','B','C','D','']:isSh?['0','X','A','B','C','']:['X','A','B','C','D',''];
    P.forEach((o,i)=>{if(LB[i])box(LB[i],o.x,o.y,'#2962ff',o.pk)});
    const hc=harmCheck(nm2,piv.map(o=>o.p));hc.items.forEach(it=>{const[a,b]=it.ln;if(!P[a]||!P[b])return;c.save();c.strokeStyle='rgba(255,255,255,0.7)';c.lineWidth=1;c.setLineDash([4,4]);c.beginPath();c.moveTo(P[a].x,P[a].y);c.lineTo(P[b].x,P[b].y);c.stroke();c.restore();box(`${it.tag} ${it.val.toFixed(3)}${it.rg?'（應 '+it.rg+'）':''}`,(P[a].x+P[b].x)/2,(P[a].y+P[b].y)/2+9,it.ok==null?'rgba(19,19,19,0.9)':it.ok?'#089981':'#f23645',true)});if(hc.ok!=null)box(hc.ok?'✓ 斐波比例符合':'✗ 斐波比例不符',P[4].x,P[4].y,hc.ok?'#089981':'#f23645',!piv[4].pk)}
-  c.font='600 13px -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,"PingFang TC",sans-serif';const tt=`${nm2} · 相似度 ${score}%`,tw=c.measureText(tt).width+16;const tx=Math.max(4,Math.min((xa??20),W-tw-60));c.fillStyle='rgba(19,19,19,0.92)';c.beginPath();c.roundRect?c.roundRect(tx,8,tw,24,4):c.rect(tx,8,tw,24);c.fill();c.fillStyle='#ff9800';c.fillText(tt,tx+8,25);
+  c.font='600 13px -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,"PingFang TC",sans-serif';const tt=`${nm2} · ${x0&&x0.ok?'✓ 符合規則 ':'相似度 '}${score}%`,tw=c.measureText(tt).width+16;const tx=Math.max(4,Math.min((xa??20),W-tw-60));c.fillStyle='rgba(19,19,19,0.92)';c.beginPath();c.roundRect?c.roundRect(tx,8,tw,24,4):c.rect(tx,8,tw,24);c.fill();c.fillStyle='#ff9800';c.fillText(tt,tx+8,25);
   setTimeout(()=>{cv.style.opacity='0'},3000);setTimeout(()=>cv.remove(),3800)},120)}
 
 function patPivots(d,v){const L=d.length,n=v.length,rr=Math.max(1,Math.floor((L-1)/(n-1)/2)),out=[];for(let j=0;j<n;j++){const c=Math.round(j/(n-1)*(L-1)),pk=(j===0?v[j]>=v[j+1]:j===n-1?v[j]>=v[j-1]:v[j]>=v[j-1]&&v[j]>=v[j+1]);let bi=c,bv=pk?-Infinity:Infinity;for(let q=Math.max(0,c-rr);q<=Math.min(L-1,c+rr);q++){const val=pk?d[q].high:d[q].low;if(pk?val>bv:val<bv){bv=val;bi=q}}out.push({t:d[bi].time,p:bv,pk})}return out}
